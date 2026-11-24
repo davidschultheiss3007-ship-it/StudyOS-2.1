@@ -4,10 +4,10 @@ import { VisualFrame } from './VisualFrame.jsx';
 const DataChartImpl = lazy(() => import('./DataChartImpl.jsx'));
 
 // Public palette component. Keeps recharts out of the initial bundle.
-export function DataChart({ title, source, height = 320, ...props }) {
+export function DataChart({ title, source, height = 320, minWidth, ...props }) {
   return (
     <VisualFrame title={title} source={source} height={height}>
-      <DataChartImpl height={height} {...props} />
+      {minWidth ? <div className="overflow-x-auto" role="region" aria-label={title ?? 'Diagramm'} tabIndex={0}><div style={{ minWidth }}><DataChartImpl height={height} {...props} /></div></div> : <DataChartImpl height={height} {...props} />}
     </VisualFrame>
   );
 }

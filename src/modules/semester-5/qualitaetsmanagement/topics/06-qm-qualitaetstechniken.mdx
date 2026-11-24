@@ -1,0 +1,361 @@
+import tankFoto from '../assets/06-poka-yoke-tank.png';
+import automatFoto from '../assets/06-poka-yoke-geldautomat.png';
+
+<section id="qm-techniken-ueberblick">
+
+## Qualitätstechniken und Werkzeuge
+
+<Card title="Kapitelrahmen" tone="accent">
+
+- Qualitätsmanagement, Kapitel 6: **Qualitätstechniken**, Prof. Dr. Markus Kleinschwärzer, Hochschule der Bayerischen Wirtschaft; V 2.0, Oktober 2025.
+- FMEA: Methodik, Arten und Durchführung.
+- QFD: Methodik und die unter „4-Phasen-Modell“ gezeigten Mausanalysen.
+- Benchmarking: Methodik und Arten.
+- Poka Yoke: Ursachen menschlicher Fehlhandlungen und Durchführung.
+- Genichi-Taguchi-Methode und Balanced Scorecard.
+
+</Card>
+<Callout type="info" title="Zwei Nummerierungen">
+Quellenangaben nennen stets **PDF-Seiten (1-basiert)** und **gedruckte Foliennummern**. Gedruckte Folien 279, 289 und 290 fehlen im zugewiesenen PDF-Ausschnitt. Die Agenda nennt QFD einmal „Quality Function Development“; die Fachfolien verwenden „Quality Function Deployment“.
+</Callout>
+
+<Diagram title="Qualität definieren und erzeugen · PDF 238 / Folie 271" height={260} minWidth={700} chart={"flowchart LR\n D[\"definieren: QFD · Benchmarking · usw.\"] --> E[\"erzeugen: Taguchi · Poka Yoke · usw.\"]\n D --> Q[\"Qualität des Produkts\"]\n E --> Q"} />
+
+<Diagram title="Strategien und Werkzeuge · PDF 239 / Folie 272" height={1100} minWidth={1500} chart={"flowchart TB\n subgraph A[\"Qualität definieren\"]\n A1[\"Kundenanforderungen umsetzen: QFD\"] --> A2[\"Wettbewerbsvergleich: Benchmarking\"] --> A3[\"Fehlermöglichkeiten planerisch vermeiden: FMEA, Prototypen\"] --> A4[\"Risikobewertung: Systemaudits\"]\n end\n subgraph B[\"Qualität erzeugen\"]\n B1[\"Optimale Prozessführung: Taguchi\"] --> B2[\"Sichere Prozesse: Design of Experiments\"] --> B3[\"Montagefehler vermeiden: Poka Yoke\"] --> B4[\"Fehlerwiederholung: Problem an der Wurzel abstellen\"]\n end\n subgraph C[\"Qualität kontrollieren\"]\n C1[\"gut – schlecht sortieren: Inspektion\"] --> C2[\"Ergebnis- u. Vertrauensprüfung: Produktaudits\"] --> C3[\"Konformität / Vorschriften überprüfen: Systemaudits\"] --> C4[\"Balanced Scorecard\"]\n end\n subgraph D[\"Fehler erkennen · Ursachenanalyse\"]\n D1[\"Kundenproblem erkennen: Kundenbefragung\"] --> D2[\"Komplexe Ursachen ermitteln: Fehlerbaum\"] --> D3[\"Ausfallverhalten ermitteln: Weibull-Verteilung\"] --> D4[\"Funktionsfehler: Design of Experiments\"] --> D5[\"Kritische Fehler: Design/Prozess-FMEA\"]\n end\n A4 --> Q[\"Qualitätsverbesserung in jeder Phase: Qualitätszirkel\"]\n B4 --> Q\n C4 --> Q\n Q --> J[\"Conjoint-Analyse\"]\n J --> M[\"Analyse in Produktentwicklung und -konzeption: 7 Managementwerkzeuge · Affinitätsdiagramm · Baumdiagramm · Matrixdiagramm · Netzplan · Relationsdiagramm · Entscheidungsbaum · Matrix-Datenanalyse\"]\n J --> F[\"Mitarbeiterbefragung\"]\n D5 --> F\n M --> K[\"Ständige Verbesserung: KVP\"]\n K --> N[\"Qualitätssicherung durch Untersuchung numerischer Werte: 7 Analysewerkzeuge · Datensammlung · Paretodiagramm · Korrelationsdiagramm · Relationsdiagramm · Histogramm · Ursache-Wirkungsdiagramm · Regelkarte\"]\n C4 --> N\n F --> N\n M --> Z[\"Steigerung des Qualitätsniveaus\"]\n N --> Z\n F --> Z"} />
+
+<SourceNote>Qualitätsmanagement · Kapitel 6 · PDF-Seiten 235–239 (1-basiert) · gedruckte Folien 268–272 · Abbildung 271: Benes, Groh 2011</SourceNote>
+</section>
+
+<section id="qm-fmea-methodik">
+
+## FMEA: Methodik und Bewertung
+
+<DefinitionBox term="Fehlermöglichkeits- und Einflussanalyse (FMEA)" source="PDF 241 / Folie 274">
+Die FMEA ermöglicht es, Fehler in **Produkten, Prozessen oder Systemen schon vor ihrer Entstehung zu erkennen** und durch geeignete Maßnahmen zu vermeiden.
+</DefinitionBox>
+
+<Diagram title="Erkennen von Fehlerpotenzialen · PDF 240 / Folie 273" height={410} minWidth={950} chart={"flowchart LR\n F[\"Fehlermöglichkeit\"] --> M[\"FMEA: Produkt · Prozess · System\"]\n U[\"7 M: Umgebungseinfluss · Material · Mitarbeiter · usw.\"] --> M\n A[\"Wahrscheinlichkeit des Auftretens\"] --> M\n E[\"Wahrscheinlichkeit der Entdeckung\"] --> M\n B[\"mögliche Auswirkung\"] --> M\n M --> R[\"Fehlerrisiko? RPZ = B · A · E\"] --> Z[\"Beseitigen des Risikos\"]"} />
+
+<Formula title="Risikoprioritätszahl" expr="RPZ=B\cdot A\cdot E,\qquad 1\leq A,B,E\leq10,\qquad 1\leq RPZ\leq1000" />
+
+<Callout type="examfocus" title="Bewertungsziffern, keine direkten Wahrscheinlichkeiten">
+A steht für das Auftreten, B für die Bedeutung der Fehlerfolgen, E für die Entdeckung. Die Quelle bezeichnet RPZ 1 als „kein Risiko“ und 1000 als „sehr hohes Risiko“. **Eine hohe Entdeckungswahrscheinlichkeit erhält einen niedrigen E-Wert.**
+</Callout>
+
+<DataTable caption="B – Bedeutung der Fehler für den Kunden · PDF 242 / Folie 275" columns={[{"key": "0", "label": "Beschreibung"}, {"key": "1", "label": "Bewertungspunkte"}]} rows={[{"0": "Unwahrscheinlich, dass der Fehler wahrnehmbare Auswirkungen auf die Funktion des Produktes hat und vom Kunden entdeckt wird.", "1": "1"}, {"0": "Unbedeutender Fehler; Kunde nur geringfügig belästigt, geringe Beeinträchtigung der Funktion.", "1": "2 bis 3"}, {"0": "Mittelschwerer Fehler; löst bei einigen Kunden Unzufriedenheit aus, Beeinträchtigung der Funktion wird festgestellt.", "1": "4 bis 6"}, {"0": "Schwerer Fehler, der den Kunden verärgert; Sicherheitsaspekte oder gesetzliche Bestimmungen nicht betroffen.", "1": "7 bis 8"}, {"0": "Äußerst schwerwiegender Fehler; Kunde stark verärgert und/oder möglicherweise Sicherheitsaspekte sowie gesetzliche Vorschriften betroffen.", "1": "9 bis 10"}]} />
+
+<DataTable caption="A – Wahrscheinlichkeit des Auftretens · PDF 243 / Folie 276" columns={[{"key": "0", "label": "Beschreibung"}, {"key": "1", "label": "Häufigkeit"}, {"key": "2", "label": "Punkte"}]} rows={[{"0": "Unwahrscheinlich: ähnliche Konstruktionen bisher ohne Fehler.", "1": "0", "2": "1"}, {"0": "Sehr gering: Konstruktion entspricht generell früheren Entwürfen, für die relativ geringe Fehlerzahlen gemeldet wurden.", "1": "1/20000; 1/10000", "2": "2; 3"}, {"0": "Gering: Konstruktion entspricht generell früheren Entwürfen mit gelegentlichen, aber nicht in größerem Maße auftretenden Fehlern.", "1": "1/2000; 1/1000; 1/200", "2": "4; 5; 6"}, {"0": "Mäßig: Konstruktion entspricht größtenteils früheren, fehlerträchtigen Entwürfen, die immer wieder Schwierigkeiten verursachten.", "1": "1/100; 1/20", "2": "7; 8"}, {"0": "Hoch: nahezu sicher, dass Fehler in größerem Umfang auftreten.", "1": "1/10; 1/2", "2": "9; 10"}]} />
+
+<DataTable caption="E – Wahrscheinlichkeit der Entdeckung vor Auslieferung · PDF 244 / Folie 277" columns={[{"key": "0", "label": "Beschreibung"}, {"key": "1", "label": "Wahrscheinlichkeit"}, {"key": "2", "label": "Punkte"}]} rows={[{"0": "Hoch: funktioneller Fehler, der bei nachfolgenden Arbeitsgängen entdeckt wird.", "1": "> 99,99 %", "2": "1"}, {"0": "Mäßig: offensichtlicher Fehler, einfaches Merkmal.", "1": "> 99,70 %", "2": "2 bis 5"}, {"0": "Gering: leicht zu entdeckendes Fehlermerkmal.", "1": "≥ 98 %", "2": "6 bis 8"}, {"0": "Sehr gering: nicht leicht zu entdeckendes Fehlermerkmal.", "1": "≥ 90 %", "2": "9"}, {"0": "Unwahrscheinlich: Merkmal wird nicht bzw. kann nicht geprüft werden.", "1": "< 90 %", "2": "10"}]} />
+
+<Callout type="examfocus" title="Maßnahmenbereich der Quelle">
+Ab einer RPZ in einem **Bereich zwischen 100 und 150** sollten Optimierungsmaßnahmen eingeleitet werden. Die Quelle legt keinen einzelnen, für alle Fälle identischen Grenzwert fest.
+</Callout>
+
+<SourceNote>Qualitätsmanagement · Kapitel 6 · PDF-Seiten 240–244 (1-basiert) · gedruckte Folien 273–277 · Tabellen/Schaubild: Benes, Groh 2011</SourceNote>
+</section>
+
+<section id="qm-fmea-anwendung">
+
+## FMEA: Arten, Durchführung und Grenzen
+
+<DataTable caption="Drei grundsätzliche FMEA-Typen · PDF 245 / Folie 278" columns={[{"key": "0", "label": "Art"}, {"key": "1", "label": "Betrachtetes Objekt"}, {"key": "2", "label": "Grundlagen"}, {"key": "3", "label": "Zeitpunkt der Erstellung"}, {"key": "4", "label": "Durchführungsverantwortung"}]} rows={[{"0": "System-FMEA", "1": "Übergeordnetes Produkt/System, z. B. Fahrzeug", "2": "Produktkonzepte", "3": "Nach Fertigstellung der Produktkonzepte", "4": "Entwicklung"}, {"0": "Konstruktions-FMEA", "1": "Einzelnes Bauteil, z. B. Achse", "2": "Konstruktionsunterlagen", "3": "Nach Fertigstellung der Konstruktionsunterlagen", "4": "Konstruktion"}, {"0": "Prozess-FMEA", "1": "Schritte der Produktion, z. B. Schleifen", "2": "Produktionspläne", "3": "Nach Fertigstellung des Produktionsplans", "4": "Produktionsplanung"}]} />
+
+<Card title="Beispiel: Einfallstelle einer Pkw-Stoßstange" tone="accent" exam>
+
+- Das Team untersucht Oberflächenfehler: **Risse, Kratzer, Beulenbildung, Lackbeschädigung und Einfallstellen**.
+- Einfallstelle: Oberflächenbeeinträchtigung löst Kundenunzufriedenheit aus → **B = 6**.
+- Ungünstiges Wanddickenverhältnis → sehr hohe Auftretenswahrscheinlichkeit → **A = 10**.
+- Kontrolle ohne Zersägen der Stoßstange nicht möglich → **E = 10**.
+- Konstruktive Änderung der Wandstärken → **A = 1**; B und E bleiben unverändert.
+
+</Card>
+<Formula title="Vor und nach der konstruktiven Änderung · PDF 246 / Folie 280" expr="RPZ_{vor}=6\cdot10\cdot10=600\qquad RPZ_{nach}=6\cdot1\cdot10=60" />
+<Callout type="warn" title="Quellwortlaut einordnen">
+Die Folie formuliert, mit RPZ 60 sinke das Risiko „fast gegen null“. **60 ist nicht null und die RPZ keine direkte Eintrittswahrscheinlichkeit.** Der Rückgang folgt ausschließlich aus A; B und E bleiben jeweils 6 und 10.
+</Callout>
+
+<DataTable caption="Formblatt-Stammdaten · PDF 247 / Folie 281" columns={[{"key": "0", "label": "Feld"}, {"key": "1", "label": "Eintrag"}]} rows={[{"0": "Analyseart", "1": "Produkt-FMEA angekreuzt; System-FMEA nicht angekreuzt"}, {"0": "FMEA-Nr.", "1": "12.34.56"}, {"0": "Teilebenennung / Teile-Nr.", "1": "Stoßfänger / SVW 987.654.321-0"}, {"0": "Bestätigung betroffene Abteilung/Lieferant", "1": "Feld ohne Eintrag"}, {"0": "Name, Telefon", "1": "WIBO, Kurz, -3987"}, {"0": "Erstellt durch (Name, Tel.)", "1": "Team SVW, Klein, -3456"}, {"0": "Datum", "1": "10.04.2010"}]} />
+
+<DataTable caption="Formblatt: Fehlerbewertung vor Maßnahmen · PDF 247 / Folie 281" columns={[{"key": "0", "label": "Merkmal/Funktion/Anforderung"}, {"key": "1", "label": "Möglicher Fehler"}, {"key": "2", "label": "Mögliche Fehlerfolgen"}, {"key": "3", "label": "B"}, {"key": "4", "label": "Fehlerklassifizierung"}, {"key": "5", "label": "Mögliche Ursachen"}, {"key": "6", "label": "A"}, {"key": "7", "label": "Prozessüberwachung Ist-Stand"}, {"key": "8", "label": "E"}, {"key": "9", "label": "RPZ"}]} rows={[{"0": "Oberfläche", "1": "Einfallstelle", "2": "Schlechte Optik (Imageverlust)", "3": "6", "4": "leer", "5": "Ungünstiges Wanddickenverhältnis", "6": "10", "7": "Keine", "8": "10", "9": "600"}, {"0": "Oberfläche", "1": "Einfallstelle", "2": "Schlechte Optik (Imageverlust)", "3": "6", "4": "leer", "5": "Materialspezifikation falsch", "6": "3", "7": "Laborprüfung", "8": "8", "9": "144"}]} />
+
+<DataTable caption="Formblatt: empfohlene Abstellmaßnahmen und Ergebnis · PDF 247 / Folie 281" columns={[{"key": "0", "label": "Ursache"}, {"key": "1", "label": "Empfohlene Abstellmaßnahme"}, {"key": "2", "label": "V/T"}, {"key": "3", "label": "Ergriffene Maßnahme"}, {"key": "4", "label": "B danach"}, {"key": "5", "label": "A danach"}, {"key": "6", "label": "E danach"}, {"key": "7", "label": "RPZ danach"}]} rows={[{"0": "Wanddickenverhältnis", "1": "Wandstärke kunststoffgerecht ausbilden", "2": "Entwicklung, Meier, 15.05.09", "3": "In Zeichnung übernehmen", "4": "6", "5": "1", "6": "10", "7": "60"}, {"0": "Materialspezifikation", "1": "Erprobung mit Versuchsteilen vornehmen", "2": "Labor, Müller, 15.05.09", "3": "Laboruntersuchung abwarten", "4": "offen", "5": "offen", "6": "offen", "7": "offen"}]} />
+
+<Card title="Legenden im Formblatt">
+
+- Auftreten: unwahrscheinlich 1, sehr gering 2–3, gering 4–6, mäßig 7–8, hoch 9–10.
+- Bedeutung: kaum wahrnehmbare Auswirkung 1; unbedeutender Fehler/geringe Belästigung 2–3; mäßig schwerer Fehler 4–6; schwerer Fehler/Verärgerung 7–8; äußerst schwerwiegender Fehler 9–10.
+- Entdeckung vor Auslieferung: hoch 1, mäßig 2–5, gering 6–8, sehr gering 9, unwahrscheinlich 10.
+- RPZ: **hoch 1000, mittel 125, keine 1** (Originallegende).
+- Weitere Formblattzeilen enthalten Auslassungspunkte. Offene Maßnahmenergebnisse werden nicht ergänzt.
+
+</Card>
+
+<DataTable caption="Vorteile der FMEA · PDF 248 / Folie 282" columns={[{"key": "0", "label": "Methodisch"}, {"key": "1", "label": "Technisch"}, {"key": "2", "label": "Psychologisch-organisatorisch"}]} rows={[{"0": "Systematik", "1": "Verbesserung des Objektes", "2": "Informationsaustausch der Abteilungen wird gefördert"}, {"0": "Universelle Anwendbarkeit der Methode", "1": "Produktivität wird gesteigert", "2": "Qualitätsbewusstsein der Mitarbeiter wird gesteigert"}, {"0": "Einheitliche und einfache Dokumentation", "1": "Kostensenkung", "2": "Imagesteigerung durch bessere Produkte"}, {"0": "", "1": "Verfahrensabläufe werden optimiert", "2": "Zeiteinsparung nach der Einarbeitungsphase"}]} />
+
+<Card title="Wesentliche Nachteile" tone="warning">
+
+- **Hoher Aufwand.**
+- **Nutzen schwer ermittelbar:** Kosten eines nicht entstandenen Fehlers lassen sich schwer spezifizieren. Der Hauptnachteil liegt in Schulungs- und Personalkosten sowie Kosten für Datenbereitstellung, Dokumentation und Softwarepflege.
+- **Routinegefahr:** Wird die FMEA nur noch halbherzig durchgeführt, generiert sie wenig Verbesserungspotenzial.
+
+</Card>
+
+<SourceNote>Qualitätsmanagement · Kapitel 6 · PDF-Seiten 245–248 (1-basiert) · gedruckte Folien 278, 280–282 · Arten: Pfei7.30 · Formblatt: Lei7.13</SourceNote>
+</section>
+
+<section id="qm-qfd-methodik">
+
+## QFD-Haus und Vorgehensweise
+
+<DefinitionBox term="QFD – Quality Function Deployment">
+Das QFD-Haus verbindet **Kundenforderungen (WAS)** mit **Qualitätsmerkmalen (WIE)**, deren Wechselwirkungen, Zielwerten und Wettbewerbsvergleichen.
+</DefinitionBox>
+
+<SchematicFigure title="Das vereinfachte QFD-Haus · PDF 249 / Folie 283" width={960} height={550} minWidth={960} description="Schematische Rekonstruktion der Quellgeometrie; Koordinaten dienen nur dem Layout, nicht als Messwerte." source="PDF 249 / Folie 283 · Saku97" elements={[{"kind": "polygon", "points": [[300, 130], [470, 15], [640, 130]], "tone": "accent", "fill": true}, {"kind": "text", "x": 470, "y": 70, "text": "Korrelation\nder WIE’s", "fontSize": 18, "tone": "ink", "anchor": "middle"}, {"kind": "rect", "x": 300, "y": 145, "width": 340, "height": 65, "tone": "orange", "fill": true}, {"kind": "text", "x": 470, "y": 171, "text": "WIE erfüllen wir die\nForderungen?", "fontSize": 18, "tone": "ink", "anchor": "middle"}, {"kind": "rect", "x": 60, "y": 230, "width": 210, "height": 200, "tone": "positive", "fill": true}, {"kind": "text", "x": 165, "y": 275, "text": "WAS\nfordern\ndie Kunden?", "fontSize": 20, "tone": "ink", "anchor": "middle"}, {"kind": "rect", "x": 300, "y": 230, "width": 340, "height": 200, "tone": "accent", "fill": true}, {"kind": "text", "x": 470, "y": 285, "text": "Unterstützungsgrad\nder WIE’s zu den\nWAS’s", "fontSize": 19, "tone": "ink", "anchor": "middle"}, {"kind": "rect", "x": 670, "y": 230, "width": 210, "height": 200, "tone": "positive", "fill": true}, {"kind": "text", "x": 775, "y": 275, "text": "WARUM\nmüssen\nwir verbessern?", "fontSize": 20, "tone": "ink", "anchor": "middle"}, {"kind": "rect", "x": 60, "y": 450, "width": 210, "height": 75, "tone": "positive", "fill": true}, {"kind": "text", "x": 165, "y": 480, "text": "WIEVIEL?\nWIEGUT?", "fontSize": 18, "tone": "ink", "anchor": "middle"}, {"kind": "rect", "x": 300, "y": 450, "width": 340, "height": 75, "tone": "orange", "fill": true}, {"kind": "text", "x": 470, "y": 477, "text": "WIE VIEL wollen wir zu den\nWIE’s erreichen?", "fontSize": 18, "tone": "ink", "anchor": "middle"}, {"kind": "line", "x1": 10, "y1": 250, "x2": 70, "y2": 250, "tone": "accent", "arrowEnd": true, "dashed": false}, {"kind": "text", "x": 10, "y": 230, "text": "Eingang", "fontSize": 16, "tone": "ink", "anchor": "start"}, {"kind": "line", "x1": 860, "y1": 400, "x2": 925, "y2": 400, "tone": "accent", "arrowEnd": true, "dashed": false}, {"kind": "text", "x": 875, "y": 440, "text": "Ausgang", "fontSize": 16, "tone": "ink", "anchor": "middle"}, {"kind": "line", "x1": 250, "y1": 395, "x2": 715, "y2": 395, "tone": "teal", "arrowEnd": true, "dashed": false}, {"kind": "text", "x": 450, "y": 385, "text": "Markt", "fontSize": 18, "tone": "teal", "anchor": "start"}, {"kind": "line", "x1": 615, "y1": 200, "x2": 615, "y2": 477, "tone": "teal", "arrowEnd": true, "dashed": false}, {"kind": "text", "x": 600, "y": 355, "text": "Technik", "fontSize": 16, "tone": "teal", "anchor": "end"}]} />
+
+<Timeline events={[{"label": "1", "title": "Kundenwünsche/-forderungen ermitteln", "text": "Forderungen an das Produkt (WAS) ermitteln; in Kategorien einteilen und entsprechend ihrer Bedeutung gewichten."}, {"label": "2", "title": "Qualitätsmerkmale ableiten", "text": "Qualitätsmerkmale (WIE) festlegen; technische Spezifikation ableiten."}, {"label": "3", "title": "Zielwerte festlegen", "text": "Angestrebte Merkmalswerte zuordnen (WIE VIEL); Optimierungsrichtung festlegen (Beispiel der Quelle: je kleiner, desto besser); Schwierigkeitsgrade der Realisierung abschätzen."}, {"label": "4", "title": "Wechselwirkungen prüfen", "text": "Korrelation zwischen Kundenforderungen und Qualitätsmerkmalen sowie zwischen einzelnen Qualitätsmerkmalen untersuchen; entscheiden, ob der beabsichtigte Lösungsansatz weiterverfolgt oder ein anderer gesucht werden sollte."}, {"label": "5", "title": "Leistungsvergleich", "text": "Geplantes Erzeugnis aus Kundensicht und aus technischer Sicht mit Konkurrenzprodukten vergleichen."}, {"label": "6", "title": "Review", "text": "Zielwerte und weitere Kennzahlen ableiten."}]} />
+
+<SchematicFigure title="QFD-Hausregionen in den sechs Schritten · PDF 250–251" width={820} height={550} minWidth={820} description="Schematische Rekonstruktion der Quellgeometrie; Koordinaten dienen nur dem Layout, nicht als Messwerte." source="PDF 250–251 / Folien 284–285 · Li9.1" elements={[{"kind": "text", "x": 35, "y": 38, "text": "1 · WAS", "fontSize": 16, "tone": "ink", "anchor": "start"}, {"kind": "polygon", "points": [[105, 92], [160, 52], [215, 92]], "tone": "accent", "fill": false}, {"kind": "rect", "x": 67, "y": 115, "width": 30, "height": 95, "tone": "accent", "fill": true}, {"kind": "rect", "x": 105, "y": 98, "width": 110, "height": 13, "tone": "accent", "fill": false}, {"kind": "rect", "x": 105, "y": 115, "width": 110, "height": 95, "tone": "accent", "fill": false}, {"kind": "rect", "x": 105, "y": 216, "width": 110, "height": 13, "tone": "accent", "fill": false}, {"kind": "rect", "x": 105, "y": 235, "width": 110, "height": 13, "tone": "accent", "fill": false}, {"kind": "rect", "x": 223, "y": 115, "width": 30, "height": 95, "tone": "accent", "fill": false}, {"kind": "text", "x": 295, "y": 38, "text": "2 · WIE", "fontSize": 16, "tone": "ink", "anchor": "start"}, {"kind": "polygon", "points": [[365, 92], [420, 52], [475, 92]], "tone": "accent", "fill": false}, {"kind": "rect", "x": 327, "y": 115, "width": 30, "height": 95, "tone": "accent", "fill": false}, {"kind": "rect", "x": 365, "y": 98, "width": 110, "height": 13, "tone": "accent", "fill": true}, {"kind": "rect", "x": 365, "y": 115, "width": 110, "height": 95, "tone": "accent", "fill": false}, {"kind": "rect", "x": 365, "y": 216, "width": 110, "height": 13, "tone": "accent", "fill": true}, {"kind": "rect", "x": 365, "y": 235, "width": 110, "height": 13, "tone": "accent", "fill": false}, {"kind": "rect", "x": 483, "y": 115, "width": 30, "height": 95, "tone": "accent", "fill": false}, {"kind": "text", "x": 555, "y": 38, "text": "3 · WIE VIEL", "fontSize": 16, "tone": "ink", "anchor": "start"}, {"kind": "polygon", "points": [[625, 92], [680, 52], [735, 92]], "tone": "accent", "fill": false}, {"kind": "rect", "x": 587, "y": 115, "width": 30, "height": 95, "tone": "accent", "fill": false}, {"kind": "rect", "x": 625, "y": 98, "width": 110, "height": 13, "tone": "accent", "fill": true}, {"kind": "rect", "x": 625, "y": 115, "width": 110, "height": 95, "tone": "accent", "fill": false}, {"kind": "rect", "x": 625, "y": 216, "width": 110, "height": 13, "tone": "accent", "fill": true}, {"kind": "rect", "x": 625, "y": 235, "width": 110, "height": 13, "tone": "accent", "fill": true}, {"kind": "rect", "x": 743, "y": 115, "width": 30, "height": 95, "tone": "accent", "fill": false}, {"kind": "text", "x": 35, "y": 308, "text": "4 · Wechselwirkung", "fontSize": 16, "tone": "ink", "anchor": "start"}, {"kind": "polygon", "points": [[105, 362], [160, 322], [215, 362]], "tone": "accent", "fill": true}, {"kind": "rect", "x": 67, "y": 385, "width": 30, "height": 95, "tone": "accent", "fill": false}, {"kind": "rect", "x": 105, "y": 368, "width": 110, "height": 13, "tone": "accent", "fill": false}, {"kind": "rect", "x": 105, "y": 385, "width": 110, "height": 95, "tone": "accent", "fill": true}, {"kind": "rect", "x": 105, "y": 486, "width": 110, "height": 13, "tone": "accent", "fill": false}, {"kind": "rect", "x": 105, "y": 505, "width": 110, "height": 13, "tone": "accent", "fill": false}, {"kind": "rect", "x": 223, "y": 385, "width": 30, "height": 95, "tone": "accent", "fill": false}, {"kind": "text", "x": 295, "y": 308, "text": "5 · Vergleich", "fontSize": 16, "tone": "ink", "anchor": "start"}, {"kind": "polygon", "points": [[365, 362], [420, 322], [475, 362]], "tone": "accent", "fill": false}, {"kind": "rect", "x": 327, "y": 385, "width": 30, "height": 95, "tone": "accent", "fill": false}, {"kind": "rect", "x": 365, "y": 368, "width": 110, "height": 13, "tone": "accent", "fill": false}, {"kind": "rect", "x": 365, "y": 385, "width": 110, "height": 95, "tone": "accent", "fill": false}, {"kind": "rect", "x": 365, "y": 486, "width": 110, "height": 13, "tone": "accent", "fill": false}, {"kind": "rect", "x": 365, "y": 505, "width": 110, "height": 13, "tone": "accent", "fill": true}, {"kind": "rect", "x": 483, "y": 385, "width": 30, "height": 95, "tone": "accent", "fill": true}, {"kind": "text", "x": 555, "y": 308, "text": "6 · Review", "fontSize": 16, "tone": "ink", "anchor": "start"}, {"kind": "polygon", "points": [[625, 362], [680, 322], [735, 362]], "tone": "accent", "fill": true}, {"kind": "rect", "x": 587, "y": 385, "width": 30, "height": 95, "tone": "accent", "fill": true}, {"kind": "rect", "x": 625, "y": 368, "width": 110, "height": 13, "tone": "accent", "fill": true}, {"kind": "rect", "x": 625, "y": 385, "width": 110, "height": 95, "tone": "accent", "fill": true}, {"kind": "rect", "x": 625, "y": 486, "width": 110, "height": 13, "tone": "accent", "fill": true}, {"kind": "rect", "x": 625, "y": 505, "width": 110, "height": 13, "tone": "accent", "fill": true}, {"kind": "rect", "x": 743, "y": 385, "width": 30, "height": 95, "tone": "accent", "fill": true}]} />
+
+<SourceNote>Qualitätsmanagement · Kapitel 6 · PDF-Seiten 249–251 (1-basiert) · gedruckte Folien 283–285</SourceNote>
+</section>
+
+<section id="qm-qfd-maus">
+
+## QFD am Beispiel Computer-Maus
+
+<Card title="Von der Umfrage zur Priorität" tone="accent">
+
+- Eine Umfrage ermittelt Forderungen an die Handhabung einer Computer-Maus: etwa „leicht beweglich“ und „klemmt nicht“ (**WAS**).
+- Kunden gewichten ihre Bedeutung von **1 = nicht wichtig bis 10 = sehr wichtig**.
+- Daraus werden Q-Merkmale wie Kraftaufwand und Tastendruck abgeleitet (**WIE**).
+- Abhängigkeiten werden in der Matrix gekennzeichnet, Korrelationsstärken (z. B. stark positiv) festgelegt.
+- Durch Multiplikation werden absolute und relative Bedeutungen ermittelt; die Gesamtbewertung liefert die Priorität der Erfüllung.
+- Textbeispiel: Kraftaufwand beeinflusst „leicht beweglich“ mit **72 Punkten**; der Einfluss auf „nicht klemmen“ führt insgesamt zu **87 Punkten**. Der Text nennt dafür **31 %**.
+
+</Card>
+<Formula title="Gedrucktes Kraftaufwand-Beispiel" expr="8\cdot9=72,\qquad72+5\cdot3=87" />
+
+<SchematicFigure title="House of Quality: Computer-Maus · PDF 253–254" width={1000} height={640} minWidth={1000} description="Schematische Rekonstruktion der Quellgeometrie; Koordinaten dienen nur dem Layout, nicht als Messwerte." source="PDF 253–254 / Folien 287–288 · Benes, Groh 2014" elements={[{"kind":"rect","x":270,"y":285,"width":85,"height":105,"tone":"accent","fill":true},{"kind":"text","x":312,"y":305,"text":"Kraftaufwand","fontSize":14,"tone":"ink","anchor":"middle"},{"kind":"text","x":312,"y":373,"text":"↓","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":355,"y":285,"width":85,"height":105,"tone":"accent","fill":true},{"kind":"text","x":397,"y":305,"text":"Tastendruck","fontSize":14,"tone":"ink","anchor":"middle"},{"kind":"text","x":397,"y":373,"text":"↓","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":440,"y":285,"width":85,"height":105,"tone":"accent","fill":true},{"kind":"text","x":482,"y":305,"text":"zerlegbar","fontSize":14,"tone":"ink","anchor":"middle"},{"kind":"text","x":482,"y":373,"text":"○","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":525,"y":285,"width":85,"height":105,"tone":"accent","fill":true},{"kind":"text","x":567,"y":305,"text":"Ergonomie","fontSize":14,"tone":"ink","anchor":"middle"},{"kind":"text","x":567,"y":373,"text":"○","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":610,"y":285,"width":85,"height":105,"tone":"accent","fill":true},{"kind":"text","x":652,"y":305,"text":"Abmessung","fontSize":14,"tone":"ink","anchor":"middle"},{"kind":"text","x":652,"y":373,"text":"↓","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":695,"y":285,"width":85,"height":105,"tone":"accent","fill":true},{"kind":"text","x":737,"y":305,"text":"Verriegelter\nBall","fontSize":14,"tone":"ink","anchor":"middle"},{"kind":"text","x":737,"y":373,"text":"○","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":5,"y":390,"width":220,"height":45,"tone":"accent","fill":true},{"kind":"text","x":12,"y":418,"text":"Leicht beweglich","fontSize":15,"tone":"ink","anchor":"start"},{"kind":"rect","x":225,"y":390,"width":45,"height":45,"tone":"accent","fill":true},{"kind":"text","x":248,"y":418,"text":"8","fontSize":16,"tone":"ink","anchor":"middle"},{"kind":"rect","x":270,"y":390,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":312,"y":419,"text":"⊙","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":355,"y":390,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":397,"y":419,"text":"","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":440,"y":390,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":482,"y":419,"text":"","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":525,"y":390,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":567,"y":419,"text":"","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":610,"y":390,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":652,"y":419,"text":"○","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":695,"y":390,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":737,"y":419,"text":"","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":5,"y":435,"width":220,"height":45,"tone":"accent","fill":true},{"kind":"text","x":12,"y":463,"text":"Klemmt nicht","fontSize":15,"tone":"ink","anchor":"start"},{"kind":"rect","x":225,"y":435,"width":45,"height":45,"tone":"accent","fill":true},{"kind":"text","x":248,"y":463,"text":"5","fontSize":16,"tone":"ink","anchor":"middle"},{"kind":"rect","x":270,"y":435,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":312,"y":464,"text":"○","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":355,"y":435,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":397,"y":464,"text":"","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":440,"y":435,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":482,"y":464,"text":"","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":525,"y":435,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":567,"y":464,"text":"","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":610,"y":435,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":652,"y":464,"text":"","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":695,"y":435,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":737,"y":464,"text":"","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":5,"y":480,"width":220,"height":45,"tone":"accent","fill":true},{"kind":"text","x":12,"y":508,"text":"Leicht zu klicken","fontSize":15,"tone":"ink","anchor":"start"},{"kind":"rect","x":225,"y":480,"width":45,"height":45,"tone":"accent","fill":true},{"kind":"text","x":248,"y":508,"text":"4","fontSize":16,"tone":"ink","anchor":"middle"},{"kind":"rect","x":270,"y":480,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":312,"y":509,"text":"","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":355,"y":480,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":397,"y":509,"text":"⊙","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":440,"y":480,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":482,"y":509,"text":"","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":525,"y":480,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":567,"y":509,"text":"△","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":610,"y":480,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":652,"y":509,"text":"","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":695,"y":480,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":737,"y":509,"text":"","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":5,"y":525,"width":220,"height":45,"tone":"accent","fill":true},{"kind":"text","x":12,"y":553,"text":"Liegt gut in der Hand","fontSize":15,"tone":"ink","anchor":"start"},{"kind":"rect","x":225,"y":525,"width":45,"height":45,"tone":"accent","fill":true},{"kind":"text","x":248,"y":553,"text":"4","fontSize":16,"tone":"ink","anchor":"middle"},{"kind":"rect","x":270,"y":525,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":312,"y":554,"text":"","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":355,"y":525,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":397,"y":554,"text":"","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":440,"y":525,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":482,"y":554,"text":"","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":525,"y":525,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":567,"y":554,"text":"⊙","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":610,"y":525,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":652,"y":554,"text":"⊙","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":695,"y":525,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":737,"y":554,"text":"","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":5,"y":570,"width":220,"height":45,"tone":"accent","fill":true},{"kind":"text","x":12,"y":598,"text":"Leicht zu reinigen","fontSize":15,"tone":"ink","anchor":"start"},{"kind":"rect","x":225,"y":570,"width":45,"height":45,"tone":"accent","fill":true},{"kind":"text","x":248,"y":598,"text":"2","fontSize":16,"tone":"ink","anchor":"middle"},{"kind":"rect","x":270,"y":570,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":312,"y":599,"text":"","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":355,"y":570,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":397,"y":599,"text":"","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":440,"y":570,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":482,"y":599,"text":"⊙","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":525,"y":570,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":567,"y":599,"text":"","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":610,"y":570,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":652,"y":599,"text":"","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"rect","x":695,"y":570,"width":85,"height":45,"tone":"accent","fill":true},{"kind":"text","x":737,"y":599,"text":"","fontSize":20,"tone":"ink","anchor":"middle"},{"kind":"polygon","points":[[355,195],[397.5,237.5],[355,280],[312.5,237.5]],"tone":"accent"},{"kind":"polygon","points":[[397.5,152.5],[440,195],[397.5,237.5],[355,195]],"tone":"accent"},{"kind":"polygon","points":[[440,110],[482.5,152.5],[440,195],[397.5,152.5]],"tone":"accent"},{"kind":"polygon","points":[[482.5,67.5],[525,110],[482.5,152.5],[440,110]],"tone":"accent"},{"kind":"polygon","points":[[525,25],[567.5,67.5],[525,110],[482.5,67.5]],"tone":"accent"},{"kind":"polygon","points":[[440,195],[482.5,237.5],[440,280],[397.5,237.5]],"tone":"accent"},{"kind":"polygon","points":[[482.5,152.5],[525,195],[482.5,237.5],[440,195]],"tone":"accent"},{"kind":"polygon","points":[[525,110],[567.5,152.5],[525,195],[482.5,152.5]],"tone":"accent"},{"kind":"polygon","points":[[567.5,67.5],[610,110],[567.5,152.5],[525,110]],"tone":"accent"},{"kind":"polygon","points":[[525,195],[567.5,237.5],[525,280],[482.5,237.5]],"tone":"accent"},{"kind":"polygon","points":[[567.5,152.5],[610,195],[567.5,237.5],[525,195]],"tone":"accent"},{"kind":"polygon","points":[[610,110],[652.5,152.5],[610,195],[567.5,152.5]],"tone":"accent"},{"kind":"polygon","points":[[610,195],[652.5,237.5],[610,280],[567.5,237.5]],"tone":"accent"},{"kind":"polygon","points":[[652.5,152.5],[695,195],[652.5,237.5],[610,195]],"tone":"accent"},{"kind":"polygon","points":[[695,195],[737.5,237.5],[695,280],[652.5,237.5]],"tone":"accent"},{"kind":"text","x":5,"y":317,"text":"WAS: Kundenforderung","fontSize":16,"tone":"ink","anchor":"start"},{"kind":"text","x":235,"y":367,"text":"Gew.","fontSize":14,"tone":"ink","anchor":"start"},{"kind":"text","x":525,"y":22,"text":"Korrelation der WIE’s","fontSize":17,"tone":"ink","anchor":"middle"},{"kind":"text","x":800,"y":110,"text":"⊕ stark positiv\n+ positiv\n− negativ\n⊖ stark negativ","fontSize":16,"tone":"ink","anchor":"start"},{"kind":"text","x":800,"y":325,"text":"Änderungsrichtung:\n↓ minimieren\n↑ maximieren\n○ Vorgabeziel","fontSize":16,"tone":"ink","anchor":"start"},{"kind":"text","x":800,"y":460,"text":"WIE für WAS:\n⊙ stark = 9\n○ mittel = 3\n△ schwach = 1\nleer = 0","fontSize":16,"tone":"ink","anchor":"start"},{"kind":"text","x":440,"y":159.5,"text":"⊕","fontSize":20,"anchor":"middle"},{"kind":"text","x":482.5,"y":202,"text":"⊕","fontSize":20,"anchor":"middle"},{"kind":"text","x":482.5,"y":117,"text":"−","fontSize":20,"anchor":"middle"},{"kind":"text","x":525,"y":74.5,"text":"+","fontSize":20,"anchor":"middle"},{"kind":"text","x":610,"y":159.5,"text":"−","fontSize":20,"anchor":"middle"},{"kind":"text","x":652.5,"y":202,"text":"+","fontSize":20,"anchor":"middle"},{"kind":"text","x":525,"y":244.5,"text":"+","fontSize":20,"anchor":"middle"},{"kind":"text","x":610,"y":244.5,"text":"+","fontSize":20,"anchor":"middle"}]} />
+
+<DataTable caption="Matrix als lesbare Tabelle (leere Zelle = keine Beziehung)" columns={[{"key": "0", "label": "Kundenforderung"}, {"key": "1", "label": "Bedeutung"}, {"key": "2", "label": "Kraftaufwand"}, {"key": "3", "label": "Tastendruck"}, {"key": "4", "label": "zerlegbar"}, {"key": "5", "label": "Ergonomie"}, {"key": "6", "label": "Abmessung"}, {"key": "7", "label": "Verriegelter Ball"}]} rows={[{"0": "Leicht beweglich", "1": "8", "2": "⊙", "3": "", "4": "", "5": "", "6": "○", "7": ""}, {"0": "Klemmt nicht", "1": "5", "2": "○", "3": "", "4": "", "5": "", "6": "", "7": ""}, {"0": "Leicht zu klicken", "1": "4", "2": "", "3": "⊙", "4": "", "5": "△", "6": "", "7": ""}, {"0": "Liegt gut in der Hand", "1": "4", "2": "", "3": "", "4": "", "5": "⊙", "6": "⊙", "7": ""}, {"0": "Leicht zu reinigen", "1": "2", "2": "", "3": "", "4": "⊙", "5": "", "6": "", "7": ""}]} />
+
+<DataTable caption="Gedruckte Ergebnisse und technische Zielwerte · PDF 253–254" columns={[{"key": "0", "label": "Merkmal"}, {"key": "1", "label": "Änderung"}, {"key": "2", "label": "Absolut"}, {"key": "3", "label": "Relativ %"}, {"key": "4", "label": "Schwierigkeitsgrad"}, {"key": "5", "label": "Technischer Zielwert"}]} rows={[{"0": "Kraftaufwand", "1": "↓", "2": "87", "3": "49", "4": "9", "5": "Reduzierung auf 345 Pa"}, {"0": "Tastendruck", "1": "↓", "2": "36", "3": "14", "4": "10", "5": "Reduzierung auf 235 Pa"}, {"0": "zerlegbar", "1": "○", "2": "18", "3": "7", "4": "1", "5": "Nicht verändern"}, {"0": "Ergonomie", "1": "○", "2": "40", "3": "16", "4": "1", "5": "Nicht verändern"}, {"0": "Abmessung", "1": "↓", "2": "36", "3": "14", "4": "8", "5": "Längenänderung auf 10 cm"}, {"0": "Verriegelter Ball", "1": "○", "2": "24", "3": "10", "4": "1", "5": "Nicht verändern"}]} />
+
+<Callout type="warn" title="Mehrere Inkonsistenzen in der Quelle">
+Der Text (Folie 286) nennt **31 %**, die Tabellen (287/288) **49 %** für Kraftaufwand. Die gedruckte Prozentzeile summiert sich auf **110 %**. Auch Matrix und Ergebniszeile stimmen nicht durchgehend überein: etwa steht beim verriegelten Ball keine Beziehung, aber das Spaltenergebnis lautet 24. Alle Druckwerte bleiben erhalten; sie bilden **keine konsistente Musterrechnung**.
+</Callout>
+<Callout type="info" title="Überschrift und tatsächlich gezeigter Inhalt">
+Die Folien 287/288 tragen „4 Phasen – Modell des QFD-Prozesses“, zeigen jedoch das Maushaus und dessen Fortsetzung. Ein zusätzliches Vierphasenmodell ist auf diesen Seiten nicht enthalten.
+</Callout>
+
+<DataChart title="Kundensicht: Vergleich zum Wettbewerb" type="scatter" yAxisWidth={185} minWidth={850} height={410} xKey="rating" yKey="row" xLabel="schlechter ← Bewertung → besser" yLabel="Kundenforderung" xDomain={[1,6]} yDomain={[0.5,5.5]} xTicks={[{"value":1,"label":"1"},{"value":2,"label":"2"},{"value":3,"label":"3"},{"value":4,"label":"4"},{"value":5,"label":"5"},{"value":6,"label":"6"}]} yTicks={[{"value": 5, "label": "Leicht beweglich"}, {"value": 4, "label": "Klemmt nicht"}, {"value": 3, "label": "Leicht zu klicken"}, {"value": 2, "label": "Liegt gut in der Hand"}, {"value": 1, "label": "Leicht zu reinigen"}]} series={[{"key": "eigene Maus", "name": "eigene Maus", "line": true, "data": [{"rating": 4.0, "row": 5}, {"rating": 1.0, "row": 4}, {"rating": 2.0, "row": 3}, {"rating": 5.0, "row": 2}, {"rating": 2.0, "row": 1}]}, {"key": "Systec", "name": "Systec", "line": true, "data": [{"rating": 2.0, "row": 5}, {"rating": 4.0, "row": 4}, {"rating": 1.0, "row": 3}, {"rating": 2.0, "row": 2}, {"rating": 5.0, "row": 1}]}, {"key": "Comtec", "name": "Comtec", "line": true, "data": [{"rating": 2.0, "row": 5}, {"rating": 3.1, "row": 4}, {"rating": 1.0, "row": 3}, {"rating": 4.0, "row": 2}, {"rating": 1.0, "row": 1}]}]} source="PDF 253 / Folie 287; Profile aus Rasterpositionen kalibriert rekonstruiert, Genauigkeit etwa ±0,2 Skalenpunkte; Originalsymbole △ eigene Maus, × Systec, ○ Comtec." />
+
+<DataChart title="Technischer Vergleich zum Wettbewerb" type="line" minWidth={850} height={380} xKey="feature" yLabel="Bewertung" yDomain={[1,6]} yTicks={[{"value":1,"label":"1"},{"value":2,"label":"2"},{"value":3,"label":"3"},{"value":4,"label":"4"},{"value":5,"label":"5"},{"value":6,"label":"6"}]} data={[{"feature": "Kraftaufwand", "eigene Maus": 4.9, "Systec": 2.9, "Comtec": 2.9}, {"feature": "Tastendruck", "eigene Maus": 1.9, "Systec": 5.0, "Comtec": 4.0}, {"feature": "zerlegbar", "eigene Maus": 3.9, "Systec": 2.9, "Comtec": 2.9}, {"feature": "Ergonomie", "eigene Maus": 4.9, "Systec": 2.9, "Comtec": 2.0}, {"feature": "Abmessung", "eigene Maus": 2.8, "Systec": 1.0, "Comtec": 1.0}, {"feature": "Verriegelter Ball", "eigene Maus": 3.9, "Systec": 2.0, "Comtec": 6.0}]} series={[{"key": "eigene Maus", "name": "eigene Maus"}, {"key": "Systec", "name": "Systec"}, {"key": "Comtec", "name": "Comtec"}]} source="PDF 254 / Folie 288; Y-Achse: schlechter ← Bewertung → besser. Aus Rasterpositionen kalibriert rekonstruiert, etwa ±0,2 Skalenpunkte; keine gedruckten Einzelwerte. △ eigene Maus, × Systec, ○ Comtec." />
+
+<SourceNote>Qualitätsmanagement · Kapitel 6 · PDF-Seiten 252–254 (1-basiert) · gedruckte Folien 286–288 · Abbildungen: Benes, Groh 2014</SourceNote>
+</section>
+
+<section id="qm-benchmarking">
+
+## Benchmarking: Leistungsprofile und Arten
+
+<Card title="Methodik anhand des Werksvergleichs" tone="accent">
+
+- Leistungsfähigkeit eines **identischen Prozesses in vier Werken** vergleichen.
+- Alle Vorgänge nach der Systematik des **Prozesswirkungsgrades** vier Leistungsarten zuordnen.
+- Aus den Best Practices das **beste Leistungsprofil** bilden.
+- Abweichungen der jeweiligen Einzelleistungen vom Bestwert zeigen **Verbesserungspotenziale**.
+- Detaillierter Vergleich der Leistungselemente gibt Aufschluss über **Verschwendungsursachen**.
+
+</Card>
+
+<DataChart title="Leistungsprofile der vier Werke" type="line" minWidth={750} height={420} xKey="art" xLabel="Leistungsart" yLabel="Leistung %" yDomain={[-50,50]} yTicks={[{"value":-50,"label":"-50"},{"value":-40,"label":"-40"},{"value":-30,"label":"-30"},{"value":-20,"label":"-20"},{"value":-10,"label":"-10"},{"value":0,"label":"0"},{"value":10,"label":"10"},{"value":20,"label":"20"},{"value":30,"label":"30"},{"value":40,"label":"40"},{"value":50,"label":"50"}]} referenceLines={[{y:0}]} data={[{"art": "Nutzleistung", "best": 42, "w1": 21, "w2": 38, "w3": 22, "w4": 32}, {"art": "Stützleistung", "best": -40, "w1": -43, "w2": -41, "w3": -41, "w4": -50}, {"art": "Blindleistung", "best": -11, "w1": -15, "w2": -15, "w3": -30, "w4": -11}, {"art": "Fehlleistung", "best": -6, "w1": -20, "w2": -6, "w3": -7, "w4": -7}]} series={[{"key": "best", "name": "Best Practises"}, {"key": "w1", "name": "Werk 1"}, {"key": "w2", "name": "Werk 2"}, {"key": "w3", "name": "Werk 3"}, {"key": "w4", "name": "Werk 4"}]} source="PDF 255 / Folie 291 · Benes, Groh 2011. Rasterlinien kalibriert rekonstruiert; auf ganze Prozentpunkte gerundet, Unsicherheit etwa ±1 Prozentpunkt. Keine gedruckten Datenwerte." />
+
+<Columns count={2}>
+<Card title="Allgemeines Benchmarking" tone="accent">
+
+- Prozesse und Geschäftsbereiche untersuchen, die trotz unterschiedlicher Branchen gleich sind.
+- Vorteil: direkte Übertragung auf das eigene Unternehmen möglich.
+- Nachteil: schwierige Benchmarking-Form.
+
+</Card>
+<Card title="Funktionales Benchmarking" tone="teal">
+
+- Prozesse und Unternehmen vergleichen, die keine Wettbewerber sind.
+- Vorteil: Vergrößerung des Ideenspektrums.
+- Nachteil: schwierige Transformation.
+
+</Card>
+<Card title="Internes Benchmarking" tone="purple">
+
+- Geschäftliche Vorgehensweisen und Kennzahlen innerhalb des Unternehmens vergleichen.
+- Vorteil: einfache Datenerfassung.
+- Nachteil: begrenzter Blickwinkel.
+
+</Card>
+<Card title="Wettbewerbsorientiertes Benchmarking" tone="orange">
+
+- Produkte, Dienstleistungen und Geschäftsabläufe analysieren.
+- Vorteil: eindeutige Position im Vergleich zum Wettbewerb.
+- Nachteil: schwierige Datenerfassung.
+
+</Card>
+</Columns>
+
+<SourceNote>Qualitätsmanagement · Kapitel 6 · PDF-Seiten 255–256 (1-basiert) · gedruckte Folien 291–292 · Benes, Groh 2011</SourceNote>
+</section>
+
+<section id="qm-poka-yoke">
+
+## Poka Yoke und menschliche Fehlhandlungen
+
+<DefinitionBox term="Poka Yoke">
+Vermeidung unbeabsichtigter Fehlhandlungen. Die Quelle stellt Beziehungen zwischen Fehlerarten und menschlichen Fehlhandlungen her und prüft mit einem Entscheidungsablauf, ob ein Fehler für Poka Yoke geeignet ist.
+</DefinitionBox>
+
+<DataTable caption="Fehlerarten × menschliche Fehlhandlungen · PDF 257 / Folie 293. 0 = starke Beziehung; X = gewisse Beziehung; leer = keine ausgewiesene Beziehung." columns={[
+ {key:'f',label:'Fehlerart'}, {key:'a',label:'Fahrlässigkeit'}, {key:'b',label:'Missverständnis'}, {key:'c',label:'Vergesslichkeit'}, {key:'d',label:'Falscherkennung'}, {key:'e',label:'Erfahrungsdefizit'}, {key:'g',label:'Vorsatz'}, {key:'h',label:'Unaufmerksamkeit'}, {key:'i',label:'Langsamkeit'}, {key:'j',label:'Ablenkung'}, {key:'k',label:'Überraschungseffekt'}
+]} rows={[
+ {f:'1 · Ausgelassene Arbeitsgänge',a:'0',b:'X',c:'0',d:'X',e:'X',g:'X',h:'0',i:'X',j:'X',k:''},
+ {f:'2 · Bearbeitungsfehler',a:'0',b:'0',c:'X',d:'X',e:'0',g:'0',h:'0',i:'0',j:'0',k:''},
+ {f:'3 · Einlegefehler',a:'X',b:'X',c:'0',d:'X',e:'X',g:'',h:'0',i:'X',j:'X',k:''},
+ {f:'4 · Fehlende Teile',a:'0',b:'X',c:'X',d:'',e:'X',g:'X',h:'0',i:'',j:'X',k:''},
+ {f:'5 · Falsche Teile',a:'0',b:'0',c:'0',d:'0',e:'0',g:'0',h:'0',i:'',j:'0',k:''},
+ {f:'6 · Bearbeitung falscher Werkstücke',a:'X',b:'0',c:'0',d:'X',e:'X',g:'0',h:'0',i:'',j:'X',k:''},
+ {f:'7 · Falschhandlung',a:'',b:'',c:'X',d:'',e:'',g:'',h:'X',i:'',j:'X',k:'0'},
+ {f:'8 · Einstellfehler',a:'X',b:'X',c:'X',d:'0',e:'X',g:'0',h:'X',i:'X',j:'X',k:'X'},
+ {f:'9 · Einrichtefehler',a:'',b:'',c:'X',d:'',e:'',g:'',h:'0',i:'',j:'',k:'0'},
+ {f:'10 · Falsche Werkzeuge',a:'',b:'',c:'X',d:'',e:'',g:'',h:'0',i:'',j:'',k:'X'}
+]} />
+
+<Callout type="pitfall" title="Die Null ist ein Beziehungssymbol">
+In dieser Matrix bedeutet **0 eine starke Beziehung**, nicht „keine Beziehung“. Vergesslichkeit und Unaufmerksamkeit sind im Original hervorgehoben; beide Spalten enthalten für jede Fehlerart eine Beziehung.
+</Callout>
+
+<Diagram title="Poka-Yoke-Entscheidung · PDF 258 / Folie 294" height={650} minWidth={800} chart={'flowchart TB\n A["Fehler bestimmen"] --> B["Ursache festlegen"]\n B --> C{"Wird der Fehler durch menschlichen Irrtum verursacht?"}\n C -->|ja| D{"Kann der Fehler nur durch 100%-Prüfung verhindert werden?"}\n D -->|ja| E{"Tritt der Fehler plötzlich auf?"}\n E -->|ja| F["Poka Yoke fähig! Irrtum beschreiben"]\n C -->|nein| G["Nicht Poka Yoke fähig! Andere Methoden zur Fehlervermeidung verwenden"]\n D -->|nein| G\n E -->|nein| G'} />
+
+### Typische Anwendungen
+
+<SchematicFigure title="Formcodierte Telefonstecker · PDF 259 / Folie 295" width={1000} height={370} minWidth={900} source="BrDz96; qualitative Rekonstruktion der technischen Quellzeichnung" description="Links N-codierter Stecker, in der Mitte die Anschlussdose, rechts F-codierter Stecker. Unterschiedliche mechanische Kerben verhindern eine falsche Zuordnung. Nummerierung und N/F-Zuordnung folgen der Quelle; die Geometrie ist schematisch und keine technische Maßzeichnung." elements={[
+ {kind:'text',x:115,y:30,text:'N-codiert',fontSize:20,tone:'accent'},
+ {kind:'text',x:750,y:30,text:'F-codiert',fontSize:20,tone:'accent'},
+ {kind:'path',d:'M70 220 L75 155 L105 80 L145 92 L145 115 L175 115 L175 145 L145 145 L145 190 L120 190 L120 220 Z',tone:'ink'},
+ {kind:'rect',x:88,y:220,width:22,height:55,tone:'ink'},
+ {kind:'rect',x:220,y:90,width:40,height:100,tone:'ink'},
+ {kind:'path',d:'M232 100 L244 100 L248 111 L241 122 L248 133 L241 144 L248 155 L244 167 L232 167 L228 155 L235 144 L228 133 L235 122 L228 111 Z',tone:'ink'},
+ {kind:'rect',x:228,y:190,width:24,height:70,tone:'ink'},
+ {kind:'text',x:184,y:119,text:'4\n5\n6',fontSize:16},
+ {kind:'text',x:267,y:110,text:'3\n2\n1',fontSize:16},
+ {kind:'rect',x:380,y:60,width:230,height:225,tone:'ink'},
+ {kind:'rect',x:405,y:85,width:180,height:65,tone:'ink'},
+ {kind:'text',x:420,y:105,text:'1   2   3   4   5   6',fontSize:15},
+ {kind:'circle',cx:425,cy:127,r:7,tone:'ink'}, {kind:'circle',cx:452,cy:127,r:7,tone:'ink'}, {kind:'circle',cx:479,cy:127,r:7,tone:'ink'}, {kind:'circle',cx:506,cy:127,r:7,tone:'ink'}, {kind:'circle',cx:533,cy:127,r:7,tone:'ink'}, {kind:'circle',cx:560,cy:127,r:7,tone:'ink'},
+ {kind:'text',x:416,y:178,text:'N      F      N',fontSize:18},
+ {kind:'path',d:'M417 190 L430 190 L435 199 L428 208 L435 217 L428 226 L435 235 L430 244 L417 244 L412 235 L419 226 L412 217 L419 208 L412 199 Z',tone:'ink'},
+ {kind:'path',d:'M477 190 L490 190 L495 199 L488 208 L495 217 L488 226 L495 235 L490 244 L477 244 L472 235 L479 226 L472 217 L479 208 L472 199 Z',tone:'ink'},
+ {kind:'path',d:'M537 190 L550 190 L555 199 L548 208 L555 217 L548 226 L555 235 L550 244 L537 244 L532 235 L539 226 L532 217 L539 208 L532 199 Z',tone:'ink'},
+ {kind:'path',d:'M690 210 L695 145 L725 70 L765 82 L765 100 L795 100 L795 130 L765 130 L765 185 L740 185 L740 210 Z',tone:'ink'},
+ {kind:'rect',x:708,y:210,width:22,height:55,tone:'ink'},
+ {kind:'rect',x:845,y:80,width:40,height:100,tone:'ink'},
+ {kind:'path',d:'M857 90 L869 90 L873 101 L866 112 L873 123 L866 134 L873 145 L869 157 L857 157 L853 145 L860 134 L853 123 L860 112 L853 101 Z',tone:'ink'},
+ {kind:'rect',x:853,y:180,width:24,height:70,tone:'ink'},
+ {kind:'text',x:804,y:105,text:'4\n5\n6',fontSize:16}, {kind:'text',x:895,y:100,text:'3\n2\n1',fontSize:16},
+ {kind:'text',x:495,y:335,text:'Sicherheit für Funktion',fontSize:20,tone:'teal',anchor:'middle'}
+]} />
+
+<Columns count={2}>
+<Card title="Tankeinfüllstutzen" tone="teal">
+
+<a href={tankFoto} target="_blank" rel="noreferrer"><img src={tankFoto} alt="Tankeinfüllstutzen mit markierten Öffnungen im Quellfoto" /></a>
+
+Das Foto der Quelle veranschaulicht **Schadensbegrenzung** am Tankeinfüllstutzen (Benes, Groh 2011).
+</Card>
+<Card title="Karteneinzug am Geldautomaten" tone="accent">
+<a href={automatFoto} target="_blank" rel="noreferrer"><img src={automatFoto} alt="Geldautomat mit hervorgehobenem Karteneinzug im Quellfoto" /></a>
+
+Das Foto der Quelle veranschaulicht **Sicherheit bei Bankgeschäften** durch den Karteneinzug (Postbank).
+</Card>
+</Columns>
+
+<SourceNote>Qualitätsmanagement · Kapitel 6 der Quelle · PDF-Seiten 257–259 (1-basiert) · gedruckte Folien 293–295 · Matrix: Benes, Groh 2011 · Entscheidungsbaum: KrQu94</SourceNote>
+</section>
+
+<section id="qm-taguchi-bsc">
+
+## Taguchi und Balanced Scorecard
+
+<DefinitionBox term="Qualitätsverständnis nach Genichi Taguchi" source="PDF 260 / Folie 296">
+„Qualität verhält sich umgekehrt proportional zu dem Verlust, den ein Produkt nach seiner Auslieferung verursacht.“
+</DefinitionBox>
+
+<SchematicFigure title="Toleranzverständnis: bisher und nach Taguchi" width={850} height={620} minWidth={780} source="PDF 260 / Folie 296 · BrFr08" description="Zwei qualitative Achsensysteme ohne Zahlenwerte. Bisher ist der Verlust innerhalb der Grenzwerte null. Nach Taguchi liegt das Minimum am Zielwert; auch innerhalb der Toleranz verursachen Abweichungen einen Verlust. Die Kurven sind aus der Quellgeometrie schematisch rekonstruiert." elements={[
+ {kind:'line',x1:115,y1:260,x2:700,y2:260,arrowEnd:true}, {kind:'line',x1:130,y1:275,x2:130,y2:35,arrowEnd:true},
+ {kind:'line',x1:115,y1:550,x2:700,y2:550,arrowEnd:true}, {kind:'line',x1:130,y1:565,x2:130,y2:310,arrowEnd:true},
+ {kind:'text',x:90,y:95,text:'Verlust',fontSize:18,rotate:-90}, {kind:'text',x:90,y:390,text:'Verlust',fontSize:18,rotate:-90},
+ {kind:'line',x1:280,y1:90,x2:280,y2:565,dashed:true,tone:'muted'}, {kind:'line',x1:560,y1:90,x2:560,y2:565,dashed:true,tone:'muted'}, {kind:'line',x1:420,y1:80,x2:420,y2:565,dashed:true,tone:'ink'},
+ {kind:'polyline',points:[[135,100],[280,100],[280,260],[560,260],[560,100],[695,100]],tone:'accent'},
+ {kind:'path',d:'M190 335 Q420 765 650 335',tone:'accent',strokeWidth:3},
+ {kind:'text',x:420,y:50,text:'Zielwert',fontSize:20,anchor:'middle'},
+ {kind:'text',x:650,y:180,text:'bisher',fontSize:18,tone:'negative'}, {kind:'text',x:620,y:430,text:'nach\nTaguchi',fontSize:18,tone:'teal'},
+ {kind:'text',x:280,y:590,text:'Unterer Grenzwert',fontSize:16,anchor:'middle'}, {kind:'text',x:560,y:590,text:'Oberer Grenzwert',fontSize:16,anchor:'middle'},
+ {kind:'text',x:650,y:288,text:'Qualitätsmerkmal',fontSize:16,anchor:'middle'}, {kind:'text',x:650,y:578,text:'Qualitätsmerkmal',fontSize:16,anchor:'middle'}
+]} />
+
+<Callout type="merksatz" title="Gleiche Streubreite, unterschiedliche Verluste">
+Prozesse können innerhalb derselben Toleranzvorgaben bei **gleicher Streubreite unterschiedlich zum Verlust beitragen**. Im Quellenbild ist Prozess B am Zielwert ausgerichtet und verursacht einen geringeren Verlust als der verschobene Prozess A.
+</Callout>
+
+<SchematicFigure title="Verlustkostenfunktion von Taguchi · Prozess A und B" width={900} height={650} minWidth={800} source="PDF 261 / Folie 297 · BrFr08" description="Gemeinsame Merkmalsachse für zwei gleich breite Verteilungen und die Verlustparabel. A liegt links vom Zielwert; B ist am Zielwert zentriert. Projektionslinien und farbige Flächen zeigen den größeren Verlust A und den kleineren Verlust B. Qualitative Rekonstruktion ohne erfundene Messwerte." elements={[
+ {kind:'line',x1:120,y1:230,x2:800,y2:230}, {kind:'line',x1:120,y1:400,x2:800,y2:400}, {kind:'line',x1:120,y1:570,x2:800,y2:570},
+ {kind:'line',x1:160,y1:80,x2:160,y2:580,dashed:true}, {kind:'line',x1:460,y1:80,x2:460,y2:580,dashed:true}, {kind:'line',x1:760,y1:80,x2:760,y2:580,dashed:true},
+ {kind:'text',x:160,y:35,text:'Unterer\nGrenzwert',fontSize:18,anchor:'middle'}, {kind:'text',x:460,y:45,text:'Zielwert',fontSize:20,anchor:'middle'}, {kind:'text',x:760,y:35,text:'Oberer\nGrenzwert',fontSize:18,anchor:'middle'},
+ {kind:'path',d:'M200 230 C250 230 265 200 285 140 C300 90 315 45 330 95 C355 190 370 230 420 230',tone:'negative'},
+ {kind:'path',d:'M350 400 C400 400 415 370 435 310 C450 260 465 215 480 265 C505 360 520 400 570 400',tone:'positive'},
+ {kind:'text',x:380,y:145,text:'Prozess A',fontSize:20,tone:'negative'}, {kind:'text',x:540,y:330,text:'Prozess B',fontSize:20,tone:'positive'},
+ {kind:'path',d:'M160 410 Q460 730 760 410',tone:'accent',strokeWidth:3},
+ {kind:'path',d:'M160 570 L160 410 Q300 557 420 568 L420 570 Z',tone:'negative',fill:true,opacity:0.3},
+ {kind:'path',d:'M350 570 L350 552 Q460 590 570 552 L570 570 Z',tone:'positive',fill:true,opacity:0.3},
+ {kind:'line',x1:200,y1:180,x2:200,y2:570,tone:'negative',dashed:true}, {kind:'line',x1:420,y1:180,x2:420,y2:570,tone:'negative',dashed:true},
+ {kind:'line',x1:350,y1:350,x2:350,y2:570,tone:'positive',dashed:true}, {kind:'line',x1:570,y1:350,x2:570,y2:570,tone:'positive',dashed:true},
+ {kind:'text',x:280,y:615,text:'Verlust A',fontSize:20,tone:'negative'}, {kind:'text',x:620,y:550,text:'Verlust B',fontSize:20,tone:'positive'},
+ {kind:'line',x1:300,y1:590,x2:260,y2:555,tone:'negative'}, {kind:'line',x1:610,y1:545,x2:555,y2:555,tone:'positive'}
+]} />
+
+<SchematicFigure title="Erzeugung robuster Prozesse" width={900} height={650} minWidth={800} source="PDF 262 / Folie 298 · BrFr08" description="Die steigende Übertragungskurve flacht ab. Gleich breite Streuungen des Prozessparameters erzeugen im steilen Bereich eine breite, im flachen Bereich eine schmale Zielgrößenverteilung. Senkrechte und waagerechte Projektionen erhalten den Zusammenhang der Quellabbildung. Keine numerischen Skalen." elements={[
+ {kind:'line',x1:100,y1:560,x2:840,y2:560,arrowEnd:true}, {kind:'line',x1:115,y1:575,x2:115,y2:60,arrowEnd:true},
+ {kind:'path',d:'M115 560 C155 230 345 160 790 105',tone:'accent',strokeWidth:3},
+ {kind:'path',d:'M150 560 C180 560 188 530 200 490 C210 450 217 420 230 455 C250 520 260 560 280 560',tone:'negative'},
+ {kind:'path',d:'M620 560 C650 560 658 530 670 490 C680 450 687 420 700 455 C720 520 730 560 750 560',tone:'positive'},
+ {kind:'line',x1:150,y1:420,x2:150,y2:560,tone:'negative',dashed:true}, {kind:'line',x1:280,y1:242,x2:280,y2:560,tone:'negative',dashed:true},
+ {kind:'line',x1:115,y1:420,x2:150,y2:420,tone:'negative',dashed:true}, {kind:'line',x1:115,y1:242,x2:280,y2:242,tone:'negative',dashed:true},
+ {kind:'line',x1:620,y1:130,x2:620,y2:560,tone:'positive',dashed:true}, {kind:'line',x1:750,y1:110,x2:750,y2:560,tone:'positive',dashed:true},
+ {kind:'line',x1:115,y1:130,x2:620,y2:130,tone:'positive',dashed:true}, {kind:'line',x1:115,y1:110,x2:750,y2:110,tone:'positive',dashed:true},
+ {kind:'path',d:'M115 242 C115 280 150 300 150 330 C150 360 115 380 115 420',tone:'negative'},
+ {kind:'path',d:'M115 110 C130 110 150 115 150 120 C150 125 130 130 115 130',tone:'positive'},
+ {kind:'text',x:170,y:355,text:'nicht\nrobust',fontSize:20,tone:'negative'}, {kind:'text',x:140,y:90,text:'robust',fontSize:20,tone:'positive'},
+ {kind:'text',x:80,y:200,text:'Zielgröße',fontSize:20,rotate:-90}, {kind:'text',x:630,y:605,text:'Prozessparameter',fontSize:20}
+]} />
+
+### Balanced Scorecard: vier Perspektiven
+
+<Diagram title="Perspektiven um Vision und Strategie · PDF 263 / Folie 299" height={560} minWidth={900} chart={'flowchart TB\n F["Finanzen"] <--> V["Vision und Strategie"]\n K["Kunden"] <--> V\n V <--> I["Interne Geschäftsprozesse"]\n V <--> L["Lernen und Entwicklung"]\n F <--> K\n F <--> I\n K <--> L\n L <--> I'} />
+
+<DataTable caption="Leitfragen der Balanced Scorecard · RoKa97" columns={[{key:'p',label:'Perspektive'},{key:'q',label:'Leitfrage'}]} rows={[
+ {p:'Finanzen',q:'Wie sollen wir gegenüber Teilhabern auftreten, um finanziellen Erfolg zu haben?'},
+ {p:'Kunden',q:'Wie sollen wir gegenüber unseren Teilhabern auftreten, um unsere Vision zu verwirklichen?'},
+ {p:'Interne Geschäftsprozesse',q:'In welchen Geschäftsprozessen müssen wir die besten sein, um unsere Teilhaber und Kunden zu befriedigen?'},
+ {p:'Lernen und Entwicklung',q:'Wie sollen wir unseren Veränderungs- und Wachstumspotenziale fördern, um unsere Vision zu verwirklichen?'}
+]} />
+
+<Card title="Gleiche Tabellenstruktur für jede Perspektive" tone="accent">
+Jede der vier Perspektiven besitzt die Spalten **Ziel · Kennzahl · Vorgabe · Maßnahme**. Die drei Datenzeilen dieser Tabellen sind im Quellenbild leer. Es werden daher keine Kennzahlen, Zielwerte oder Maßnahmen ergänzt.
+</Card>
+
+<Callout type="info" title="Leitfragen im Quellenwortlaut">
+Die Kundenperspektive nennt in der Vorlage „Teilhaber“. Diese abweichende Formulierung wird erhalten. Die Grafik verknüpft alle vier Perspektiven wechselseitig mit Vision und Strategie und jeweils mit den benachbarten Perspektiven.
+</Callout>
+
+<SourceNote>Qualitätsmanagement · Kapitel 6 der Quelle · PDF-Seiten 260–263 (1-basiert) · gedruckte Folien 296–299 · Taguchi: BrFr08 · Balanced Scorecard: RoKa97</SourceNote>
+</section>

@@ -5,6 +5,7 @@ export const meta = {
   phases: [
     { title: 'Build', detail: '24 topic builders, each writes 2 files (NN-slug.js + .mdx)' },
     { title: 'Wire', detail: '3 module assemblers rewrite topics/index.js + patch module.js, then a central build' },
+    { title: 'Components', detail: 'one central agent closes reported component gaps (reuse > extend > new)' },
     { title: 'Audit', detail: 'fidelity audit per topic vs its source, fixed in place' },
     { title: 'Quality', detail: 'visual-density / quality upgrade per topic, no new facts' },
     { title: 'Exams', detail: 'per module fill questions.js + exams.js' },
@@ -78,9 +79,21 @@ FIGURE FIDELITY — PRIMARY RULE (docs/TOPIC_BUILD_SPEC.md §2.0, ranks above ev
 - A · data charts/tables → rebuild faithfully: SAME chart type, axes, scale, categories, order, axis titles,
   labels, legend, reference lines (DataChart, BoxPlot, DataTable, ProportionBar).
   B · schemas/diagrams → same nodes, edges, direction, grouping, wording (Diagram, DecisionTree, Columns+Card).
-  C · photos, software screenshots, figures too complex to rebuild → cropped original in ../assets/ with
-      descriptive alt text + enlarge link + short explanation.
+  C · ONLY real photos, software screenshots, maps → cropped original in ../assets/ with descriptive alt
+      text + enlarge link + short explanation. "Too complex to rebuild" is NOT a reason for C — charts,
+      schemas, tables and formulas are never screenshotted.
   D · purely decorative → omit and note it.
+- COMPONENT LADDER (SPEC §2.0 Step 2b) when the palette seems not to fit — first rung that works wins:
+  1. an EXISTING component that shows the same figure type and carries ALL its information → USE IT, even if
+     it is not 1:1 identical (spacing, arrow style, exact layout, colours don't matter). Reuse beats perfection.
+  2. a small backward-compatible extension of an existing component, or
+  3. a new generic central component.
+  YOU (a parallel builder) do NOT do rungs 2–3 and do NOT touch src/components/** or package.json. Instead put
+  at the figure's position:
+      {/* COMPONENT-GAP: <gap-id> */}
+      <Callout type="info">Abbildung Folie X (<Kurzbeschreibung>) wird als Komponente nachgebaut.</Callout>
+  and report it in componentGaps (with all source values/labels/structure needed to build it later).
+  gap-id = "<topic-slug>-folie-<X>". Never inline <svg> or write per-topic components.
 - NEVER swap the figure type (no mean bar for a dot plot, no flowchart for a histogram).
 - NEVER estimate values by eye: use printed numbers / R output first, then PDF vector coordinates
   (PyMuPDF page.get_drawings(), axes calibrated from tick labels), then calibrated pixel analysis,
@@ -140,7 +153,24 @@ const BUILD_SCHEMA = {
     metaFile: { type: 'string' },
     sectionIds: { type: 'array', items: { type: 'string' } },
     pdfFallbacks: { type: 'array', items: { type: 'string' } },
-    figureInventory: { type: 'array', items: { type: 'string' }, description: 'one line per source figure: "Folie X · type · path A|B|C|D · component · how values were obtained"' },
+    figureInventory: { type: 'array', items: { type: 'string' }, description: 'one line per source figure: "Folie X · type · path A|B|C|D|GAP · component · how values were obtained"' },
+    componentGaps: {
+      type: 'array',
+      description: 'figures no existing component can show without losing information (SPEC §2.0 Step 2b). Empty if none.',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['gapId', 'slide', 'figureType', 'mustShow', 'whyNotExisting', 'proposal'],
+        properties: {
+          gapId: { type: 'string', description: '"<topic-slug>-folie-<X>", identical to the COMPONENT-GAP marker in the MDX' },
+          slide: { type: 'string' },
+          figureType: { type: 'string', description: 'e.g. waterfall chart, Sankey, annotated cost curve' },
+          mustShow: { type: 'string', description: 'all data/labels/structure from the source, with exact values' },
+          whyNotExisting: { type: 'string', description: 'which existing components were checked and what information they would lose' },
+          proposal: { type: 'string', description: '"extend <Component>: <prop>" or "new <GenericName>"' },
+        },
+      },
+    },
     notes: { type: 'string' },
     ok: { type: 'boolean', description: 'true if both files written and self-checked against the SPEC' },
   },
@@ -241,6 +271,59 @@ Report: final status (GREEN/RED), files you fixed, and any remaining errors verb
 log(`Wire/build: ${String(buildOut).slice(0, 200)}`)
 
 // ---------------------------------------------------------------------------
+// PHASE 2b — Components: ONE agent (serial on purpose — shared files like
+// index.jsx / package.json must not be edited concurrently) closes every
+// reported component gap, reusing existing components wherever good enough.
+// ---------------------------------------------------------------------------
+phase('Components')
+
+const gaps = built.flatMap((b) => (b.componentGaps || []).map((g) => ({ ...g, slug: b.slug, mdxFile: b.mdxFile })))
+log(`Components: ${gaps.length} gap(s) reported.`)
+
+let componentsOut = 'no gaps reported'
+if (gaps.length) {
+  componentsOut = await agent(
+    `You are the central StudyOS component builder. Topic builders reported figures that they could not
+rebuild with the existing learning palette. Close EVERY gap so no topic needs a screenshot of a chart,
+schema, table or formula.
+
+READ FIRST: docs/TOPIC_BUILD_SPEC.md (esp. §2.0 incl. Step 2b, §3), DESIGN.md, src/styles/tokens.css,
+src/components/learning/visuals/index.jsx and the components it exports.
+
+GAPS (JSON):
+${JSON.stringify(gaps, null, 2)}
+
+PROCEDURE
+1. View each gap's source slide as an image (glob sources/ for the chapter PDF) — the slide is the reference.
+2. Deduplicate: group gaps of the same figure type across topics; one solution per group.
+3. For each group climb the ladder, first rung that works wins:
+   a. Re-check EXISTING components (incl. props the builder may have missed). If one shows the same figure
+      type and carries all the information, use it — cosmetic differences from the slide are fine. Reuse
+      beats perfection; do not build something new just because it is not 1:1 identical.
+   b. Else extend an existing component backward-compatibly (new optional prop/variant; existing usages
+      must render unchanged).
+   c. Else build a NEW generic component in src/components/learning/visuals/, named after the figure type
+      (not the topic), register it in index.jsx and document its API in docs/TOPIC_BUILD_SPEC.md §3 (so later
+      builders find and reuse it).
+   Rules: tokens + Tailwind semantic utilities only (no hardcoded colours, no second palette), both themes,
+   no overflow at 390px, text ≥ 12px, colour never the sole carrier of meaning, motion 120–200ms
+   transform/opacity only. Prefer libraries already in package.json (Recharts, Mermaid, three/R3F, KaTeX);
+   add an npm dependency only if a hand-built SVG/Recharts solution would be clearly worse, lazy-load it.
+4. In each affected .mdx replace the {/* COMPONENT-GAP: <gapId> */} marker AND its placeholder Callout with
+   the real figure, using the exact source values from the gap (mark derived values "abgelesen/rekonstruiert").
+   Update the figure's SourceNote if needed. No other content changes.
+5. Run \`npm run build\` until GREEN. Then render each affected section (prefer \`wmux browser\` on the dev
+   server) and compare side by side with its slide, desktop light + mobile dark.
+6. Grep src/modules for "COMPONENT-GAP" — must return nothing at the end.
+
+Report: per gap → rung used (existing / extended X / new Y), files changed, build status, any gap left open
+and why.`,
+    { label: 'components:build', phase: 'Components', agentType: 'general-purpose' },
+  )
+}
+log(`Components: ${String(componentsOut).slice(0, 200)}`)
+
+// ---------------------------------------------------------------------------
 // PHASE 3+4 — Audit then Quality, PIPELINED per topic (no barrier): each topic
 // is audited against its source and fixed, then quality/visual-density upgraded.
 // ---------------------------------------------------------------------------
@@ -269,6 +352,9 @@ FIGURE FIDELITY (SPEC §2.0): view every slide of the matching PDF as an image a
 informative figure is present with the SAME type, axes, scale, categories/order, labels and values;
 values not printed on the slide must be marked "abgelesen/rekonstruiert"; source errors must be flagged,
 not silently fixed; source exercises must appear as <Exercise> with the source solution.
+Original crops (images from ../assets/) are allowed ONLY for photos, software screenshots and maps — a crop
+of a chart, schema, table or formula is a finding: rebuild it with an existing component (good enough beats
+1:1) or, if none fits, report it as a remaining gap. Never replace a rebuilt figure with a crop.
 FIX issues in place in the .mdx/.js, preserving the approved style (docs/TOPIC_BUILD_SPEC.md).
 NEVER invent content to fill a gap — if the source lacks it, flag it instead. Keep changes minimal and
 faithful. Return the structured result (findings + fixesApplied).`,
@@ -352,6 +438,8 @@ return {
   notOk: failed.map((f) => f.slug),
   reviewed: reviewed.filter(Boolean).length,
   buildAfterWire: String(buildOut).slice(0, 300),
+  componentGaps: gaps.map((g) => g.gapId),
+  components: String(componentsOut).slice(0, 300),
   finalBuild: String(finalBuild).slice(0, 300),
   uiux: String(uiux).slice(0, 300),
 }

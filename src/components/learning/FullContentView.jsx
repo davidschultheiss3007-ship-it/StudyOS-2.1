@@ -58,9 +58,9 @@ export function FullContentView({ topic }) {
   // Mirrors Sidebar.jsx / AppLayout.jsx.
   useEffect(() => {
     if (tocOpen) {
-      closeButtonRef.current?.focus();
+      closeButtonRef.current?.focus({ preventScroll: true });
     } else if (wasOpen.current) {
-      toggleRef.current?.focus();
+      toggleRef.current?.focus({ preventScroll: true });
     }
     wasOpen.current = tocOpen;
   }, [tocOpen]);
@@ -82,7 +82,8 @@ export function FullContentView({ topic }) {
     setActiveSection(id);
     setTocOpen(false);
     clickScrolling.current = true;
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById(id)?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
     // Re-arm a single guard window: clicking another section before the first
     // smooth-scroll settles must not let the observer hijack the highlight.
     if (scrollGuardTimeout.current) window.clearTimeout(scrollGuardTimeout.current);

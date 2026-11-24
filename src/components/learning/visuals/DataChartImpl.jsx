@@ -1,6 +1,7 @@
 import {
   ResponsiveContainer, LineChart, Line, BarChart, Bar, AreaChart, Area,
   ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ReferenceDot, ReferenceLine,
+  ComposedChart, RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis, LabelList,
 } from 'recharts';
 
 // Recharts implementation. Loaded lazily via DataChart.jsx so recharts stays
@@ -59,6 +60,7 @@ export default function DataChartImpl({
   xLabel, yLabel, height = 320, markers = [], xDomain, yDomain,
   referenceLines = [], xTicks, yTicks, stacked = false, barCategoryGap, tooltip = true,
   xType = 'category', showGrid = true,
+  layout = 'horizontal', valueLabels = false, categoryWidth = 180, curve = 'linear', yAxisWidth,
 }) {
   // Recharts enter-animations are JS-driven, so the global CSS reduced-motion
   // rule does not reach them — gate them explicitly.
@@ -81,7 +83,7 @@ export default function DataChartImpl({
         <ScatterChart margin={{ top: 16, right: 24, bottom: 24, left: 12 }}>
           {common}
           <XAxis type="number" dataKey={xKey} domain={xDomain} {...tickProps} {...axisProps(xLabel, 'x')} />
-          <YAxis type="number" dataKey={yKey} domain={yDomain} {...yTickProps} {...axisProps(yLabel, 'y')} />
+          <YAxis type="number" dataKey={yKey} domain={yDomain} width={yAxisWidth} {...yTickProps} {...axisProps(yLabel, 'y')} />
           {tooltip && <Tooltip {...tooltipStyle} cursor={{ strokeDasharray: '3 3' }} />}
           {groups.length > 1 && <Legend {...legendProps(xLabel)} />}
           {groups.map((s, i) => (
@@ -96,20 +98,38 @@ export default function DataChartImpl({
     );
   }
 
-  const Chart = type === 'bar' ? BarChart : type === 'area' ? AreaChart : LineChart;
+  if (type === 'radar') {
+    return (
+      <ResponsiveContainer width="100%" height={height}>
+        <RadarChart data={data} outerRadius="65%" startAngle={90} endAngle={-270}>
+          <PolarGrid stroke={GRID} />
+          <PolarAngleAxis dataKey={xKey} tick={{ fill: 'var(--color-text-primary)', fontSize: 12 }} />
+          <PolarRadiusAxis domain={yDomain} ticks={yTicks?.map(t => t.value)} tickFormatter={v => yTicks?.find(t => t.value === v)?.label ?? v} tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }} />
+          {series.map((s, i) => <Radar key={s.key} dataKey={s.key} name={s.name} stroke={s.color ?? PALETTE[i % PALETTE.length]} fill={s.color ?? PALETTE[i % PALETTE.length]} fillOpacity={series.length === 1 ? 0.18 : 0.04} dot isAnimationActive={animate} />)}
+          {tooltip && <Tooltip {...tooltipStyle} />}
+          <Legend {...legendProps()} />
+        </RadarChart>
+      </ResponsiveContainer>
+    );
+  }
+
+  const horizontalBars = type === 'bar' && layout === 'vertical';
+  const Chart = type === 'composed' ? ComposedChart : type === 'bar' ? BarChart : type === 'area' ? AreaChart : LineChart;
   return (
     <ResponsiveContainer width="100%" height={height}>
-      <Chart data={data} margin={{ top: 16, right: 24, bottom: 24, left: 12 }} {...(barCategoryGap !== undefined ? { barCategoryGap } : {})}>
+      <Chart data={data} layout={horizontalBars ? 'vertical' : 'horizontal'} margin={{ top: valueLabels ? 24 : 16, right: valueLabels ? 52 : 24, bottom: 24, left: 12 }} {...(barCategoryGap !== undefined ? { barCategoryGap } : {})}>
         {common}
-        <XAxis type={xType} dataKey={xKey} domain={xDomain} {...tickProps} {...axisProps(xLabel, 'x')} />
-        <YAxis domain={yDomain} {...yTickProps} {...axisProps(yLabel, 'y')} />
+        <XAxis type={horizontalBars ? 'number' : xType} dataKey={horizontalBars ? undefined : xKey} domain={xDomain} {...tickProps} {...axisProps(xLabel, 'x')} />
+        <YAxis type={horizontalBars ? 'category' : 'number'} dataKey={horizontalBars ? xKey : undefined} width={horizontalBars ? categoryWidth : yAxisWidth} interval={horizontalBars ? 0 : undefined} domain={yDomain} {...yTickProps} {...axisProps(yLabel, 'y')} />
         {tooltip && <Tooltip {...tooltipStyle} cursor={{ fill: 'var(--color-accent-subtle)' }} />}
         {series.length > 1 && <Legend {...legendProps(xLabel)} />}
         {series.map((s, i) => {
           const color = s.color ?? PALETTE[i % PALETTE.length];
-          if (type === 'bar') return <Bar key={s.key} dataKey={s.key} name={s.name} fill={color} stackId={stacked ? 'stack' : undefined} radius={stacked ? 0 : [4, 4, 0, 0]} isAnimationActive={animate} />;
-          if (type === 'area') return <Area key={s.key} dataKey={s.key} name={s.name} stroke={color} fill={color} fillOpacity={0.18} strokeWidth={2} isAnimationActive={animate} />;
-          return <Line key={s.key} dataKey={s.key} name={s.name} stroke={color} strokeWidth={2} dot={false} isAnimationActive={animate} />;
+          const seriesType = type === 'composed' ? s.type ?? 'line' : type;
+          const labels = (s.valueLabels ?? valueLabels) && <LabelList dataKey={s.key} position={horizontalBars ? 'right' : 'top'} fill="var(--color-text-primary)" fontSize={12} formatter={value => typeof value === 'number' ? value.toLocaleString('de-DE') : value} />;
+          if (seriesType === 'bar') return <Bar key={s.key} dataKey={s.key} name={s.name} fill={color} stackId={stacked ? 'stack' : undefined} radius={stacked ? 0 : horizontalBars ? [0, 4, 4, 0] : [4, 4, 0, 0]} isAnimationActive={animate}>{labels}</Bar>;
+          if (seriesType === 'area') return <Area key={s.key} type={curve} dataKey={s.key} name={s.name} stroke={color} fill={color} fillOpacity={0.18} strokeWidth={2} isAnimationActive={animate}>{labels}</Area>;
+          return <Line key={s.key} type={curve} dataKey={s.key} name={s.name} stroke={color} strokeWidth={2} dot={s.dot ?? false} isAnimationActive={animate}>{labels}</Line>;
         })}
         {renderReferenceLines(referenceLines)}
       </Chart>

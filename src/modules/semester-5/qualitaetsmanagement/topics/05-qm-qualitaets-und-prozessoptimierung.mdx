@@ -1,0 +1,2471 @@
+<section id="qm05-ziele">
+
+## Ziele und Abhängigkeiten
+
+Kapitel 5 der Vorlesung **Qualitätsmanagement** von **Prof. Dr. Markus Kleinschwärzer**, Hochschule der Bayerischen Wirtschaft, verbindet **Ziele und Abhängigkeiten**, **kontinuierlichen Verbesserungsprozess**, **Six Sigma**, **Prozesswirkungsgrad** und **sonstige Strategien**.
+
+<Diagram title="Ziele, Betrachtungsebenen und Strategien" source="PDF 196–197 · Folien 226–227 · Abbildung: Benes, Groh 2014" minWidth={760} chart={`flowchart TB
+Z(["Ziele"]) --> G["Gesamtheitlicher Fokus<br/>Prozessgestaltung"]
+Z --> P["Prozessinterner Fokus"]
+subgraph S["Strategien und Methoden"]
+A["KVP<br/>Six Sigma<br/>P-Wirkungsgrad<br/>Just in Time<br/>usw."]
+B["Q7-Werkzeuge<br/>3-Mu-Checkliste<br/>5S-Bewegung<br/>Qualitätszirkel<br/>usw."]
+end
+G --> A
+P --> B`} />
+
+### Qualitäts- und prozessrelevante Beziehungen
+
+<Diagram title="Forderungen, Produktqualität, Prozessqualität und Einflussfaktoren" source="PDF 198 · Folie 228 · Benes, Groh 2011" minWidth={800} chart={`flowchart TB
+F["Forderungen<br/>Kunde · Allgemeinheit · Hersteller/Anbieter"]
+subgraph Produkte
+PQ["Produktqualität"]
+end
+subgraph Prozesse
+PR["Prozessqualität"]
+end
+M["6M-Einflussfaktoren<br/>Mensch · Maschine · Material<br/>Management · Methode · Messbarkeit"]
+F <--> PQ
+F <--> PR
+PQ <--> PR
+F <--> M
+PQ <--> M
+PR <--> M`} />
+
+<Callout type="merksatz">
+<Exam>Produktqualität und Prozessqualität beeinflussen sich gegenseitig.</Exam> Die Betrachtung schließt die Forderungen von Kunden, Allgemeinheit und Hersteller/Anbieter sowie die 6M-Einflussfaktoren ein.
+</Callout>
+
+<SourceNote>Qualitätsmanagement · Kapitel 5 · PDF-Seiten 194–198 (1-basiert) · gedruckte Folien 224–228 · V2.0, Oktober 2025</SourceNote>
+</section>
+
+<section id="qm05-kvp">
+
+## KVP, Standardisierung und Arbeitsumfeld
+
+<Card title="Themen des kontinuierlichen Verbesserungsprozesses" tone="accent">
+
+- Verbesserung und Eigenverantwortung; Grundlagen des KVP.
+- Prozessorientierung und Standardisierung.
+- 3-Mu-Checkliste, 5-S-Bewegung, 7-M-Checkliste und 7-W-Checkliste.
+- Qualitätszirkel.
+
+</Card>
+
+<Callout type="warn" title="Umfang der vorliegenden Quelle">
+Nach PDF-Seite 198 (Folie 228) folgt PDF-Seite 199 (Folie 232). Die gedruckten Folien 229–231 sind in dieser Seitenfolge nicht enthalten. Verbesserung/Eigenverantwortung, Grundlagen des KVP und Qualitätszirkel werden hier in der Agenda genannt, aber nicht auf eigenen Detailfolien ausgeführt.
+</Callout>
+
+### Standardisierung und SDCA
+
+<DefinitionBox term="Standardisierung" source="PDF 200 · Folie 233 · [Lei96]">
+Standardisierung ist die **zeitlich befristete Festschreibung einer Arbeitsmethode, eines Arbeitsablaufes**.
+</DefinitionBox>
+
+- Die Standardisierung von Prozessabläufen und Arbeitsmethoden ist ein wesentlicher Bestandteil des KVP.
+- Der ständige Zyklus aus Planung, Tätigkeit, Kontrolle und Verbesserung (**PDCA**) wird zum **SDCA-Zyklus**.
+
+<Diagram title="SDCA-Zyklus" source="PDF 200 · Folie 233 · nach Deming" minWidth={640} chart={`flowchart LR
+S(["Standardisieren<br/>Arbeitsablauf festlegen"]) --> D(["DO<br/>Ablauf ausführen"])
+D --> C(["Check<br/>Ablauf überprüfen"])
+C --> A(["ACT<br/>Ablauf festschreiben"])
+A --> S`} />
+
+<Callout type="merksatz">
+Die Standardisierung hat das Ziel, die **derzeit beste und einfachste Methode festzuschreiben und verbindlich zu machen**.
+</Callout>
+
+### 3Mu: Ursachen für Verschwendung
+
+<CompareCard items={[
+  { title: 'Muda', accent: 'warning', points: ['Verschwendung; die Folie verweist auf die sieben Verschwendungsarten.'] },
+  { title: 'Muri', accent: 'negative', points: ['Überlastung der Mitarbeiter und Maschinen.'] },
+  { title: 'Mura', accent: 'accent', points: ['Unregelmäßigkeit der Prozesse; im Schema als Abweichung bezeichnet.'] },
+]} />
+
+<Diagram title="3Mu-Checkliste: betrachtete Einflussbereiche" source="PDF 201 · Folie 234 · Benes, Groh 2011 · räumliche Anordnung schematisch" minWidth={860} chart={`flowchart TB
+subgraph U["Einflussbereiche"]
+E["Mitarbeiter · Vorrichtungen und Werkzeuge · Produktionsvolumen<br/>Zeit · Material · Art zu denken · Umlauf<br/>Möglichkeit · Methode · Technik"]
+end
+subgraph M["Ursachen für Verschwendung"]
+A(["Mura = Abweichung"])
+B(["Muri = Überlastung"])
+C(["Muda = Verschwendung"])
+end
+E --- A
+E --- B
+E --- C`} />
+
+### 5S: Arbeitsumfeld als Ansatzpunkt für Verbesserungen
+
+<Diagram title="5S-Bewegung: Beseitigung von Verschwendung" source="PDF 202 · Folie 235 · BrFr08 · Zyklusstruktur erhalten" minWidth={1040} chart={`flowchart LR
+A(["Sortieren (seiri)<br/>Selten benutzte Dinge entfernen;<br/>Gegenstände markieren, z. B. rote Aufkleber"])
+B(["Ordnungsliebe (seiton)<br/>Aufenthaltsort des Gegenstands/Artikels<br/>organisieren und beschriften"])
+C(["Sauberkeit (seido)<br/>Regelmäßig saubermachen"])
+D(["Standardisieren / Regeln schaffen (seiketsu)<br/>Regeln zur Stabilisierung der ersten drei S"])
+E(["Disziplin (shitsuke)<br/>Regelmäßige Überprüfungen zur Kontrolle<br/>der Beibehaltung durchführen"])
+A --> B --> C --> D --> E --> A
+Z["Beseitigung von Verschwendung"]
+A --- Z
+B --- Z
+C --- Z
+D --- Z
+E --- Z`} />
+
+<Callout type="merksatz">**Ordnung am Arbeitsplatz vermeidet Verschwendung.** Die Schreibweise „seido“ wird aus der Quellabbildung übernommen.</Callout>
+
+<SourceNote>Qualitätsmanagement · Kapitel 5 · PDF-Seiten 199–202 · gedruckte Folien 232–235</SourceNote>
+</section>
+
+<section id="qm05-checklisten">
+
+## Prozessanalyse und Checklisten
+
+### Beispiel: Analyse eines Rüstvorgangs
+
+Der Anteil von **76 % nicht wertschöpfenden Tätigkeiten** kann durch bessere räumliche Bereitstellung von Werkzeugen und Informationen gesenkt werden. Eine Vorrichtung zum Selbstjustieren kann zudem das Nachjustieren und den zweiten Prüfvorgang entfallen lassen.
+
+<DataTable caption="PDF 203 · Folie 236 · Baz03 · WS = wertschöpfend, NWS = nicht wertschöpfend" columns={[
+  { key: 'schritt', label: 'Arbeitsschritt' }, { key: 'art', label: 'WS/NWS' },
+  { key: 'zeit', label: 'Zeitanteil', align: 'right' }, { key: 'problem', label: 'Probleme' }, { key: 'loesung', label: 'Lösungsvorschläge' },
+]} rows={[
+  { schritt: '1. Auftrag lesen', art: 'NWS', zeit: '5 %', problem: 'auftragsbezogen', loesung: '—' },
+  { schritt: '2. Weg zur Bereitstellung des Rüstvorgangs', art: 'NWS', zeit: '5 %', problem: '—', loesung: 'Durch räumliche Änderung reduzieren' },
+  { schritt: '3. Bereiten der Werkzeuge', art: 'NWS', zeit: '11 %', problem: '—', loesung: 'Durch Kanban reduzieren' },
+  { schritt: '4. Weg zur Maschine', art: 'NWS', zeit: '5 %', problem: '—', loesung: 'Durch räumliche Änderung reduzieren' },
+  { schritt: '5. Rüsten', art: 'WS', zeit: '15 %', problem: '—', loesung: '—' },
+  { schritt: '6. Werkzeugwechsel', art: 'WS', zeit: '9 %', problem: '—', loesung: '—' },
+  { schritt: '7. Weg zum Prüfmittel und zurück', art: 'NWS', zeit: '9 %', problem: '—', loesung: 'Durch räumliche Änderung reduzieren' },
+  { schritt: '8. Prüfplan besorgen', art: 'NWS', zeit: '8 %', problem: '—', loesung: 'Durch ortsnahe Bereitstellung entfallen lassen' },
+  { schritt: '9. Prüfen', art: 'NWS', zeit: '10 %', problem: '100 % Kontrolle', loesung: 'Vorrichtung zur Selbstjustierung verwenden' },
+  { schritt: '10. Nachjustieren', art: 'NWS', zeit: '5 %', problem: 'Geometrische Abweichungen', loesung: 'Vorgang entfällt' },
+  { schritt: '11. Prüfen', art: 'NWS', zeit: '8 %', problem: '100 % Kontrolle', loesung: 'Vorgang entfällt' },
+  { schritt: '12. Werkzeug wegräumen', art: 'NWS', zeit: '10 %', problem: '—', loesung: 'Durch räumliche Änderung reduzieren' },
+  { schritt: 'Summe Zeitanteile', art: 'WS 24 % / NWS 76 %', zeit: '100 %', problem: '—', loesung: '—' },
+]} highlight={(row) => row.schritt === 'Summe Zeitanteile'} />
+
+### 7M-Checkliste
+
+<DataTable caption="Produktionsfaktoren und Aspekte der Qualitätsverbesserung · PDF 204 · Folie 237 · Benes, Groh 2012" columns={[
+  { key: 'faktor', label: 'Produktionsfaktor' }, { key: 'links', label: 'Prüfaspekte I' }, { key: 'rechts', label: 'Prüfaspekte II' },
+]} rows={[
+  { faktor: 'Mensch', links: 'Erfüllt er die Standards? Arbeitseffizienz; Problembewusstsein; Verantwortungsbewusstsein.', rechts: 'Qualifikation, Erfahrung; Eignung des Arbeitsplatzes; Verbesserungspotenzial; soziales Umfeld, Gesundheit.' },
+  { faktor: 'Maschine', links: 'Erfüllt sie die Forderungen der Produktion? Erfüllt sie die Forderungen des Prozesses? Schmierung, Inspektion/Wartung.', rechts: 'Anzahl ausreichend, Reihenfolge im Prozess? Warum Maschinenstillstand? Standort, Genauigkeit, Geräusche.' },
+  { faktor: 'Material', links: 'Materialverschwendung? Abweichungen bei Qualität, Qualitätsstandard?', rechts: 'Höhe der Umlaufmenge; Materialart, Lagerung, Transport.' },
+  { faktor: 'Methode', links: 'Standards, Änderung der Standards; Methodensicherheit, Effizienz; Reihenfolge/Anzahl der Arbeitsschritte.', rechts: 'Umgebungseinflüsse (Temperatur, Druck usw.); Beleuchtung, Belüftung; Schnittstellen zu anderen Prozessen/Methoden.' },
+]} />
+
+<Callout type="info">Die Tabelle wird laut Folie erweitert durch **Management, Messbarkeit bzw. Mitwelt**.</Callout>
+
+### 6W-Hinterfragetechnik und die siebte Frage
+
+<DataTable caption="I–III: Wer, Was, Wo · PDF 205 · Folie 238 · BrFr08" columns={[
+  { key: 'wer', label: 'I. Wer' }, { key: 'was', label: 'II. Was' }, { key: 'wo', label: 'III. Wo' },
+]} rows={[
+  { wer: '1. Wer macht es?', was: '1. Was ist zu tun?', wo: '1. Wo soll es getan werden?' },
+  { wer: '2. Wer macht es gerade?', was: '2. Was wird gerade getan?', wo: '2. Wo wird es getan?' },
+  { wer: '3. Wer soll es machen?', was: '3. Was sollte getan werden?', wo: '3. Wo sollte es getan werden?' },
+  { wer: '4. Wer kann es noch machen?', was: '4. Was kann noch gemacht werden?', wo: '4. Wo kann es noch gemacht werden?' },
+  { wer: '5. Wer soll es noch machen?', was: '5. Was soll noch gemacht werden?', wo: '5. Wo soll es noch gemacht werden?' },
+  { wer: '6. Wer macht die 3 Mu?', was: '6. Welche 3 Mu werden gemacht?', wo: '6. Wo werden die 3 Mu gemacht?' },
+]} />
+
+<DataTable caption="IV–VI: Wann, Warum, Wie · PDF 205 · Folie 238" columns={[
+  { key: 'wann', label: 'IV. Wann' }, { key: 'warum', label: 'V. Warum' }, { key: 'wie', label: 'VI. Wie' },
+]} rows={[
+  { wann: '1. Wann wird es gemacht?', warum: '1. Warum macht er es?', wie: '1. Wie wird es gemacht?' },
+  { wann: '2. Wann wird es wirklich gemacht?', warum: '2. Warum soll es gemacht werden?', wie: '2. Wie wird es wirklich gemacht?' },
+  { wann: '3. Wann soll es gemacht werden?', warum: '3. Warum soll es hier gemacht werden?', wie: '3. Wie soll es gemacht werden?' },
+  { wann: '4. Wann kann es sonst gemacht werden?', warum: '4. Warum wird es dann gemacht?', wie: '4. Kann diese Methode auch in anderen Bereichen angewendet werden?' },
+  { wann: '5. Wann soll es noch gemacht werden?', warum: '5. Warum wird es so gemacht?', wie: '5. Wie kann es noch gemacht werden?' },
+  { wann: '6. Gibt es die 3 Mu?', warum: '6. Gibt es 3 Mu in der Art zu denken?', wie: '6. Gibt es 3 Mu in der Methode?' },
+]} />
+
+<Callout type="merksatz" title="Siebte Frage">**„Wieso wird es nicht anders gemacht?“** Die Agenda nennt eine 7W-Checkliste; die Detailfolie zeigt die 6W-Tabelle und ergänzt diese siebte Frage separat.</Callout>
+
+<SourceNote>Qualitätsmanagement · Kapitel 5 · PDF-Seiten 203–205 · gedruckte Folien 236–238</SourceNote>
+</section>
+
+<section id="qm05-six-sigma">
+
+## Six Sigma, DMAIC und Messphase
+
+### Methodik: Streuung vermindern
+
+<SchematicFigure title="Methodik von Six Sigma: Streuung vermindern" source="PDF 207 · Folie 240 · Benes, Groh 2011" description="Quellgeometrie schematisch rekonstruiert; keine metrischen Layoutwerte oder gemessenen Kurvendaten." width={1000} height={490} elements={[
+  {
+    "kind": "rect",
+    "x": 60,
+    "y": 20,
+    "width": 240,
+    "height": 56,
+    "tone": "accent",
+    "fill": true
+  },
+  {
+    "kind": "text",
+    "x": 180,
+    "y": 44,
+    "text": "6M-Lenkungsfaktoren",
+    "anchor": "middle",
+    "weight": 600
+  },
+  {
+    "kind": "rect",
+    "x": 60,
+    "y": 410,
+    "width": 240,
+    "height": 56,
+    "tone": "accent",
+    "fill": true
+  },
+  {
+    "kind": "text",
+    "x": 180,
+    "y": 443,
+    "text": "6M-Störfaktoren",
+    "anchor": "middle",
+    "weight": 600
+  },
+  {
+    "kind": "polygon",
+    "points": [
+      [
+        55,
+        200
+      ],
+      [
+        305,
+        200
+      ],
+      [
+        365,
+        265
+      ],
+      [
+        305,
+        330
+      ],
+      [
+        55,
+        330
+      ],
+      [
+        100,
+        265
+      ]
+    ],
+    "tone": "orange",
+    "fill": true
+  },
+  {
+    "kind": "text",
+    "x": 205,
+    "y": 270,
+    "text": "Prozess",
+    "anchor": "middle",
+    "fontSize": 20,
+    "weight": 600
+  },
+  {
+    "kind": "line",
+    "x1": 365,
+    "y1": 265,
+    "x2": 640,
+    "y2": 265,
+    "tone": "accent",
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 550,
+    "y": 245,
+    "text": "Ergebnis",
+    "anchor": "middle",
+    "weight": 600
+  },
+  {
+    "kind": "text",
+    "x": 550,
+    "y": 295,
+    "text": "Verminderung\nder Streuung",
+    "anchor": "middle"
+  },
+  {
+    "kind": "rect",
+    "x": 695,
+    "y": 110,
+    "width": 260,
+    "height": 300,
+    "tone": "accent",
+    "fill": true
+  },
+  {
+    "kind": "text",
+    "x": 825,
+    "y": 145,
+    "text": "Six Sigma",
+    "anchor": "middle",
+    "fontSize": 20,
+    "weight": 600
+  },
+  {
+    "kind": "text",
+    "x": 715,
+    "y": 185,
+    "text": "• Kunde\n• DMAIC\n• Statistik – 6σ\n• Toolbox\n• Qualifizierung\n  und Rollen",
+    "fontSize": 18
+  },
+  {
+    "kind": "line",
+    "x1": 695,
+    "y1": 130,
+    "x2": 300,
+    "y2": 130,
+    "tone": "teal",
+    "strokeWidth": 4,
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 490,
+    "y": 115,
+    "text": "Verminderung der Streuung",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 695,
+    "y1": 380,
+    "x2": 300,
+    "y2": 380,
+    "tone": "teal",
+    "strokeWidth": 4,
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 490,
+    "y": 365,
+    "text": "Verminderung der Streuung",
+    "anchor": "middle"
+  },
+  {
+    "kind": "text",
+    "x": 105,
+    "y": 115,
+    "text": "Streuung",
+    "rotate": -90
+  },
+  {
+    "kind": "text",
+    "x": 105,
+    "y": 397,
+    "text": "Streuung",
+    "rotate": -90
+  },
+  {
+    "kind": "line",
+    "x1": 130,
+    "y1": 80,
+    "x2": 130,
+    "y2": 195,
+    "tone": "muted",
+    "dashed": true
+  },
+  {
+    "kind": "line",
+    "x1": 180,
+    "y1": 80,
+    "x2": 180,
+    "y2": 195,
+    "tone": "muted",
+    "dashed": true
+  },
+  {
+    "kind": "line",
+    "x1": 230,
+    "y1": 80,
+    "x2": 230,
+    "y2": 195,
+    "tone": "muted",
+    "dashed": true
+  },
+  {
+    "kind": "path",
+    "d": "M 180 80 C 260 95 250 127.5 180 137.5 C 90 145.5 90 185 180 195",
+    "tone": "negative"
+  },
+  {
+    "kind": "path",
+    "d": "M 180 80 C 198 92 163 125.5 180 137.5 C 195 147.5 168 187 180 195",
+    "tone": "accent"
+  },
+  {
+    "kind": "line",
+    "x1": 130,
+    "y1": 337,
+    "x2": 130,
+    "y2": 405,
+    "tone": "muted",
+    "dashed": true
+  },
+  {
+    "kind": "line",
+    "x1": 180,
+    "y1": 337,
+    "x2": 180,
+    "y2": 405,
+    "tone": "muted",
+    "dashed": true
+  },
+  {
+    "kind": "line",
+    "x1": 230,
+    "y1": 337,
+    "x2": 230,
+    "y2": 405,
+    "tone": "muted",
+    "dashed": true
+  },
+  {
+    "kind": "path",
+    "d": "M 180 337 C 260 352 250 361.0 180 371.0 C 90 379.0 90 395 180 405",
+    "tone": "negative"
+  },
+  {
+    "kind": "path",
+    "d": "M 180 337 C 198 349 163 359.0 180 371.0 C 195 381.0 168 397 180 405",
+    "tone": "accent"
+  },
+  {
+    "kind": "rect",
+    "x": 365,
+    "y": 210,
+    "width": 75,
+    "height": 110,
+    "tone": "muted",
+    "dashed": true
+  },
+  {
+    "kind": "path",
+    "d": "M 365 265 L 375 215 L 387 300 L 400 232 L 412 315 L 425 260 L 440 275",
+    "tone": "negative"
+  },
+  {
+    "kind": "path",
+    "d": "M 365 265 L 378 255 L 388 275 L 400 254 L 412 273 L 425 260 L 440 266",
+    "tone": "positive"
+  }
+]} />
+
+<Card title="Bestandteile von Six Sigma" tone="accent">
+
+- Kunde; DMAIC; Statistik – 6σ; Toolbox; Qualifizierung und Rollen.
+- **6M-Lenkungsfaktoren** und **6M-Störfaktoren** wirken auf den Prozess.
+- Die Methodik setzt an der Streuung der Faktoren und des Ergebnisses an: **Verminderung der Streuung**.
+
+</Card>
+
+<Diagram title="DMAIC-Zyklus" source="PDF 206, 208 · Folien 239, 241 · Pfei04" minWidth={800} chart={`flowchart LR
+D(["DEFINE<br/>definieren · Definitionsphase"]) --> M(["MEASURE<br/>messen · Messphase"])
+M --> A(["ANALYZE<br/>analysieren · Analysephase"])
+A --> I(["IMPROVE<br/>verbessern · Verbesserungsphase"])
+I --> C(["CONTROL<br/>kontrollieren · Kontrollphase"])
+C --> D`} />
+
+<Card title="Vorgehensweise">
+
+- Six Sigma liefert mit dem DMAIC-Zyklus eine **Systematik zur Prozessverbesserung**.
+- Der DMAIC-Zyklus **integriert die Messphase**.
+- Six Sigma zeichnet sich durch einen **stärker gegliederten Projektmanagementansatz** aus.
+
+</Card>
+
+### Statistischer Ansatz und Fehleranteile
+
+<SchematicFigure title="Statistischer Ansatz: kurzfristig und langfristiger Shift" source="PDF 209 · Folie 242 · Ren03 · Profile schematisch, keine berechneten Dichten" description="Quellgeometrie schematisch rekonstruiert; keine metrischen Layoutwerte oder gemessenen Kurvendaten." width={1000} height={425} elements={[
+  {
+    "kind": "line",
+    "x1": 70,
+    "y1": 330,
+    "x2": 920,
+    "y2": 330,
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 110,
+    "y1": 80,
+    "x2": 110,
+    "y2": 335,
+    "tone": "muted"
+  },
+  {
+    "kind": "line",
+    "x1": 830,
+    "y1": 80,
+    "x2": 830,
+    "y2": 335,
+    "tone": "muted"
+  },
+  {
+    "kind": "text",
+    "x": 110,
+    "y": 60,
+    "text": "Untere Grenze",
+    "anchor": "middle",
+    "weight": 600
+  },
+  {
+    "kind": "text",
+    "x": 830,
+    "y": 60,
+    "text": "Obere Grenze",
+    "anchor": "middle",
+    "weight": 600
+  },
+  {
+    "kind": "rect",
+    "x": 420,
+    "y": 10,
+    "width": 100,
+    "height": 30,
+    "tone": "orange",
+    "fill": true
+  },
+  {
+    "kind": "text",
+    "x": 470,
+    "y": 31,
+    "text": "Sollwert",
+    "anchor": "middle",
+    "weight": 600
+  },
+  {
+    "kind": "line",
+    "x1": 470,
+    "y1": 40,
+    "x2": 470,
+    "y2": 330,
+    "tone": "accent"
+  },
+  {
+    "kind": "path",
+    "d": "M 120 330 C 285 330 310 295 340 210 C 365 110 368 100 380 100 C 392 100 395 110 420 210 C 450 295 475 330 640 330",
+    "tone": "orange",
+    "fill": false
+  },
+  {
+    "kind": "path",
+    "d": "M 300 330 C 465 330 490 295 520 210 C 545 110 548 100 560 100 C 572 100 575 110 600 210 C 630 295 655 330 820 330",
+    "tone": "orange",
+    "fill": false
+  },
+  {
+    "kind": "path",
+    "d": "M 210 330 C 375 330 400 295 430 210 C 455 110 458 100 470 100 C 482 100 485 110 510 210 C 540 295 565 330 730 330",
+    "tone": "accent",
+    "fill": true
+  },
+  {
+    "kind": "line",
+    "x1": 380,
+    "y1": 70,
+    "x2": 380,
+    "y2": 330,
+    "tone": "muted",
+    "dashed": true
+  },
+  {
+    "kind": "line",
+    "x1": 560,
+    "y1": 70,
+    "x2": 560,
+    "y2": 330,
+    "tone": "muted",
+    "dashed": true
+  },
+  {
+    "kind": "line",
+    "x1": 380,
+    "y1": 72,
+    "x2": 470,
+    "y2": 72,
+    "arrowStart": true,
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 470,
+    "y1": 72,
+    "x2": 560,
+    "y2": 72,
+    "arrowStart": true,
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 421,
+    "y": 55,
+    "text": "Shift −1,5σ",
+    "anchor": "middle",
+    "fontSize": 12
+  },
+  {
+    "kind": "text",
+    "x": 519,
+    "y": 55,
+    "text": "Shift +1,5σ",
+    "anchor": "middle",
+    "fontSize": 12
+  },
+  {
+    "kind": "text",
+    "x": 285,
+    "y": 260,
+    "text": "Langfristig\n1,5σ Shift",
+    "anchor": "middle"
+  },
+  {
+    "kind": "text",
+    "x": 655,
+    "y": 260,
+    "text": "Langfristig\n1,5σ Shift",
+    "anchor": "middle"
+  },
+  {
+    "kind": "text",
+    "x": 470,
+    "y": 285,
+    "text": "kurzfristig",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 110,
+    "y1": 330,
+    "x2": 110,
+    "y2": 338
+  },
+  {
+    "kind": "text",
+    "x": 110,
+    "y": 360,
+    "text": "-6σ",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 170,
+    "y1": 330,
+    "x2": 170,
+    "y2": 338
+  },
+  {
+    "kind": "text",
+    "x": 170,
+    "y": 360,
+    "text": "-5σ",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 230,
+    "y1": 330,
+    "x2": 230,
+    "y2": 338
+  },
+  {
+    "kind": "text",
+    "x": 230,
+    "y": 360,
+    "text": "-4σ",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 290,
+    "y1": 330,
+    "x2": 290,
+    "y2": 338
+  },
+  {
+    "kind": "text",
+    "x": 290,
+    "y": 360,
+    "text": "-3σ",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 350,
+    "y1": 330,
+    "x2": 350,
+    "y2": 338
+  },
+  {
+    "kind": "text",
+    "x": 350,
+    "y": 360,
+    "text": "-2σ",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 410,
+    "y1": 330,
+    "x2": 410,
+    "y2": 338
+  },
+  {
+    "kind": "text",
+    "x": 410,
+    "y": 360,
+    "text": "-1σ",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 470,
+    "y1": 330,
+    "x2": 470,
+    "y2": 338
+  },
+  {
+    "kind": "text",
+    "x": 470,
+    "y": 360,
+    "text": "0",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 530,
+    "y1": 330,
+    "x2": 530,
+    "y2": 338
+  },
+  {
+    "kind": "text",
+    "x": 530,
+    "y": 360,
+    "text": "1σ",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 590,
+    "y1": 330,
+    "x2": 590,
+    "y2": 338
+  },
+  {
+    "kind": "text",
+    "x": 590,
+    "y": 360,
+    "text": "2σ",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 650,
+    "y1": 330,
+    "x2": 650,
+    "y2": 338
+  },
+  {
+    "kind": "text",
+    "x": 650,
+    "y": 360,
+    "text": "3σ",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 710,
+    "y1": 330,
+    "x2": 710,
+    "y2": 338
+  },
+  {
+    "kind": "text",
+    "x": 710,
+    "y": 360,
+    "text": "4σ",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 770,
+    "y1": 330,
+    "x2": 770,
+    "y2": 338
+  },
+  {
+    "kind": "text",
+    "x": 770,
+    "y": 360,
+    "text": "5σ",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 830,
+    "y1": 330,
+    "x2": 830,
+    "y2": 338
+  },
+  {
+    "kind": "text",
+    "x": 830,
+    "y": 360,
+    "text": "6σ",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 110,
+    "y1": 395,
+    "x2": 830,
+    "y2": 395,
+    "arrowStart": true,
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 470,
+    "y": 389,
+    "text": "±6σ",
+    "anchor": "middle"
+  },
+  {
+    "kind": "text",
+    "x": 70,
+    "y": 391,
+    "text": "3,4 ppm",
+    "anchor": "middle"
+  },
+  {
+    "kind": "text",
+    "x": 900,
+    "y": 391,
+    "text": "3,4 ppm",
+    "anchor": "middle"
+  }
+]} />
+
+<Card title="Annahmen und Grenzfall der Quelle" exam>
+
+- Mittelwerte der Prozessergebnisse streuen im Laufe der Zeit um **±1,5σ vom Sollwert**.
+- Für die Streuung der Normalverteilung ergeben sich laut Folie anstatt **±6σ nur ±4,5σ vom Grenzmittelwert**.
+- Die Folie nennt für diesen Grenzfall einen **Fehleranteil von 3,4 ppm**.
+
+</Card>
+
+<Callout type="warn" title="Quellbeschriftung erhalten">
+Die Grafik beschriftet **beide** äußeren Ränder mit „3,4 ppm“, während der Begleittext einen Fehleranteil von 3,4 ppm nennt. Diese Beschriftung wird erhalten; daraus wird hier kein zusätzlicher Gesamtfehleranteil berechnet.
+</Callout>
+
+<DataTable caption="Sigma-Level bewertet die Prozessqualität · PDF 210 · Folie 243 · Ren03 · Werte wie gedruckt" columns={[
+  { key: 'sigma', label: 'Sigma', align: 'right' }, { key: 'fehler', label: 'Fehleranteil pro Mio. Einheiten', align: 'right' }, { key: 'fehlerfrei', label: 'Anteil fehlerfreier Einheiten in %', align: 'right' },
+]} rows={[
+  { sigma: '1', fehler: '691.462,0', fehlerfrei: '30,85375' },
+  { sigma: '2', fehler: '308.538,0', fehlerfrei: '69,14625' },
+  { sigma: '3', fehler: '066.807,0', fehlerfrei: '93,31928' },
+  { sigma: '4', fehler: '006.210,0', fehlerfrei: '99,37903' },
+  { sigma: '5', fehler: '000.233,0', fehlerfrei: '99,97673' },
+  { sigma: '6', fehler: '000.003,4', fehlerfrei: '99,99966' },
+  { sigma: '7', fehler: '000.000,019', fehlerfrei: '99,9999981' },
+]} highlight={(row) => row.sigma === '6'} />
+
+<Callout type="info">Die führenden Nullen und Dezimalstellen stammen aus der Tabelle. Fehlerspalte und Prozentspalte sind gerundet und stimmen nicht durchgehend bis zur letzten Stelle rechnerisch überein.</Callout>
+
+<DataTable caption="Fehlerquoten: Beispiele aus Gesamtsicht in Deutschland gemäß Quelle, keine aktuellen Statistiken · PDF 211 · Folie 244 · Top04" columns={[
+  { key: 'fall', label: 'Beispiel' }, { key: 'niedrig', label: 'Niveau 3,8σ · Fehleranteil 1 %' }, { key: 'hoch', label: 'Niveau 6σ · Fehleranteil 0,00034 %' },
+]} rows={[
+  { fall: 'Verlorene Postsendungen', niedrig: '20.000 pro Stunde', hoch: '7 pro Stunde' },
+  { fall: 'Unsauberes Trinkwasser', niedrig: '15 Minuten pro Tag', hoch: '1,8 Minuten pro Jahr' },
+  { fall: 'Falsche Rezepte', niedrig: '200.000 pro Jahr', hoch: '68 pro Jahr' },
+  { fall: 'Inkorrekte Operationen', niedrig: '5.000 pro Woche', hoch: '1,7 pro Woche' },
+]} />
+
+### Critical-to-Quality-Treiberbaum
+
+**Aus Bedürfnissen werden Messgrößen und Ziele abgeleitet.** Die gemeinsame Kundenforderung lautet **Aktuelle Prozesssteuerung**. Der Quellbaum wird zur Lesbarkeit in Teilbäume zerlegt; alle Pfade und Zuordnungen bleiben erhalten.
+
+<Diagram title="CTQ-Treiberbaum · Echtzeiterfassung und Auswertung von Qualitätsdaten" source="PDF 212 · Folie 245 · Benes, Groh 2014" minWidth={1100} chart={`flowchart LR
+R["Kundenforderung:<br/>Aktuelle Prozesssteuerung"] --> D["Treiber:<br/>Echtzeiterfassung und Auswertung von Qualitätsdaten"]
+D --> C0["CTQ-Merkmal:<br/>Nachträgliche u. nicht kontinuierliche Dokumentation"] --> M0["Messgröße:<br/>Zeit"] --> Z0["Ziel:<br/>Daten- bzw. Informationsgewinn"]
+D --> C1["CTQ-Merkmal:<br/>Keine zeitnahe Ergebniserfassung"] --> M1["Messgröße:<br/>Zeit"] --> Z1["Ziel:<br/>Daten- bzw. Informationsgewinn"]`} />
+
+<Diagram title="CTQ-Treiberbaum · Qualitätsdatenerfassung systemorientiert" source="PDF 212 · Folie 245 · Benes, Groh 2014" minWidth={1100} chart={`flowchart LR
+R["Kundenforderung:<br/>Aktuelle Prozesssteuerung"] --> D["Treiber:<br/>Qualitätsdatenerfassung systemorientiert"]
+D --> C0["CTQ-Merkmal:<br/>Unvollständige Informationen"] --> M0["Messgröße:<br/>Anzahl der Daten eingehend"] --> Z0["Ziel:<br/>Daten- bzw. Informationsgewinn"]
+D --> C1["CTQ-Merkmal:<br/>Manuelle Papierablage"] --> M1["Messgröße:<br/>El. Datenspeicherung"] --> Z1["Ziel:<br/>Archivierung der Dokumente"]`} />
+
+<Diagram title="CTQ-Treiberbaum · Ergebniserfassung und Archivierung aller Prüfergebnisse" source="PDF 212 · Folie 245 · Benes, Groh 2014" minWidth={1100} chart={`flowchart LR
+R["Kundenforderung:<br/>Aktuelle Prozesssteuerung"] --> D["Treiber:<br/>Ergebniserfassung und Archivierung aller Prüfergebnisse"]
+D --> C0["CTQ-Merkmal:<br/>Dezentrale Speicherung der digital. Informationen"] --> M0["Messgröße:<br/>Zentrale Datenbank"] --> Z0["Ziel:<br/>Speicherort"]
+D --> C1["CTQ-Merkmal:<br/>Administrativer Aufwand"] --> M1["Messgröße:<br/>Zeit"] --> Z1["Ziel:<br/>Datenübertragung/-digitalisierung"]`} />
+
+<Diagram title="CTQ-Treiberbaum · Statische Prozesssteuerung anhand von Qualitätsdaten" source="PDF 212 · Folie 245 · Benes, Groh 2014" minWidth={1100} chart={`flowchart LR
+R["Kundenforderung:<br/>Aktuelle Prozesssteuerung"] --> D["Treiber:<br/>Statische Prozesssteuerung anhand von Qualitätsdaten"]
+D --> C0["CTQ-Merkmal:<br/>Verzögerte Prozesssteuerung durch man. Datenerfassung"] --> M0["Messgröße:<br/>Zeit"] --> Z0["Ziel:<br/>Zeitnahe Datenerfassungs- u. Digitalisierungsmethode"]`} />
+
+<Diagram title="CTQ-Treiberbaum · Eskalationsmanagement (Warn- und Eingreifgrenze)" source="PDF 212 · Folie 245 · Benes, Groh 2014" minWidth={1100} chart={`flowchart LR
+R["Kundenforderung:<br/>Aktuelle Prozesssteuerung"] --> D["Treiber:<br/>Eskalationsmanagement (Warn- und Eingreifgrenze)"]
+D --> C0["CTQ-Merkmal:<br/>Keine schnelle Reaktionsmöglichkeit"] --> M0["Messgröße:<br/>Zeit"] --> Z0["Ziel:<br/>Zeitnahe Datenerfassungs- u. Digitalisierungsmethode"]`} />
+
+### Measure: Messphase am Beispiel Leiterplattenfertigung
+
+<Card title="Was wird untersucht und erfasst?" tone="teal">
+
+- Einzelne Schritte der definierten Prozesslandkarte nach **Lenkungsfaktoren und Störgrößen** untersuchen.
+- **Anzahl der Fehlermöglichkeiten**, **geprüfte Einheiten** und **nachgewiesene Fehler** festhalten.
+- Mit einem **Ursachen-Wirkungs-Diagramm** mögliche Ursachen identifizieren und deren Streuung anhand von **Messdaten oder Bewertungen** erfassen.
+
+</Card>
+
+<Diagram title="Prozesslandkarte: sieben aufeinanderfolgende Schritte" source="PDF 213 · Folie 246 · Pea02 · WS/NWS siehe Datentabelle" minWidth={1080} chart={`flowchart LR
+A["Lötpastendruck"] --> B["SMT-Automatenbestückung"] --> C["Reflowlöten"] --> D["SPC-Prüfung"] --> E["THT-Bestückung"] --> F["Schwalllöten"] --> G["ICT-Prüfung"]`} />
+
+<DataTable caption="Ein- und Ausgänge der Prozesslandkarte · PDF 213 · Folie 246 · Legende: WS wertschöpfend, NWS nicht wertschöpfend; □ Material, ○ Prozessparameter, ⇧ Störgrößen, ★ Arbeitsanweisung. Abkürzungen nach Quelle." columns={[{"key": "schritt", "label": "Schritt / Status"}, {"key": "material", "label": "Material □"}, {"key": "parameter", "label": "Prozessparameter ○"}, {"key": "stoer", "label": "Störgrößen ⇧"}, {"key": "anweisung", "label": "Arbeitsanweisung ★"}, {"key": "ausgang", "label": "Ergebnis / Ausgang"}]} rows={[{"schritt": "Lötpastendruck · WS", "material": "Leiterplatte; Lötpaste", "parameter": "—", "stoer": "Lp-Marken; Schablone; Temperatur", "anweisung": "Arbeitsanweisung", "ausgang": "Regelkarte Lötpastendruck"}, {"schritt": "SMT-Automatenbestückung · WS", "material": "Bauteile", "parameter": "Bestück.-pro.; BE-Nachversorg.", "stoer": "Druckluft; Wartungszustand", "anweisung": "Arbeitsanweisung", "ausgang": "Rüstkontrolldaten"}, {"schritt": "Reflowlöten · WS", "material": "Hilfsstoffe", "parameter": "Lötprofil/Programm", "stoer": "Wartungsstand; Ofenverschmutzung", "anweisung": "—", "ausgang": "Lötqualität"}, {"schritt": "SPC-Prüfung · NWS", "material": "Kontrollfolie", "parameter": "Regelkreisinfo", "stoer": "—", "anweisung": "Prüfanweisung", "ausgang": "Prüfergebnis; Regelkreisinfo an SMD-Siebdruck, ggf. Linienstop"}, {"schritt": "THT-Bestückung · WS", "material": "Bauteile", "parameter": "—", "stoer": "Mitarbeiter", "anweisung": "Roy.-Prog.; Bestückungsanweisung", "ausgang": "Bestückungsqualität"}, {"schritt": "Schwalllöten · WS", "material": "Hilfsstoffe; Lötmaske", "parameter": "Lötparameter; Parameter für Hilfsstoffe", "stoer": "Wartungszustand", "anweisung": "—", "ausgang": "Lötqualität"}, {"schritt": "ICT-Prüfung · NWS", "material": "—", "parameter": "Lötprogramm", "stoer": "Adapter; Netzwerk", "anweisung": "—", "ausgang": "go/nogo; Fehleranzahl; Fehlerzettel; Diagnoseergebnis"}]} />
+
+<DataTable caption="Lötpastendruck: gedruckte Regelgrößen · PDF 213 · Folie 246 · keine Einheit angegeben" columns={[
+  { key: 'ziel', label: 'Zielwert' }, { key: 'oben', label: 'Obere Grenze' }, { key: 'unten', label: 'Untere Grenze' },
+]} rows={[{ ziel: '150', oben: '180', unten: '120' }]} />
+
+### Ursachen-Wirkungs-Diagramm eines Lötvorgangs
+
+<SchematicFigure title="Fischgräte: Ursachen einer zu geringen Ausbeute" source="PDF 214 · Folie 247 · Benes, Groh 2011" description="Quellgeometrie schematisch rekonstruiert; keine metrischen Layoutwerte oder gemessenen Kurvendaten." width={1140} height={610} elements={[
+  {
+    "kind": "text",
+    "x": 400,
+    "y": 25,
+    "text": "Ursachen",
+    "anchor": "middle",
+    "weight": 600,
+    "fontSize": 18
+  },
+  {
+    "kind": "text",
+    "x": 1015,
+    "y": 25,
+    "text": "Wirkung",
+    "anchor": "middle",
+    "weight": 600,
+    "fontSize": 18
+  },
+  {
+    "kind": "line",
+    "x1": 40,
+    "y1": 300,
+    "x2": 940,
+    "y2": 300,
+    "tone": "accent",
+    "strokeWidth": 4,
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 925,
+    "y1": 50,
+    "x2": 925,
+    "y2": 550,
+    "tone": "muted"
+  },
+  {
+    "kind": "rect",
+    "x": 950,
+    "y": 245,
+    "width": 160,
+    "height": 130,
+    "tone": "accent",
+    "fill": true
+  },
+  {
+    "kind": "text",
+    "x": 1030,
+    "y": 273,
+    "text": "zu geringe\nAusbeute bei der\nLeiterplatten-\nProduktion",
+    "anchor": "middle",
+    "fontSize": 16,
+    "weight": 600
+  },
+  {
+    "kind": "rect",
+    "x": 155,
+    "y": 45,
+    "width": 140,
+    "height": 35,
+    "tone": "warning",
+    "fill": true
+  },
+  {
+    "kind": "text",
+    "x": 225,
+    "y": 68,
+    "text": "Methode",
+    "anchor": "middle",
+    "weight": 600,
+    "fontSize": 16
+  },
+  {
+    "kind": "rect",
+    "x": 600,
+    "y": 45,
+    "width": 140,
+    "height": 35,
+    "tone": "warning",
+    "fill": true
+  },
+  {
+    "kind": "text",
+    "x": 670,
+    "y": 68,
+    "text": "Mensch",
+    "anchor": "middle",
+    "weight": 600,
+    "fontSize": 16
+  },
+  {
+    "kind": "rect",
+    "x": 100,
+    "y": 555,
+    "width": 140,
+    "height": 35,
+    "tone": "warning",
+    "fill": true
+  },
+  {
+    "kind": "text",
+    "x": 170,
+    "y": 578,
+    "text": "Mitwelt",
+    "anchor": "middle",
+    "weight": 600,
+    "fontSize": 16
+  },
+  {
+    "kind": "rect",
+    "x": 430,
+    "y": 555,
+    "width": 140,
+    "height": 35,
+    "tone": "warning",
+    "fill": true
+  },
+  {
+    "kind": "text",
+    "x": 500,
+    "y": 578,
+    "text": "Material",
+    "anchor": "middle",
+    "weight": 600,
+    "fontSize": 16
+  },
+  {
+    "kind": "rect",
+    "x": 740,
+    "y": 555,
+    "width": 140,
+    "height": 35,
+    "tone": "warning",
+    "fill": true
+  },
+  {
+    "kind": "text",
+    "x": 810,
+    "y": 578,
+    "text": "Maschine",
+    "anchor": "middle",
+    "weight": 600,
+    "fontSize": 16
+  },
+  {
+    "kind": "line",
+    "x1": 225,
+    "y1": 80,
+    "x2": 330,
+    "y2": 300,
+    "tone": "accent",
+    "strokeWidth": 3,
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 670,
+    "y1": 80,
+    "x2": 775,
+    "y2": 300,
+    "tone": "accent",
+    "strokeWidth": 3,
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 370,
+    "y1": 130,
+    "x2": 250,
+    "y2": 130,
+    "tone": "accent",
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 350,
+    "y": 112,
+    "text": "Löten",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 305,
+    "y1": 210,
+    "x2": 290,
+    "y2": 130,
+    "tone": "accent",
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 305,
+    "y": 231,
+    "text": "Schwall",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 365,
+    "y1": 180,
+    "x2": 330,
+    "y2": 130,
+    "tone": "accent",
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 373,
+    "y": 201,
+    "text": "Reflow",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 85,
+    "y1": 245,
+    "x2": 300,
+    "y2": 245,
+    "tone": "accent",
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 115,
+    "y1": 190,
+    "x2": 145,
+    "y2": 245,
+    "tone": "accent",
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 100,
+    "y": 176,
+    "text": "Hand"
+  },
+  {
+    "kind": "line",
+    "x1": 180,
+    "y1": 160,
+    "x2": 215,
+    "y2": 245,
+    "tone": "accent",
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 170,
+    "y": 147,
+    "text": "Automatisch"
+  },
+  {
+    "kind": "line",
+    "x1": 810,
+    "y1": 125,
+    "x2": 692,
+    "y2": 125,
+    "tone": "accent",
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 810,
+    "y": 100,
+    "text": "Abteilung\nLöten",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 565,
+    "y1": 175,
+    "x2": 715,
+    "y2": 175,
+    "tone": "accent",
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 563,
+    "y": 150,
+    "text": "Gruppenarbeit"
+  },
+  {
+    "kind": "line",
+    "x1": 850,
+    "y1": 215,
+    "x2": 735,
+    "y2": 215,
+    "tone": "accent",
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 850,
+    "y": 190,
+    "text": "Abteilung\nTesten",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 580,
+    "y1": 265,
+    "x2": 758,
+    "y2": 265,
+    "tone": "accent",
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 580,
+    "y": 243,
+    "text": "Abteilung Training"
+  },
+  {
+    "kind": "line",
+    "x1": 170,
+    "y1": 555,
+    "x2": 270,
+    "y2": 300,
+    "tone": "accent",
+    "strokeWidth": 3,
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 500,
+    "y1": 555,
+    "x2": 600,
+    "y2": 300,
+    "tone": "accent",
+    "strokeWidth": 3,
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 810,
+    "y1": 555,
+    "x2": 905,
+    "y2": 300,
+    "tone": "accent",
+    "strokeWidth": 3,
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 70,
+    "y1": 355,
+    "x2": 247,
+    "y2": 355,
+    "tone": "accent",
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 65,
+    "y": 340,
+    "text": "Temperatur"
+  },
+  {
+    "kind": "line",
+    "x1": 360,
+    "y1": 390,
+    "x2": 235,
+    "y2": 390,
+    "tone": "accent",
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 330,
+    "y": 380,
+    "text": "Feiertag",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 40,
+    "y1": 470,
+    "x2": 204,
+    "y2": 470,
+    "tone": "accent",
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 40,
+    "y": 452,
+    "text": "Luftfeuchte"
+  },
+  {
+    "kind": "line",
+    "x1": 315,
+    "y1": 515,
+    "x2": 185,
+    "y2": 515,
+    "tone": "accent",
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 300,
+    "y": 502,
+    "text": "Kurzarbeit",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 385,
+    "y1": 355,
+    "x2": 578,
+    "y2": 355,
+    "tone": "accent",
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 385,
+    "y": 337,
+    "text": "Bauelemente"
+  },
+  {
+    "kind": "line",
+    "x1": 425,
+    "y1": 430,
+    "x2": 455,
+    "y2": 355,
+    "tone": "accent",
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 420,
+    "y": 451,
+    "text": "fehlen"
+  },
+  {
+    "kind": "line",
+    "x1": 490,
+    "y1": 450,
+    "x2": 530,
+    "y2": 355,
+    "tone": "accent",
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 488,
+    "y": 473,
+    "text": "falsch"
+  },
+  {
+    "kind": "line",
+    "x1": 660,
+    "y1": 515,
+    "x2": 515,
+    "y2": 515,
+    "tone": "accent",
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 640,
+    "y": 501,
+    "text": "Leiterplatten",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 685,
+    "y1": 355,
+    "x2": 885,
+    "y2": 355,
+    "tone": "accent",
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 685,
+    "y": 337,
+    "text": "Tester"
+  },
+  {
+    "kind": "line",
+    "x1": 710,
+    "y1": 430,
+    "x2": 740,
+    "y2": 355,
+    "tone": "accent",
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 685,
+    "y": 451,
+    "text": "Aufnahme"
+  },
+  {
+    "kind": "line",
+    "x1": 790,
+    "y1": 450,
+    "x2": 820,
+    "y2": 355,
+    "tone": "accent",
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 765,
+    "y": 473,
+    "text": "Programm"
+  },
+  {
+    "kind": "line",
+    "x1": 1040,
+    "y1": 410,
+    "x2": 865,
+    "y2": 410,
+    "tone": "accent",
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 1030,
+    "y": 397,
+    "text": "Reflowofen",
+    "anchor": "end"
+  },
+  {
+    "kind": "line",
+    "x1": 1040,
+    "y1": 510,
+    "x2": 827,
+    "y2": 510,
+    "tone": "accent",
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 1030,
+    "y": 498,
+    "text": "Siebdrucker",
+    "anchor": "end"
+  }
+]} />
+
+<SourceNote>Qualitätsmanagement · Kapitel 5 · PDF-Seiten 206–214 · gedruckte Folien 239–247 · Detailbelege an den jeweiligen Abbildungen</SourceNote>
+</section>
+
+<section id="qm05-wirkungsgrad">
+
+## Leistungsarten und Prozesswirkungsgrad
+
+<Card title="Nutzen und Aufwand gemeinsam beurteilen" tone="accent">
+
+- Qualität und Prozesse sind eng verbunden und beeinflussen sich gegenseitig; bei beiden steht das **Nutzen-Aufwand-Verhältnis** im Vordergrund.
+- Für Unternehmen stehen Gewinn und Kosten im Vordergrund. Deshalb bietet sich eine **monetäre Bewertung** von Qualität und Prozessen an.
+- Zur Beurteilung der Effizienz wird der aus der Technik bekannte Begriff **Wirkungsgrad** verwendet.
+
+</Card>
+
+<Formula title="Wirkungsgrad" expr="\eta = \frac{\text{abgeführte Leistung}}{\text{zugeführte Leistung}}" />
+
+<DefinitionBox term="Wirkungsgrad" source="PDF 217 · Folie 250">Verhältnis der **Nutzleistung** zur **insgesamt aufgewendeten Leistung**.</DefinitionBox>
+
+<Diagram title="Kriterien der Prozessleistung" source="PDF 217 · Folie 250 · Benes, Groh 2014" minWidth={820} chart={`flowchart TB
+L["Leistungskriterien"] --> G["geplant"]
+L --> U["nicht geplant"]
+subgraph O["optimierbar"]
+W["werterhöhend"] --> N["Nutzleistung"]
+NW["nicht werterhöhend"] --> S["Stützleistung"]
+end
+subgraph V["vermeidbar"]
+UW["nicht werterhöhend"] --> B["Blindleistung"]
+UW --> F["Fehlleistung"]
+end
+G --> W
+G --> NW
+U --> UW`} />
+
+### Definition der Leistungsarten
+
+<Columns count={2}>
+<Card title="Nutzleistung" tone="positive">
+
+- Der **wertschöpfende Prozess**, z. B. Fräsen, Montieren, Bestellung aufnehmen.
+- Bewertung in Euro.
+
+<Formula expr="L_{\mathrm{Nutz}}=t_{\mathrm{Nutz}}\times K_{\mathrm{Nutz}}" />
+
+</Card>
+<Card title="Stützleistung" tone="teal">
+
+- **Notwendige unterstützende Prozesse**, z. B. Entspanen, Ausrichten, Ablage.
+- Bewertung in Euro.
+
+<Formula expr="L_{\mathrm{Stütz}}=t_{\mathrm{Stütz}}\times K_{\mathrm{Stütz}}" />
+
+</Card>
+<Card title="Blindleistung" tone="warning">
+
+- **Nicht geplant und nicht werterhöhend**, z. B. stehende Maschine, verkehrte Tätigkeit.
+- Bewertung in Euro.
+
+<Formula expr="L_{\mathrm{Blind}}=t_{\mathrm{Blind}}\times K_{\mathrm{Blind}}" />
+
+</Card>
+<Card title="Fehlleistung" tone="negative">
+
+- **Nicht geplant und nicht werterhöhend**, z. B. Kosten für Nacharbeit, Ausschuss, Rückrufaktionen, Reklamation.
+- Bewertung in Euro; auf der Definitionsfolie ist hierfür keine zusätzliche Formel abgedruckt.
+
+</Card>
+</Columns>
+
+<Formula title="Einheiten der Leistungsbewertung" expr="t\ [\mathrm{h}] = \text{Zeit},\qquad K\ [\text{€/h}] = \text{Kostensatz}" />
+
+### Vom einzelnen Prozess zur Prozesskette
+
+<Formula title="Prozesswirkungsgrad" expr="\eta_{\mathrm{Prozess}}=\frac{\text{Nutzleistung}}{\text{Stützleistung}+\text{Fehlleistung}+\text{Blindleistung}+\text{Nutzleistung}}" />
+
+<Formula title="Maschinenwirkungsgrad" expr="\eta_{\mathrm{Maschine}}=\frac{\sum\text{produzierter Einheiten}}{\text{Produktionszeit}\cdot\text{Taktzahl}}" />
+
+<Formula title="Teilprozesswirkungsgrad" expr="\eta_{Pi}=\eta_i\cdot\eta_{\mathrm{Maschine}}" />
+
+<Formula title="Gesamtprozesswirkungsgrad" expr="\eta_{P\mathrm{ges}}=\eta_{P1}\cdot\eta_{P2}\cdot\eta_{P3}\cdot\ldots" />
+
+<Callout type="examfocus">Der Wirkungsgrad einer **Prozesskette hängt von den Teilprozessen ab**. Die Teilprozesswirkungsgrade werden gemäß Quelle **multipliziert**.</Callout>
+
+<SourceNote>Qualitätsmanagement · Kapitel 5 · PDF-Seiten 215–219 · gedruckte Folien 248–252 · Leistungsartendefinitionen PDF 218, Formeln der Prozesskette PDF 219</SourceNote>
+</section>
+
+<section id="qm05-qualitaetskosten">
+
+## Qualitätskosten: Analyse und Bewertung
+
+### Beispiel Babynahrung
+
+<Card title="Projektziel und Vorgehen" tone="accent">
+
+- Hohe Anforderungen an die Qualität der Babynahrung verursachen **sehr hohe Qualitätskosten**.
+- Ziel: **Qualitätskosten ohne Einbußen an der Qualität senken**.
+- Eine Kostenanalyse aller im Produktionsbereich aufgetretenen Qualitätskosten lieferte wegen der Komplexität der wechselseitigen Abhängigkeiten kein befriedigendes Ergebnis.
+- Daher wurde die **Prozesswirkungsgradanalyse** eingesetzt: einzelne Schritte anhand der definierten Prozesslandkarte analysieren, Daten erfassen und auswerten.
+
+</Card>
+
+<DataTable caption="Nutzleistung · PDF 220 · Folie 253 · BESC05" columns={[{"key": "position", "label": "Position"}, {"key": "zeit", "label": "Zeit (min)"}, {"key": "leistung", "label": "Leistung (%) innerhalb der Art"}, {"key": "gesamt", "label": "Gesamt (%)"}, {"key": "kosten", "label": "Kosten (€)"}]} rows={[{"position": "Abfüllung", "zeit": "23.104", "leistung": "—", "gesamt": "66,97", "kosten": "38.988,00"}]} />
+
+<DataTable caption="Stützleistung · PDF 220 · Folie 253 · gedruckte Originalwerte" columns={[{"key": "position", "label": "Position"}, {"key": "zeit", "label": "Zeit (min)"}, {"key": "leistung", "label": "Leistung (%) innerhalb der Art"}, {"key": "gesamt", "label": "Gesamt (%)"}, {"key": "kosten", "label": "Kosten (€)"}]} rows={[{"position": "Rüsten", "zeit": "350", "leistung": "7,75", "gesamt": "1,02", "kosten": "590,63"}, {"position": "Reinigung", "zeit": "1.160", "leistung": "25,69", "gesamt": "3,36", "kosten": "1.957,50"}, {"position": "Formatwechsel", "zeit": "670", "leistung": "14,84", "gesamt": "1,94", "kosten": "1.130,63"}, {"position": "Produktwechsel", "zeit": "720", "leistung": "15,94", "gesamt": "2,09", "kosten": "1.215,00"}, {"position": "Rollenwechsel", "zeit": "866", "leistung": "19,18", "gesamt": "2,51", "kosten": "1.461,38"}, {"position": "Qualitätsprüfung", "zeit": "750", "leistung": "16,60", "gesamt": "2,17", "kosten": "1.125,00"}, {"position": "Summe", "zeit": "4.516", "leistung": "100,00", "gesamt": "13,09", "kosten": "7.480,14"}]} highlight={(row) => row.position === "Summe"} />
+
+<DataTable caption="Blindleistung · PDF 220 · Folie 253 · gedruckte Originalwerte" columns={[{"key": "position", "label": "Position"}, {"key": "zeit", "label": "Zeit (min)"}, {"key": "leistung", "label": "Leistung (%) innerhalb der Art"}, {"key": "gesamt", "label": "Gesamt (%)"}, {"key": "kosten", "label": "Kosten (€)"}]} rows={[{"position": "Kein Produkt", "zeit": "60", "leistung": "1,57", "gesamt": "0,17", "kosten": "101,25"}, {"position": "Kein Packstoff", "zeit": "0", "leistung": "0,00", "gesamt": "0,00", "kosten": "0,00"}, {"position": "Kein Auftrag", "zeit": "3.770", "leistung": "98,43", "gesamt": "10,93", "kosten": "6.361,88"}, {"position": "Summe", "zeit": "3.830", "leistung": "100,00", "gesamt": "11,10", "kosten": "6.463,13"}]} highlight={(row) => row.position === "Summe"} />
+
+<DataTable caption="Fehlleistung · PDF 220 · Folie 253 · gedruckte Originalwerte" columns={[{"key": "position", "label": "Position"}, {"key": "zeit", "label": "Zeit (min)"}, {"key": "leistung", "label": "Leistung (%) innerhalb der Art"}, {"key": "gesamt", "label": "Gesamt (%)"}, {"key": "kosten", "label": "Kosten (€)"}]} rows={[{"position": "Technische Störung", "zeit": "2.180", "leistung": "71,48", "gesamt": "6,32", "kosten": "3.678,75"}, {"position": "Stillstand", "zeit": "870", "leistung": "28,52", "gesamt": "2,52", "kosten": "1.468,13"}, {"position": "Summe", "zeit": "3.050", "leistung": "100,00", "gesamt": "8,84", "kosten": "5.146,88"}]} highlight={(row) => row.position === "Summe"} />
+
+<DataTable caption="Summe gesamt · PDF 220 · Folie 253" columns={[{"key": "zeit", "label": "Zeit (min)"}, {"key": "leistung", "label": "Leistung (%)"}, {"key": "gesamt", "label": "Gesamt (%)"}, {"key": "kosten", "label": "Kosten (€)"}]} rows={[{"zeit": "34.500", "leistung": "100,00", "gesamt": "100,00", "kosten": "58.078,15"}]} />
+
+<DataChart type="bar" title="Leistungsanteile im Abfüllprozess" source="PDF 221 · Folie 254 · BESC05 · gedruckte Werte; 3D-Perspektive nur dekorativ" minWidth={680} height={350} xKey="art" xLabel="Leistungsart" yLabel="Leistungsanteil (%)" yDomain={[0,80]} yTicks={[{value:0,label:'0'},{value:10,label:'10'},{value:20,label:'20'},{value:30,label:'30'},{value:40,label:'40'},{value:50,label:'50'},{value:60,label:'60'},{value:70,label:'70'},{value:80,label:'80'}]} valueLabels data={[
+  { art: 'Nutzleistung', anteil: 66.97 }, { art: 'Stützleistung', anteil: 13.09 }, { art: 'Blindleistung', anteil: 11.10 }, { art: 'Fehlleistung', anteil: 8.84 },
+]} series={[{key:'anteil',name:'Leistungsanteil (%)'}]} />
+
+<Callout type="info">Die Abbildung gibt **ηp = 0,67** an. Ihre Prozentwerte entsprechen den Zeitanteilen der Übersichtstabelle. Zeitanteile und monetäre Kostenanteile dürfen nicht gleichgesetzt werden.</Callout>
+
+### Technische Störung näher untersuchen
+
+<DataChart type="bar" title="Analyse der Position technische Störung" source="PDF 222 · Folie 255 · BESC05 · gedruckte Kosten" minWidth={650} height={350} xKey="anlage" xLabel="Anlage" yLabel="Kosten (€)" yDomain={[0,2500]} yTicks={[{value:0,label:'0'},{value:500,label:'500'},{value:1000,label:'1.000'},{value:1500,label:'1.500'},{value:2000,label:'2.000'},{value:2500,label:'2.500'}]} valueLabels data={[
+  { anlage: 'Transnova', kosten: 1926.6 }, { anlage: 'Kartonierer', kosten: 997.1 }, { anlage: 'Pagomat', kosten: 709.8 }, { anlage: 'Rovema', kosten: 50.7 },
+]} series={[{key:'kosten',name:'Kosten (€)'}]} />
+
+<Diagram title="Abfüllprozess: Reihenfolge der Anlagen" source="PDF 223 · Folie 256 · BeSc05" minWidth={620} chart={`flowchart TB
+R["Rovema"] --> K["Kartonierer"] --> T["Transnova"] --> P["Pagomat"]`} />
+
+<DataTable caption="Daten der technischen Störung im Abfüllprozess · PDF 223 · Folie 256 · BeSc05" columns={[{"key": "anlage", "label": "Anlage"}, {"key": "position", "label": "Position"}, {"key": "zeit", "label": "Zeit (min)"}, {"key": "kosten", "label": "Kosten (€)"}]} rows={[{"anlage": "Rovema", "position": "gesamt", "zeit": "30", "kosten": "50,70"}, {"anlage": "Rovema", "position": "Begasung", "zeit": "30", "kosten": "50,70"}, {"anlage": "Kartonierer", "position": "gesamt", "zeit": "590", "kosten": "997,10"}, {"anlage": "Kartonierer", "position": "Auslauf", "zeit": "70", "kosten": "118,30"}, {"anlage": "Kartonierer", "position": "Offene Laschen", "zeit": "50", "kosten": "84,50"}, {"anlage": "Kartonierer", "position": "Faltschachtel", "zeit": "370", "kosten": "625,30"}, {"anlage": "Kartonierer", "position": "Einschub", "zeit": "100", "kosten": "169,00"}, {"anlage": "Transnova", "position": "gesamt", "zeit": "1.140", "kosten": "1.926,60"}, {"anlage": "Transnova", "position": "Sonstiges", "zeit": "170", "kosten": "287,30"}, {"anlage": "Transnova", "position": "Tray offen", "zeit": "30", "kosten": "50,70"}, {"anlage": "Transnova", "position": "Abzug", "zeit": "820", "kosten": "1.385,80"}, {"anlage": "Transnova", "position": "Feineinstellung", "zeit": "50", "kosten": "84,50"}, {"anlage": "Transnova", "position": "Kartonhalterung", "zeit": "10", "kosten": "16,90"}, {"anlage": "Transnova", "position": "Stapler", "zeit": "60", "kosten": "101,40"}, {"anlage": "Pagomat", "position": "gesamt", "zeit": "420", "kosten": "709,80"}, {"anlage": "Pagomat", "position": "Stempelwechsel", "zeit": "30", "kosten": "50,70"}, {"anlage": "Pagomat", "position": "Etikettieren", "zeit": "10", "kosten": "16,90"}, {"anlage": "Pagomat", "position": "Störung", "zeit": "330", "kosten": "557,70"}, {"anlage": "Pagomat", "position": "Tintenstrahler", "zeit": "50", "kosten": "84,50"}]} highlight={(row) => row.position === "Abzug"} />
+
+<Callout type="warn" title="Abweichende Kosten zwischen Übersicht und Detail">
+PDF 220 (Folie 253) nennt für technische Störung **2.180 Minuten / 3.678,75 €**. Die Detailwerte in PDF 222–223 ergeben bei denselben **2.180 Minuten insgesamt 3.684,20 €**, also **5,45 € mehr** (aus den gedruckten Werten berechnet). Beide Quellstände bleiben erhalten.
+</Callout>
+
+<Columns count={2}>
+<Card title="Gründe für mangelhafte Funktion des Abzugs" tone="warning">
+
+Die Ursache-Wirkungs-Analyse lieferte:
+
+- Schlechte Positionierung des Kartons in der Führung.
+- Unsaubere Stanzung.
+
+</Card>
+<Card title="Darstellung in der Kosten-Nutzen-Analyse" tone="teal">
+
+- Monetär bewertete Auswirkungen der Fehlerbeseitigung.
+- Höhere Einkaufspreise für exakte Kartonstanzung.
+- Verhältnis des höheren Einkaufspreises für Kartons zur Vermeidung der Fehlerkosten beim Abzug Transnova.
+
+</Card>
+</Columns>
+
+### Entwicklung von neun Teilprozessen
+
+<DataChart type="bar" title="Zeitliche Veränderung des Prozesswirkungsgrades von neun Teilprozessen" source="PDF 225 · Folie 258 · BESC05 · aus kalibrierter Rastergrafik rekonstruiert, auf ganze Prozentpunkte gerundet; etwa 1 Prozentpunkt Unsicherheit" minWidth={1050} height={400} xKey="prozess" xLabel="Teilprozess" yLabel="ηpl (%)" yDomain={[35,80]} yTicks={[{value:35,label:'35'},{value:40,label:'40'},{value:45,label:'45'},{value:50,label:'50'},{value:55,label:'55'},{value:60,label:'60'},{value:65,label:'65'},{value:70,label:'70'},{value:75,label:'75'},{value:80,label:'80'}]} data={[
+  { prozess: 'Hesser A', j2000:60, j2001:65, j2002:66, j2003:72 },
+  { prozess: 'Hesser B', j2000:66, j2001:65, j2002:68, j2003:71 },
+  { prozess: 'Hesser C', j2000:48, j2001:54, j2002:58, j2003:61 },
+  { prozess: 'Hesser 4', j2000:38, j2001:48, j2002:52, j2003:55 },
+  { prozess: 'Rovema A+B', j2000:70, j2001:65, j2002:68, j2003:67 },
+  { prozess: 'MKA', j2000:60, j2001:67, j2002:68, j2003:65 },
+  { prozess: 'Rundo', j2000:48, j2001:47, j2002:54, j2003:54 },
+  { prozess: 'Höller 1', j2000:63, j2001:60, j2002:67, j2003:66 },
+  { prozess: 'Höller 3', j2000:63, j2001:60, j2002:67, j2003:68 },
+]} series={[{key:'j2000',name:'2000'},{key:'j2001',name:'2001'},{key:'j2002',name:'2002'},{key:'j2003',name:'2003'}]} />
+
+<Callout type="info">Die Quelle druckt hier keine Einzelwerte an die Säulen. Die dargestellten Werte sind **rekonstruiert**, nicht gedruckte Messwerte. Die Kategorienbezeichnung **„Hesser 4“** folgt dem Original.</Callout>
+
+<Columns count={2}>
+<Card title="Warum unterscheiden sich die Wirkungsgradniveaus?">
+
+- Viele Umstellungen und Fertigung in Kleinserien führen zu einem **niedrigeren Gesamtwirkungsgrad**.
+- Der **Stützleistungsanteil** ist signifikant höher als bei Großserien.
+
+</Card>
+<Card title="Verbesserung und Abschätzung" tone="positive">
+
+- Durch **Kombination von Aufträgen** bei Kleinserienfertigung lassen sich Wirkungsgradverbesserungen erzielen.
+- Der Gesamtwirkungsgrad ermöglicht eine Abschätzung der Auswirkungen von **Komplexität durch auftragsbezogene Kleinserienfertigung**, verglichen mit wirtschaftlichen Losgrößen.
+
+</Card>
+</Columns>
+
+### Vorteile und Hürden der Prozesswirkungsgradanalyse
+
+<Columns count={2}>
+<Card title="Breite und Vergleichbarkeit" tone="positive">
+
+- Für **alle Prozessarten** verwendbar.
+- Der Einfluss **aller Faktoren** wird berücksichtigt.
+- Keine singulär ergebnisorientierte Kennzahl wie Durchlaufzeit oder Ausstoß.
+- Beurteilung durch eine **leistungsabhängige Kenngröße**.
+
+</Card>
+<Card title="Bewertung und Verantwortung" tone="teal">
+
+- Alle Einflüsse sind **monetär bewertbar** (Prozesskostenanalyse); mehrere Teilprozesse sind über dieselbe Größe vergleichbar.
+- Abhängigkeiten von Veränderungen innerhalb von Prozessketten lassen sich darstellen.
+- **Zielvorgaben monetär bewerten**, z. B. über Investitionsauswirkungen.
+- Transparenz aller Prozesseinflüsse ermöglicht **eigenverantwortliches Handeln der Prozesseigner**.
+
+</Card>
+</Columns>
+
+<Card title="Hürden bei der Einführung" tone="warning">
+
+- **Zielorientiert kommunizieren**, um Misstrauen der Mitarbeiter zu mindern.
+- Enge Zusammenarbeit aller Beteiligten bei der Einführung.
+- Akzeptanz bildet sich laut Erfahrungswert erst **auf lange Sicht**.
+- Das Erfassen der meist nicht zentral abgelegten Informationen und Daten **bindet Kapazitäten**.
+- Bei der Erfassung eine **zu starke Störung der Prozessbeteiligten vermeiden**.
+- **Prozessschnittstellen unbedingt einbeziehen**.
+
+</Card>
+
+<SourceNote>Qualitätsmanagement · Kapitel 5 · PDF-Seiten 220–228 · gedruckte Folien 253–261 · Kosten-Nutzen-Analyse PDF 224/Folie 257; Komplexität PDF 226/Folie 259; Vorteile PDF 227/Folie 260; Hürden PDF 228/Folie 261</SourceNote>
+</section>
+
+<section id="qm05-strategien">
+
+## PPS, Kanban und Simultaneous Engineering
+
+Die Agenda nennt **Just-in-time (JIT)**, **Lean Management**, **Kanban** und **Simultaneous Engineering**. Die folgenden Quellabbildungen erläutern klassische PPS, Kanban und die Zeitverkürzung durch simultane Entwicklung. JIT und Lean Management werden in diesem Seitenbereich nicht separat definiert.
+
+### Klassische Produktionsplanung und -steuerung (PPS)
+
+<Diagram title="Klassische PPS: Materialfluss und zentrale Steuerung" source="PDF 230 · Folie 263 · GiKa07 · Zwischenlager als Dreiecke" minWidth={1120} chart={`flowchart LR
+Z["Zentrale Produktionssteuerung"]
+R["Rohmaterial"] --> L1["Zwischenlager"] --> B["Rohbearbeitung"] --> L2["Zwischenlager"] --> F["Feinbearbeitung"] --> L3["Zwischenlager"] --> V["Vormontage"] --> L4["Zwischenlager"] --> E["Endmontage"] --> L5["Fertiglager"]
+Z -. "Eingriff" .-> R
+Z -. "Eingriff" .-> B
+Z -. "Eingriff" .-> F
+Z -. "Eingriff" .-> V
+Z -. "Eingriff" .-> E
+R -->|Meldung| Z
+B -->|Meldung| Z
+F -->|Meldung| Z
+V -->|Meldung| Z
+E -->|Meldung| Z
+L5 -->|Meldung| Z`} />
+
+<Card title="Kennzeichen klassischer PPS">
+
+- **Gleichgerichteter Material- und Informationsfluss**.
+- **Planbezogene Produktion**.
+- **Zentrale Eingriffe**.
+
+</Card>
+
+### Prinzip des Kanbans
+
+<Diagram title="Kanban: Material vorwärts, Information zurück" source="PDF 231 · Folie 264 · GiKa07 · Zwischenlager zwischen den Prozessstufen" minWidth={1120} chart={`flowchart LR
+Z["Zentrale Produktionssteuerung"]
+R["Rohmaterial"] --> L1["Zwischenlager"] --> B["Rohbearbeitung"] --> L2["Zwischenlager"] --> F["Feinbearbeitung"] --> L3["Zwischenlager"] --> V["Vormontage"] --> L4["Zwischenlager"] --> E["Endmontage"] --> L5["Fertiglager"]
+L1 -. "Rückinformation" .-> R
+L2 -. "Rückinformation" .-> B
+L3 -. "Rückinformation" .-> F
+L4 -. "Rückinformation" .-> V
+Z -. "Information" .-> E
+L5 -->|Meldung| Z`} />
+
+<Card title="Kennzeichen des Kanban-Prinzips" tone="teal">
+
+- **Gegenläufiger Material- und Informationsfluss**.
+- **Kundenauftragsbezogene Produktion**.
+- **Selbststeuerung**.
+
+</Card>
+
+### Zeitverkürzung durch Simultaneous Engineering
+
+<SchematicFigure title="Zeitverkürzung durch Simultaneous Engineering" source="PDF 232 · Folie 265 · Benes, Groh 2011 · Zeitlängen rein schematisch, keine Zeiteinheit angegeben" description="Quellgeometrie schematisch rekonstruiert; keine metrischen Layoutwerte oder gemessenen Kurvendaten." width={1180} height={650} elements={[
+  {
+    "kind": "text",
+    "x": 580,
+    "y": 25,
+    "text": "Konventioneller Entwicklungsverlauf",
+    "anchor": "middle",
+    "weight": 600,
+    "fontSize": 20
+  },
+  {
+    "kind": "text",
+    "x": 580,
+    "y": 255,
+    "text": "Simultaneous Engineering",
+    "anchor": "middle",
+    "weight": 600,
+    "fontSize": 20
+  },
+  {
+    "kind": "polygon",
+    "points": [
+      [
+        35,
+        95
+      ],
+      [
+        235,
+        95
+      ],
+      [
+        253,
+        125
+      ],
+      [
+        235,
+        155
+      ],
+      [
+        35,
+        155
+      ],
+      [
+        53,
+        125
+      ]
+    ],
+    "tone": "accent",
+    "fill": true
+  },
+  {
+    "kind": "text",
+    "x": 145,
+    "y": 119,
+    "text": "Produkt-\nfindung",
+    "anchor": "middle",
+    "fontSize": 16,
+    "weight": 600
+  },
+  {
+    "kind": "polygon",
+    "points": [
+      [
+        255,
+        95
+      ],
+      [
+        455,
+        95
+      ],
+      [
+        473,
+        125
+      ],
+      [
+        455,
+        155
+      ],
+      [
+        255,
+        155
+      ],
+      [
+        273,
+        125
+      ]
+    ],
+    "tone": "teal",
+    "fill": true
+  },
+  {
+    "kind": "text",
+    "x": 365,
+    "y": 119,
+    "text": "Produkt-\nplanung",
+    "anchor": "middle",
+    "fontSize": 16,
+    "weight": 600
+  },
+  {
+    "kind": "polygon",
+    "points": [
+      [
+        475,
+        95
+      ],
+      [
+        675,
+        95
+      ],
+      [
+        693,
+        125
+      ],
+      [
+        675,
+        155
+      ],
+      [
+        475,
+        155
+      ],
+      [
+        493,
+        125
+      ]
+    ],
+    "tone": "orange",
+    "fill": true
+  },
+  {
+    "kind": "text",
+    "x": 585,
+    "y": 119,
+    "text": "Produkt-\nentwicklung",
+    "anchor": "middle",
+    "fontSize": 16,
+    "weight": 600
+  },
+  {
+    "kind": "polygon",
+    "points": [
+      [
+        695,
+        95
+      ],
+      [
+        895,
+        95
+      ],
+      [
+        913,
+        125
+      ],
+      [
+        895,
+        155
+      ],
+      [
+        695,
+        155
+      ],
+      [
+        713,
+        125
+      ]
+    ],
+    "tone": "positive",
+    "fill": true
+  },
+  {
+    "kind": "text",
+    "x": 805,
+    "y": 119,
+    "text": "Produktionsplanung\n& Produktion",
+    "anchor": "middle",
+    "fontSize": 16,
+    "weight": 600
+  },
+  {
+    "kind": "polygon",
+    "points": [
+      [
+        915,
+        95
+      ],
+      [
+        1115,
+        95
+      ],
+      [
+        1133,
+        125
+      ],
+      [
+        1115,
+        155
+      ],
+      [
+        915,
+        155
+      ],
+      [
+        933,
+        125
+      ]
+    ],
+    "tone": "purple",
+    "fill": true
+  },
+  {
+    "kind": "text",
+    "x": 1025,
+    "y": 119,
+    "text": "Marketing- und\nVertriebsplanung",
+    "anchor": "middle",
+    "fontSize": 16,
+    "weight": 600
+  },
+  {
+    "kind": "line",
+    "x1": 1020,
+    "y1": 70,
+    "x2": 145,
+    "y2": 70,
+    "tone": "negative"
+  },
+  {
+    "kind": "text",
+    "x": 580,
+    "y": 60,
+    "text": "Korrekturschleifen",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 145,
+    "y1": 70,
+    "x2": 145,
+    "y2": 94,
+    "tone": "negative",
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 365,
+    "y1": 70,
+    "x2": 365,
+    "y2": 94,
+    "tone": "negative",
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 585,
+    "y1": 70,
+    "x2": 585,
+    "y2": 94,
+    "tone": "negative",
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 805,
+    "y1": 70,
+    "x2": 805,
+    "y2": 94,
+    "tone": "negative",
+    "arrowEnd": true
+  },
+  {
+    "kind": "polygon",
+    "points": [
+      [
+        35,
+        310
+      ],
+      [
+        247,
+        310
+      ],
+      [
+        265,
+        340
+      ],
+      [
+        247,
+        370
+      ],
+      [
+        35,
+        370
+      ],
+      [
+        53,
+        340
+      ]
+    ],
+    "tone": "accent",
+    "fill": true
+  },
+  {
+    "kind": "text",
+    "x": 150.0,
+    "y": 334,
+    "text": "Produkt-\nfindung",
+    "anchor": "middle",
+    "fontSize": 16,
+    "weight": 600
+  },
+  {
+    "kind": "polygon",
+    "points": [
+      [
+        145,
+        415
+      ],
+      [
+        372,
+        415
+      ],
+      [
+        390,
+        445
+      ],
+      [
+        372,
+        475
+      ],
+      [
+        145,
+        475
+      ],
+      [
+        163,
+        445
+      ]
+    ],
+    "tone": "teal",
+    "fill": true
+  },
+  {
+    "kind": "text",
+    "x": 267.5,
+    "y": 439,
+    "text": "Produkt-\nplanung",
+    "anchor": "middle",
+    "fontSize": 16,
+    "weight": 600
+  },
+  {
+    "kind": "polygon",
+    "points": [
+      [
+        275,
+        520
+      ],
+      [
+        502,
+        520
+      ],
+      [
+        520,
+        550
+      ],
+      [
+        502,
+        580
+      ],
+      [
+        275,
+        580
+      ],
+      [
+        293,
+        550
+      ]
+    ],
+    "tone": "orange",
+    "fill": true
+  },
+  {
+    "kind": "text",
+    "x": 397.5,
+    "y": 544,
+    "text": "Produkt-\nentwicklung",
+    "anchor": "middle",
+    "fontSize": 16,
+    "weight": 600
+  },
+  {
+    "kind": "polygon",
+    "points": [
+      [
+        405,
+        415
+      ],
+      [
+        667,
+        415
+      ],
+      [
+        685,
+        445
+      ],
+      [
+        667,
+        475
+      ],
+      [
+        405,
+        475
+      ],
+      [
+        423,
+        445
+      ]
+    ],
+    "tone": "positive",
+    "fill": true
+  },
+  {
+    "kind": "text",
+    "x": 545.0,
+    "y": 439,
+    "text": "Produktionsplanung\n& Produktion",
+    "anchor": "middle",
+    "fontSize": 16,
+    "weight": 600
+  },
+  {
+    "kind": "polygon",
+    "points": [
+      [
+        555,
+        310
+      ],
+      [
+        817,
+        310
+      ],
+      [
+        835,
+        340
+      ],
+      [
+        817,
+        370
+      ],
+      [
+        555,
+        370
+      ],
+      [
+        573,
+        340
+      ]
+    ],
+    "tone": "purple",
+    "fill": true
+  },
+  {
+    "kind": "text",
+    "x": 695.0,
+    "y": 334,
+    "text": "Marketing- und\nVertriebsplanung",
+    "anchor": "middle",
+    "fontSize": 16,
+    "weight": 600
+  },
+  {
+    "kind": "line",
+    "x1": 185,
+    "y1": 372,
+    "x2": 185,
+    "y2": 413,
+    "tone": "negative",
+    "arrowStart": true,
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 210,
+    "y1": 372,
+    "x2": 210,
+    "y2": 413,
+    "tone": "negative",
+    "arrowStart": true,
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 235,
+    "y1": 372,
+    "x2": 235,
+    "y2": 413,
+    "tone": "negative",
+    "arrowStart": true,
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 300,
+    "y1": 477,
+    "x2": 300,
+    "y2": 518,
+    "tone": "negative",
+    "arrowStart": true,
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 325,
+    "y1": 477,
+    "x2": 325,
+    "y2": 518,
+    "tone": "negative",
+    "arrowStart": true,
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 350,
+    "y1": 477,
+    "x2": 350,
+    "y2": 518,
+    "tone": "negative",
+    "arrowStart": true,
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 445,
+    "y1": 518,
+    "x2": 445,
+    "y2": 477,
+    "tone": "negative",
+    "arrowStart": true,
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 470,
+    "y1": 518,
+    "x2": 470,
+    "y2": 477,
+    "tone": "negative",
+    "arrowStart": true,
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 495,
+    "y1": 518,
+    "x2": 495,
+    "y2": 477,
+    "tone": "negative",
+    "arrowStart": true,
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 590,
+    "y1": 413,
+    "x2": 590,
+    "y2": 372,
+    "tone": "negative",
+    "arrowStart": true,
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 615,
+    "y1": 413,
+    "x2": 615,
+    "y2": 372,
+    "tone": "negative",
+    "arrowStart": true,
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 640,
+    "y1": 413,
+    "x2": 640,
+    "y2": 372,
+    "tone": "negative",
+    "arrowStart": true,
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 245,
+    "y": 399,
+    "text": "Korrekturschleifen",
+    "fontSize": 14
+  },
+  {
+    "kind": "line",
+    "x1": 35,
+    "y1": 80,
+    "x2": 35,
+    "y2": 615,
+    "tone": "muted",
+    "dashed": true
+  },
+  {
+    "kind": "line",
+    "x1": 835,
+    "y1": 300,
+    "x2": 835,
+    "y2": 615,
+    "tone": "muted",
+    "dashed": true
+  },
+  {
+    "kind": "line",
+    "x1": 1135,
+    "y1": 80,
+    "x2": 1135,
+    "y2": 615,
+    "tone": "muted",
+    "dashed": true
+  },
+  {
+    "kind": "text",
+    "x": 25,
+    "y": 605,
+    "text": "Projektstart",
+    "rotate": -90
+  },
+  {
+    "kind": "text",
+    "x": 825,
+    "y": 605,
+    "text": "Markteinführung",
+    "rotate": -90
+  },
+  {
+    "kind": "text",
+    "x": 1125,
+    "y": 240,
+    "text": "Markteinführung",
+    "rotate": -90
+  },
+  {
+    "kind": "line",
+    "x1": 840,
+    "y1": 610,
+    "x2": 1130,
+    "y2": 610,
+    "arrowStart": true,
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 985,
+    "y": 598,
+    "text": "Zeitgewinn",
+    "anchor": "middle",
+    "weight": 600
+  }
+]} />
+
+<CompareCard items={[
+  { title: 'Konventioneller Entwicklungsverlauf', points: ['Produktfindung, Produktplanung, Produktentwicklung, Produktionsplanung & Produktion sowie Marketing- und Vertriebsplanung folgen nacheinander.', 'Korrekturschleifen greifen aus späteren Phasen in frühere Phasen zurück.'] },
+  { title: 'Simultaneous Engineering', accent: 'accent', points: ['Dieselben Phasen überlappen sich zeitlich.', 'Korrekturschleifen verbinden benachbarte überlappende Phasen.', 'Die frühere Markteinführung führt zum dargestellten Zeitgewinn; konkrete Zeitwerte sind nicht angegeben.'] },
+]} />
+
+<SourceNote>Qualitätsmanagement · Kapitel 5 · PDF-Seiten 229–232 · gedruckte Folien 262–265</SourceNote>
+</section>
+
+<section id="qm05-quellenauftraege">
+
+## Gruppenarbeit und Shortpaper
+
+<Exercise title="Gruppenarbeit · 45 Minuten · Originalaufgabe" question="Sie sind zum Leiter Prozess-/Qualitätsmanagement in einem großen mittelständischen Produktionsunternehmen ernannt worden. Die Geschäftsführung erwartet die Implementierung eines nachhaltigen PM & QM zur Sicherstellung des Unternehmenserfolges. In allen Unternehmensbereichen (technisch und kaufmännisch) soll diese Philosophie implementiert werden. Entwickeln Sie eine Konzeption zur nachhaltigen Verbesserung der PM-/QM-Qualität in Ihrem Unternehmen. Wie gehen Sie vor? Wie integrieren Sie Ihre Mitarbeiter?">
+
+Die Quellfolie enthält **keine Musterlösung**. Sie fordert: Inhalte und Vorgehensweise in der Arbeitsgruppe diskutieren sowie das Ergebnis visualisieren und präsentieren. Zeit: **45 Minuten**.
+
+</Exercise>
+
+<Card title="Arbeitsauftrag zur Gruppenarbeit" tone="accent">
+
+- Inhalte und Vorgehensweise in der Arbeitsgruppe diskutieren.
+- Ergebnis **visualisieren und präsentieren**.
+- Zeit: **45 Minuten**. Eine Musterlösung ist im bereitgestellten Material nicht enthalten.
+
+</Card>
+
+### Shortpaper/Hausarbeit 4
+
+<Card title="Thema: Strategien zur Prozess- und Qualitätsoptimierung" tone="purple">
+
+- Systeme/Methoden.
+- Japanische Konzepte.
+- Lean Management.
+- **Wann würden Sie welchen Ansatz wählen?**
+- Recherche **online/offline**.
+
+</Card>
+
+<DataTable caption="Vorgaben gemäß PDF 234 · Folie 267" columns={[
+  { key: 'aspekt', label: 'Aspekt' }, { key: 'vorgabe', label: 'Vorgabe des Skripts' },
+]} rows={[
+  { aspekt: 'Umfang', vorgabe: 'Mindestens 4 Seiten' },
+  { aspekt: 'Recherche', vorgabe: 'Primärliteratur (Bibliothek, Online-Bibliothek)' },
+  { aspekt: 'Diskussion', vorgabe: 'Im Gruppenforum und persönlich' },
+  { aspekt: 'Ausarbeitung', vorgabe: 'Nach wissenschaftlicher Struktur als Word-Dokument; Bezug auf Vorlesungsinhalte' },
+  { aspekt: 'Abgabe laut Skript', vorgabe: '08.01.26' },
+]} />
+
+<Callout type="info">Der Termin **08.01.26** wird als Angabe des Skripts wiedergegeben. Der Rechercheauftrag ist Bestandteil der Quelle; dieses Lernkapitel ergänzt keine externen Fachinhalte.</Callout>
+
+<SourceNote>Qualitätsmanagement · Kapitel 5 · PDF-Seiten 233–234 · gedruckte Folien 266–267</SourceNote>
+</section>

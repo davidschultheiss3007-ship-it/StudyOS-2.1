@@ -71,10 +71,21 @@ layout rules below. Reference implementation: `src/modules/semester-5/data-scien
 2. **Path A · data charts and tables:** same chart type, axes, scale, categories and order, axis titles, labels,
    legend and reference lines (`DataChart` with `referenceLines`/`xTicks`/`stacked`/`barCategoryGap`, `BoxPlot`,
    `DataTable`, `ProportionBar`). **Path B · schemas:** same nodes, edges, direction, grouping, wording.
-   **Path C · photos, software screenshots, figures too complex to rebuild:** cropped original in `../assets/`
-   with descriptive `alt`, enlarge link and short explanation. **Path D · decoration:** omit and note.
-3. **Never swap the figure type** (no mean-only bar for a dot plot, no flowchart for a histogram). If a
-   component cannot show it, extend the central component backward-compatibly (tokens only) or use path C.
+   **Path C · ONLY real photos, software screenshots, maps:** cropped original in `../assets/` with descriptive
+   `alt`, enlarge link and short explanation. "Too complex to rebuild" is **not** a reason for path C — charts,
+   schemas, tables and formulas are never screenshotted. **Path D · decoration:** omit and note.
+3. **Never swap the figure type** (no mean-only bar for a dot plot, no flowchart for a histogram). If the
+   palette seems not to fit, climb the **component ladder** (SPEC §2.0 Step 2b) — first rung that works wins:
+   1. **Existing component, good enough:** same figure type and carries *all* the information → use it, even if
+      not 1:1 identical (spacing, arrow style, exact layout, colours don't matter). Reuse beats perfection.
+   2. **Small backward-compatible extension** of an existing central component (optional prop/variant, tokens only).
+   3. **New generic central component** in `src/components/learning/visuals/` (named after the figure type, not
+      the topic), registered in `index.jsx`, documented in SPEC §3; prefer libraries already in `package.json`.
+   **If your task runs in parallel with other builders (workflow), do NOT do rungs 2–3** and do not touch
+   `src/components/**` or `package.json`: put `{/* COMPONENT-GAP: <slug>-folie-<X> */}` + a placeholder
+   `<Callout type="info">` at the figure's position and report the gap (slide, figure type, everything it must
+   show with exact source values, why no existing component suffices, proposal). Never inline `<svg>` or
+   write per-topic components.
 4. **Never estimate values by eye.** Order: printed numbers / R output → PDF vector coordinates
    (PyMuPDF `page.get_drawings()`, axes calibrated from tick-label bboxes) → calibrated pixel analysis,
    cross-checked against a printed value → a public dataset only if the slide names it.

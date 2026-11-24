@@ -40,7 +40,8 @@ src/modules/semester-4/<moduleId>/topics/
 
 `NN` = zero-padded chapter number. `slug` = kebab-case, **no umlauts** (ä→ae etc.), URL-safe.
 Builders write **only these two files** (plus cropped originals in `../assets/` for figure path C,
-§2.0) — never `topics/index.js` or `module.js` unless the task includes wiring.
+§2.0) — never `topics/index.js` or `module.js` unless the task includes wiring. Component gaps are reported,
+not built, during parallel builds (§2.0 Step 2b).
 
 ### `NN-slug.js` shape
 
@@ -95,13 +96,13 @@ reconstruction path (A–D below). Keep the inventory in the build notes / final
 | --- | --- | --- |
 | **A · Faithful rebuild** | Data charts (bar, histogram, dot plot, box plot, scatter, line, mosaic, density) and tables | Same chart type, same axes and scale, same categories and order, same axis titles, labels and legend, same reference lines / annotations. `DataChart`, `BoxPlot`, `DataTable`, `ProportionBar`. |
 | **B · Topology rebuild** | Schemas, process / structure diagrams, matrices, trees | Same nodes, edges, direction, grouping and wording. `Diagram`, `DecisionTree`, `QuadrantMatrix`, `Timeline`, `Columns` + `Card`. |
-| **C · Original crop** | Photos, app / software screenshots, maps, figures too complex to rebuild without losing information | Cropped original image in `../assets/NN-name.png`, imported in the MDX, descriptive `alt` text, enlarge link, short text explanation (pattern: `semester-5/corporate-financial-management`). |
+| **C · Original crop** | **Only** real photos, app / software screenshots and maps — images whose content *is* the pixels | Cropped original image in `../assets/NN-name.png`, imported in the MDX, descriptive `alt` text, enlarge link, short text explanation (pattern: `semester-5/corporate-financial-management`). **"Too complex to rebuild" is not a reason for path C** — see Step 2b. |
 | **D · Omit** | Purely decorative images (stock photos, logos, clip art) | Leave out; note it in the inventory. |
 
 Hard rules:
 - **Never swap the figure type.** No mean-only bar chart for a dot plot, no flowchart for a histogram,
-  no generic diagram for an informative chart. If a component cannot show the figure, extend the central
-  component (backward compatible, tokens only) or use path C.
+  no generic diagram for an informative chart. If no component can show the figure, follow Step 2b —
+  never fall back to a screenshot of a chart, schema, table or formula.
 - **Never estimate values by eye.** Get them from the source, in this order:
   1. numbers printed on the slide (tables, R output, `favstats`, `tally`, labels);
   2. vector coordinates of the PDF figure (PyMuPDF `page.get_drawings()`, axis calibrated from the tick
@@ -116,8 +117,42 @@ Hard rules:
   output, label vs formula) are reproduced and flagged with `Callout type="warn"`, not silently fixed.
 - **Colours** follow tokens (`--color-module-*`, semantic tones), mapped consistently to the source's
   series; colour is never the sole carrier of meaning. Original crops (path C) keep their own colours.
-- When rebuilding is possible but not *sensible* (information would be lost, or the rebuild would be less
-  clear than the original), choose path C and say why in the inventory.
+- Charts, schemas, tables and formulas are always rebuilt (A/B or Step 2b), even when complex. Path C stays
+  reserved for photos, software screenshots and maps; say in the inventory why an image belongs there.
+
+### Step 2b — Component ladder (when the palette seems not to fit)
+
+Reuse beats perfection. Climb only as far as needed — **first rung that works wins**:
+
+1. **Existing component, good enough.** Use it if it shows the same figure type and carries *all* the
+   information of the figure (values, labels, structure). Purely cosmetic differences from the slide
+   (spacing, arrow style, exact layout, colours) are fine — **do not build something new just because it is
+   not 1:1 identical.**
+2. **Small extension of an existing component.** A missing prop (extra label, annotation, axis option, new
+   variant) → extend the central component backward-compatibly, tokens only. Existing usages must render
+   unchanged.
+3. **New central component.** Only when no existing component can show the figure *type* without losing
+   information. It lives in `src/components/learning/visuals/`, is generic and reusable (named after the
+   figure type, not the topic — e.g. `Waterfall`, not `CapmFigure`), uses tokens + semantic utilities only,
+   works in both themes and at 390px, and is registered in `index.jsx`. Heavy dependencies are lazy-loaded.
+   A new npm library only when a hand-built SVG/Recharts solution would be clearly worse; prefer libraries
+   already in `package.json` (Recharts, Mermaid, three/R3F, KaTeX).
+
+Never write per-topic components, inline `<svg>` in MDX, or per-topic CSS.
+
+**In a parallel build (workflow), builders do not climb rungs 2–3 themselves** — concurrent edits to
+`index.jsx`, shared components and `package.json` collide. Instead the builder:
+- places a temporary marker at the figure's position in the MDX:
+  ```mdx
+  {/* COMPONENT-GAP: <gap-id> */}
+  <Callout type="info">Abbildung Folie X (<Kurzbeschreibung>) wird als Komponente nachgebaut.</Callout>
+  ```
+- reports the gap (`componentGaps`): gap-id, slide, figure type, what it must show (data / structure /
+  labels, with the source values), why rung 1 does not suffice, and a proposed rung (extend X / new).
+
+A single central **Components** agent then deduplicates all gaps, re-checks rung 1 for each, extends or
+builds the components, replaces every marker with the real figure and verifies it against the slide
+(Step 3). A builder working alone (not in parallel) may climb the ladder directly.
 
 ### Step 3 — Visual check (mandatory)
 Render each section and compare it **side by side with the source slide**: chart type, axes, values,
