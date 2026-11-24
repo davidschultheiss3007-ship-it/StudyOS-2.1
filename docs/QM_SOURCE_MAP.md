@@ -31,6 +31,12 @@ Die Kapitelnummern in älteren Quellenbelegen bezeichnen die Originalgliederung 
 
 Builder-, Fidelity- und Quality-Prüfungen stehen unter `docs/qm/`. Diagramme, Schemata, Tabellen und Formeln werden nativ nachgebaut; Originalbilder nur für Fotos und Software-Screenshots. Quiz-/Klausurdateien erfüllen den Bundle-Vertrag; zusätzliche Prüfungsinhalte sind nicht Teil dieses Gesamtansichtsauftrags.
 
+## Web-Downloads
+
+Das unveränderte Original `Vorlesung gesamt.pdf` bleibt die maßgebliche Quelle im Repository. Für die Veröffentlichung auf Cloudflare Pages werden drei verlustfreie Auszüge unter `sources/semester-5/Qualitätsmanagement/web/` eingebunden: Original-PDF-Seiten 1–120, 121–234 und 235–327. Zusammen enthalten sie alle 327 Seiten; Seitenlabels behalten die Originalzählung. Jede Datei liegt unter der statischen Dateigrenze von 25 MiB. `tools/split-qm-source.py` erstellt die Auszüge und prüft jede gespeicherte Seite auf identischen Text und identische gerenderte Pixel. Es werden weder Bilder neu komprimiert noch Seiten verkleinert.
+
+`npm run build` prüft anschließend sämtliche Dateien im Build-Verzeichnis mit `tools/check-pages-assets.mjs` auf diese Grenze. Die Lerninhalte und die sieben Kapitel der Gesamtansicht sind von der Download-Aufteilung unabhängig.
+
 ## Grenzen der gelieferten Quelle
 
 Die 327 vorhandenen PDF-Seiten tragen eindeutige gedruckte Foliennummern zwischen 1 und 380. Folgende Nummern sind in der gelieferten Datei nicht enthalten: 18, 55, 97–99, 102, 105, 136, 139, 141, 178–186, 195, 199, 201, 206, 210, 215, 219–223, 229–231, 279, 289–290, 316–327, 331–334, 375. Diese Inhalte werden nicht erfunden oder aus der Nummerierung erschlossen.
