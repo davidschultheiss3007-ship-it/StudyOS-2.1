@@ -2,7 +2,14 @@ import sourcePartOne from '../../../../sources/semester-5/Qualitätsmanagement/w
 import sourcePartTwo from '../../../../sources/semester-5/Qualitätsmanagement/web/qm-teil-2-seiten-121-234.pdf?url';
 import sourcePartThree from '../../../../sources/semester-5/Qualitätsmanagement/web/qm-teil-3-seiten-235-327.pdf?url';
 
-import { meta } from './topics/00-qm-gesamtansicht.js';
+import { meta as kapitel1 } from './topics/01-qm-bedeutung-und-eigenschaften-der-qualitaet.js';
+import { meta as kapitel2 } from './topics/02-qm-prinzip-des-qualitaetsmanagements.js';
+import { meta as kapitel3 } from './topics/03-qm-prozessmanagement.js';
+import { meta as kapitel4 } from './topics/04-qm-qualitaets-und-prozessoptimierung.js';
+import { meta as kapitel5 } from './topics/05-qm-qualitaetstechniken.js';
+import { meta as kapitel6 } from './topics/06-qm-qualitaetswerkzeuge.js';
+import { meta as kapitel7 } from './topics/07-qm-normen-und-qm-systeme.js';
+import { meta as gesamtansicht } from './topics/00-qm-gesamtansicht.js';
 import processPdf from '../../../../sources/semester-5/Qualitätsmanagement/202411 HDBW WS2425 Vorlesung Qualitätsmanagement _ Gesamte Unterlagen Prozessmanagement (1).pdf?url';
 
 export const module = {
@@ -24,5 +31,14 @@ export const module = {
     { title: 'Gesamtskript · Teil 3 von 3', detail: 'Techniken, Werkzeuge und QM-Systeme · Original-PDF-Seiten 235–327 · verlustfreier Auszug', href: sourcePartThree },
     { title: 'Prozessmanagement · Arbeitsblätter', detail: 'Original-PDF · 7 Seiten · Beschaffung, Ablauf, FMEA, Ursachen- und Schnittstellenanalyse, Verbesserungspotenziale', href: processPdf },
   ],
-  topics: [{ ...meta, status: 'available', hasContent: true }],
+  topics: [
+    { ...kapitel1, status: 'available', hasContent: true },
+    { ...kapitel2, status: 'available', hasContent: true },
+    { ...kapitel3, status: 'available', hasContent: true },
+    { ...kapitel4, status: 'available', hasContent: true },
+    { ...kapitel5, status: 'available', hasContent: true },
+    { ...kapitel6, status: 'available', hasContent: true },
+    { ...kapitel7, status: 'available', hasContent: true },
+    { ...gesamtansicht, status: 'available', hasContent: true },
+  ],
 };

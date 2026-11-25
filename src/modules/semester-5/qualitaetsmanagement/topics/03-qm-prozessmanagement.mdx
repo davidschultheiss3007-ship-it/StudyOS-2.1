@@ -1,0 +1,520 @@
+<section id="qm3-prozessbegriff-kundenanfrage-und-qm-system">
+
+## Prozessbegriff, Kundenanfrage und QM-System
+
+Das Kapitel **Prozessmanagement** von Prof. Dr. Markus Kleinschwärzer (Hochschule der Bayerischen Wirtschaft, V 2.0, Oktober 2025) nennt drei Themen: **Basis des Prozessmanagements**, **Prozesse definieren, bewerten und lenken** sowie **Prozesskettenabsicherung**.
+
+<DefinitionBox term="Prozess" source="PDF 176 · gedruckte Folie 196 · Benes, Groh 2011">
+Ein Prozess ist jede Art von einzelner oder zusammengesetzter Tätigkeit, die dazu führt, ein **materielles oder immaterielles Produkt** zu erzeugen, das den Anforderungen des Kunden oder Abnehmers entspricht. Ein Prozess hat einen **messbaren Input und Output**, fügt **Werte** hinzu und ist **wiederholbar**.
+</DefinitionBox>
+
+<Diagram title="Lieferant, Prozessgrenzen und Kunde" minWidth={720} chart={`flowchart LR
+ L(("Lieferant")) --> I
+ subgraph P["Prozess – zwischen den Prozessgrenzen"]
+ direction LR
+ I["Input"] --> T(("Tätigkeit")) --> O["Output"]
+ end
+ O --> K(("Kunde"))
+`} />
+
+### Beispiel: Kundenanfrage für Service und Wartung
+
+<Card title="Schnittstelle und Abgrenzung" tone="accent">
+
+- Die **Serviceabteilung** bildet die Schnittstelle zwischen Kunde und Unternehmen und bearbeitet die einzelnen Vorgänge der Anfrage.
+- Der im Quelltext abgegrenzte Prozess beginnt mit der **Annahme der Kundenanfrage** und endet mit der **Personal- und Terminplanung** für einen vergebenen Auftrag.
+- Das zugehörige Gesamtbild zeigt darüber hinaus die **Durchführung** und die Rückführung des versendeten Angebots zum Kunden.
+
+</Card>
+
+<Diagram title="Kundenanfrage im Service- und Wartungsprozess" minWidth={1200} chart={`flowchart LR
+ K(["Kunde"]) --> V["Auftragsvergabe"] --> S["Service / Wartung"]
+ K --> A["Kundenanfrage"] --> S
+ S --- D1[("Datenbank")]
+ S --> Q{"Konzept"}
+ Q -->|ja| E[/"Auftrag eingeben"/] --> P["Planung Personal / Termin"] --> F(["Durchführung"])
+ Q -->|nein| C["Konzept mit Kunden erstellen"] --> B["Angebot erstellen"]
+ C --- U["Falls nötig Kundenbesuch"]
+ D2[("Datenbank")] --- B
+ B --> W["Angebot versenden"] --> K
+`} />
+
+### Prozessarten nach ISO 9000:2005
+
+<Diagram title="Ständige Verbesserung des Qualitätsmanagementsystems" minWidth={1000} chart={`flowchart LR
+ subgraph KL["Kunden"]
+ A["Anforderungen"]
+ end
+ subgraph QM["Ständige Verbesserung des Qualitätsmanagementsystems"]
+ direction TB
+ L["Verantwortung der Leitung"] ==> R["Management von Ressourcen"] ==> P["Produktrealisierung"] ==> M["Messung, Analyse und Verbesserung"] ==> L
+ end
+ A -->|Eingabe| P
+ P --> X["Produkt"] -->|Ergebnis| KR
+ subgraph KR["Kunden"]
+ Z["Zufriedenheit"]
+ end
+ KL <-.-> L
+ M <-.-> Z
+`} />
+
+<Callout type="info" title="Kanten des Quellmodells">
+Die durchgezogene Verbindung **Anforderungen → Produktrealisierung → Produkt → Kunde** kennzeichnet Wertschöpfung. Gestrichelte Verbindungen kennzeichnen **Information**; der innere Kreis verbindet die vier Prozessbereiche zur ständigen Verbesserung. Das Normjahr **2005** entspricht der Folie.
+</Callout>
+
+<SourceNote>Qualitätsmanagement · Kapitel 4 · PDF 174–178 · gedruckte Folien 193, 194, 196–198 · Bildquellen: Benes, Groh 2011; ISO 9000:2005</SourceNote>
+
+</section>
+
+<section id="qm3-organisation-prozessfluss-und-schwimmbahnen">
+
+## Organisation, Prozessfluss und Schwimmbahnen
+
+<Callout type="merksatz">
+Ein Prozess kann mehrere Abteilungen durchlaufen. Das Organigramm und die beiden Prozesspfade zeigen deshalb unterschiedliche, gleichzeitig relevante Sichtweisen; an gemeinsamen Stellen liegen **Schnittstellen zweier Prozesse**.
+</Callout>
+
+<SchematicFigure title="Unternehmensorganisation und Prozessverlauf · Folie 200" width={1000} height={480} elements={[{"kind": "rect", "x": 420, "y": 20, "width": 180, "height": 48, "tone": "accent", "fill": true}, {"kind": "text", "x": 510.0, "y": 42, "text": "Geschäftsleitung", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "polyline", "points": [[510, 68], [510, 86]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "polyline", "points": [[230, 86], [790, 86]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "polyline", "points": [[230, 86], [230, 100]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "rect", "x": 165, "y": 100, "width": 130, "height": 48, "tone": "accent", "fill": true}, {"kind": "text", "x": 230.0, "y": 122, "text": "Abteilung I", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "polyline", "points": [[230, 148], [230, 165]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "polyline", "points": [[165, 165], [295, 165]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "polyline", "points": [[165, 165], [165, 185]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "rect", "x": 113, "y": 185, "width": 104, "height": 50, "tone": "accent", "fill": true}, {"kind": "rect", "x": 113, "y": 275, "width": 104, "height": 50, "tone": "accent", "fill": true}, {"kind": "polyline", "points": [[165, 235], [165, 275]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "polyline", "points": [[295, 165], [295, 185]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "rect", "x": 243, "y": 185, "width": 104, "height": 50, "tone": "accent", "fill": true}, {"kind": "rect", "x": 243, "y": 275, "width": 104, "height": 50, "tone": "accent", "fill": true}, {"kind": "polyline", "points": [[295, 235], [295, 275]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "rect", "x": 243, "y": 365, "width": 104, "height": 50, "tone": "accent", "fill": true}, {"kind": "polyline", "points": [[295, 325], [295, 365]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "polyline", "points": [[510, 86], [510, 100]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "rect", "x": 445, "y": 100, "width": 130, "height": 48, "tone": "muted", "fill": true}, {"kind": "text", "x": 510.0, "y": 122, "text": "Abteilung II", "fontSize": 14, "tone": "muted", "anchor": "middle"}, {"kind": "polyline", "points": [[510, 148], [510, 165]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "polyline", "points": [[445, 165], [575, 165]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "polyline", "points": [[445, 165], [445, 185]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "rect", "x": 393, "y": 185, "width": 104, "height": 50, "tone": "muted", "fill": true}, {"kind": "rect", "x": 393, "y": 275, "width": 104, "height": 50, "tone": "muted", "fill": true}, {"kind": "polyline", "points": [[445, 235], [445, 275]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "polyline", "points": [[575, 165], [575, 185]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "rect", "x": 523, "y": 185, "width": 104, "height": 50, "tone": "muted", "fill": true}, {"kind": "rect", "x": 523, "y": 275, "width": 104, "height": 50, "tone": "muted", "fill": true}, {"kind": "polyline", "points": [[575, 235], [575, 275]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "rect", "x": 523, "y": 365, "width": 104, "height": 50, "tone": "muted", "fill": true}, {"kind": "polyline", "points": [[575, 325], [575, 365]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "polyline", "points": [[790, 86], [790, 100]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "rect", "x": 725, "y": 100, "width": 130, "height": 48, "tone": "teal", "fill": true}, {"kind": "text", "x": 790.0, "y": 122, "text": "Abteilung III", "fontSize": 14, "tone": "teal", "anchor": "middle"}, {"kind": "polyline", "points": [[790, 148], [790, 165]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "polyline", "points": [[725, 165], [855, 165]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "polyline", "points": [[725, 165], [725, 185]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "rect", "x": 673, "y": 185, "width": 104, "height": 50, "tone": "teal", "fill": true}, {"kind": "rect", "x": 673, "y": 275, "width": 104, "height": 50, "tone": "teal", "fill": true}, {"kind": "polyline", "points": [[725, 235], [725, 275]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "polyline", "points": [[855, 165], [855, 185]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "rect", "x": 803, "y": 185, "width": 104, "height": 50, "tone": "teal", "fill": true}, {"kind": "rect", "x": 803, "y": 275, "width": 104, "height": 50, "tone": "teal", "fill": true}, {"kind": "polyline", "points": [[855, 235], [855, 275]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "rect", "x": 803, "y": 365, "width": 104, "height": 50, "tone": "teal", "fill": true}, {"kind": "polyline", "points": [[855, 325], [855, 365]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "polyline", "points": [[40, 137], [204, 137], [295, 210], [280, 300], [300, 210], [320, 300], [445, 210], [575, 300], [725, 210], [725, 300], [855, 210], [960, 210]], "tone": "accent", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[40, 210], [165, 210], [165, 300], [295, 210], [280, 300], [280, 390], [425, 210], [575, 210], [575, 300], [445, 390], [575, 390], [725, 300], [855, 300], [960, 300]], "tone": "muted", "dashed": true, "arrowEnd": true}, {"kind": "text", "x": 40, "y": 120, "text": "Prozess 1", "fontSize": 15, "tone": "accent", "anchor": "start"}, {"kind": "text", "x": 40, "y": 193, "text": "Prozess 2", "fontSize": 15, "tone": "muted", "anchor": "start"}, {"kind": "circle", "cx": 204, "cy": 137, "r": 3, "tone": "accent", "fill": true, "opacity": 1}, {"kind": "circle", "cx": 295, "cy": 210, "r": 3, "tone": "accent", "fill": true, "opacity": 1}, {"kind": "circle", "cx": 280, "cy": 300, "r": 3, "tone": "accent", "fill": true, "opacity": 1}, {"kind": "circle", "cx": 300, "cy": 210, "r": 3, "tone": "accent", "fill": true, "opacity": 1}, {"kind": "circle", "cx": 320, "cy": 300, "r": 3, "tone": "accent", "fill": true, "opacity": 1}, {"kind": "circle", "cx": 445, "cy": 210, "r": 3, "tone": "accent", "fill": true, "opacity": 1}, {"kind": "circle", "cx": 575, "cy": 300, "r": 3, "tone": "accent", "fill": true, "opacity": 1}, {"kind": "circle", "cx": 725, "cy": 210, "r": 3, "tone": "accent", "fill": true, "opacity": 1}, {"kind": "circle", "cx": 725, "cy": 300, "r": 3, "tone": "accent", "fill": true, "opacity": 1}, {"kind": "circle", "cx": 855, "cy": 210, "r": 3, "tone": "accent", "fill": true, "opacity": 1}, {"kind": "circle", "cx": 165, "cy": 210, "r": 3, "tone": "muted", "fill": true, "opacity": 1}, {"kind": "circle", "cx": 165, "cy": 300, "r": 3, "tone": "muted", "fill": true, "opacity": 1}, {"kind": "circle", "cx": 295, "cy": 210, "r": 3, "tone": "muted", "fill": true, "opacity": 1}, {"kind": "circle", "cx": 280, "cy": 300, "r": 3, "tone": "muted", "fill": true, "opacity": 1}, {"kind": "circle", "cx": 280, "cy": 390, "r": 3, "tone": "muted", "fill": true, "opacity": 1}, {"kind": "circle", "cx": 425, "cy": 210, "r": 3, "tone": "muted", "fill": true, "opacity": 1}, {"kind": "circle", "cx": 575, "cy": 210, "r": 3, "tone": "muted", "fill": true, "opacity": 1}, {"kind": "circle", "cx": 575, "cy": 300, "r": 3, "tone": "muted", "fill": true, "opacity": 1}, {"kind": "circle", "cx": 445, "cy": 390, "r": 3, "tone": "muted", "fill": true, "opacity": 1}, {"kind": "circle", "cx": 575, "cy": 390, "r": 3, "tone": "muted", "fill": true, "opacity": 1}, {"kind": "circle", "cx": 725, "cy": 300, "r": 3, "tone": "muted", "fill": true, "opacity": 1}, {"kind": "circle", "cx": 855, "cy": 300, "r": 3, "tone": "muted", "fill": true, "opacity": 1}, {"kind": "text", "x": 330, "y": 170, "text": "Schnittstelle\nzweier Prozesse", "fontSize": 14, "tone": "negative", "anchor": "start"}, {"kind": "polyline", "points": [[350, 177], [295, 210]], "tone": "negative", "dashed": false, "arrowEnd": true}, {"kind": "text", "x": 660, "y": 440, "text": "Schnittstelle zweier Prozesse", "fontSize": 14, "tone": "negative", "anchor": "start"}, {"kind": "polyline", "points": [[700, 418], [575, 300]], "tone": "negative", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[750, 418], [725, 300]], "tone": "negative", "dashed": false, "arrowEnd": true}]} />
+
+### Prozessflussdiagramm: Audit
+
+<Diagram title="Auditablauf mit Entscheidungen und Rückschleifen" minWidth={800} chart={`flowchart TB
+ S(["Start"]) --> P["Planmäßiges Audit"] --> V["Vorbereitung und Dokumentation"]
+ S --> A["Außerplanmäßiges Audit"] --> V
+ V --> D["Durchführung"] -.-> B["Auditbericht und Dokumentation"] --> Q{"Defizite?"}
+ Q -->|ja| M["Maßnahmenplan"] -.-> W{"Wirksamkeit i. O.?"}
+ W -->|nein| M
+ W -->|ja| E(["Ende"])
+ Q -->|nein| N{"Weitere Audits erforderlich?"}
+ N -->|nein| E
+ N -->|ja| AP["Auditplan erstellen / ändern"] --> S
+`} />
+
+### Schwimmbahnendiagramm: Verantwortung im Produktprozess
+
+Die drei Bahnen des Quellbilds ordnen die Schritte **Geschäftsleitung**, **Entwicklung und Konstruktion** und **Produktmanagement** zu. Entscheidungen und Freigaben enthalten Rückwege; es handelt sich nicht um eine reine lineare Schrittfolge.
+
+<SchematicFigure title="Schwimmbahnendiagramm · Folie 202" width={1000} height={770} elements={[{"kind": "text", "x": 165, "y": 25, "text": "Geschäftsleitung", "fontSize": 16, "tone": "ink", "anchor": "middle"}, {"kind": "line", "x1": 25, "y1": 65, "x2": 25, "y2": 730, "tone": "muted", "dashed": true}, {"kind": "text", "x": 470, "y": 25, "text": "Entwicklung und\nKonstruktion", "fontSize": 16, "tone": "ink", "anchor": "middle"}, {"kind": "line", "x1": 330, "y1": 65, "x2": 330, "y2": 730, "tone": "muted", "dashed": true}, {"kind": "text", "x": 790, "y": 25, "text": "Produktmanagement", "fontSize": 16, "tone": "ink", "anchor": "middle"}, {"kind": "line", "x1": 650, "y1": 65, "x2": 650, "y2": 730, "tone": "muted", "dashed": true}, {"kind": "line", "x1": 975, "y1": 65, "x2": 975, "y2": 730, "tone": "muted", "dashed": true}, {"kind": "rect", "x": 740, "y": 85, "width": 160, "height": 40, "tone": "accent", "fill": true}, {"kind": "text", "x": 820.0, "y": 107, "text": "Portfolio", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "rect", "x": 720, "y": 165, "width": 190, "height": 40, "tone": "accent", "fill": true}, {"kind": "text", "x": 815.0, "y": 187, "text": "Produktplanung", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "rect", "x": 390, "y": 165, "width": 190, "height": 40, "tone": "accent", "fill": true}, {"kind": "text", "x": 485.0, "y": 187, "text": "Produktfindung", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "rect", "x": 375, "y": 245, "width": 220, "height": 45, "tone": "accent", "fill": true}, {"kind": "text", "x": 485.0, "y": 267, "text": "Entwicklungsvorschlag", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "rect", "x": 55, "y": 245, "width": 220, "height": 45, "tone": "accent", "fill": true}, {"kind": "text", "x": 165.0, "y": 267, "text": "Geschäftsleitung", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "polygon", "points": [[490.0, 330], [595, 365.0], [490.0, 400], [385, 365.0]], "tone": "accent", "fill": true}, {"kind": "text", "x": 490.0, "y": 369.0, "text": "Entscheidung", "fontSize": 14, "tone": "ink", "anchor": "middle"}, {"kind": "rect", "x": 370, "y": 455, "width": 230, "height": 45, "tone": "accent", "fill": true}, {"kind": "text", "x": 485.0, "y": 477, "text": "Produktentwicklung", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "rect", "x": 710, "y": 455, "width": 220, "height": 45, "tone": "accent", "fill": true}, {"kind": "text", "x": 820.0, "y": 477, "text": "Produktverfolgung", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "rect", "x": 720, "y": 545, "width": 210, "height": 50, "tone": "accent", "fill": true}, {"kind": "text", "x": 825.0, "y": 567, "text": "Produktüberwachung", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "polygon", "points": [[490.0, 615], [590, 647.5], [490.0, 680], [390, 647.5]], "tone": "accent", "fill": true}, {"kind": "text", "x": 490.0, "y": 651.5, "text": "Freigabe", "fontSize": 14, "tone": "ink", "anchor": "middle"}, {"kind": "rect", "x": 410, "y": 700, "width": 160, "height": 40, "tone": "accent", "fill": true}, {"kind": "text", "x": 490.0, "y": 722, "text": "Freigabe", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "polyline", "points": [[820, 125], [820, 165]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[720, 185], [580, 185]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[580, 190], [720, 190]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[485, 205], [485, 245]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[375, 267], [275, 267]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[485, 290], [485, 330]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[165, 290], [165, 365], [385, 365]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[485, 400], [485, 455]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[595, 365], [660, 365], [660, 225], [820, 225], [820, 205]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[910, 185], [955, 185], [955, 430], [820, 430], [820, 455]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[710, 478], [600, 478]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[820, 500], [820, 545]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[720, 570], [645, 570], [645, 515], [485, 515], [485, 500]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[485, 500], [485, 615]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[165, 290], [165, 647], [390, 647]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[590, 647], [680, 647], [680, 225], [820, 225]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[490, 680], [490, 700]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[720, 178], [35, 178], [35, 267], [55, 267]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "text", "x": 500, "y": 430, "text": "ja", "fontSize": 14, "tone": "ink", "anchor": "start"}, {"kind": "text", "x": 608, "y": 350, "text": "nein", "fontSize": 14, "tone": "ink", "anchor": "start"}, {"kind": "text", "x": 604, "y": 667, "text": "nein", "fontSize": 14, "tone": "ink", "anchor": "start"}, {"kind": "text", "x": 510, "y": 697, "text": "ja", "fontSize": 14, "tone": "ink", "anchor": "start"}]} />
+
+<SourceNote>Qualitätsmanagement · Kapitel 4 · PDF 179–180 · gedruckte Folien 200, 202 · Organigrammquelle: Benes, Groh 2014</SourceNote>
+
+</section>
+
+<section id="qm3-fuenf-phasen-und-detaillierungsebenen">
+
+## Fünf Phasen und Detaillierungsebenen
+
+<SchematicFigure title="Die 5-Phasen-Methode der Prozessdefinition · Folie 203" width={1000} height={475} elements={[{"kind": "polyline", "points": [[75, 420], [970, 420]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[75, 420], [75, 25]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "text", "x": 82, "y": 30, "text": "Prozess-\norientierung", "fontSize": 16, "tone": "accent", "anchor": "start"}, {"kind": "text", "x": 885, "y": 450, "text": "Phasen", "fontSize": 16, "tone": "accent", "anchor": "start"}, {"kind": "rect", "x": 100, "y": 305, "width": 170, "height": 115, "tone": "accent", "fill": true}, {"kind": "text", "x": 185.0, "y": 327, "text": "Phase 1\nIdentifikation\nund Abgrenzung", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "polyline", "points": [[150, 298], [265, 257]], "tone": "orange", "dashed": false, "arrowEnd": true}, {"kind": "rect", "x": 270, "y": 248, "width": 170, "height": 172, "tone": "muted", "fill": true}, {"kind": "text", "x": 355.0, "y": 270, "text": "Phase 2\nAnalyse\n„Ist“-Prozesse", "fontSize": 14, "tone": "muted", "anchor": "middle"}, {"kind": "polyline", "points": [[320, 241], [435, 200]], "tone": "orange", "dashed": false, "arrowEnd": true}, {"kind": "rect", "x": 440, "y": 191, "width": 170, "height": 229, "tone": "purple", "fill": true}, {"kind": "text", "x": 525.0, "y": 213, "text": "Phase 3\nKonzeption\n„Soll“-Prozesse", "fontSize": 14, "tone": "purple", "anchor": "middle"}, {"kind": "polyline", "points": [[490, 184], [605, 143]], "tone": "orange", "dashed": false, "arrowEnd": true}, {"kind": "rect", "x": 610, "y": 134, "width": 170, "height": 286, "tone": "orange", "fill": true}, {"kind": "text", "x": 695.0, "y": 156, "text": "Phase 4\nRealisierung\n„Verbesserungspotential“", "fontSize": 14, "tone": "orange", "anchor": "middle"}, {"kind": "polyline", "points": [[660, 127], [775, 86]], "tone": "orange", "dashed": false, "arrowEnd": true}, {"kind": "rect", "x": 780, "y": 77, "width": 170, "height": 343, "tone": "negative", "fill": true}, {"kind": "text", "x": 865.0, "y": 99, "text": "Phase 5\nValidierung\nder Ergebnisse", "fontSize": 14, "tone": "negative", "anchor": "middle"}]} />
+
+<Callout type="warn" title="Abweichende Phasenbezeichnungen in der Quelle">
+Der Überblick nennt **Phase 3: Konzeption „Soll“-Prozesse** und **Phase 4: Realisierung „Verbesserungspotential“**. Die späteren Detailüberschriften nennen **Phase 3: Prozesse bewerten** (Folie 211) und **Phase 4: Prozesse lenken und überwachen** (Folie 213). Beide Bezeichnungen bleiben hier erhalten. **Phase 5: Validierung der Ergebnisse** wird im zugewiesenen Ausschnitt nicht weiter ausgeführt.
+</Callout>
+
+### Phase 1: Identifikation und Abgrenzung
+
+<DefinitionBox term="Zielabhängiger Detaillierungsgrad" source="PDF 182 · Folie 204">
+Ein Gesamtsystem, zum Beispiel das Qualitätsmanagementsystem, kann als **Blackbox mit Out- und Input** oder mit allen Abläufen als **Gesamtnetzwerk** dargestellt werden. Der **Detaillierungsgrad der Prozesse richtet sich nach der Zielsetzung**.
+</DefinitionBox>
+
+<Diagram title="System, Unter-Systeme und Detailnetzwerke" minWidth={900} chart={`flowchart TB
+ U1["Umsystem"] --> S
+ subgraph A["Ebene A"]
+ S["System"]
+ end
+ S --> U2["Umsystem"]
+ subgraph B["Ebene B"]
+ B1["Unter-System"] --> B2["Unter-System"] --> B3["Unter-System"]
+ end
+ S --- B1
+ S --- B3
+ subgraph C["Ebene C – detaillierte Abläufe"]
+ direction LR
+ subgraph C1["Detailnetzwerk links"]
+ C11[" "] --> C12[" "] --> C13[" "]
+ end
+ subgraph C2["Detailnetzwerk Mitte"]
+ C21[" "] --> C22[" "] --> C23[" "]
+ end
+ subgraph C3["Detailnetzwerk rechts"]
+ C31[" "] --> C32[" "] --> C33[" "]
+ end
+ end
+ B1 --- C11
+ B2 --- C21
+ B3 --- C31
+`} />
+
+Die Verfeinerung verläuft von **Ebene A über B nach C**. Unbeschriftete Teilschritte des Originalbilds bleiben ohne erfundene Tätigkeitsnamen.
+
+### Sechs Ebenen zunehmender Detaillierung
+
+<SchematicFigure title="Prozessdarstellung auf sechs Ebenen · Folie 205" width={1000} height={660} elements={[{"kind": "line", "x1": 35, "y1": 65, "x2": 35, "y2": 625, "arrowEnd": true, "tone": "orange"}, {"kind": "text", "x": 22, "y": 490, "text": "Zunehmende Detaillierung", "fontSize": 15, "tone": "orange", "anchor": "start", "rotate": -90}, {"kind": "text", "x": 60, "y": 70, "text": "1", "fontSize": 18, "tone": "ink", "anchor": "start"}, {"kind": "line", "x1": 55, "y1": 120, "x2": 980, "y2": 120, "tone": "muted"}, {"kind": "polygon", "points": [[110, 45], [200, 45], [220, 65], [200, 85], [110, 85], [130, 65]], "tone": "accent", "fill": true, "opacity": 0.06}, {"kind": "polygon", "points": [[225, 45], [315, 45], [335, 65], [315, 85], [225, 85], [245, 65]], "tone": "accent", "fill": true, "opacity": 0.25}, {"kind": "polygon", "points": [[340, 45], [430, 45], [450, 65], [430, 85], [340, 85], [360, 65]], "tone": "accent", "fill": true, "opacity": 0.06}, {"kind": "polygon", "points": [[455, 45], [545, 45], [565, 65], [545, 85], [455, 85], [475, 65]], "tone": "accent", "fill": true, "opacity": 0.06}, {"kind": "polyline", "points": [[250, 87], [200, 147]], "tone": "muted", "dashed": false, "arrowEnd": false}, {"kind": "polyline", "points": [[330, 87], [530, 147]], "tone": "muted", "dashed": false, "arrowEnd": false}, {"kind": "text", "x": 620, "y": 60, "text": "Oberste Prozesslandschaft\n(Pfeilkette)", "fontSize": 14, "tone": "accent", "anchor": "start"}, {"kind": "text", "x": 60, "y": 170, "text": "2", "fontSize": 18, "tone": "ink", "anchor": "start"}, {"kind": "line", "x1": 55, "y1": 220, "x2": 980, "y2": 220, "tone": "muted"}, {"kind": "polygon", "points": [[225, 145], [315, 145], [335, 165], [315, 185], [225, 185], [245, 165]], "tone": "accent", "fill": true, "opacity": 0.25}, {"kind": "polygon", "points": [[340, 145], [430, 145], [450, 165], [430, 185], [340, 185], [360, 165]], "tone": "accent", "fill": true, "opacity": 0.06}, {"kind": "polygon", "points": [[455, 145], [545, 145], [565, 165], [545, 185], [455, 185], [475, 165]], "tone": "accent", "fill": true, "opacity": 0.06}, {"kind": "polyline", "points": [[390, 187], [200, 247]], "tone": "muted", "dashed": false, "arrowEnd": false}, {"kind": "polyline", "points": [[435, 187], [530, 247]], "tone": "muted", "dashed": false, "arrowEnd": false}, {"kind": "text", "x": 620, "y": 160, "text": "Wertschöpfende Prozesse\n(Pfeilkette)", "fontSize": 14, "tone": "accent", "anchor": "start"}, {"kind": "text", "x": 60, "y": 270, "text": "3", "fontSize": 18, "tone": "ink", "anchor": "start"}, {"kind": "line", "x1": 55, "y1": 320, "x2": 980, "y2": 320, "tone": "muted"}, {"kind": "text", "x": 90, "y": 252, "text": "A I", "fontSize": 12, "tone": "ink", "anchor": "start"}, {"kind": "line", "x1": 125, "y1": 257, "x2": 585, "y2": 257, "tone": "muted"}, {"kind": "text", "x": 90, "y": 274, "text": "A II", "fontSize": 12, "tone": "ink", "anchor": "start"}, {"kind": "line", "x1": 125, "y1": 279, "x2": 585, "y2": 279, "tone": "muted"}, {"kind": "text", "x": 90, "y": 296, "text": "A III", "fontSize": 12, "tone": "ink", "anchor": "start"}, {"kind": "line", "x1": 125, "y1": 301, "x2": 585, "y2": 301, "tone": "muted"}, {"kind": "polyline", "points": [[140, 260], [190, 272], [290, 294], [390, 272], [490, 272], [575, 260]], "tone": "accent", "dashed": false, "arrowEnd": true}, {"kind": "rect", "x": 170, "y": 262, "width": 45, "height": 20, "tone": "muted", "fill": true}, {"kind": "rect", "x": 270, "y": 284, "width": 45, "height": 20, "tone": "muted", "fill": true}, {"kind": "rect", "x": 370, "y": 262, "width": 45, "height": 20, "tone": "accent", "fill": true}, {"kind": "rect", "x": 470, "y": 262, "width": 45, "height": 20, "tone": "muted", "fill": true}, {"kind": "rect", "x": 470, "y": 240, "width": 45, "height": 18, "tone": "accent", "fill": true}, {"kind": "rect", "x": 550, "y": 284, "width": 45, "height": 18, "tone": "accent", "fill": true}, {"kind": "polyline", "points": [[415, 272], [448, 272], [448, 249], [470, 249]], "tone": "accent", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[515, 249], [535, 249], [535, 294], [550, 294]], "tone": "accent", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[515, 272], [535, 272], [535, 294]], "tone": "accent", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[390, 287], [200, 347]], "tone": "muted", "dashed": false, "arrowEnd": false}, {"kind": "polyline", "points": [[435, 287], [530, 347]], "tone": "muted", "dashed": false, "arrowEnd": false}, {"kind": "text", "x": 620, "y": 260, "text": "Verknüpfung, Zuständigkeiten,\nRollen, Lenkung (Schwimmbahn)", "fontSize": 14, "tone": "accent", "anchor": "start"}, {"kind": "text", "x": 60, "y": 370, "text": "4", "fontSize": 18, "tone": "ink", "anchor": "start"}, {"kind": "line", "x1": 55, "y1": 420, "x2": 980, "y2": 420, "tone": "muted"}, {"kind": "text", "x": 90, "y": 352, "text": "B I", "fontSize": 12, "tone": "ink", "anchor": "start"}, {"kind": "line", "x1": 125, "y1": 357, "x2": 585, "y2": 357, "tone": "muted"}, {"kind": "text", "x": 90, "y": 374, "text": "B II", "fontSize": 12, "tone": "ink", "anchor": "start"}, {"kind": "line", "x1": 125, "y1": 379, "x2": 585, "y2": 379, "tone": "muted"}, {"kind": "text", "x": 90, "y": 396, "text": "B III", "fontSize": 12, "tone": "ink", "anchor": "start"}, {"kind": "line", "x1": 125, "y1": 401, "x2": 585, "y2": 401, "tone": "muted"}, {"kind": "polyline", "points": [[140, 360], [250, 372], [350, 350], [450, 372], [550, 372], [575, 360]], "tone": "accent", "dashed": false, "arrowEnd": true}, {"kind": "rect", "x": 230, "y": 362, "width": 45, "height": 20, "tone": "muted", "fill": true}, {"kind": "rect", "x": 330, "y": 340, "width": 45, "height": 20, "tone": "muted", "fill": true}, {"kind": "rect", "x": 430, "y": 362, "width": 45, "height": 20, "tone": "accent", "fill": true}, {"kind": "rect", "x": 530, "y": 362, "width": 45, "height": 20, "tone": "muted", "fill": true}, {"kind": "rect", "x": 530, "y": 384, "width": 45, "height": 18, "tone": "accent", "fill": true}, {"kind": "polyline", "points": [[475, 372], [505, 372], [505, 394], [530, 394]], "tone": "accent", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[575, 394], [600, 394], [600, 349]], "tone": "accent", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[390, 387], [200, 447]], "tone": "muted", "dashed": false, "arrowEnd": false}, {"kind": "polyline", "points": [[435, 387], [530, 447]], "tone": "muted", "dashed": false, "arrowEnd": false}, {"kind": "text", "x": 620, "y": 360, "text": "Detaildarstellung: Verknüpfung,\nZuständigkeiten, Rollen, Lenkung", "fontSize": 14, "tone": "accent", "anchor": "start"}, {"kind": "text", "x": 60, "y": 470, "text": "5", "fontSize": 18, "tone": "ink", "anchor": "start"}, {"kind": "line", "x1": 55, "y1": 520, "x2": 980, "y2": 520, "tone": "muted"}, {"kind": "polyline", "points": [[140, 460], [190, 460], [290, 492], [390, 460], [490, 460], [575, 460]], "tone": "accent", "dashed": false, "arrowEnd": true}, {"kind": "rect", "x": 170, "y": 450, "width": 45, "height": 20, "tone": "muted", "fill": true}, {"kind": "rect", "x": 270, "y": 482, "width": 45, "height": 20, "tone": "muted", "fill": true}, {"kind": "rect", "x": 370, "y": 450, "width": 45, "height": 20, "tone": "accent", "fill": true}, {"kind": "rect", "x": 470, "y": 450, "width": 45, "height": 20, "tone": "muted", "fill": true}, {"kind": "polyline", "points": [[390, 487], [200, 547]], "tone": "muted", "dashed": false, "arrowEnd": false}, {"kind": "polyline", "points": [[435, 487], [530, 547]], "tone": "muted", "dashed": false, "arrowEnd": false}, {"kind": "text", "x": 620, "y": 460, "text": "Prozessablauf, operative\nProzessschritte (Flussdiagramm)", "fontSize": 14, "tone": "accent", "anchor": "start"}, {"kind": "text", "x": 60, "y": 570, "text": "6", "fontSize": 18, "tone": "ink", "anchor": "start"}, {"kind": "line", "x1": 55, "y1": 620, "x2": 980, "y2": 620, "tone": "muted"}, {"kind": "polyline", "points": [[140, 560], [190, 560], [290, 592], [390, 592], [490, 560], [575, 560]], "tone": "accent", "dashed": false, "arrowEnd": true}, {"kind": "rect", "x": 170, "y": 550, "width": 45, "height": 20, "tone": "muted", "fill": true}, {"kind": "rect", "x": 270, "y": 582, "width": 45, "height": 20, "tone": "muted", "fill": true}, {"kind": "rect", "x": 370, "y": 582, "width": 45, "height": 20, "tone": "accent", "fill": true}, {"kind": "rect", "x": 470, "y": 550, "width": 45, "height": 20, "tone": "muted", "fill": true}, {"kind": "text", "x": 620, "y": 560, "text": "Teilprozessablauf, operative Schritte,\nVerfahrensanweisungen (Flussdiagramm)", "fontSize": 14, "tone": "accent", "anchor": "start"}]} />
+
+<DataTable columns={[{key:'ebene',label:'Ebene'},{key:'ziel',label:'Ziel'},{key:'form',label:'Darstellungsform'}]} rows={[
+ {ebene:'1',ziel:'Darstellung der obersten Prozesslandschaft',form:'Pfeilkette'},
+ {ebene:'2',ziel:'Darstellung der wertschöpfenden Prozesse',form:'Pfeilkette'},
+ {ebene:'3',ziel:'Darstellung der Verknüpfung, Zuständigkeiten, Rollen, Lenkung',form:'Schwimmbahnendiagramm'},
+ {ebene:'4',ziel:'Detaildarstellung der Verknüpfung, Zuständigkeiten, Rollen, Lenkung',form:'Schwimmbahnendiagramm'},
+ {ebene:'5',ziel:'Prozessablauf, operative Prozessschritte',form:'Flussdiagramm'},
+ {ebene:'6',ziel:'Teilprozessablauf, operative Prozessschritte, Verfahrensanweisungen',form:'Flussdiagramm'},
+]} />
+
+<Callout type="pitfall">Die **fünf Phasen** beschreiben die Methode der Prozessdefinition; die **sechs Ebenen** beschreiben den Detaillierungsgrad der Darstellung.</Callout>
+
+<SourceNote>Qualitätsmanagement · Kapitel 4 · PDF 181–183 · gedruckte Folien 203–205 · Bildquellen: Wag01; Schö00; AUDI AG-intern</SourceNote>
+
+</section>
+
+<section id="qm3-prozesslandschaft-und-angebotsphase">
+
+## Prozesslandschaft und Angebotsphase
+
+### Führungs-, Kern- und Unterstützungsprozesse
+
+<SchematicFigure title="Prozesslandschaft mit verbindenden Prozessen · Folie 207" width={1000} height={675} elements={[{"kind": "rect", "x": 90, "y": 20, "width": 220, "height": 500, "tone": "purple", "fill": true}, {"kind": "text", "x": 200, "y": 150, "text": "41 Zielvereinbarungs-\nprozess", "fontSize": 15, "tone": "purple", "anchor": "middle"}, {"kind": "rect", "x": 390, "y": 20, "width": 220, "height": 500, "tone": "purple", "fill": true}, {"kind": "text", "x": 500, "y": 150, "text": "42 Berichtswesen,\nReviews", "fontSize": 15, "tone": "purple", "anchor": "middle"}, {"kind": "rect", "x": 700, "y": 20, "width": 220, "height": 500, "tone": "purple", "fill": true}, {"kind": "text", "x": 810, "y": 150, "text": "43 Kommunikation\nund", "fontSize": 15, "tone": "purple", "anchor": "middle"}, {"kind": "text", "x": 810, "y": 490, "text": "Informations-\nmanagement", "fontSize": 15, "tone": "purple", "anchor": "middle"}, {"kind": "rect", "x": 25, "y": 35, "width": 950, "height": 100, "tone": "orange", "fill": true}, {"kind": "text", "x": 500.0, "y": 57, "text": "Führungsprozesse", "fontSize": 14, "tone": "orange", "anchor": "middle"}, {"kind": "rect", "x": 35, "y": 75, "width": 177, "height": 52, "tone": "orange", "fill": true}, {"kind": "text", "x": 123.5, "y": 97, "text": "11 Strategieprozess", "fontSize": 14, "tone": "orange", "anchor": "middle"}, {"kind": "rect", "x": 222, "y": 75, "width": 177, "height": 52, "tone": "orange", "fill": true}, {"kind": "text", "x": 310.5, "y": 97, "text": "12 Personalplanung", "fontSize": 14, "tone": "orange", "anchor": "middle"}, {"kind": "rect", "x": 409, "y": 75, "width": 177, "height": 52, "tone": "orange", "fill": true}, {"kind": "text", "x": 497.5, "y": 97, "text": "13 Finanzplanung", "fontSize": 14, "tone": "orange", "anchor": "middle"}, {"kind": "rect", "x": 596, "y": 75, "width": 177, "height": 52, "tone": "orange", "fill": true}, {"kind": "text", "x": 684.5, "y": 97, "text": "14 Operatives\nFühren", "fontSize": 14, "tone": "orange", "anchor": "middle"}, {"kind": "rect", "x": 783, "y": 75, "width": 177, "height": 52, "tone": "orange", "fill": true}, {"kind": "text", "x": 871.5, "y": 97, "text": "15 Management-\nsystem", "fontSize": 14, "tone": "orange", "anchor": "middle"}, {"kind": "polygon", "points": [[25, 205], [940, 205], [975, 315], [940, 425], [25, 425], [60, 315]], "tone": "accent", "fill": true, "opacity": 0.15}, {"kind": "text", "x": 70, "y": 235, "text": "Kernprozesse", "fontSize": 20, "tone": "accent", "anchor": "start"}, {"kind": "polygon", "points": [[55, 255], [200, 255], [225, 297], [200, 315], [55, 315], [75, 285]], "tone": "accent", "fill": true, "opacity": 0.13}, {"kind": "text", "x": 140.0, "y": 287, "text": "21 Akquisition", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "polygon", "points": [[100, 365], [575, 365], [600, 407], [575, 425], [100, 425], [120, 395]], "tone": "accent", "fill": true, "opacity": 0.13}, {"kind": "text", "x": 350.0, "y": 397, "text": "22 Bereitstellung Dienstleistung", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "polygon", "points": [[190, 325], [685, 325], [710, 367], [685, 385], [190, 385], [210, 355]], "tone": "accent", "fill": true, "opacity": 0.13}, {"kind": "text", "x": 450.0, "y": 357, "text": "23 Individuelle Kundenlösungen", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "polygon", "points": [[330, 285], [825, 285], [850, 327], [825, 345], [330, 345], [350, 315]], "tone": "accent", "fill": true, "opacity": 0.13}, {"kind": "text", "x": 590.0, "y": 317, "text": "24 Produkt bereitstellen", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "polygon", "points": [[440, 245], [885, 245], [910, 287], [885, 305], [440, 305], [460, 275]], "tone": "accent", "fill": true, "opacity": 0.13}, {"kind": "text", "x": 675.0, "y": 277, "text": "25 Produktentwicklung", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "rect", "x": 25, "y": 540, "width": 950, "height": 110, "tone": "positive", "fill": true}, {"kind": "text", "x": 500, "y": 635, "text": "Unterstützungsprozesse", "fontSize": 20, "tone": "positive", "anchor": "middle"}, {"kind": "rect", "x": 35, "y": 550, "width": 177, "height": 55, "tone": "positive", "fill": true}, {"kind": "text", "x": 123.5, "y": 572, "text": "31 Logistik", "fontSize": 14, "tone": "positive", "anchor": "middle"}, {"kind": "rect", "x": 222, "y": 550, "width": 177, "height": 55, "tone": "positive", "fill": true}, {"kind": "text", "x": 310.5, "y": 572, "text": "32 Personal-\nmanagement", "fontSize": 14, "tone": "positive", "anchor": "middle"}, {"kind": "rect", "x": 409, "y": 550, "width": 177, "height": 55, "tone": "positive", "fill": true}, {"kind": "text", "x": 497.5, "y": 572, "text": "33 Infrastruktur", "fontSize": 14, "tone": "positive", "anchor": "middle"}, {"kind": "rect", "x": 596, "y": 550, "width": 177, "height": 55, "tone": "positive", "fill": true}, {"kind": "text", "x": 684.5, "y": 572, "text": "34 Rechnungswesen", "fontSize": 14, "tone": "positive", "anchor": "middle"}, {"kind": "rect", "x": 783, "y": 550, "width": 177, "height": 55, "tone": "positive", "fill": true}, {"kind": "text", "x": 871.5, "y": 572, "text": "35 Finanzen und\nControlling", "fontSize": 14, "tone": "positive", "anchor": "middle"}]} />
+
+<Callout type="info">
+Die vertikalen Bereiche **41 Zielvereinbarungsprozess**, **42 Berichtswesen, Reviews** und **43 Kommunikation und Informationsmanagement** verbinden die Bereiche der Landschaft. Die Beschriftung von 43 wird im Original durch das Kernprozessband unterbrochen.
+</Callout>
+
+### Angebotsphase als Teil der Prozesslandschaft
+
+Ein Prozess auf der **obersten Ebene eines Projekts** ist die **Angebotsphase**. Das Beispiel betrifft die Entwicklung und Fertigung eines Zulieferteils für die Maschinenbauindustrie. In der zweiten Ebene bilden die einzelnen Prozesse eine **logische Abfolge mit ihren Schnittstellen**.
+
+<Diagram title="Ein- und Ausgänge sowie Projektrahmen der Angebotsphase" minWidth={1000} chart={`flowchart LR
+ E["Kundenlastenheft / Kundenanfragen"] --> A["Angebotsphase"] --> O["Angebot / Zielpreis / Prototyp / Serienauftrag"]
+ S["Projektstart"] --> P["Produktangebotskonzept / Zielpreisfindung"] --> Z["Projektende"]
+`} />
+
+<Diagram title="Verknüpfte Prozesse der Angebotsphase" minWidth={1500} chart={`flowchart LR
+ A["Kundenlastenheft analysieren / Machbarkeit überprüfen"] --> K["Konzeptdetaillierung"] --> D["Detailkalkulation durchführen"] --> F["Angebotsfreigabe / Angebotsabgabe / Verhandlung"] --> B["Beauftragung vom Kunden für Serienentwicklung"]
+ A --> Q["Qualitätsforderungen ermitteln"] --> D
+ A --> QM["QM-Plan erstellen"] --> D
+ A --> P["Prüfbarkeit sicherstellen Muster und Prüfplanung erstellen (grob)"] --> D
+ A --> FM["FMEA starten und aktualisieren"] --> D
+ A --> R["Risikoanalyse durchführen"] --> D
+ A --> L["Lieferantenauswahl"] --> D
+ A --> FP["Fertigungspartnerauswahl"] --> D
+ A --> LP["Logistik- und Produktionskonzept festlegen"] --> D
+ A --> LK["Logistikkonzeptplanung"] --> D
+ P --> M["Muster erstellen"] --> F
+`} />
+
+<SourceNote>Qualitätsmanagement · Kapitel 4 · PDF 184–185 · gedruckte Folien 207–208 · Bildquellen: Benes, Groh 2014 bzw. 2012</SourceNote>
+
+</section>
+
+<section id="qm3-ist-prozesse-mit-dem-turtle-modell-analysieren">
+
+## Ist-Prozesse mit dem Turtle-Modell analysieren
+
+Die Detailfolie zu **Phase 2** stellt den Prozess zusammen mit Eingaben, Resultat und den ihn bestimmenden Fragen dar.
+
+<SchematicFigure title="Turtle-Modell · Folie 209" width={1000} height={560} elements={[{"kind": "rect", "x": 350, "y": 200, "width": 300, "height": 150, "tone": "purple", "fill": true}, {"kind": "text", "x": 500.0, "y": 222, "text": "Prozess\nProzessrisiken\nProzessverantwortlicher", "fontSize": 14, "tone": "purple", "anchor": "middle"}, {"kind": "rect", "x": 60, "y": 235, "width": 245, "height": 90, "tone": "accent", "fill": true}, {"kind": "text", "x": 182.5, "y": 257, "text": "Input (Eingaben)\nWas muss in welcher Qualität\nzu Beginn vorhanden sein?", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "rect", "x": 700, "y": 235, "width": 260, "height": 90, "tone": "accent", "fill": true}, {"kind": "text", "x": 830.0, "y": 257, "text": "Output (Resultat)\nWas muss der interne bzw. externe\nKunde in welcher Qualität erhalten?", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "text", "x": 15, "y": 220, "text": "Kunde", "fontSize": 14, "tone": "ink", "anchor": "start"}, {"kind": "text", "x": 990, "y": 220, "text": "Kunde", "fontSize": 14, "tone": "ink", "anchor": "end"}, {"kind": "polyline", "points": [[15, 250], [60, 250]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[305, 275], [350, 275]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[650, 275], [700, 275]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[960, 275], [995, 275]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "rect", "x": 160, "y": 25, "width": 230, "height": 110, "tone": "accent", "fill": true}, {"kind": "text", "x": 275.0, "y": 47, "text": "Womit?\nAusrüstung\nEinrichtung", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "rect", "x": 660, "y": 25, "width": 230, "height": 110, "tone": "accent", "fill": true}, {"kind": "text", "x": 775.0, "y": 47, "text": "Mit wem?\nSchulung\nWissen\nFähigkeiten", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "rect", "x": 160, "y": 415, "width": 230, "height": 110, "tone": "accent", "fill": true}, {"kind": "text", "x": 275.0, "y": 437, "text": "Womit?\nLeistungsindikatoren", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "rect", "x": 660, "y": 415, "width": 230, "height": 110, "tone": "accent", "fill": true}, {"kind": "text", "x": 775.0, "y": 437, "text": "Wie?\nMethoden\nVerfahren\nAnweisungen", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "polyline", "points": [[390, 100], [415, 100], [415, 200]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[660, 100], [610, 100], [610, 200]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[390, 440], [415, 440], [415, 350]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[660, 440], [610, 440], [610, 350]], "tone": "ink", "dashed": false, "arrowEnd": true}]} />
+
+<Callout type="info" title="Quellwortlaut erhalten">
+Die Abbildung verwendet **„Womit?“ zweimal**: oben links für Ausrüstung und Einrichtung, unten links für Leistungsindikatoren. Im Zentrum stehen ausdrücklich **Prozessrisiken** und **Prozessverantwortlicher**. Die Schildkröte im Hintergrund dient als Bildmetapher; alle informativen Felder sind nativ wiedergegeben.
+</Callout>
+
+<SourceNote>Qualitätsmanagement · Kapitel 4 · PDF 186 · gedruckte Folie 209 · Bildquelle: Benes, Groh 2014</SourceNote>
+
+</section>
+
+<section id="qm3-bewertungskriterien-und-prozessfuehrung">
+
+## Bewertungskriterien und Prozessführung
+
+### Phase 3 der Detailfolien: Prozesse bewerten
+
+<CompareCard items={[
+ {title:'Management des Prozesses',accent:'neutral',points:['Prozessführung','Prozessgestaltung','Prozessabstimmung','Prozessmessung','Qualitätsnachweis']},
+ {title:'Ergebnisse des Prozesses',accent:'accent',points:['Prozessgeschwindigkeit','Prozessflexibilität','Kundenzufriedenheit','Prozesskosten','Prozessqualität','Prozessstabilität','Prozesseffizienz']},
+]} />
+
+<DataChart title="Kriterien der Prozessbewertung · rekonstruiertes Quellprofil" type="radar" minWidth={960} height={640} xKey="kriterium" yDomain={[0,10]} yTicks={[
+ {value:0,label:'0'},{value:1,label:''},{value:2,label:''},{value:3,label:''},{value:4,label:''},{value:5,label:'5'},{value:6,label:''},{value:7,label:''},{value:8,label:''},{value:9,label:''},{value:10,label:'10'},
+]} data={[
+ {kriterium:'Prozessgeschwindigkeit',wert:9},
+ {kriterium:'Prozessflexibilität',wert:5},
+ {kriterium:'Kundenzufriedenheit',wert:7},
+ {kriterium:'Prozesskosten',wert:4},
+ {kriterium:'Prozessqualität',wert:7},
+ {kriterium:'Prozessstabilität',wert:7},
+ {kriterium:'Prozesseffizienz',wert:5},
+ {kriterium:'Qualitätsnachweis',wert:8},
+ {kriterium:'Prozessmessung',wert:9},
+ {kriterium:'Prozessabstimmung',wert:3},
+ {kriterium:'Prozessgestaltung',wert:4},
+ {kriterium:'Prozessführung',wert:7},
+]} series={[{key:'wert',name:'Aus Folie 211 kalibriert rekonstruiert'}]} source="PDF 187 / Folie 211 · Ben9.1 · Rasterprofil anhand der Achsenticks kalibriert; auf sichtbare Einerschritte gerundet, keine gedruckten Einzelwerte" />
+
+<Callout type="info" title="Rekonstruierte Daten, keine Sollwerte">
+Die Folie druckt **keine Einzelwerte** neben die Profilpunkte. Die Werte wurden aus dem eingebetteten Raster anhand der 0–10-Achsen und der Polygonkontur kalibriert und auf die sichtbaren Einerschritte gerundet. Maximale Abweichung vom Pixelbefund: **0,27 Skalenpunkte**. Das Inventar dokumentiert die Methode und die ungerundeten Befunde. Das Profil ist ein Quellbeispiel, keine allgemeine Vorgabe für gute Prozesse.
+</Callout>
+
+### Beispiel: neue Produktionstechnologie
+
+<Timeline events={[
+ {title:'Neues Produkt entwickeln',text:'Dabei wird häufig eine neue Produktionstechnologie eingesetzt.'},
+ {title:'Prozessverantwortlichen rechtzeitig informieren',text:'Die geänderten Prozessforderungen müssen rechtzeitig bekannt sein.'},
+ {title:'Maßnahmen veranlassen',text:'Neben Investitions- und Installationsmaßnahmen auch eine Weiterbildungsmaßnahme für die betroffenen Mitarbeiter.'},
+]} />
+
+<Callout type="examfocus">Die **Art und Weise dieser Maßnahme** fällt im Beispiel unter das Kriterium **Prozessführung**.</Callout>
+
+<SourceNote>Qualitätsmanagement · Kapitel 4 · PDF 187–188 · gedruckte Folien 211–212 · Radarquelle: Ben9.1</SourceNote>
+
+</section>
+
+<section id="qm3-planung-steuerung-kontrolle-und-eingriffszeitpunkt">
+
+## Planung, Steuerung, Kontrolle und Eingriffszeitpunkt
+
+### Phase 4 der Detailfolien: Prozesse lenken und überwachen
+
+<DefinitionBox term="Prinzip der Prozesslenkung" source="PDF 189 · Folie 213">
+Prozesslenkung umfasst **Planung, Steuerung und Kontrolle eines Prozesses**. Auf Grundlage der Prozessbewertung stellt der Verantwortliche für die Lenkung der Prozesse einen **Soll-/Ist-Vergleich der Prozessparameter** auf. Bei Abweichungen ermöglicht er geeignete Maßnahmen.
+</DefinitionBox>
+
+<Diagram title="Prozessplanung, Prozesssteuerung und Prozesskontrolle" minWidth={1200} chart={`flowchart TB
+ KP(("Kunde")) --- PD["Prozessdefinition"] --> PA["Prozessausführung"] --> AB["Prozessabschluss"] --- KE(("Kunde"))
+ PD -->|Mengengerüst| P["Prozessplanung"]
+ P -->|Soll| PA
+ P -->|Soll| K["Prozesskontrolle"]
+ PA -->|Ist| K
+ K -->|Messdaten| AB
+ K -->|Abweichungen| S["Prozesssteuerung: Lösungssuche, -bewertung, Entscheidung"]
+ S -->|Änderungen| P
+ S --> M["Maßnahmen"] --> PA
+`} />
+
+<Card title="Legende des Quellschemas">
+
+- Die **Pfeilphasen** der Quelle heißen Prozessdefinition, Prozessausführung, Prozessabschluss.
+- Rechtecke stehen für **Prozessphase, -kontrolle und -steuerung**; die Informationsarten Mengengerüst, Soll, Ist, Messdaten und Maßnahmen sind im Bild gesondert markiert.
+- Pfeile tragen **Informationsfluss beziehungsweise Steuerungsmaßnahme**. Abweichungen führen in die Prozesssteuerung; Änderungen gehen zurück zur Prozessplanung.
+
+</Card>
+
+### Konsequenz unterschiedlicher Maßnahmenzeitpunkte
+
+<SchematicFigure title="Maßnahmenergreifung bei Planabweichungen · Folie 214" width={1080} height={530} elements={[{"kind": "polyline", "points": [[90, 415], [630, 415]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[90, 415], [90, 35]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "text", "x": 100, "y": 30, "text": "Kontroll-\ngröße", "fontSize": 16, "tone": "accent", "anchor": "start"}, {"kind": "text", "x": 550, "y": 445, "text": "Phasen", "fontSize": 16, "tone": "accent", "anchor": "start"}, {"kind": "line", "x1": 90, "y1": 160, "x2": 610, "y2": 160, "tone": "accent"}, {"kind": "text", "x": 30, "y": 165, "text": "100%", "fontSize": 14, "tone": "ink", "anchor": "start"}, {"kind": "path", "d": "M 90 415 C 210 220 330 185 610 160", "tone": "positive", "dashed": true, "strokeWidth": 2.5}, {"kind": "path", "d": "M 90 415 C 160 270 225 215 310 185 C 395 164 500 163 610 160", "tone": "negative", "strokeWidth": 2.5}, {"kind": "path", "d": "M 90 415 C 170 250 250 150 340 125 C 425 102 520 102 610 95", "tone": "orange", "strokeWidth": 2.5}, {"kind": "path", "d": "M 90 415 C 170 250 250 155 340 125 C 430 75 520 60 610 45", "tone": "accent", "strokeWidth": 2.5}, {"kind": "line", "x1": 155, "y1": 460, "x2": 155, "y2": 280, "arrowEnd": true, "tone": "accent"}, {"kind": "line", "x1": 190, "y1": 415, "x2": 190, "y2": 245, "tone": "accent"}, {"kind": "line", "x1": 155, "y1": 350, "x2": 190, "y2": 350, "arrowStart": true, "arrowEnd": true, "tone": "accent"}, {"kind": "line", "x1": 300, "y1": 460, "x2": 300, "y2": 160, "arrowEnd": true, "tone": "accent"}, {"kind": "line", "x1": 355, "y1": 415, "x2": 355, "y2": 120, "tone": "accent"}, {"kind": "line", "x1": 300, "y1": 350, "x2": 355, "y2": 350, "arrowStart": true, "arrowEnd": true, "tone": "accent"}, {"kind": "text", "x": 130, "y": 490, "text": "Erkennungszeitpunkt der Planabweichung", "fontSize": 14, "tone": "ink", "anchor": "start"}, {"kind": "text", "x": 210, "y": 377, "text": "Verzögerungszeit", "fontSize": 14, "tone": "ink", "anchor": "start"}, {"kind": "text", "x": 623, "y": 163, "text": "1", "fontSize": 14, "tone": "ink", "anchor": "start"}, {"kind": "text", "x": 623, "y": 98, "text": "2", "fontSize": 14, "tone": "ink", "anchor": "start"}, {"kind": "text", "x": 623, "y": 48, "text": "3", "fontSize": 14, "tone": "ink", "anchor": "start"}, {"kind": "text", "x": 680, "y": 180, "text": "Legende", "fontSize": 16, "tone": "ink", "anchor": "start"}, {"kind": "text", "x": 680, "y": 220, "text": "Istverlauf", "fontSize": 15, "tone": "negative", "anchor": "start"}, {"kind": "text", "x": 680, "y": 255, "text": "1  bei frühzeitiger Maßnahmenergreifung", "fontSize": 14, "tone": "ink", "anchor": "start"}, {"kind": "text", "x": 680, "y": 290, "text": "2  bei zu später Maßnahmenergreifung", "fontSize": 14, "tone": "ink", "anchor": "start"}, {"kind": "text", "x": 680, "y": 325, "text": "3  unkontrolliert", "fontSize": 14, "tone": "ink", "anchor": "start"}, {"kind": "text", "x": 680, "y": 365, "text": "Sollverlauf (gestrichelt)", "fontSize": 14, "tone": "positive", "anchor": "start"}]} />
+
+<CompareCard items={[
+ {tag:'1',title:'Frühzeitige Maßnahmenergreifung',accent:'positive',points:['Nach der Erkennung vergeht eine Verzögerungszeit bis zur Wirkung.','Der Istverlauf nähert sich im Quellbild der 100%-Linie.']},
+ {tag:'2',title:'Zu späte Maßnahmenergreifung',accent:'warning',points:['Die Wirkung setzt erst nach Überschreitung des Zielniveaus ein.','Der Verlauf endet oberhalb der 100%-Linie.']},
+ {tag:'3',title:'Unkontrolliert',accent:'negative',points:['Ohne Eingriff steigt die Kontrollgröße im Quellbild am weitesten an.']},
+]} />
+
+Die Quelle enthält außer **100 %** keine numerischen Achsenwerte oder Zeitangaben. Die Kurven zeigen den qualitativen Zusammenhang, keine erfundenen Messdaten.
+
+<SourceNote>Qualitätsmanagement · Kapitel 4 · PDF 189–190 · gedruckte Folien 213–214 · Bildquellen: Bur07</SourceNote>
+
+</section>
+
+<section id="qm3-regelung-ueberwachung-und-spc">
+
+## Regelung, Überwachung und SPC
+
+### Vier Methoden zur Prozessregelung und Prozessüberwachung
+
+<Columns count={2}>
+<Card title="Statistische Prozessregelung (SPC)">
+
+<Diagram minWidth={550} chart={`flowchart LR
+ P["Prozess"] --> G["gut"]
+ P --> S["Stichprobenprüfung"] --> R["Auswertung / Rückkopplung"] --> P
+`} />
+
+</Card>
+<Card title="Kontinuierliche Prozessregelung (KPR)">
+
+<Diagram minWidth={550} chart={`flowchart LR
+ P["Prozess"] --> G["gut"]
+ P --> S["100%-Prüfung"] --> R["Auswertung / Rückkopplung"] --> P
+`} />
+
+</Card>
+<Card title="Statistische Prozessüberwachung (SQÜ)">
+
+<Diagram minWidth={550} chart={`flowchart LR
+ P["Prozess"] --> W{"Zuordnung"}
+ P --> S["Stichprobenprüfung"] --> A["Auswertung"] --> W
+ W --> G["gut"]
+ W --> F["schlecht"]
+`} />
+
+</Card>
+<Card title="Kontinuierliche Prozessüberwachung (KQÜ)">
+
+<Diagram minWidth={550} chart={`flowchart LR
+ P["Prozess"] --> A["Prüfautomat / 100%-Prüfung"] --> W{"Zuordnung"}
+ W --> G["gut"]
+ W --> F["schlecht"]
+`} />
+
+</Card>
+</Columns>
+
+<Callout type="merksatz">
+Die beiden **Regelungsbilder** führen das Prüfergebnis zum Prozess zurück. Die beiden **Überwachungsbilder** zeigen die Trennung in gut/schlecht. Daneben unterscheidet die Quelle **Stichprobenprüfung** von **100%-Prüfung**. Maschinen, Messgeräte und Personen sind im Original Funktionssymbole; ihre Funktion ist hier textlich im jeweiligen Schema erhalten.
+</Callout>
+
+### Prinzip der statistischen Prozessregelung
+
+<Diagram title="SPC-Regelkreis mit Stör-, Stell-, Regel- und Führungsgröße" minWidth={1300} chart={`flowchart LR
+ D["Störgröße: Material / Vorschub / Drehzahl / …"] --> P["Regelstrecke"] --> M["Maßsystem"] --> W["Werkstück"]
+ M --> Q["Regelgröße: Durchmesser / Rauhtiefe / …"] --> V{"Vergleich"}
+ PP[("Prüfplan")] --> V
+ F["Führungsgröße: Sollwert / …"] --- V
+ V --> R["Regler"] --> S["Stellgröße: Vorschub / Drehzahl / Kühlung / …"] --> P
+ R --- RF["Regelkarte führen"] --> RA["Regelkarte analysieren"] --> SE["Stellgröße ermitteln"]
+ SE --- R
+`} />
+
+<Card title="Regelkreis und Detailablauf">
+
+- **Regelstrecke** und **Maßsystem** stellen im Original Maschine und Messgerät dar; das Werkstück ist bildlich als bearbeitetes Bauteil gezeigt.
+- Die **Regelgröße** wird mit der **Führungsgröße (Sollwert)** im Rahmen des Prüfplans verglichen; der **Regler** wirkt über die **Stellgröße** zurück auf die Regelstrecke.
+- Der untere Ausschnitt konkretisiert die Reglerarbeit: **Regelkarte führen → Regelkarte analysieren → Stellgröße ermitteln**.
+- Material, Vorschub und Drehzahl stehen unter **Störgröße**. Vorschub und Drehzahl erscheinen zugleich bei der **Stellgröße**; diese Doppelung stammt aus der Quelle.
+
+</Card>
+
+<SchematicFigure title="Qualitative Mini-Diagramme der Reglerarbeit · Folie 217" width={1000} height={235} elements={[{"kind": "rect", "x": 50, "y": 165, "width": 240, "height": 45, "tone": "accent", "fill": true}, {"kind": "text", "x": 170.0, "y": 187, "text": "Stellgröße ermitteln", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "rect", "x": 380, "y": 165, "width": 240, "height": 45, "tone": "accent", "fill": true}, {"kind": "text", "x": 500.0, "y": 187, "text": "Regelkarte analysieren", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "rect", "x": 700, "y": 165, "width": 240, "height": 45, "tone": "accent", "fill": true}, {"kind": "text", "x": 820.0, "y": 187, "text": "Regelkarte führen", "fontSize": 14, "tone": "accent", "anchor": "middle"}, {"kind": "polyline", "points": [[700, 100], [620, 100]], "tone": "accent", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[380, 100], [300, 100]], "tone": "accent", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[70, 145], [260, 145]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[70, 145], [70, 30]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "path", "d": "M 75 140 C 145 125 200 85 250 35", "tone": "negative"}, {"kind": "text", "x": 395, "y": 75, "text": "Auswertung der\nRegelkarte", "fontSize": 16, "tone": "ink", "anchor": "start"}, {"kind": "polyline", "points": [[720, 145], [910, 145]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[720, 145], [720, 30]], "tone": "ink", "dashed": false, "arrowEnd": true}, {"kind": "polyline", "points": [[725, 130], [745, 100], [785, 117], [825, 85], [850, 106], [875, 95], [905, 122]], "tone": "ink", "dashed": false, "arrowEnd": false}, {"kind": "line", "x1": 720, "y1": 70, "x2": 910, "y2": 70, "tone": "muted"}, {"kind": "line", "x1": 720, "y1": 140, "x2": 910, "y2": 140, "tone": "muted"}]} />
+
+### Beispiel: Werkzeugverschleiß und Qualitätsregelkarte
+
+<Card title="Rechtzeitig eingreifen" tone="accent" exam>
+
+- Der Einfluss des **Werkzeugverschleißes** wird durch Daten aus momentanen **Stichproben** erfasst.
+- Das Führen einer **Qualitätsregelkarte (SPC)** ermöglicht ein rechtzeitiges Eingreifen durch einen **Werkzeugwechsel**.
+- So wird verhindert, dass **Ausschuss** produziert wird.
+
+</Card>
+
+<DataChart type="line" title="Qualitätsregelkarte · Beispiel aus Folie 218" minWidth={880} height={380} xKey="nr" xType="number" xDomain={[2,11]} xLabel="Nr. / Zeit" yLabel="x̄" yDomain={[29.1,29.9]} tooltip={false} xTicks={[
+ {value:3,label:'3 / 08:30'},{value:4,label:'4 / 08:45'},{value:5,label:'5 / 09:00'},{value:6,label:'6 / 09:15'},
+ {value:7,label:'7 / 09:30'},{value:8,label:'8 / 09:45'},{value:9,label:'9 / 10:00'},{value:10,label:'10 / 10:15'},
+]} yTicks={[{value:29.2,label:'29,2'},{value:29.4,label:'29,4'},{value:29.6,label:'29,6'},{value:29.8,label:'29,8'}]} data={[
+ {nr:3,wert:29.60},{nr:4,wert:29.50},{nr:5,wert:29.54},{nr:6,wert:29.44},{nr:7,wert:29.50},{nr:8,wert:29.40},{nr:9,wert:29.36},{nr:10,wert:29.30},
+]} series={[{key:'wert',name:'Kalibrierte Stichprobenmittelwerte',dot:true}]} referenceLines={[
+ {y:29.733,label:'29,736 OEG (Quelllabel)',dashed:true},
+ {y:29.218,label:'29,264 UEG (Quelllabel)',dashed:true},
+]} source="PDF 193 / Folie 218 · Benes, Groh 2011 · Punktwerte und geometrische Linienlagen aus kalibriertem Raster rekonstruiert, gedruckte Grenzlabels unverändert" />
+
+<Callout type="warn" title="Quellwiderspruch bei den Eingriffsgrenzen">
+Gedruckt stehen **29,736 OEG** und **29,264 UEG**. Die rote untere Linie liegt im Bild jedoch bei ungefähr **29,218**, nicht bei 29,264; die obere geometrisch bei ungefähr **29,733**. Die Nachbildung erhält die gezeichneten Positionen und nennt die gedruckten Labels unverändert. Die Linie darf deshalb nicht still als exakte grafische Darstellung des jeweiligen Zahlenlabels interpretiert werden.
+</Callout>
+
+<DataTable caption="Punktwerte aus dem Raster kalibriert rekonstruiert; keine gedruckte Wertetabelle der Quelle" columns={[{key:'nr',label:'Nr.'},{key:'zeit',label:'Zeit'},{key:'wert',label:'x̄ (rekonstruiert)'}]} rows={[
+ {nr:'3',zeit:'08:30',wert:'29,60'},{nr:'4',zeit:'08:45',wert:'29,50'},{nr:'5',zeit:'09:00',wert:'29,54'},{nr:'6',zeit:'09:15',wert:'29,44'},
+ {nr:'7',zeit:'09:30',wert:'29,50'},{nr:'8',zeit:'09:45',wert:'29,40'},{nr:'9',zeit:'10:00',wert:'29,36'},{nr:'10',zeit:'10:15',wert:'29,30'},
+]} />
+
+Die y-Kalibrierung verwendet die gedruckten Gitterwerte **29,8** und **29,2**; die Punktmitten werden auf zwei Dezimalstellen umgerechnet. Die Quelle nennt für die y-Achse **keine Einheit**. Aus dem schematischen Beispiel werden keine zusätzlichen Eingriffsregeln erfunden.
+
+<Callout type="info" title="Grenze des zugewiesenen Quellenblocks">
+Die Agenda nennt **Prozesskettenabsicherung**. PDF-Seiten 174–193 enthalten dazu keine eigenständige weitere Ausarbeitung. Auch die Validierung (Phase 5) erscheint hier nur im Phasenüberblick. Diese Lücken werden nicht durch externe Inhalte ergänzt.
+</Callout>
+
+<SourceNote>Qualitätsmanagement · Kapitel 4 · PDF 191–193 · gedruckte Folien 216–218 · Bildquellen: Benes, Groh 2011</SourceNote>
+
+### Praxisunterlagen: vom abgegrenzten Prozess zur Verbesserung
+
+<Callout type="info" title="Zusammenhang der beiden Modulunterlagen">Die separate Datei „Gesamte Unterlagen Prozessmanagement“ ergänzt das Vorlesungsskript um Arbeitsblätter. Die ausgefüllte Beschaffung auf Seite 1 dient als Beispiel; Seite 2 ist die zugehörige Leervorlage. Verantwortlichkeiten, Risiken, Ursachen, Schnittstellen und Verbesserungspotenziale werden anschließend am selben Prozess bearbeitet. Die Vorlagen enthalten keine ausgefüllten Ergebnisse oder Musterbewertungen.</Callout>
+
+<DataTable caption="Prozessidentifikation und -abgrenzung · Zusatzunterlagen Seite 1" columns={[{key:'feld',label:'Feld'},{key:'inhalt',label:'Ausgefülltes Beispiel: Beschaffung durchführen'}]} rows={[
+ {feld:'Prozessname',inhalt:'BESCHAFFUNG DURCHFÜHREN. Namenskonvention: Substantiv + Verb; Art und Inhalt sollen selbsterklärend sein.'},
+ {feld:'Zweck',inhalt:'Sicherstellen, dass sämtliche von der Organisation benötigten externen Produkte bzw. Dienstleistungen zeitgerecht und in der geforderten Qualität zur Verfügung stehen.'},
+ {feld:'Kunden',inhalt:'Anforderer'},
+ {feld:'Erwartungen der Kunden',inhalt:'Zeitgerechte, wirtschaftliche und vollständige Zurverfügungstellung'},
+ {feld:'Outcome',inhalt:'Gelieferte Ware oder Leistung liegt beim Anforderer vor'},
+ {feld:'Auslöser',inhalt:'Genehmigte Anforderung ist eingetroffen'},
+ {feld:'Erster Prozessschritt',inhalt:'Anforderung kategorisieren (Lagerentnahme, Standardprodukt, Rahmenvertrag …)'},
+ {feld:'Letzter Prozessschritt',inhalt:'Ware oder Leistung an den Anforderer liefern'},
+ {feld:'Schnittstelle eingangsseitig',inhalt:'Genehmigungsprozess'},
+ {feld:'Schnittstelle outcomeseitig',inhalt:'Installations- und Rechnungslegungsprozess'},
+ {feld:'Ressourcen · Mensch',inhalt:'Einkäufer, Logistiker und Warenübernehmer'},
+ {feld:'Ressourcen · Information, Unterlagen & Know-how',inhalt:'Beschaffungsrichtlinien, Lieferantenbewertung, Standards, Rahmenverträge'},
+ {feld:'Ressourcen · Arbeitsumgebung, Betriebsmittel, Infrastruktur',inhalt:'Beschaffungssystem'},
+ {feld:'Erfolgsfaktoren',inhalt:'Auswahl geeigneter Lieferanten, zeitnahe Bestellnachverfolgung'},
+]} />
+
+<Columns count={2}>
+<Card title="Prozessgrenzen bestimmen" tone="accent">
+
+- **Zweck:** Was soll erreicht werden, warum ist der Prozess wichtig, welchen Einfluss hat er?
+- **Kunden:** Für wen läuft der Prozess, wer sind seine Hauptkunden und was erwarten sie?
+- **Outcome:** Welcher charakteristische Ergebniszustand entsteht bei jedem Durchlauf?
+- **Auslöser:** Welches Startereignis löst den Prozess bei jedem Durchlauf aus?
+- **Erster und letzter Schritt:** Wo beginnt und endet der Ablauf?
+
+</Card>
+<Card title="Schnittstellen und Ressourcen klären" tone="teal">
+
+- **Eingangsseitig:** Vorgelagerte Prozesse oder Stellen stoßen den Prozess mit ihrem Outcome an bzw. liefern initialen Input.
+- **Outcomeseitig:** Nachgelagerte Prozesse oder Stellen werden angestoßen bzw. erhalten Produkte, Unterlagen, Informationen oder Dienstleistungen als Input.
+- **Mensch:** tätige und unbedingt erforderliche Personen.
+- **Information:** standardmäßig benötigte Informationen und Unterlagen.
+- **Arbeitsumgebung:** Betriebsmittel und Infrastruktur.
+- **Erfolgsfaktoren:** Voraussetzungen für einen zufriedenstellenden Ablauf und Ansatzpunkte für künftige Prozessziele.
+
+</Card>
+</Columns>
+
+<DataTable caption="Leervorlage Schritt I · Zusatzunterlagen Seite 2 · Felder in Quellreihenfolge" columns={[{key:'feld',label:'Arbeitsblattfeld'},{key:'eintrag',label:'Eintrag'}]} rows={[
+ {feld:'Prozessname',eintrag:'________________'}, {feld:'Zweck',eintrag:'________________'},
+ {feld:'Kunden des Prozesses',eintrag:'________________'}, {feld:'Erwartungen der Kunden',eintrag:'________________'},
+ {feld:'Outcome',eintrag:'________________'}, {feld:'Auslöser',eintrag:'________________'},
+ {feld:'Erster Prozessschritt',eintrag:'________________'}, {feld:'Letzter Prozessschritt',eintrag:'________________'},
+ {feld:'Schnittstellen eingangsseitig',eintrag:'________________'}, {feld:'Schnittstellen outcomeseitig',eintrag:'________________'},
+ {feld:'Ressourcen: Mensch',eintrag:'________________'}, {feld:'Information, Unterlagen & Know-how',eintrag:'________________'},
+ {feld:'Arbeitsumgebung, Betriebsmittel, Infrastruktur',eintrag:'________________'}, {feld:'Erfolgsfaktoren',eintrag:'________________'},
+]} />
+
+### Ablauf und Verantwortlichkeiten
+
+<DataTable caption="Handschriftliche Ablaufvorlage · Zusatzunterlagen Seite 3 · leere Felder nativ nachgebaut" columns={[{key:'d',label:'Verantwortlichkeit · D'},{key:'e',label:'E'},{key:'m',label:'M'},{key:'i',label:'I'},{key:'input',label:'Input'},{key:'ablauf',label:'Ablauf'},{key:'output',label:'Output'}]} rows={Array.from({length:6},()=>({d:'___',e:'___',m:'___',i:'___',input:'________',ablauf:'________________',output:'________'}))} />
+
+<Callout type="info">Die handschriftliche Vorlage enthält die Kürzel D, E, M und I, aber keine ausgeschriebene Legende. Ihre Bedeutung wird hier nicht als Quellaussage ergänzt. Das Original hat keine ausgefüllten Prozessschritte; die Zeilenrasterung dient als Schreibfläche.</Callout>
+
+### Risiken und Ursachen untersuchen
+
+<DataTable caption="Arbeitsblatt Schritt 3: FMEA · Zusatzunterlagen Seite 4 · Kopf: Prozessname / Status" columns={[
+ {key:'schritt',label:'Prozessschritt'}, {key:'risiko',label:'Beschreibung Risiko: Was kann passieren?'},
+ {key:'folge',label:'Auswirkungen / Konsequenzen'}, {key:'eintritt',label:'Eintrittswahrscheinlichkeit (1–10)'},
+ {key:'auswirkung',label:'Auswirkung (1–10)'}, {key:'entdeckung',label:'Entdeckbarkeit (1–10)'},
+ {key:'kennzahl',label:'Risikokennzahl'}, {key:'massnahme',label:'Maßnahmen'},
+]} rows={Array.from({length:10},()=>({schritt:'___',risiko:'___',folge:'___',eintritt:'___',auswirkung:'___',entdeckung:'___',kennzahl:'___',massnahme:'___'}))} />
+
+<Callout type="merksatz">Die FMEA-Vorlage macht Risiken je Prozessschritt dokumentierbar. Bewertungssystematik und Risikoprioritätszahl werden in Kapitel 5 bei den Qualitätstechniken erklärt. Die Zusatzvorlage selbst enthält keine Bewertungen.</Callout>
+
+<SchematicFigure title="7-M-Methode · handschriftliche Vorlage, Zusatzunterlagen Seite 5" width={900} height={400} description="Fischgrätstruktur der Quelle: links Wirkung, auf der oberen Seite Material, Maschine und Mensch; unten Management, Messbarkeit und Methode. Der Titel lautet 7-M-Methode, die Zeichnung beschriftet sechs Äste." elements={[
+ {kind:'line',x1:150,y1:200,x2:840,y2:200,tone:'accent'},
+ {kind:'text',x:20,y:205,text:'Wirkung',fontSize:18},
+ ...[300,500,700].flatMap((x,i)=>[
+  {kind:'line',x1:x,y1:80,x2:x+100,y2:200,tone:'accent'},
+  {kind:'line',x1:x,y1:320,x2:x+100,y2:200,tone:'accent'},
+  {kind:'text',x:x,y:60,text:['Material','Maschine','Mensch'][i],fontSize:16,anchor:'middle'},
+  {kind:'text',x:x,y:350,text:['Management','Messbarkeit','Methode'][i],fontSize:16,anchor:'middle'},
+ ]),
+]} />
+
+<Callout type="warn" title="Titel und Zeichnung weichen voneinander ab">Auf Seite 5 steht „7-M-Methode“, die handschriftliche Zeichnung zeigt sechs beschriftete Äste. Ein siebter Ast wird nicht erfunden. Der Zusammenhang zur Ursachenanalyse wird in Kapitel 6 bei Ishikawa behandelt.</Callout>
+
+### Übergaben prüfen und Verbesserungen festhalten
+
+<DataTable caption="Arbeitsblatt Schritt 3: Schnittstellenanalyse · Zusatzunterlagen Seite 6 · Kopf: Prozessname / Status" columns={[
+ {key:'schritt',label:'Prozess-Schritt'}, {key:'von',label:'Schnittstelle von (Stelle/Rolle)'}, {key:'zu',label:'zu (Stelle/Rolle)'},
+ {key:'was',label:'Was wird an der Schnittstelle übergeben?'}, {key:'form',label:'In welcher Form findet die Übergabe statt? (Mail, Formular, mündlich, …)'},
+]} rows={Array.from({length:15},()=>({schritt:'___',von:'___',zu:'___',was:'________',form:'________'}))} />
+
+<DataTable caption="Arbeitsblatt Schritt 3: Liste der Verbesserungspotentiale · Zusatzunterlagen Seite 7 · Kopf: Prozessname / Status" columns={[
+ {key:'nr',label:'Nr.'},{key:'ansatz',label:'Ansatzpunkt'},{key:'loesung',label:'Verbesserungspotential / Lösungsansatz'},
+ {key:'bedeutung',label:'Bedeutung für den Prozess (1–4)'},{key:'aufwand',label:'Aufwand zur Umsetzung (1–4)'},
+]} rows={Array.from({length:10},(_,i)=>({nr:i+1,ansatz:'________',loesung:'________',bedeutung:'___',aufwand:'___'}))} />
+
+<SourceNote>Zusatzdatei „202411 HDBW WS2425 Vorlesung Qualitätsmanagement · Gesamte Unterlagen Prozessmanagement (1)“ · PDF-Seiten 1–7. Arbeitsblätter 4, 6 und 7: © Prof. Dr. Markus Kleinschwärzer, 2018. Leere Felder bleiben leer; keine erfundenen Lösungen.</SourceNote>
+
+</section>

@@ -1,48 +1,48 @@
 export const meta = {
   "id": "qm-qualitaetswerkzeuge",
   "title": "Kapitel 6 · Qualitätswerkzeuge",
-  "source": "Qualitätsmanagement · V 2.0, Oktober 2025 · Originalkapitel 7 · Folien 300–349 mit Quelllücken · PDF-Seiten 264–297",
-  "estimatedMinutes": 130,
+  "source": "Qualitätsmanagement · V 2.0, Oktober 2025 · PDF 264–297 · gedruckte Folien 300–349 (mit Lücken)",
+  "estimatedMinutes": 35,
   "sections": [
     {
-      "id": "qm-werkzeuge-einordnung",
-      "title": "Werkzeuge im Überblick",
-      "pages": "Folien 300–306"
+      "id": "qm6-qualitaetswerkzeuge-daten-erfassen-ursachen-verstehen",
+      "title": "Qualitätswerkzeuge: Daten erfassen, Ursachen verstehen",
+      "pages": "Folien 300–306 · Originalkapitel 7, hier Hauptkapitel 6"
     },
     {
-      "id": "qm-werkzeuge-erfassung",
+      "id": "qm6-fehlersammelliste-und-histogramm",
       "title": "Fehlersammelliste und Histogramm",
-      "pages": "Folien 307–309"
+      "pages": "Folien 307–309 · Originalkapitel 7, hier Hauptkapitel 6"
     },
     {
-      "id": "qm-werkzeuge-regelkarten",
-      "title": "Normalverteilung und Regelkartengrenzen",
-      "pages": "Folien 310–312, 314"
+      "id": "qm6-normalverteilung-und-regelkarten",
+      "title": "Normalverteilung und Regelkarten",
+      "pages": "Folien 310–312, 314 · Originalkapitel 7, hier Hauptkapitel 6"
     },
     {
-      "id": "qm-werkzeuge-regelkartenwahl",
+      "id": "qm6-regelkarten-auswaehlen-und-auswerten",
       "title": "Regelkarten auswählen und auswerten",
-      "pages": "Folien 313, 315, 328–329"
+      "pages": "Folien 313, 315, 328–329 · Originalkapitel 7, hier Hauptkapitel 6"
     },
     {
-      "id": "qm-werkzeuge-pareto-ishikawa",
-      "title": "Pareto und Ishikawa",
-      "pages": "Folien 330, 335–336"
+      "id": "qm6-pareto-und-ursache-wirkungs-diagramm",
+      "title": "Pareto und Ursache-Wirkungs-Diagramm",
+      "pages": "Folien 330, 335–336 · Originalkapitel 7, hier Hauptkapitel 6"
     },
     {
-      "id": "qm-werkzeuge-m7-analyse",
-      "title": "Affinitäten, Beziehungen und Portfolio",
-      "pages": "Folien 337–341"
+      "id": "qm6-m7-affinitaeten-beziehungen-und-portfolio",
+      "title": "M7: Affinitäten, Beziehungen und Portfolio",
+      "pages": "Folien 337–341 · Originalkapitel 7, hier Hauptkapitel 6"
     },
     {
-      "id": "qm-werkzeuge-matrix-baum",
-      "title": "Matrixdiagramm und Baumdiagramm",
-      "pages": "Folien 342–345"
+      "id": "qm6-m7-matrixdiagramm-und-baumdiagramm",
+      "title": "M7: Matrixdiagramm und Baumdiagramm",
+      "pages": "Folien 342–345 · Originalkapitel 7, hier Hauptkapitel 6"
     },
     {
-      "id": "qm-werkzeuge-realisierung",
-      "title": "Netzplan, Problementscheidungsplan und Zusammenwirken",
-      "pages": "Folien 303, 346–349"
+      "id": "qm6-m7-netzplan-und-vorsorge",
+      "title": "M7: Netzplan und Vorsorge",
+      "pages": "Folien 303, 346–349 · Originalkapitel 7, hier Hauptkapitel 6"
     }
   ],
   "keyTakeaways": [

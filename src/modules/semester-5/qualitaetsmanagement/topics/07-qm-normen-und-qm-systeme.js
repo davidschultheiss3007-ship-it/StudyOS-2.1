@@ -1,43 +1,43 @@
 export const meta = {
   "id": "qm-normen-und-qm-systeme",
-  "title": "Kapitel 7 · Normen, Richtlinien, Qualitätsmanagementsysteme",
-  "source": "Qualitätsmanagement · Originalkapitel 8 · Folien 350–380 (ohne 375) · PDF-Seiten 298–327 · V 2.0, Oktober 2025",
-  "estimatedMinutes": 110,
+  "title": "Kapitel 7 · Normen, Richtlinien und QM-Systeme",
+  "source": "Qualitätsmanagement · V 2.0, Oktober 2025 · PDF 298–327 · gedruckte Folien 350–380 (mit Lücken)",
+  "estimatedMinutes": 30,
   "sections": [
     {
-      "id": "qm08-normung",
+      "id": "qm7-normung-ordnung-verstaendigung-und-anforderungen",
       "title": "Normung: Ordnung, Verständigung und Anforderungen",
       "pages": "Folien 350–356"
     },
     {
-      "id": "qm08-normenfamilien",
+      "id": "qm7-normenfamilien-und-branchenspezifische-regelwerke",
       "title": "Normenfamilien und branchenspezifische Regelwerke",
       "pages": "Folien 357–360"
     },
     {
-      "id": "qm08-systemaufbau",
+      "id": "qm7-integrierte-managementsysteme-und-systemaufbau",
       "title": "Integrierte Managementsysteme und Systemaufbau",
       "pages": "Folien 361–364"
     },
     {
-      "id": "qm08-iso-system",
+      "id": "qm7-prozessorientiertes-qm-und-iso-9000-familie",
       "title": "Prozessorientiertes QM und ISO-9000-Familie",
       "pages": "Folien 365–367"
     },
     {
-      "id": "qm08-dokumentation",
+      "id": "qm7-dokumentation-und-auditarten",
       "title": "Dokumentation und Auditarten",
       "pages": "Folien 368–371"
     },
     {
-      "id": "qm08-auditprozess",
+      "id": "qm7-auditprozess-und-zertifizierung",
       "title": "Auditprozess und Zertifizierung",
       "pages": "Folien 372–374"
     },
     {
-      "id": "qm08-tqm-excellence",
+      "id": "qm7-tqm-efqm-und-business-excellence",
       "title": "TQM, EFQM und Business Excellence",
-      "pages": "Folien 376–380"
+      "pages": "Folien 376–380; Folie 375 ist in der gelieferten PDF nicht enthalten"
     }
   ],
   "keyTakeaways": [

@@ -1,48 +1,48 @@
 export const meta = {
   "id": "qm-qualitaetstechniken",
   "title": "Kapitel 5 · Qualitätstechniken",
-  "source": "Qualitätsmanagement · Kapitel 6 · Qualitätstechniken · PDF-Seiten 235–263",
-  "estimatedMinutes": 100,
+  "source": "Qualitätsmanagement · V 2.0, Oktober 2025 · PDF 235–263 · gedruckte Folien 268–299 (mit Lücken)",
+  "estimatedMinutes": 60,
   "sections": [
     {
-      "id": "qm-techniken-ueberblick",
+      "id": "qm5-qualitaetstechniken-und-werkzeuge",
       "title": "Qualitätstechniken und Werkzeuge",
-      "pages": "PDF-Seiten 235–239 · gedruckte Folien 268–272"
+      "pages": "Qualitätsmanagement · Kapitel 6 · PDF-Seiten 235–239 (1-basiert) · gedruckte Folien 268–272 · Abbildung 271: Benes, Groh 2011"
     },
     {
-      "id": "qm-fmea-methodik",
+      "id": "qm5-fmea-methodik-und-bewertung",
       "title": "FMEA: Methodik und Bewertung",
-      "pages": "PDF-Seiten 240–244 · gedruckte Folien 273–277"
+      "pages": "Qualitätsmanagement · Kapitel 6 · PDF-Seiten 240–244 (1-basiert) · gedruckte Folien 273–277 · Tabellen/Schaubild: Benes, Groh 2011"
     },
     {
-      "id": "qm-fmea-anwendung",
+      "id": "qm5-fmea-arten-durchfuehrung-und-grenzen",
       "title": "FMEA: Arten, Durchführung und Grenzen",
-      "pages": "PDF-Seiten 245–248 · gedruckte Folien 278, 280–282"
+      "pages": "Qualitätsmanagement · Kapitel 6 · PDF-Seiten 245–248 (1-basiert) · gedruckte Folien 278, 280–282 · Arten: Pfei7.30 · Formblatt: Lei7.13"
     },
     {
-      "id": "qm-qfd-methodik",
+      "id": "qm5-qfd-haus-und-vorgehensweise",
       "title": "QFD-Haus und Vorgehensweise",
-      "pages": "PDF-Seiten 249–251 · gedruckte Folien 283–285"
+      "pages": "Qualitätsmanagement · Kapitel 6 · PDF-Seiten 249–251 (1-basiert) · gedruckte Folien 283–285"
     },
     {
-      "id": "qm-qfd-maus",
+      "id": "qm5-qfd-am-beispiel-computer-maus",
       "title": "QFD am Beispiel Computer-Maus",
-      "pages": "PDF-Seiten 252–254 · gedruckte Folien 286–288"
+      "pages": "Qualitätsmanagement · Kapitel 6 · PDF-Seiten 252–254 (1-basiert) · gedruckte Folien 286–288 · Abbildungen: Benes, Groh 2014"
     },
     {
-      "id": "qm-benchmarking",
+      "id": "qm5-benchmarking-leistungsprofile-und-arten",
       "title": "Benchmarking: Leistungsprofile und Arten",
-      "pages": "PDF-Seiten 255–256 · gedruckte Folien 291–292"
+      "pages": "Qualitätsmanagement · Kapitel 6 · PDF-Seiten 255–256 (1-basiert) · gedruckte Folien 291–292 · Benes, Groh 2011"
     },
     {
-      "id": "qm-poka-yoke",
+      "id": "qm5-poka-yoke-und-menschliche-fehlhandlungen",
       "title": "Poka Yoke und menschliche Fehlhandlungen",
-      "pages": "PDF-Seiten 257–259 · gedruckte Folien 293–295"
+      "pages": "Qualitätsmanagement · Kapitel 6 der Quelle · PDF-Seiten 257–259 (1-basiert) · gedruckte Folien 293–295 · Matrix: Benes, Groh 2011 · Entscheidungsbaum: KrQu94"
     },
     {
-      "id": "qm-taguchi-bsc",
+      "id": "qm5-taguchi-und-balanced-scorecard",
       "title": "Taguchi und Balanced Scorecard",
-      "pages": "PDF-Seiten 260–263 · gedruckte Folien 296–299"
+      "pages": "Qualitätsmanagement · Kapitel 6 der Quelle · PDF-Seiten 260–263 (1-basiert) · gedruckte Folien 296–299 · Taguchi: BrFr08 · Balanced Scorecard: RoKa97"
     }
   ],
   "keyTakeaways": [

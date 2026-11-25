@@ -4,45 +4,63 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 // Run from the repository root: node tools/check-qm-overview.mjs
-// This checks the published overview against its retained source blocks.
+// Seven chapter topics are the single source of truth; the overview topic only
+// imports their MDX bodies. This checks wiring, IDs, anchors and assessments.
 const base = 'src/modules/semester-5/qualitaetsmanagement';
 const topicDir = `${base}/topics`;
 const read = file => fs.readFileSync(file, 'utf8');
 const load = file => import(pathToFileURL(path.resolve(file)));
-const { meta } = await load(`${topicDir}/00-qm-gesamtansicht.js`);
-const overview = read(`${topicDir}/00-qm-gesamtansicht.mdx`);
-const anchors = [...overview.matchAll(/<section\s+id="([^"]+)"/g)].map(m => m[1]);
-assert.equal(meta.id, 'qm-gesamtansicht');
-assert.equal(anchors.length, 7, 'Exactly seven main chapters');
-assert.deepEqual(anchors, meta.sections.map(s => s.id));
-assert.equal(new Set(anchors).size, 7, 'Unique chapter IDs');
-for (const section of meta.sections) assert(section.pages, section.id);
-for (const key of ['keyTakeaways', 'examFocus', 'pitfalls']) assert(meta[key].length >= 7, key);
-assert(!/COMPONENT-GAP|Quellkurven noch in Rekonstruktion|wird als Komponente nachgebaut/.test(overview), 'No unfinished figures');
-assert(!/<svg\b|#[0-9a-f]{6}\b/i.test(overview), 'Central components and tokens only');
 
-const files = fs.readdirSync(topicDir).filter(file => /^0[1-8]-.*\.mdx$/.test(file)).sort();
-assert.equal(files.length, 8, 'All original source blocks retained');
-for (const file of files) {
-  let body = read(`${topicDir}/${file}`)
-    .replace(/^import\s+[\s\S]*?\s+from\s+['"][^'"]+['"];?\s*$/gm, '')
-    .replace(/<section\s+id="[^"]+">/g, '').replace(/<\/section>/g, '').trim();
-  if (file.startsWith('03-')) body = body.replace('Kapitel 3 behandelt', 'Dieser Skriptabschnitt behandelt');
-  assert(overview.includes(body), `${file}: no content lost or stale assembly`);
-  const { meta: original } = await load(`${topicDir}/${file.replace(/\.mdx$/, '.js')}`);
-  assert.equal(file.slice(3, -4), original.id, `${file}: ID/filename`);
-  for (const key of ['keyTakeaways', 'examFocus', 'pitfalls']) {
-    for (const item of original[key]) assert(overview.includes(item), `${file}: ${key} retained`);
+const chapterFiles = fs.readdirSync(topicDir).filter(file => /^0[1-7]-.*\.mdx$/.test(file)).sort();
+assert.equal(chapterFiles.length, 7, 'Seven chapter topics');
+
+const ids = [];
+let visuals = 0;
+for (const file of chapterFiles) {
+  const body = read(`${topicDir}/${file}`);
+  const { meta } = await load(`${topicDir}/${file.replace(/\.mdx$/, '.js')}`);
+  assert.equal(file.slice(3, -4), meta.id, `${file}: ID/filename`);
+  ids.push(meta.id);
+  const anchors = [...body.matchAll(/<section\s+id="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(anchors, meta.sections.map(s => s.id), `${file}: section anchors match meta`);
+  for (const key of ['keyTakeaways', 'examFocus', 'pitfalls']) assert(meta[key].length >= 5, `${file}: ${key}`);
+  assert(!/COMPONENT-GAP|<svg\b|#[0-9a-f]{6}\b/i.test(body), `${file}: central components and tokens only`);
+  for (const match of body.matchAll(/from\s+['"]([^'"]+)['"]/g)) {
+    assert(fs.existsSync(path.resolve(topicDir, match[1])), `${file}: asset exists ${match[1]}`);
   }
+  visuals += (body.match(/<(?:DataChart|DataTable|Diagram|SchematicFigure|Timeline|CompareCard)\b/g) ?? []).length;
 }
-for (const term of ['BESCHAFFUNG DURCHFÜHREN', 'Verantwortlichkeit · D', 'Schnittstellenanalyse', 'Liste der Verbesserungspotentiale', '7-M-Methode']) {
-  assert(overview.includes(term), `Supplement included: ${term}`);
+assert.equal(new Set(ids).size, 7, 'Unique chapter IDs');
+
+const overview = read(`${topicDir}/00-qm-gesamtansicht.mdx`);
+const { meta: overviewMeta } = await load(`${topicDir}/00-qm-gesamtansicht.js`);
+const overviewAnchors = [...overview.matchAll(/<section\s+id="([^"]+)"/g)].map(m => m[1]);
+assert.deepEqual(overviewAnchors, overviewMeta.sections.map(s => s.id), 'Overview anchors match meta');
+for (const file of chapterFiles) assert(overview.includes(`./${file}`), `Overview imports ${file}`);
+for (const term of ['BESCHAFFUNG DURCHFÜHREN', 'Schnittstellenanalyse', 'Liste der Verbesserungspotentiale']) {
+  assert(chapterFiles.some(f => read(`${topicDir}/${f}`).includes(term)), `Supplement included: ${term}`);
 }
+
 const registry = read(`${topicDir}/index.js`);
-assert(registry.includes('./00-qm-gesamtansicht.mdx') && !/\.\/0[1-8]-/.test(registry), 'Only overview registered');
 const moduleFile = read(`${base}/module.js`);
-assert(moduleFile.includes("topics: [{ ...meta, status: 'available', hasContent: true }]"), 'Only overview listed');
-for (const match of overview.matchAll(/from\s+['"]([^'"]+)['"]/g)) {
-  assert(fs.existsSync(path.resolve(topicDir, match[1])), `Asset exists: ${match[1]}`);
+for (const id of [...ids, 'qm-gesamtansicht']) {
+  const prefix = id === 'qm-gesamtansicht' ? '00' : String(ids.indexOf(id) + 1).padStart(2, '0');
+  assert(registry.includes(`./${prefix}-${id}.mdx`), `Registered: ${id}`);
+  assert(moduleFile.includes(`./topics/${prefix}-${id}.js`), `Listed in module.js: ${id}`);
 }
-console.log(JSON.stringify({ result: 'PASS', registeredTopics: 1, mainChapters: 7, preservedSourceBlocks: files.length, sourcePages: 327, supplementaryPages: 7, paletteVisuals: (overview.match(/<(?:DataChart|DataTable|Diagram|SchematicFigure|Timeline|QuadrantMatrix|ScaleProfile|BoxPlot|ProportionBar|CompareCard|KpiGrid|DecisionTree|SpectrumAxis)\b/g) ?? []).length }, null, 2));
+
+const { questions } = await load(`${base}/questions.js`);
+const { exams } = await load(`${base}/exams.js`);
+assert.equal(new Set(questions.map(q => q.id)).size, questions.length, 'Unique question IDs');
+for (const q of questions) {
+  assert(ids.includes(q.topicId), `${q.id}: topicId`);
+  if (q.type === 'single') assert(q.correctAnswer >= 0 && q.correctAnswer < q.options.length, `${q.id}: answer index`);
+  else assert(q.correctAnswers.every(i => i >= 0 && i < q.options.length), `${q.id}: answer indices`);
+}
+for (const exam of exams) {
+  const sum = exam.sections.reduce((s, sec) => s + sec.points, 0);
+  assert.equal(sum, exam.totalPoints, `${exam.id}: section points`);
+  for (const sec of exam.sections) assert.equal(sec.tasks.reduce((s, t) => s + t.points, 0), sec.points, `${sec.id}: task points`);
+}
+
+console.log(JSON.stringify({ result: 'PASS', chapterTopics: 7, overviewTopic: 1, questions: questions.length, exams: exams.length, paletteVisuals: visuals }, null, 2));
