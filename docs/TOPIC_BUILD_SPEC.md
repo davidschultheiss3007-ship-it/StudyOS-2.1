@@ -225,7 +225,9 @@ lazy-loaded inside `DataChart` / `Diagram` / `Scene3D` / `Surface3D`.
 - `<ProportionBar segments={[{label,value,color?,sub?}]} caption? source? showInline?={true} />`
 
 **Structure & relationships**
-- `<Diagram chart={\`graph LR; A-->B\`} title? source? height?={260} />` (mermaid syntax)
+- `<Diagram chart={\`graph LR; A-->B\`} title? source? height?={260} minWidth?={number|"content"} />` (mermaid syntax)
+  `minWidth="content"` erhält die gemessene Originalbreite und damit die Schriftgröße dichter
+  Quellschemata; auf schmalen Ansichten scrollt nur der Diagrammbereich horizontal.
 - `<Timeline events={[{label?,title,text?}]} />`
 - `<DecisionTree nodes={[{label,detail?,children?:[…]}]} />`
 - `<QuadrantMatrix xLabel yLabel xLow xHigh yLow yHigh caption? quadrants={[{pos:'tl|tr|bl|br',title,points?:[],accent?}]} />`

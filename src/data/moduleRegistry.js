@@ -6,6 +6,7 @@ import { bundle as dataScience } from '../modules/semester-5/data-science/index.
 import { bundle as corporateFinancialManagement } from '../modules/semester-5/corporate-financial-management/index.js';
 import { bundle as industrialEconomics } from '../modules/semester-5/industrieoekonomik/index.js';
 import { bundle as qualityManagement } from '../modules/semester-5/qualitaetsmanagement/index.js';
+import { bundle as businessLaw } from '../modules/semester-5/wirtschaftsrecht/index.js';
 
 const bundles = [
   assetManagement,
@@ -16,6 +17,7 @@ const bundles = [
   corporateFinancialManagement,
   industrialEconomics,
   qualityManagement,
+  businessLaw,
 ];
 
 export const allModules = bundles.map(b => b.module);

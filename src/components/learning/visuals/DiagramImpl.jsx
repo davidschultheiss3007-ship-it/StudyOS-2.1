@@ -72,16 +72,23 @@ export default function DiagramImpl({ chart, code, minWidth }) {
         if (result && !cancelled && ref.current) {
           ref.current.innerHTML = result.svg;
           fitReducedMotionFlowchart(ref.current);
+          // Opt-in source schematics keep their measured label size. The
+          // surrounding region scrolls instead of shrinking dense legal text.
+          if (minWidth === 'content') {
+            const svg = ref.current.querySelector('svg');
+            const width = svg?.viewBox.baseVal.width;
+            if (width > 0) ref.current.style.minWidth = `${Math.ceil(width)}px`;
+          }
         }
       })
       .catch(err => { if (!cancelled) setError(err?.message ?? 'Diagramm konnte nicht gerendert werden.'); });
     return () => { cancelled = true; };
-  }, [id, source, theme]);
+  }, [id, source, theme, minWidth]);
 
   if (error) {
     return <p className="text-sm text-[var(--color-error)]">Diagrammfehler: {error}</p>;
   }
-  const diagram = <div ref={ref} className="flex justify-center [&_svg]:h-auto [&_svg]:max-w-full" style={minWidth ? { minWidth } : undefined} aria-label={minWidth ? undefined : 'Diagramm'} />;
+  const diagram = <div ref={ref} className="flex justify-center [&_svg]:h-auto [&_svg]:max-w-full" style={minWidth && minWidth !== 'content' ? { minWidth } : undefined} aria-label={minWidth ? undefined : 'Diagramm'} />;
   if (minWidth) {
     return <div className="overflow-x-auto" role="region" aria-label="Diagramm" tabIndex={0}>{diagram}</div>;
   }

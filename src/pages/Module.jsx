@@ -116,8 +116,8 @@ export function Module() {
       {/* Tab panels */}
       <div className="mt-6">
         {activeArea === 'learn' && (
-          <div className="grid gap-6 lg:grid-cols-[1fr_260px]">
-            <div>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
+            <div className="min-w-0">
               <div className="mb-4 flex items-baseline justify-between gap-3">
                 <h2 className="text-lg font-semibold text-foreground">Topics</h2>
                 {totalTopics > 0 && (
@@ -150,7 +150,7 @@ export function Module() {
               </div>
             </div>
 
-            <aside className="lg:sticky lg:top-6 lg:self-start">
+            <aside className="min-w-0 lg:sticky lg:top-6 lg:self-start">
               <h3 className="mb-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Quellen &amp; Skripte</h3>
               {mod.sources?.length > 0 ? (
                 <ul className="flex flex-col gap-3">

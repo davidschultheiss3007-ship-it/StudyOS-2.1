@@ -50,7 +50,7 @@ export function TopicCard({ topic, moduleId }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <span
           className={cn(
-            'truncate text-sm font-semibold leading-snug text-foreground transition-colors',
+            'break-words text-sm font-semibold leading-snug text-foreground transition-colors',
             'group-hover:text-[var(--color-accent)]',
             done && 'text-muted-foreground group-hover:text-muted-foreground',
           )}
