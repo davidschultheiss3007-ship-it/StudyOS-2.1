@@ -1,0 +1,274 @@
+<section id="ioek-4-annahmen">
+
+## Differenzierte Produkte und Preisspielraum
+
+<DefinitionBox term="Monopolistische Konkurrenz" source="Folie 95">
+Viele Anbieter und viele Nachfrager treffen aufeinander. Die Produkte sind **begrenzt substituierbar**: Sie unterscheiden sich in Merkmalen, sind aber ähnlich oder dienen demselben Zweck. Deshalb besitzt jedes Unternehmen einen begrenzten Preissetzungsspielraum.
+</DefinitionBox>
+
+<Columns count={2}>
+<Card title="Marktstruktur" tone="accent">
+
+- **Viele Anbieter, viele Nachfrager.**
+- **Geringe Eintrittsbarrieren.**
+- Geringe, aber vorhandene Rückwirkungen zwischen den Anbietern.
+
+</Card>
+<Card title="Güter und Entscheidungen" tone="teal">
+
+- Ähnliche Güter mit unterschiedlichen Merkmalen.
+- Im Modell **keine Transaktionskosten**, etwa durch die Fahrt zu verschiedenen Anbietern.
+- Preissetzungsmöglichkeit innerhalb eines gewissen Spielraums.
+
+</Card>
+</Columns>
+
+<CompareCard items={[
+  { title: 'Fast Food im Einkaufszentrum', accent: 'accent', points: ['Gleicher Ort, unterschiedliches Essen: Burger, chinesisches Essen, Gyros, Döner.', 'Die Präferenz für ein bestimmtes Essen bindet Kunden nur innerhalb eines begrenzten Preisbereichs.'] },
+  { title: 'Hotels an einer Promenade', accent: 'purple', points: ['Gleicher Ort, unterschiedliche Stile und Ausstattung.', 'Das bevorzugte stilvolle Hotel konkurriert mit preiswerteren, weniger stilvollen Alternativen.'] },
+]} />
+
+### Die Fühlbarkeitsschwelle
+
+<DataTable columns={[{key:'produkt',label:'Beispiel'},{key:'start',label:'Ausgangspreis'},{key:'moderat',label:'Präferenz bleibt bestehen'},{key:'stark',label:'Möglicher Wechsel'},{key:'alternative',label:'Alternative'}]} rows={[
+  {produkt:'Pizza',start:'6 €',moderat:'7,50 €',stark:'12 €',alternative:'Hamburger: 5 €'},
+  {produkt:'Stylisches Hotel pro Nacht',start:'170 €',moderat:'195 €',stark:'250 €',alternative:'Weniger stylisches Hotel: 150 €'},
+]} caption="Folie 97 · Die Quelle beschreibt mögliche Kundenentscheidungen, keine universellen festen Preisschwellen." />
+
+<Callout type="merksatz">
+Solange die **Fühlbarkeitsschwelle** nicht überschritten wird, bleibt der Kunde möglicherweise bei seinem bevorzugten Produkt. Bei einer stärkeren Erhöhung wechselt er zum ähnlichen Konkurrenzangebot: Die monopolähnliche Preissetzungsmacht ist begrenzt.
+</Callout>
+
+<SourceNote>Industrieökonomik · Teil 4 · Folien 95–97</SourceNote>
+</section>
+
+<section id="ioek-4-kosten">
+
+## Exkurs: Kosten und Minimalkosten­menge
+
+<Columns count={2}>
+<Card title="Gesamtkosten und Fixkosten" tone="accent">
+
+- **Kurzfristig gibt es Fixkosten.**
+- Gesamtkosten sind die Summe von variablen und fixen Kosten.
+- Bei einer Menge von null entsprechen die Gesamtkosten den Fixkosten; die variablen Kosten sind null.
+
+</Card>
+<Card title="Grenzkosten" tone="orange">
+
+- Kosten der nächsten produzierten Einheit; näherungsweise die Ableitung der Kosten nach der Menge.
+- Bei konstantem Kapital wird die zunehmende Auslastung teurer, etwa bei Produktion über Sonn- und Feiertage.
+- Deshalb steigen die Grenzkosten im gezeigten Beispiel.
+
+</Card>
+</Columns>
+
+<SchematicFigure title="Entwicklung der Gesamtkosten" source="Folie 99 · symbolische Grafik aus PDF-Vektoren und Textpositionen rekonstruiert; keine numerischen Messwerte" width={596} height={456} minWidth={560.0} elements={[{"kind":"path","d":"M24.59 338.96 L399.28 338.96","tone":"muted","strokeWidth":4.08},{"kind":"path","d":"M24.68 399.09 L29.76 398.6 L34.83 398.12 L39.9 397.65 L44.95 397.17 L49.99 396.68 L55.02 396.17 L60.04 395.63 L65.04 395.05 L70.04 394.42 L75.01 393.74 L79.98 392.99 L84.92 392.17 L89.85 391.27 L94.77 390.29 L99.67 389.21 L104.54 388.02 L109.41 386.72 L114.25 385.3 L119.07 383.74 L123.87 382.04 L128.65 380.2 L133.41 378.22 L138.15 376.06 L142.86 373.72 L147.55 371.22 L152.22 368.52 L156.86 365.62 L161.48 362.52 L166.07 359.2 L170.64 355.66 L175.17 351.9 L179.68 347.9 L184.16 343.64 L188.62 339.14 L193.04 334.36 L197.44 329.32 L202.56 323.06 L207.62 316.5 L210.12 313.1 L212.6 309.64 L215.08 306.12 L217.52 302.52 L219.96 298.86 L222.4 295.12 L224.8 291.3 L227.2 287.44 L229.58 283.5 L231.96 279.48 L234.32 275.4 L236.66 271.26 L239.0 267.06 L241.34 262.78 L243.66 258.46 L245.96 254.06 L248.26 249.6 L250.56 245.08 L252.84 240.48 L255.12 235.84 L257.4 231.14 L259.66 226.36 L261.92 221.54 L264.18 216.64 L266.44 211.7 L268.7 206.7 L270.94 201.64 L273.2 196.52 L275.44 191.36 L277.68 186.12 L279.92 180.84 L282.16 175.5 L284.42 170.1 L286.66 164.66 L288.9 159.16 L291.16 153.6 L293.4 148.0 L295.66 142.34 L297.92 136.64 L300.18 130.88 L302.44 125.08 L304.72 119.22 L307.0 113.32 L309.28 107.38 L311.58 101.38 L313.88 95.34 L316.2 89.24 L318.52 83.1 L320.84 76.92 L323.18 70.7 L325.52 64.42 L327.88 58.1 L330.26 51.76 L332.64 45.36 L335.04 38.92 L337.44 32.42 L339.88 25.9","tone":"negative","strokeWidth":4.08},{"kind":"path","d":"M23.51 336.28 L28.61 335.76 L33.71 335.22 L38.81 334.64 L43.92 334.02 L49.03 333.36 L54.14 332.64 L59.25 331.88 L64.35 331.04 L69.45 330.16 L74.53 329.2 L79.61 328.16 L84.67 327.06 L89.71 325.88 L94.73 324.6 L99.74 323.24 L104.72 321.8 L109.68 320.24 L114.61 318.6 L119.51 316.84 L124.38 314.96 L129.22 312.98 L134.02 310.88 L138.79 308.66 L143.51 306.3 L148.19 303.82 L152.83 301.2 L157.42 298.44 L161.96 295.52 L166.45 292.46 L170.89 289.26 L175.27 285.88 L179.6 282.36 L183.86 278.66 L188.08 274.78 L192.22 270.74 L196.28 266.5 L199.22 263.34 L202.08 260.14 L204.88 256.92 L207.62 253.7 L210.3 250.44 L212.94 247.14 L215.5 243.82 L218.02 240.46 L220.5 237.06 L222.94 233.62 L225.32 230.12 L227.68 226.58 L229.98 222.98 L232.28 219.32 L234.52 215.6 L236.76 211.82 L238.96 207.96 L241.14 204.02 L243.3 200.02 L245.46 195.92 L247.58 191.76 L249.72 187.5 L251.84 183.14 L253.96 178.68 L256.08 174.14 L258.2 169.48 L260.32 164.72 L262.46 159.84 L264.6 154.86 L266.78 149.76 L268.94 144.52 L271.14 139.18 L273.36 133.7 L275.62 128.08 L277.9 122.32 L280.2 116.44 L282.54 110.4 L284.92 104.22 L287.34 97.88 L289.82 91.4 L292.32 84.74 L294.88 77.94 L297.5 70.96 L300.18 63.82 L302.9 56.5 L305.68 49.0 L308.54 41.32 L311.46 33.46 L314.44 25.4","tone":"accent","strokeWidth":4.08},{"kind":"path","d":"M22.52 28.48 L22.52 399.83","tone":"ink","strokeWidth":3.12},{"kind":"path","d":"M401.36 399.75 L22.52 399.75","tone":"ink","strokeWidth":3.12},{"kind":"path","d":"M257.2 233.34 L302.24 233.6","tone":"negative","strokeWidth":1.6},{"kind":"path","d":"M301.54 225.12 L298.08 225.12 L302.24 233.44 L305.36 227.2 L301.84 227.2 L301.54 226.9 L301.54 225.12","tone":"negative","strokeWidth":1.6,"fill":"negative","opacity":1},{"kind":"path","d":"M302.62 129.76 L301.84 129.76 L301.54 130.06 L301.54 226.9 L301.84 227.2 L302.62 227.2 L302.92 226.9 L302.92 130.06 L302.62 129.76","tone":"negative","strokeWidth":1.6,"fill":"negative","opacity":1},{"kind":"path","d":"M306.4 225.12 L302.92 225.12 L302.92 226.9 L302.62 227.2 L305.36 227.2 L306.4 225.12","tone":"negative","strokeWidth":1.6,"fill":"negative","opacity":1},{"kind":"path","d":"M302.24 123.52 L298.08 131.82 L301.54 131.82 L301.54 130.06 L301.84 129.76 L305.36 129.76 L302.24 123.52","tone":"negative","strokeWidth":1.6,"fill":"negative","opacity":1},{"kind":"path","d":"M305.36 129.76 L302.62 129.76 L302.92 130.06 L302.92 131.82 L306.4 131.82 L305.36 129.76","tone":"negative","strokeWidth":1.6,"fill":"negative","opacity":1},{"kind":"text","x":31.44,"y":34.62,"text":"Kosten","fontSize":19.44,"tone":"ink"},{"kind":"text","x":428.68,"y":397.02,"text":"𝑦","fontSize":19.44,"tone":"ink"},{"kind":"text","x":368.92,"y":29.92,"text":"Variable Kosten","fontSize":19.44,"tone":"negative"},{"kind":"text","x":331.34,"y":319.56,"text":"Fixe Kosten","fontSize":19.44,"tone":"muted"},{"kind":"text","x":206.12,"y":27.42,"text":"Gesamtkosten","fontSize":19.44,"tone":"accent"},{"kind":"text","x":295.72,"y":255.8,"text":"1","fontSize":19.44,"tone":"ink"},{"kind":"text","x":325.82,"y":184.34,"text":"Grenzkosten","fontSize":19.44,"tone":"negative"}]} />
+
+<DefinitionBox term="ATC – Average Total Costs" source="Folie 100">
+ATC bezeichnet die **durchschnittlichen Gesamtkosten**. Die Kurve fällt zunächst und steigt nach der Minimalkostenmenge wieder.
+</DefinitionBox>
+
+<SchematicFigure title="Durchschnittskosten und Minimalkostenmenge" source="Folie 100 · symbolische Grafik aus PDF-Vektoren und Textpositionen rekonstruiert; keine numerischen Messwerte" width={620} height={456} minWidth={560.0} elements={[{"kind":"path","d":"M135.33 22.3 L136.12 28.62 L136.91 34.94 L137.71 41.26 L138.52 47.56 L139.33 53.86 L140.16 60.16 L141.01 66.42 L141.87 72.68 L142.74 78.9 L143.64 85.1 L144.55 91.28 L145.49 97.4 L146.46 103.5 L147.45 109.56 L148.47 115.56 L149.51 121.52 L150.59 127.44 L151.71 133.28 L152.85 139.08 L154.04 144.8 L155.26 150.48 L156.52 156.06 L157.83 161.58 L159.17 167.02 L160.57 172.38 L162.01 177.66 L163.5 182.84 L165.04 187.94 L166.63 192.94 L168.28 197.84 L169.98 202.64 L171.74 207.32 L173.56 211.9 L175.44 216.38 L177.39 220.72 L179.39 224.96 L181.47 229.06 L183.61 233.04 L185.82 236.9 L188.11 240.62 L190.47 244.18 L192.9 247.62 L198.0 254.06 L203.42 259.88 L209.18 265.04 L215.64 269.8 L219.24 272.0 L222.94 274.0 L226.78 275.8 L230.72 277.4 L234.78 278.82 L238.96 280.04 L243.24 281.1 L247.6 281.98 L252.08 282.7 L256.64 283.26 L261.28 283.64 L266.02 283.9 L270.84 283.98 L275.74 283.94 L280.72 283.76 L285.76 283.44 L290.86 283.0 L296.02 282.42 L301.26 281.74 L306.54 280.96 L311.88 280.04 L317.26 279.04 L322.68 277.94 L328.14 276.76 L333.64 275.48 L339.16 274.12 L344.72 272.68 L350.32 271.18 L355.92 269.6 L361.54 267.98 L367.18 266.28 L372.82 264.54 L378.46 262.76 L384.12 260.94 L389.76 259.08 L395.4 257.18 L401.04 255.26 L406.66 253.32 L412.26 251.36 L417.84 249.4 L423.4 247.44 L428.92 245.46 L434.4 243.5","tone":"accent","strokeWidth":4.08},{"kind":"path","d":"M65.55 40.5 L65.55 392.08","tone":"ink","strokeWidth":3.12},{"kind":"path","d":"M444.4 392.16 L65.55 392.16","tone":"ink","strokeWidth":3.12},{"kind":"path","d":"M259.4 284.0 L259.4 391.66","tone":"accent","strokeWidth":1.6},{"kind":"text","x":457.06,"y":393.52,"text":"𝑦","fontSize":19.44,"tone":"ink"},{"kind":"text","x":416.92,"y":233.88,"text":"ATC","fontSize":19.44,"tone":"accent"},{"kind":"text","x":197.76,"y":411.47,"text":"Minimalkosten-","fontSize":19.44,"tone":"ink"},{"kind":"text","x":232.56,"y":434.75,"text":"menge","fontSize":19.44,"tone":"ink"},{"kind":"text","x":55.44,"y":34.62,"text":"Kosten","fontSize":19.44,"tone":"ink"}]} />
+
+<Timeline events={[
+  {title:'Zunächst fallende Durchschnittskosten',text:'Fixkosten verteilen sich auf immer mehr Stücke. Dieser Umlage-Effekt überkompensiert zunächst die steigenden Grenzkosten.'},
+  {title:'Der Umlage-Effekt wird schwächer',text:'Ab einer bestimmten Produktionsmenge sind die Fixkosten bereits auf so viele Stücke verteilt, dass zusätzliche Produktion die Umlage immer weniger verbessert.'},
+  {title:'Danach steigende Durchschnittskosten',text:'Nun schlägt der Effekt steigender Grenzkosten stärker durch. Nach dem Minimum steigen die Durchschnittskosten.'},
+]} />
+
+<Callout type="info">Die beiden Folien enthalten zusätzlich die ältere Fußzeile „Einführung in die VWL · WING Wintersemester 2023/24“. Hier werden sie unter den aktuellen Industrieökonomik-Foliennummern 99–100 geführt.</Callout>
+
+<SourceNote>Industrieökonomik · Teil 4 · Folien 99–100</SourceNote>
+</section>
+
+<section id="ioek-4-erster-anbieter">
+
+## Der erste Anbieter: Übergewinn
+
+<Card title="First mover advantage" tone="purple" exam>
+
+Das erste Unternehmen hat in der Anfangsphase noch keine Konkurrenz. Es kann wie ein Monopolist agieren und **Übergewinne** realisieren.
+
+</Card>
+
+<SchematicFigure title="Profit des ersten Teilnehmers" source="Folie 101 · symbolische Grafik aus PDF-Vektoren und Textpositionen rekonstruiert; keine numerischen Messwerte" width={820} height={478} minWidth={697.0} elements={[{"kind":"rect","x":154.62,"y":225.92,"width":150.92,"height":42.8,"fill":"orange","tone":"orange","opacity":0.3,"rx":0},{"kind":"path","d":"M154.62 225.92 L156.0 267.28 L304.16 268.72 L305.54 227.34 Z","tone":"orange","strokeWidth":1.6},{"kind":"path","d":"M155.96 364.79 C216.36 351.89 276.76 338.98 317.96 296.58 C359.18 254.16 387.24 146.16 403.22 110.3 C419.22 74.46 416.54 77.96 413.88 81.46","tone":"negative","strokeWidth":5.0},{"kind":"path","d":"M153.47 420.61 L153.47 43.02 L151.97 43.02 L151.97 420.61 L153.47 420.61 M158.72 45.02 L152.72 33.02 L146.72 45.02 L158.72 45.02","tone":"accent","strokeWidth":1.6,"fill":"accent","opacity":1},{"kind":"path","d":"M152.72 419.86 H674.92 V421.36 H152.72 Z M672.92 414.61 L684.92 420.61 L672.92 426.61 L672.92 414.61","tone":"accent","strokeWidth":1.6,"fill":"accent","opacity":1},{"kind":"path","d":"M221.16 138.98 C222.16 163.9 223.16 188.82 233.16 209.14 C243.16 229.44 258.66 250.36 281.16 260.82 C303.66 271.3 337.16 279.3 368.16 271.9 C399.16 264.52 438.16 253.44 467.16 216.52 C496.16 179.6 542.16 50.36 542.16 50.36 L548.16 50.36","tone":"accent","strokeWidth":4.0},{"kind":"path","d":"M152.72 128.94 L616.6 429.76","tone":"accent","strokeWidth":1.6},{"kind":"path","d":"M155.96 128.94 L423.68 452.0","tone":"accent","strokeWidth":1.6},{"kind":"path","d":"M305.42 226.66 L305.42 425.19","tone":"positive","strokeWidth":3.0,"dashed":true},{"kind":"path","d":"M305.54 226.66 L158.09 226.66","tone":"positive","strokeWidth":3.0,"dashed":true},{"kind":"path","d":"M303.42 268.72 L155.96 268.72","tone":"positive","strokeWidth":3.0,"dashed":true},{"kind":"text","x":190.94,"y":255.8,"text":"Gewinn","fontSize":24.96,"tone":"muted"},{"kind":"text","x":441.4,"y":269.72,"text":"Durchschnittskosten","fontSize":24.96,"tone":"accent"},{"kind":"text","x":373.54,"y":69.66,"text":"Grenzkosten","fontSize":24.96,"tone":"negative"},{"kind":"text","x":552.24,"y":381.23,"text":"Nachfrage","fontSize":24.96,"tone":"ink"},{"kind":"text","x":412.08,"y":415.6,"text":"Grenzerlös","fontSize":24.96,"tone":"ink"},{"kind":"text","x":109.25,"y":47.3,"text":"P","fontSize":24.96,"tone":"ink"},{"kind":"text","x":665.38,"y":455.87,"text":"X","fontSize":24.96,"tone":"ink"},{"kind":"text","x":304.28,"y":211.36,"text":"C","fontSize":24.96,"tone":"ink"},{"kind":"text","x":116.45,"y":238.72,"text":"P*","fontSize":25.01,"tone":"ink"},{"kind":"text","x":120.24,"y":280.82,"text":"A","fontSize":25.01,"tone":"ink"},{"kind":"text","x":301.3,"y":456.21,"text":"X*","fontSize":24.96,"tone":"ink"}]} />
+
+<Formula title="Optimierungsregel" expr="GE = GK" />
+<Formula title="Gewinn des ersten Anbieters" expr="G=X^*\cdot(P^*-A)" legend={[{sym:'X^*',desc:'Gewinnmaximale Menge bei GE = GK'},{sym:'P^*',desc:'Preis auf der Nachfragekurve bei dieser Menge'},{sym:'A',desc:'Durchschnittskosten bei dieser Menge'}]} />
+
+<Callout type="examfocus">Zuerst über **GE = GK** die gewinnmaximale Menge finden, dann den Preis an der Nachfrage und die Durchschnittskosten an der ATC-Kurve ablesen. Das Gewinnrechteck ist Menge mal Abstand zwischen Preis und Durchschnittskosten. Die Quelle bezeichnet den Preis-/Nachfragepunkt als **C**.</Callout>
+
+<SourceNote>Industrieökonomik · Teil 4 · Folie 101</SourceNote>
+</section>
+
+<section id="ioek-4-markteintritt">
+
+## Markteintritt und sinkender Gewinn
+
+<Diagram title="Warum die Nachfrage des einzelnen Unternehmens sinkt" chart={'flowchart TD\n A["Gewinne bei geringen Markteintrittsbarrieren"] --> B["Neue Firmen wollen ebenfalls Gewinne erzielen"]\n B --> C["Mehr Unternehmen teilen sich den Markt"]\n C --> D["Geringere Nachfrage für das einzelne Unternehmen"]\n D --> E["Individuelle Nachfragekurve verschiebt sich nach links"]'} height={360} />
+
+<SchematicFigure title="Der zweite Anbieter und der neue Gewinn" source="Folie 102 · symbolische Grafik aus PDF-Vektoren und Textpositionen rekonstruiert; keine numerischen Messwerte" width={820} height={478} minWidth={706} elements={[{"kind":"rect","x":152.6,"y":246.26,"width":126.78,"height":12.2,"fill":"orange","tone":"orange","opacity":0.4,"rx":0},{"kind":"path","d":"M154.62 227.5 L156.0 269.16 L304.16 270.6 L305.54 228.94 Z","tone":"purple","strokeWidth":1.6},{"kind":"path","d":"M155.96 364.79 C216.36 351.89 276.76 338.98 317.96 296.58 C359.18 254.16 387.24 146.16 403.22 110.3 C419.22 74.46 416.54 77.96 413.88 81.46","tone":"negative","strokeWidth":5.0},{"kind":"path","d":"M153.47 420.61 L153.47 43.02 L151.97 43.02 L151.97 420.61 L153.47 420.61 M158.72 45.02 L152.72 33.02 L146.72 45.02 L158.72 45.02","tone":"accent","strokeWidth":1.6,"fill":"accent","opacity":1},{"kind":"path","d":"M152.72 419.86 H674.92 V421.36 H152.72 Z M672.92 414.61 L684.92 420.61 L672.92 426.61 L672.92 414.61","tone":"accent","strokeWidth":1.6,"fill":"accent","opacity":1},{"kind":"path","d":"M221.16 138.98 C222.16 163.9 223.16 188.82 233.16 209.14 C243.16 229.44 258.66 250.36 281.16 260.82 C303.66 271.3 337.16 279.3 368.16 271.9 C399.16 264.52 438.16 253.44 467.16 216.52 C496.16 179.6 542.16 50.36 542.16 50.36 L548.16 50.36","tone":"accent","strokeWidth":4.0},{"kind":"path","d":"M152.72 128.94 L616.6 429.76","tone":"muted","strokeWidth":2.0,"dashed":true},{"kind":"path","d":"M155.96 128.94 L423.68 452.0","tone":"muted","strokeWidth":2.0,"dashed":true},{"kind":"path","d":"M305.42 226.66 L305.42 425.19","tone":"muted","strokeWidth":2.0,"dashed":true},{"kind":"path","d":"M155.96 128.94 L482.74 443.85","tone":"accent","strokeWidth":1.6},{"kind":"path","d":"M154.58 128.94 L350.62 432.17","tone":"accent","strokeWidth":1.6},{"kind":"path","d":"M506.56 366.79 L478.96 366.29 L479.04 362.29 L506.64 362.79 L506.56 366.79 M480.88 370.32 L469.0 364.11 L481.1 358.33 L480.88 370.32","tone":"accent","strokeWidth":1.6,"fill":"accent","opacity":1},{"kind":"path","d":"M342.28 385.44 H371.5 V389.44 H342.28 Z M344.28 381.44 L332.28 387.44 L344.28 393.44 L344.28 381.44","tone":"accent","strokeWidth":1.6,"fill":"accent","opacity":1},{"kind":"path","d":"M279.58 246.9 L279.58 424.47","tone":"accent","strokeWidth":3.0,"dashed":true},{"kind":"path","d":"M274.3 244.58 L74.03 246.02 L74.04 247.52 L274.32 246.08 L274.3 244.58 M266.86 252.96 L275.44 245.32 L266.74 237.82 C266.42 237.56 265.96 237.58 265.68 237.9 C265.42 238.22 265.44 238.68 265.76 238.96 L273.82 245.9 L273.8 244.78 L265.86 251.82 C265.54 252.1 265.52 252.58 265.8 252.88 C266.06 253.2 266.54 253.22 266.86 252.96 M85.6 239.04 L72.54 246.78 L85.71 254.34 C86.07 254.54 86.53 254.42 86.73 254.06 C86.94 253.7 86.81 253.24 86.46 253.04 L74.41 246.12 L74.41 247.42 L86.36 240.34 C86.72 240.12 86.84 239.66 86.63 239.3 C86.41 238.94 85.95 238.84 85.6 239.04","tone":"accent","strokeWidth":1.6,"fill":"accent","opacity":1},{"kind":"path","d":"M271.1 259.2 L74.03 258.66 L74.03 257.16 L271.12 257.7 L271.1 259.2 M259.5 250.78 L272.6 258.46 L259.46 266.08 C259.1 266.28 258.64 266.16 258.44 265.8 C258.24 265.44 258.36 264.98 258.72 264.78 L270.74 257.8 L270.74 259.1 L258.74 252.06 C258.4 251.86 258.28 251.4 258.48 251.04 C258.7 250.68 259.16 250.56 259.5 250.78 M85.63 265.58 L72.54 257.9 L85.68 250.3 C86.03 250.08 86.49 250.2 86.7 250.56 C86.91 250.92 86.79 251.38 86.43 251.6 L74.41 258.56 L74.41 257.26 L86.39 264.3 C86.75 264.5 86.87 264.96 86.66 265.32 C86.45 265.68 85.99 265.8 85.63 265.58","tone":"accent","strokeWidth":1.6,"fill":"accent","opacity":1},{"kind":"path","d":"M153.03 246.26 L279.38 246.86 L278.52 258.46 L152.6 258.16 C152.74 254.18 152.89 250.22 153.03 246.26","tone":"orange","strokeWidth":1.6},{"kind":"text","x":441.4,"y":269.72,"text":"Durchschnittskosten","fontSize":24.96,"tone":"ink"},{"kind":"text","x":373.54,"y":69.66,"text":"Grenzkosten","fontSize":24.96,"tone":"ink"},{"kind":"text","x":552.24,"y":381.23,"text":"Nachfrage","fontSize":24.96,"tone":"ink"},{"kind":"text","x":392.64,"y":418.1,"text":"Grenzerlös","fontSize":24.96,"tone":"ink"},{"kind":"text","x":113.57,"y":55.64,"text":"P","fontSize":24.96,"tone":"ink"},{"kind":"text","x":665.38,"y":455.87,"text":"X","fontSize":24.96,"tone":"ink"},{"kind":"text","x":304.28,"y":211.36,"text":"C","fontSize":24.96,"tone":"muted"},{"kind":"text","x":116.45,"y":238.72,"text":"P*","fontSize":25.01,"tone":"muted"},{"kind":"text","x":120.24,"y":280.82,"text":"A","fontSize":25.01,"tone":"muted"},{"kind":"text","x":301.3,"y":456.21,"text":"X*","fontSize":24.96,"tone":"muted"},{"kind":"text","x":274.56,"y":241.74,"text":"C","fontSize":24.96,"tone":"accent"},{"kind":"text","x":22.75,"y":239.54,"text":"P","fontSize":19.92,"tone":"accent"},{"kind":"text","x":33.07,"y":244.34,"text":"neu","fontSize":14,"tone":"accent"},{"kind":"text","x":53.71,"y":239.54,"text":"*","fontSize":19.92,"tone":"accent"},{"kind":"text","x":23.81,"y":259.88,"text":"A","fontSize":19.92,"tone":"accent"},{"kind":"text","x":35.33,"y":264.68,"text":"neu","fontSize":14,"tone":"accent"},{"kind":"text","x":189.02,"y":198,"text":"Gewinn neu","fontSize":14,"tone":"muted"},{"kind":"text","x":273.12,"y":453.33,"text":"X*","fontSize":19.92,"tone":"accent"}]} />
+
+<Card title="Das zweite Unternehmen bietet ein ähnliches Produkt" tone="teal">
+
+- Ursprüngliches und neues Unternehmen können jeweils nur noch eine kleinere Nachfrage auf sich vereinen.
+- Die Optimierungslogik bleibt **GE = GK**.
+- Die optimale Menge und der Preis sind niedriger als zuvor.
+- Auch der Gewinn fällt geringer aus.
+
+</Card>
+
+<Formula title="Gewinn nach dem Eintritt" expr="G_{\mathrm{neu}}=x^*\cdot(P_{\mathrm{neu}}^*-A_{\mathrm{neu}})" />
+
+<Callout type="pitfall">Die nach links rückende Kurve beschreibt die **Nachfrage pro Unternehmen**. Die Quelle behauptet damit keinen Rückgang der gesamten Marktnachfrage.</Callout>
+
+<SourceNote>Industrieökonomik · Teil 4 · Folien 98, 102</SourceNote>
+</section>
+
+<section id="ioek-4-langfristig">
+
+## Das Ende des Eintrittsprozesses
+
+<SchematicFigure title="Wo endet der Eintrittsprozess?" source="Folie 103 · symbolische Grafik aus PDF-Vektoren und Textpositionen rekonstruiert; keine numerischen Messwerte" width={844} height={478} minWidth={727} elements={[{"kind":"path","d":"M179.96 364.79 C240.36 351.89 300.76 338.98 341.96 296.58 C383.18 254.16 411.24 146.16 427.22 110.3 C443.22 74.46 440.54 77.96 437.88 81.46","tone":"negative","strokeWidth":5.0},{"kind":"path","d":"M177.47 420.61 L177.47 43.02 L175.97 43.02 L175.97 420.61 L177.47 420.61 M182.72 45.02 L176.72 33.02 L170.72 45.02 L182.72 45.02","tone":"accent","strokeWidth":1.6,"fill":"accent","opacity":1},{"kind":"path","d":"M176.72 419.86 H698.92 V421.36 H176.72 Z M696.92 414.61 L708.92 420.61 L696.92 426.61 L696.92 414.61","tone":"accent","strokeWidth":1.6,"fill":"accent","opacity":1},{"kind":"path","d":"M245.16 138.98 C246.16 163.9 247.16 188.82 257.16 209.14 C267.16 229.44 282.66 250.36 305.16 260.82 C327.66 271.3 361.16 279.3 392.16 271.9 C423.16 264.52 462.16 253.44 491.16 216.52 C520.16 179.6 566.16 50.36 566.16 50.36 L572.16 50.36","tone":"accent","strokeWidth":4.0},{"kind":"path","d":"M176.72 128.94 L447.68 429.76","tone":"accent","strokeWidth":1.6},{"kind":"path","d":"M399.14 362.79 H420.36 V366.79 H399.14 Z M401.14 358.79 L389.14 364.79 L401.14 370.79 L401.14 358.79","tone":"accent","strokeWidth":1.6,"fill":"accent","opacity":1},{"kind":"path","d":"M309.12 390.84 H317.0 V394.84 H309.12 Z M311.12 386.84 L299.12 392.84 L311.12 398.84 L311.12 386.84","tone":"accent","strokeWidth":1.6,"fill":"accent","opacity":1},{"kind":"path","d":"M270.14 229.48 L274.54 419.24","tone":"ink","strokeWidth":3.0,"dashed":true},{"kind":"path","d":"M268.28 234.28 L179.68 235.44","tone":"ink","strokeWidth":3.0,"dashed":true},{"kind":"path","d":"M176.47 228.84 L89.88 130.26 L92.89 127.62 L179.48 226.2 L176.47 228.84 M177.28 213.5 L180.59 230.5 L164.16 225.02 C163.12 224.66 162.55 223.54 162.9 222.48 C163.25 221.44 164.38 220.86 165.43 221.22 L178.61 225.62 L176.01 227.9 L173.35 214.26 C173.14 213.18 173.85 212.12 174.93 211.92 C176.02 211.7 177.07 212.4 177.28 213.5","tone":"purple","strokeWidth":1.6,"fill":"purple","opacity":1},{"kind":"path","d":"M178.58 128.94 L310.84 425.19","tone":"accent","strokeWidth":1.6},{"kind":"path","d":"M179.96 128.94 L506.74 443.85","tone":"muted","strokeWidth":2.0,"dashed":true},{"kind":"path","d":"M178.58 128.94 L374.62 432.17","tone":"muted","strokeWidth":2.0,"dashed":true},{"kind":"text","x":465.4,"y":269.72,"text":"Durchschnittskosten","fontSize":24.96,"tone":"ink"},{"kind":"text","x":397.54,"y":69.66,"text":"Grenzkosten","fontSize":24.96,"tone":"ink"},{"kind":"text","x":420.1,"y":396.69,"text":"Nachfrage","fontSize":24.96,"tone":"ink"},{"kind":"text","x":193.63,"y":390.59,"text":"Grenzerlös","fontSize":24.96,"tone":"ink"},{"kind":"text","x":133.25,"y":53.88,"text":"P","fontSize":24.96,"tone":"ink"},{"kind":"text","x":689.38,"y":455.87,"text":"X","fontSize":24.96,"tone":"ink"},{"kind":"text","x":140.45,"y":238.72,"text":"P*","fontSize":25.01,"tone":"ink"},{"kind":"text","x":264.44,"y":444.83,"text":"X*","fontSize":24.96,"tone":"ink"},{"kind":"text","x":265.92,"y":231.0,"text":"C","fontSize":24.96,"tone":"ink"},{"kind":"text","x":34.61,"y":96.26,"text":"P* entspricht hier den","fontSize":14,"tone":"ink"},{"kind":"text","x":34.61,"y":112.82,"text":"Durchschnittskosten!","fontSize":14,"tone":"ink"},{"kind":"text","x":34.61,"y":129.38,"text":"Gewinn = “0”.","fontSize":14,"tone":"ink"}]} />
+
+<DefinitionBox term="Langfristiges Gleichgewicht" source="Folie 103">
+Der Eintrittsprozess endet, wenn so viele Unternehmen ähnliche Produkte anbieten, dass **kein Übergewinn über den Unternehmerlohn hinaus** erwirtschaftet werden kann.
+</DefinitionBox>
+
+<Columns count={2}>
+<Card title="Die Optimierungsregel bleibt" tone="accent">
+
+- **GE = GK** bestimmt weiterhin die Menge.
+- Menge und Preis sind gegenüber der vorherigen Eintrittsstufe nochmals niedriger.
+- Die Nachfrage berührt bei der optimalen Menge die Durchschnittskostenkurve.
+
+</Card>
+<Card title="Preis deckt Durchschnitts­kosten" tone="purple" exam>
+
+- **P* entspricht den Durchschnittskosten.**
+- Der Abstand zwischen Preis und Durchschnittskosten ist null.
+- Das bisherige Gewinnrechteck verschwindet: **Gewinn = „0“** im Sinn fehlender Übergewinne.
+
+</Card>
+</Columns>
+
+<Formula title="Kein Übergewinn im langfristigen Gleichgewicht" expr="P^*=ATC(X^*)\quad\Rightarrow\quad G=X^*\cdot(P^*-ATC(X^*))=0" />
+
+<SourceNote>Industrieökonomik · Teil 4 · Folie 103</SourceNote>
+</section>
+
+<section id="ioek-4-vergleich">
+
+## Wohlfahrt und Vergleich der Marktformen
+
+### Referenz: vollkommene Konkurrenz
+
+<SchematicFigure title="Vollkommene Konkurrenz und Punkt Q" source="Folie 104 · symbolische Grafik aus PDF-Vektoren und Textpositionen rekonstruiert; keine numerischen Messwerte" width={820} height={536} minWidth={697.0} elements={[{"kind":"path","d":"M108.28 312.28 L645.0 312.28","tone":"purple","strokeWidth":4.08,"dashed":true},{"kind":"path","d":"M378.58 312.28 L378.58 464.43 L374.5 464.43 L374.5 312.28 L378.58 312.28 M385.44 453.21 L376.54 468.47 L367.64 453.21 C367.06 452.24 367.4 450.99 368.38 450.42 C369.34 449.86 370.6 450.19 371.16 451.16 L378.3 463.4 L374.78 463.4 L381.92 451.16 C382.48 450.19 383.74 449.86 384.7 450.42 C385.68 450.99 386.0 452.24 385.44 453.21","tone":"orange","strokeWidth":1.6,"fill":"orange","opacity":1},{"kind":"path","d":"M110.04 37.24 L110.04 468.41","tone":"ink","strokeWidth":3.12},{"kind":"path","d":"M212.04 37.24 L213.18 43.9 L214.32 50.54 L215.48 57.18 L216.64 63.8 L217.82 70.42 L219.02 77.04 L220.24 83.62 L221.48 90.2 L222.74 96.74 L224.04 103.26 L225.36 109.74 L226.72 116.18 L228.12 122.6 L229.54 128.96 L231.02 135.28 L232.52 141.54 L234.08 147.74 L235.7 153.9 L237.34 159.98 L239.06 166.0 L240.82 171.96 L242.64 177.84 L244.54 183.62 L246.48 189.34 L248.5 194.98 L250.58 200.52 L252.72 205.98 L254.94 211.32 L257.24 216.58 L259.62 221.74 L262.08 226.78 L264.64 231.7 L267.26 236.52 L269.98 241.22 L272.78 245.8 L275.68 250.24 L278.68 254.56 L281.78 258.74 L284.98 262.78 L288.28 266.68 L291.68 270.44 L295.2 274.06 L302.56 280.82 L310.38 286.92 L318.7 292.38 L328.04 297.36 L333.22 299.68 L338.6 301.78 L344.14 303.66 L349.84 305.34 L355.7 306.84 L361.72 308.14 L367.9 309.24 L374.22 310.18 L380.66 310.92 L387.26 311.5 L393.98 311.92 L400.82 312.18 L407.78 312.28 L414.86 312.22 L422.04 312.04 L429.32 311.7 L436.68 311.24 L444.16 310.64 L451.7 309.92 L459.34 309.08 L467.04 308.14 L474.82 307.08 L482.64 305.92 L490.54 304.68 L498.48 303.34 L506.48 301.9 L514.5 300.4 L522.56 298.82 L530.66 297.16 L538.78 295.44 L546.92 293.66 L555.08 291.84 L563.24 289.96 L571.4 288.04 L579.56 286.08 L587.7 284.1 L595.84 282.08 L603.96 280.04 L612.04 278.0 L620.1 275.94 L628.12 273.86 L636.1 271.8 L644.04 269.74","tone":"accent","strokeWidth":4.08},{"kind":"path","d":"M112.68 466.38 L640.68 165.64","tone":"negative","strokeWidth":4.08},{"kind":"path","d":"M658.46 468.52 L111.24 468.52","tone":"ink","strokeWidth":3.12},{"kind":"text","x":677.24,"y":477.57,"text":"𝑦","fontSize":36.05,"tone":"ink"},{"kind":"text","x":621.84,"y":141.8,"text":"MC","fontSize":28.08,"tone":"negative"},{"kind":"text","x":618.58,"y":294.88,"text":"ATC","fontSize":28.08,"tone":"accent"},{"kind":"text","x":47.42,"y":314.66,"text":"𝑝*","fontSize":28.13,"tone":"ink"},{"kind":"text","x":375.84,"y":492.98,"text":"𝑦","fontSize":28.08,"tone":"ink"},{"kind":"text","x":392.2,"y":484.82,"text":"∗","fontSize":19.92,"tone":"ink"},{"kind":"text","x":31.92,"y":49.36,"text":"𝑝,MC,","fontSize":28.08,"tone":"ink"},{"kind":"text","x":31.92,"y":82.96,"text":"ATC","fontSize":28.08,"tone":"ink"},{"kind":"text","x":371.76,"y":278.6,"text":"Q","fontSize":28.08,"tone":"orange"}]} />
+
+<Card title="Punkt Q: Minimum der Durchschnittskosten" tone="accent">
+
+- Der Preis muss zur Vermeidung von Verlusten mindestens die Durchschnittskosten decken.
+- Die Grenzkostenkurve schneidet die Durchschnittskostenkurve in deren Minimum.
+- Die Quelle bezeichnet **Q** als „Minimalkostenkombination“ und zeigt dort **Preis = Grenzkosten = minimale Durchschnittskosten**.
+
+</Card>
+
+<Callout type="warn" title="Geltungsbereich der Aussage auf Folie 104">
+Die Folie formuliert den letzten Punkt als allgemeines „Gewinnmaximum“ bei vollkommener Konkurrenz. Im Zusammenhang mit dem anschließenden Vergleich ist die dargestellte Gleichheit als **langfristiges Gleichgewicht** zu lesen. Die allgemeine kurzfristige Regel GE = GK bedeutet allein noch nicht, dass die optimale Menge im Durchschnittskostenminimum liegt.
+</Callout>
+
+### Monopolistische Konkurrenz: Vielfalt und geringere Ausbringung
+
+<SchematicFigure title="Langfristiges Gleichgewicht und Produktvielfalt" source="Folie 105 · symbolische Grafik aus PDF-Vektoren und Textpositionen rekonstruiert; keine numerischen Messwerte" width={844} height={478} minWidth={717.4} elements={[{"kind":"path","d":"M179.96 364.79 C240.36 351.89 300.76 338.98 341.96 296.58 C383.18 254.16 411.24 146.16 427.22 110.3 C443.22 74.46 440.54 77.96 437.88 81.46","tone":"negative","strokeWidth":5.0},{"kind":"path","d":"M177.47 420.61 L177.47 43.02 L175.97 43.02 L175.97 420.61 L177.47 420.61 M182.72 45.02 L176.72 33.02 L170.72 45.02 L182.72 45.02","tone":"accent","strokeWidth":1.6,"fill":"accent","opacity":1},{"kind":"path","d":"M176.72 419.86 H698.92 V421.36 H176.72 Z M696.92 414.61 L708.92 420.61 L696.92 426.61 L696.92 414.61","tone":"accent","strokeWidth":1.6,"fill":"accent","opacity":1},{"kind":"path","d":"M245.16 138.98 C246.16 163.9 247.16 188.82 257.16 209.14 C267.16 229.44 282.66 250.36 305.16 260.82 C327.66 271.3 361.16 279.3 392.16 271.9 C423.16 264.52 462.16 253.44 491.16 216.52 C520.16 179.6 566.16 50.36 566.16 50.36 L572.16 50.36","tone":"accent","strokeWidth":4.0},{"kind":"path","d":"M176.72 128.94 L447.68 429.76","tone":"accent","strokeWidth":1.6},{"kind":"path","d":"M178.58 128.94 L310.84 425.19","tone":"accent","strokeWidth":1.6},{"kind":"path","d":"M270.14 229.48 L274.54 419.24","tone":"ink","strokeWidth":3.0,"dashed":true},{"kind":"path","d":"M167.61 226.44 L89.83 130.2 L92.94 127.68 L170.73 223.92 L167.61 226.44 M169.05 211.14 L171.67 228.26 L155.47 222.12 C154.44 221.72 153.92 220.56 154.31 219.54 C154.7 218.5 155.86 217.98 156.89 218.38 L169.88 223.3 L167.19 225.48 L165.09 211.74 C164.93 210.66 165.68 209.64 166.77 209.46 C167.86 209.3 168.88 210.04 169.05 211.14","tone":"purple","strokeWidth":1.6,"fill":"purple","opacity":1},{"kind":"path","d":"M268.28 234.28 L179.68 235.44","tone":"ink","strokeWidth":3.0,"dashed":true},{"kind":"path","d":"M358.82 278.16 L358.82 413.24 L354.82 413.24 L354.82 278.16 L358.82 278.16 M362.82 411.24 L356.82 423.24 L350.82 411.24 L362.82 411.24","tone":"orange","strokeWidth":1.6,"fill":"orange","opacity":1},{"kind":"text","x":465.4,"y":269.72,"text":"Durchschnittskosten","fontSize":24.96,"tone":"ink"},{"kind":"text","x":397.54,"y":69.66,"text":"Grenzkosten","fontSize":24.96,"tone":"ink"},{"kind":"text","x":169.3,"y":31.02,"text":"P","fontSize":24.96,"tone":"ink"},{"kind":"text","x":719.9,"y":428.94,"text":"X","fontSize":24.96,"tone":"ink"},{"kind":"text","x":264.44,"y":444.83,"text":"X*","fontSize":24.96,"tone":"ink"},{"kind":"text","x":24.91,"y":82.0,"text":"P* entspricht hier den","fontSize":16.08,"tone":"purple"},{"kind":"text","x":24.91,"y":101.2,"text":"Durchschnittskosten!","fontSize":16.08,"tone":"purple"},{"kind":"text","x":24.91,"y":120.4,"text":"Gewinn = “0”.","fontSize":16.08,"tone":"purple"},{"kind":"text","x":265.92,"y":231.0,"text":"C","fontSize":24.96,"tone":"ink"},{"kind":"text","x":420.1,"y":396.69,"text":"Nachfrage","fontSize":24.96,"tone":"ink"},{"kind":"text","x":193.63,"y":390.59,"text":"Grenzerlös","fontSize":24.96,"tone":"ink"},{"kind":"text","x":345.46,"y":267.42,"text":"Q","fontSize":24.96,"tone":"orange"}]} />
+
+<CompareCard items={[
+  {title:'Wohlfahrtsargument',accent:'warning',points:['Beim Erreichen des Durchschnittskostenminimums Q würden Unternehmen zu geringeren Stückkosten produzieren.', 'Gegenüber vollkommener Konkurrenz ist die Gleichgewichtsmenge geringer und der Preis höher.']},
+  {title:'Produktvielfalt',accent:'positive',points:['Die vorliegende Lösung bietet eine größere Auswahl an Produkten.', 'Die Produkte monopolistischer Konkurrenz sind keine vollkommenen Substitute.']},
+]} />
+
+### Ergebnisvergleich der Quelle
+
+<DataTable columns={[{key:'kriterium',label:'Kriterium'},{key:'mk',label:'Monopolistische Konkurrenz'},{key:'monopol',label:'Monopol'},{key:'wettbewerb',label:'Vollkommener Wettbewerb'}]} rows={[
+  {kriterium:'Menge (gesamt)',mk:'Größer als im Monopol; kleiner als bei vollkommenem Wettbewerb.',monopol:'Kleiner als bei vollkommenem Wettbewerb und monopolistischer Konkurrenz.',wettbewerb:'Größer als im Monopol und bei monopolistischer Konkurrenz.'},
+  {kriterium:'Preis',mk:'Niedriger als im Monopol; höher als bei vollkommenem Wettbewerb.',monopol:'Höher als bei vollkommenem Wettbewerb und monopolistischer Konkurrenz.',wettbewerb:'Am niedrigsten.'},
+  {kriterium:'Gewinn',mk:'Kein Gewinn im langfristigen Gleichgewicht; kleiner monopolistischer Spielraum in der kurzen Frist.',monopol:'Am höchsten.',wettbewerb:'Kein Gewinn.'},
+]} caption="Folie 106 · Vergleichsaussagen des Skripts; Nullgewinn im Gleichgewicht bezeichnet fehlende Übergewinne." />
+
+<Callout type="info">Folie 106 verweist zusätzlich auf „Offene Fragen: Update 2“. Ein gesondertes Dokument dieses Namens liegt diesem Teil nicht bei; das gelieferte Vertiefungsblatt steht unten vollständig.</Callout>
+
+<SourceNote>Industrieökonomik · Teil 4 · Folien 104–106</SourceNote>
+</section>
+
+<section id="ioek-4-oligopol">
+
+## Einführung in das Oligopol
+
+<DefinitionBox term="Reaktionsverbundenheit" source="Folie 107">
+Im Oligopol muss ein Unternehmer seine Entscheidungen **in Abhängigkeit von den Entscheidungen der Konkurrenz** treffen. Sein Gewinn hängt von der Reaktion der Mitbewerber ab.
+</DefinitionBox>
+
+<Columns count={2}>
+<Card title="Annahmen der Marktform" tone="accent">
+
+- **Einige wenige Anbieter**, viele Nachfrager.
+- **Hohe Markteintrittsbarrieren.**
+- Das gehandelte Gut kann je nach Modell substituierbar oder begrenzt substituierbar sein.
+
+</Card>
+<Card title="Beispiele der Quelle" tone="teal">
+
+- Automobilindustrie
+- Stahl
+- Mineralölerzeugnisse
+- Computer
+- Fluggesellschaften
+
+</Card>
+</Columns>
+
+<Callout type="merksatz">Entscheidungen und Gewinne sind mit den Konkurrenzreaktionen verbunden. Diese gegenseitige Abhängigkeit ist die zentrale Ausgangslage des Oligopols.</Callout>
+
+<SourceNote>Industrieökonomik · Teil 4 · Folien 107–108</SourceNote>
+</section>
+
+<section id="ioek-4-vertiefung">
+
+## Vertiefung und Wiederholung
+
+<Callout type="info">Das Vertiefungsblatt enthält acht offene Aufgaben, aber **keine Musterlösungen**. Aufgaben 1–4 wiederholen Preisdiskriminierung aus Teil 3. Die Fragen bleiben vollständig erhalten; es werden keine selbst erstellten Antworten als Quelllösungen ausgegeben.</Callout>
+
+<Exercise title="Aufgabe 1 · Wiederholung" question="Stellen Sie den Fall der vollkommenen Preisdiskriminierung grafisch dar.">
+Keine Musterlösung im gelieferten Vertiefungsblatt. Wiederholung des Stoffs aus Teil 3.
+</Exercise>
+
+<Exercise title="Aufgabe 2 · Wiederholung" question="Wie kann ein Monopolist durch smartes Ticketing seine Produzentenrente erhöhen?">
+Keine Musterlösung im gelieferten Vertiefungsblatt. Wiederholung des Stoffs aus Teil 3.
+</Exercise>
+
+<Exercise title="Aufgabe 3 · Wiederholung" question="Was bedeutet es für die Konsumentenrente, wenn der Monopolist vollkommene Preisdiskriminierung betreibt?">
+Keine Musterlösung im gelieferten Vertiefungsblatt. Wiederholung des Stoffs aus Teil 3.
+</Exercise>
+
+<Exercise title="Aufgabe 4 · Wiederholung" question="Was bedeutet es für die Konsumentenrente, wenn der Monopolist Preisdiskriminierung zweiten oder dritten Grades betreibt?">
+Keine Musterlösung im gelieferten Vertiefungsblatt. Wiederholung des Stoffs aus Teil 3.
+</Exercise>
+
+<Exercise title="Aufgabe 5" question="Wie viele Unternehmen befinden sich auf einem Markt, der als „Monopolistische Konkurrenz“ bezeichnet wird, am „Ende“ der Entwicklung?">
+Keine Musterlösung im gelieferten Vertiefungsblatt. Bezug: langfristiges Gleichgewicht, Folie 103.
+</Exercise>
+
+<Exercise title="Aufgabe 6" question="In der „monopolistischen Konkurrenz“ besteht ein bestimmter „monopolistischer Spielraum“. Beschreiben Sie, wann dieser Spielraum endet!">
+Keine Musterlösung im gelieferten Vertiefungsblatt. Bezug: Fühlbarkeitsschwelle, Folie 97.
+</Exercise>
+
+<Exercise title="Aufgabe 7" question="Wie verhält sich die Grenzerlöskurve im Modell der „monopolistischen Konkurrenz“ bei zunehmendem Eintritt von Konkurrenten in einen Markt?">
+Keine Musterlösung im gelieferten Vertiefungsblatt. Bezug: Eintrittsprozess, Folien 102–103.
+</Exercise>
+
+<Exercise title="Aufgabe 8 · a–c" question="In der Marktform der „monopolistischen Konkurrenz“ gibt es ein langfristiges Gleichgewicht." options={['Wie hoch sind die Gewinne der Unternehmen in diesem Gleichgewicht?', 'Gibt es eine Marktform, mit gleicher Gewinnentwicklung?', 'Wodurch unterscheidet sich die gesuchte Marktform aus b. vom langfristigen Gleichgewicht bei „monopolistischer Konkurrenz“?']}>
+Keine Musterlösung im gelieferten Vertiefungsblatt. Bezug: Folien 103–106.
+</Exercise>
+
+<SourceNote>Industrieökonomik · Vertiefung Teil 4, S. 1, Aufgaben 1–8</SourceNote>
+</section>

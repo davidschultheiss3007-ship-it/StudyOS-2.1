@@ -1,0 +1,183 @@
+{
+  "routes": [
+    {
+      "n": 4,
+      "width": 1440,
+      "theme": "light",
+      "overflow": false,
+      "mathErrors": 0,
+      "sections": 8,
+      "exerciseOpens": true,
+      "printSolutions": true
+    },
+    {
+      "n": 5,
+      "width": 1440,
+      "theme": "light",
+      "overflow": false,
+      "mathErrors": 0,
+      "sections": 7,
+      "exerciseOpens": true,
+      "printSolutions": true
+    },
+    {
+      "n": 6,
+      "width": 1440,
+      "theme": "light",
+      "overflow": false,
+      "mathErrors": 0,
+      "sections": 8,
+      "exerciseOpens": true,
+      "printSolutions": true
+    },
+    {
+      "n": 7,
+      "width": 1440,
+      "theme": "light",
+      "overflow": false,
+      "mathErrors": 0,
+      "sections": 8,
+      "exerciseOpens": true,
+      "printSolutions": true
+    },
+    {
+      "n": 4,
+      "width": 390,
+      "theme": "dark",
+      "overflow": false,
+      "mathErrors": 0,
+      "sections": 8,
+      "exerciseOpens": true,
+      "printSolutions": true
+    },
+    {
+      "n": 5,
+      "width": 390,
+      "theme": "dark",
+      "overflow": false,
+      "mathErrors": 0,
+      "sections": 7,
+      "exerciseOpens": true,
+      "printSolutions": true
+    },
+    {
+      "n": 6,
+      "width": 390,
+      "theme": "dark",
+      "overflow": false,
+      "mathErrors": 0,
+      "sections": 8,
+      "exerciseOpens": true,
+      "printSolutions": true
+    },
+    {
+      "n": 7,
+      "width": 390,
+      "theme": "dark",
+      "overflow": false,
+      "mathErrors": 0,
+      "sections": 8,
+      "exerciseOpens": true,
+      "printSolutions": true
+    },
+    {
+      "n": 4,
+      "width": 360,
+      "theme": "dark",
+      "overflow": false,
+      "mathErrors": 0,
+      "sections": 8,
+      "exerciseOpens": true,
+      "printSolutions": true
+    },
+    {
+      "n": 5,
+      "width": 360,
+      "theme": "dark",
+      "overflow": false,
+      "mathErrors": 0,
+      "sections": 7,
+      "exerciseOpens": true,
+      "printSolutions": true
+    },
+    {
+      "n": 6,
+      "width": 360,
+      "theme": "dark",
+      "overflow": false,
+      "mathErrors": 0,
+      "sections": 8,
+      "exerciseOpens": true,
+      "printSolutions": true
+    },
+    {
+      "n": 7,
+      "width": 360,
+      "theme": "dark",
+      "overflow": false,
+      "mathErrors": 0,
+      "sections": 8,
+      "exerciseOpens": true,
+      "printSolutions": true
+    }
+  ],
+  "errors": [],
+  "svgClipping": [
+    {
+      "n": 4,
+      "width": 1440,
+      "title": "Profit des ersten Teilnehmers",
+      "text": "Profit des ersten Teilnehmers bei monopolitischer Konkurrenz",
+      "bounds": {
+        "x": 123.06999206542969,
+        "y": -25.20607566833496,
+        "w": 783.654052734375,
+        "h": 36.75352478027344
+      }
+    },
+    {
+      "n": 4,
+      "width": 390,
+      "title": "Profit des ersten Teilnehmers",
+      "text": "Profit des ersten Teilnehmers bei monopolitischer Konkurrenz",
+      "bounds": {
+        "x": 123.06999206542969,
+        "y": -24.85550880432129,
+        "w": 783.40673828125,
+        "h": 36.47086715698242
+      }
+    }
+  ],
+  "smallSvgText": [
+    {
+      "n": 4,
+      "width": 390,
+      "title": "Wo endet der Eintrittsprozess?",
+      "small": true,
+      "text": "P* entspricht hier den",
+      "size": 11.899844490521327
+    },
+    {
+      "n": 4,
+      "width": 390,
+      "title": "Wo endet der Eintrittsprozess?",
+      "small": true,
+      "text": "Durchschnittskosten!",
+      "size": 11.899844490521327
+    },
+    {
+      "n": 4,
+      "width": 390,
+      "title": "Wo endet der Eintrittsprozess?",
+      "small": true,
+      "text": "Gewinn = “0”.",
+      "size": 11.899844490521327
+    }
+  ],
+  "quiz": {
+    "score": 28,
+    "total": 28,
+    "timestamp": 1796395635559
+  },
+  "quizOverflow": false
+}

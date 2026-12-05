@@ -33,7 +33,7 @@ export function SchematicFigure({ title, source, description, width = 900, heigh
           {elements.map((el, i) => {
             const stroke = color(el.tone);
             const common = {
-              key: i, stroke, strokeWidth: el.strokeWidth ?? 1.8,
+              stroke, strokeWidth: el.strokeWidth ?? 1.8,
               fill: el.fill ? color(el.fill === true ? el.tone : el.fill) : 'none',
               fillOpacity: el.opacity ?? (el.fill ? 0.12 : undefined),
               strokeDasharray: el.dashed ? '6 4' : undefined,
@@ -42,13 +42,13 @@ export function SchematicFigure({ title, source, description, width = 900, heigh
               transform: el.rotate ? `rotate(${el.rotate} ${el.x ?? el.cx ?? 0} ${el.y ?? el.cy ?? 0})` : undefined,
             };
             switch (el.kind) {
-              case 'rect': return <rect {...common} x={el.x} y={el.y} width={el.width} height={el.height} rx={el.rx ?? 4} />;
-              case 'ellipse': return <ellipse {...common} cx={el.cx} cy={el.cy} rx={el.rx} ry={el.ry} />;
-              case 'circle': return <circle {...common} cx={el.cx} cy={el.cy} r={el.r} />;
-              case 'line': return <line {...common} x1={el.x1} y1={el.y1} x2={el.x2} y2={el.y2} />;
-              case 'path': return <path {...common} d={el.d} />;
-              case 'polyline': return <polyline {...common} points={el.points.map(p => p.join(',')).join(' ')} />;
-              case 'polygon': return <polygon {...common} points={el.points.map(p => p.join(',')).join(' ')} />;
+              case 'rect': return <rect key={i} {...common} x={el.x} y={el.y} width={el.width} height={el.height} rx={el.rx ?? 4} />;
+              case 'ellipse': return <ellipse key={i} {...common} cx={el.cx} cy={el.cy} rx={el.rx} ry={el.ry} />;
+              case 'circle': return <circle key={i} {...common} cx={el.cx} cy={el.cy} r={el.r} />;
+              case 'line': return <line key={i} {...common} x1={el.x1} y1={el.y1} x2={el.x2} y2={el.y2} />;
+              case 'path': return <path key={i} {...common} d={el.d} />;
+              case 'polyline': return <polyline key={i} {...common} points={el.points.map(p => p.join(',')).join(' ')} />;
+              case 'polygon': return <polygon key={i} {...common} points={el.points.map(p => p.join(',')).join(' ')} />;
               case 'text': return <text key={i} x={el.x} y={el.y} fill={stroke} fontSize={el.fontSize ?? 14} fontWeight={el.weight ?? 400} textAnchor={el.anchor ?? 'start'} transform={common.transform}>{String(el.text).split(/\\n|\n/).map((line, j) => <tspan key={j} x={el.x} dy={j ? (el.fontSize ?? 14) * 1.35 : 0}>{line}</tspan>)}</text>;
               default: return null;
             }

@@ -178,5 +178,245 @@ export const questions = [
     "correctAnswer": 2,
     "explanation": "Bei perfekter Preisdiskriminierung erhält jede Einheit einen individuellen Preis. Der Anbieter produziert bis zur Konkurrenzmenge, schöpft dabei aber die gesamte Konsumentenrente ab.",
     "source": "Industrieökonomik · Teil 3 · Folien 88–91"
+  },
+  {
+    "id": "ioek-4-q1",
+    "topicId": "ioek-teil-4",
+    "type": "single",
+    "question": "Welche Kombination kennzeichnet die monopolistische Konkurrenz im Skript?",
+    "options": [
+      "Viele Anbieter, geringe Eintrittsbarrieren und begrenzt substituierbare Produkte.",
+      "Ein Anbieter, hohe Eintrittsbarrieren und ein vollständig einheitliches Produkt.",
+      "Wenige Anbieter, hohe Eintrittsbarrieren und bindende Mengenabsprachen.",
+      "Viele Anbieter ohne jeden eigenen Preissetzungsspielraum."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Folie 95 nennt viele Anbieter und Nachfrager, geringe Eintrittsbarrieren und begrenzt substituierbare Güter. Daraus entsteht ein begrenzter Preissetzungsspielraum.",
+    "source": "Industrieökonomik · Teil 4 · Folie 95"
+  },
+  {
+    "id": "ioek-4-q2",
+    "topicId": "ioek-teil-4",
+    "type": "single",
+    "question": "Wie verändert der Eintritt zusätzlicher Firmen bei monopolistischer Konkurrenz die Nachfrage des einzelnen Unternehmens?",
+    "options": [
+      "Seine Nachfragekurve verschiebt sich nach rechts, weil die Zahl der Anbieter steigt.",
+      "Seine Nachfrage bleibt unverändert, weil die Produkte nicht identisch sind.",
+      "Seine Nachfragekurve verschiebt sich nach links, weil mehr Firmen den Markt teilen.",
+      "Seine Nachfrage wird vollständig preisunabhängig."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Folie 98 erklärt, dass neue Firmen durch die niedrigen Eintrittsbarrieren angezogen werden. Je mehr Firmen den Markt teilen, desto weniger Nachfrage entfällt auf jede einzelne; ihre Nachfragekurve verschiebt sich nach links.",
+    "source": "Industrieökonomik · Teil 4 · Folie 98"
+  },
+  {
+    "id": "ioek-4-q3",
+    "topicId": "ioek-teil-4",
+    "type": "single",
+    "question": "Woran erkennt man im Skript das Ende des Eintrittsprozesses bei monopolistischer Konkurrenz?",
+    "options": [
+      "Alle Firmen erzielen dauerhaft den Monopolgewinn.",
+      "Der Preis entspricht den Durchschnittskosten; es bleibt kein Übergewinn über den Unternehmerlohn hinaus.",
+      "Der Preis fällt zwingend auf null.",
+      "Jede Firma erreicht zwingend die Minimalkostenmenge der vollkommenen Konkurrenz."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Folie 103 beschreibt das Ende dort, wo kein Übergewinn über den Unternehmerlohn hinaus erzielt wird und P* den Durchschnittskosten entspricht. Folie 105 unterscheidet diese Lösung ausdrücklich von der Minimalkostenmenge Q.",
+    "source": "Industrieökonomik · Teil 4 · Folien 103 und 105"
+  },
+  {
+    "id": "ioek-4-q4",
+    "topicId": "ioek-teil-4",
+    "type": "single",
+    "question": "Was bedeutet Reaktionsverbundenheit im Oligopol?",
+    "options": [
+      "Die Anbieter können ihre Konkurrenten vollständig ignorieren.",
+      "Jeder Anbieter ist zwingend ein Preisnehmer ohne strategische Entscheidung.",
+      "Alle Anbieter müssen dieselben Fixkosten haben.",
+      "Die eigene Entscheidung und der Gewinn hängen von den Entscheidungen beziehungsweise Reaktionen der Mitbewerber ab."
+    ],
+    "correctAnswer": 3,
+    "explanation": "Folie 107 nennt als Oligopolmerkmal, dass Unternehmen ihre Entscheidungen in Abhängigkeit von der Konkurrenz treffen müssen und ihr Gewinn von deren Reaktionen abhängt.",
+    "source": "Industrieökonomik · Teil 4 · Folie 107"
+  },
+  {
+    "id": "ioek-5-q1",
+    "topicId": "ioek-teil-5",
+    "type": "single",
+    "question": "Welche Entscheidungskombination gehört im Skript zum Cournot-Modell?",
+    "options": [
+      "Simultane Preisentscheidungen.",
+      "Simultane Mengenentscheidungen.",
+      "Sequentielle Preisentscheidungen.",
+      "Sequentielle Mengenentscheidungen."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Die Modellmatrix auf Folie 110 ordnet Cournot der simultanen Mengenwahl zu. Der Preis ergibt sich im Cournot-Modell als Resultat der Mengenentscheidungen.",
+    "source": "Industrieökonomik · Teil 5 · Folien 110–111"
+  },
+  {
+    "id": "ioek-5-q2",
+    "topicId": "ioek-teil-5",
+    "type": "single",
+    "question": "Was gibt die Reaktionsfunktion eines Cournot-Unternehmens an?",
+    "options": [
+      "Seine gewinnmaximale Menge für jede vorgegebene Menge des Konkurrenten.",
+      "Den Preis, den es unabhängig von der Gesamtmenge festlegen kann.",
+      "Die Summe der Fixkosten aller Unternehmen.",
+      "Eine verbindliche Absprache über die halbe Monopolmenge."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Folien 115–118 definieren die Reaktionsfunktion als die eigene gewinnmaximale Menge in Abhängigkeit von der vom anderen Unternehmen gewählten Menge.",
+    "source": "Industrieökonomik · Teil 5 · Folien 115–118"
+  },
+  {
+    "id": "ioek-5-q3",
+    "topicId": "ioek-teil-5",
+    "type": "single",
+    "question": "Was geschieht laut Skript mit der Reaktionsfunktion von Unternehmen 1, wenn nur dessen Grenzkosten sinken?",
+    "options": [
+      "Sie verschiebt sich nach innen; Unternehmen 1 produziert bei jeder Konkurrenzmenge weniger.",
+      "Sie bleibt unverändert, weil nur der Reservationspreis ihre Lage beeinflusst.",
+      "Beide Reaktionsfunktionen verschieben sich zwingend in gleichem Umfang.",
+      "Sie verschiebt sich nach außen; Unternehmen 1 kann bei jeder gegebenen Menge von Unternehmen 2 mehr produzieren."
+    ],
+    "correctAnswer": 3,
+    "explanation": "Folie 120 beschreibt sinkende Grenzkosten von Unternehmen 1 als unternehmensspezifische Änderung: Seine Reaktionsfunktion verschiebt sich nach außen. Ein Anstieg von a oder Rückgang von b wäre dagegen eine branchenweite Änderung.",
+    "source": "Industrieökonomik · Teil 5 · Folie 120"
+  },
+  {
+    "id": "ioek-5-q4",
+    "topicId": "ioek-teil-5",
+    "type": "single",
+    "question": "Welchen Anteil der Konkurrenz-Gesamtmenge erreicht das symmetrische Cournot-Duopol bei den im Skript verwendeten linearen Funktionen?",
+    "options": [
+      "Ein Viertel.",
+      "Die Hälfte.",
+      "Zwei Drittel.",
+      "Die gesamte Konkurrenzmenge."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Folie 123 stellt für gleiche Grenzkosten die Cournot-Gesamtmenge x* = (2/3)·(a−GK)/b der Konkurrenzmenge (a−GK)/b gegenüber. Die zwei Drittel beziehen sich auf beide Unternehmen zusammen.",
+    "source": "Industrieökonomik · Teil 5 · Folie 123"
+  },
+  {
+    "id": "ioek-6-q1",
+    "topicId": "ioek-teil-6",
+    "type": "single",
+    "question": "Warum ist die Absprache auf je die halbe Monopolmenge im betrachteten Mengenspiel ohne bindende Verträge nicht stabil?",
+    "options": [
+      "Weil eine solche Absprache die Gewinne beider Unternehmen im Beispiel sofort auf null senkt.",
+      "Weil die Unternehmen bei jeder Mengenwahl denselben Gewinn erzielen.",
+      "Weil ein Unternehmen seinen Gewinn durch einseitiges Abweichen erhöhen kann, solange sich das andere an die Absprache hält.",
+      "Weil die Nachfrage bei einer höheren Menge zwingend vollständig entfällt."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Folien 129–132 erläutern den permanenten Abweichungsanreiz: Die gemeinsame Verknappung erhöht den Preis; wer einseitig mehr produziert, kann im Beispiel einen höheren eigenen Gewinn erzielen. Die Quellnormalform zeigt deshalb keine stabile Kooperation.",
+    "source": "Industrieökonomik · Teil 6 · Folien 129–132"
+  },
+  {
+    "id": "ioek-6-q2",
+    "topicId": "ioek-teil-6",
+    "type": "single",
+    "question": "Was kennzeichnet die dominante Strategie im Mengenspiel der beiden Oligopolisten?",
+    "options": [
+      "Sie ist für das Unternehmen bei jeder der betrachteten Entscheidungen des anderen günstiger als seine Alternative.",
+      "Sie maximiert zwingend den gemeinsamen Gewinn beider Unternehmen.",
+      "Sie ist nur dann günstiger, wenn der andere die halbe Monopolmenge produziert.",
+      "Sie setzt eine vorherige verbindliche Absprache voraus."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Folien 134–138 prüfen beide möglichen Entscheidungen des Gegenspielers. In beiden Fällen ist im dargestellten Spiel die Oligopolmenge die individuell günstigere Wahl; deshalb ist sie hier dominant.",
+    "source": "Industrieökonomik · Teil 6 · Folien 134–138"
+  },
+  {
+    "id": "ioek-6-q3",
+    "topicId": "ioek-teil-6",
+    "type": "single",
+    "question": "Welche Aussage trifft auf das Neuproduktspiel von L’Oréal und Unilever zu?",
+    "options": [
+      "Beide haben als dominante Strategie, kein Neuprodukt einzuführen.",
+      "L’Oréal hat eine dominante Strategie; Unilever entscheidet unabhängig von seinen Auszahlungen.",
+      "Keine Kombination der Entscheidungen ist stabil.",
+      "Unilever führt unabhängig von L’Oréals Entscheidung ein; L’Oréal wählt daraufhin die Einführung als beste Antwort."
+    ],
+    "correctAnswer": 3,
+    "explanation": "Folie 147 zeigt für Unilever 5 statt 0 beziehungsweise 8 statt 2: Einführung ist dominant. L’Oréals beste Wahl hängt von Unilever ab; bei dessen Einführung bevorzugt es 10 statt 6 und führt ebenfalls ein. Folie 149 bezeichnet diese Kombination als stabil.",
+    "source": "Industrieökonomik · Teil 6 · Folien 147–149"
+  },
+  {
+    "id": "ioek-6-q4",
+    "topicId": "ioek-teil-6",
+    "type": "single",
+    "question": "Warum ist die Kombination [mittel; mittel] im Fabrikspiel von VW und Toyota ein Nash-Gleichgewicht?",
+    "options": [
+      "Weil mittel für beide unabhängig von jeder Entscheidung des anderen eine dominante Strategie ist.",
+      "Weil mittel jeweils die beste Antwort auf mittel des anderen ist und kein Spieler sich durch einseitiges Abweichen verbessert.",
+      "Weil beide Unternehmen dort zwingend ihren jeweils höchsten Matrixgewinn erzielen.",
+      "Weil beide Unternehmen zuvor einen bindenden Vertrag abschließen müssen."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Folien 150–155 behandeln den Fall ohne dominante Strategien. Die mittlere Fabrik ist jeweils die beste Antwort auf eine mittlere Fabrik des anderen. Bei [mittel; mittel] besteht daher kein Anreiz, einseitig abzuweichen.",
+    "source": "Industrieökonomik · Teil 6 · Folien 150–155"
+  },
+  {
+    "id": "ioek-7-q1",
+    "topicId": "ioek-teil-7",
+    "type": "single",
+    "question": "Was bedeutet im Produktdifferenzierungsmodell ein Gamma nahe null?",
+    "options": [
+      "Die Produkte werden identisch und die Konkurrenzmenge wird vollständig berücksichtigt.",
+      "Die Grenzkosten beider Unternehmen müssen null sein.",
+      "Die Unternehmen müssen denselben Gesamtmarktpreis unabhängig von ihren Mengen erzielen.",
+      "Die Produkte sind stark differenziert und die Konkurrenzmenge beeinflusst die eigene Preis-Absatz-Funktion immer weniger."
+    ],
+    "correctAnswer": 3,
+    "explanation": "Folie 172 erklärt die Richtung von Gamma: Ähnlichere Produkte bedeuten Gamma nahe 1; unterschiedlichere Produkte Gamma nahe 0. Bei Gamma 0 verschwindet im Modell der Einfluss der Konkurrenzmenge.",
+    "source": "Industrieökonomik · Teil 7 · Folien 172–173"
+  },
+  {
+    "id": "ioek-7-q2",
+    "topicId": "ioek-teil-7",
+    "type": "single",
+    "question": "Welchen Grenzfall ergibt die optimale Einzelmenge bei Gamma = 0 im symmetrischen Modell?",
+    "options": [
+      "Die Konkurrenz-Gesamtmenge (a−GK)/b für jedes Unternehmen.",
+      "Die Monopolmenge (a−GK)/(2b) für jedes Unternehmen.",
+      "Die Cournot-Einzelmenge (a−GK)/(3b).",
+      "Die Menge null."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Folie 175 setzt Gamma = 0 in die Gleichgewichtsformel ein und erhält x1* = (a−GK)/(2b). Dies ist die Monopolmenge je Unternehmen; Gamma = 1 ergibt dagegen die Cournot-Einzelmenge.",
+    "source": "Industrieökonomik · Teil 7 · Folie 175"
+  },
+  {
+    "id": "ioek-7-q3",
+    "topicId": "ioek-teil-7",
+    "type": "single",
+    "question": "Welche Ergebnisse nennt das Differenzierungsbeispiel bei a = 100, b = 0,5, GK = 20, Gamma = 0,5 und FK = 0?",
+    "options": [
+      "Einzelmengen 64, Preis 52 und Gesamtgewinn 4096.",
+      "Einzelmengen 80, Preis 60 und Gesamtgewinn 3200.",
+      "Einzelmengen 40, Preis 20 und Gesamtgewinn 0.",
+      "Einzelmengen 128, Preis 52 und Gesamtgewinn 2048."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Folie 182 berechnet 64 Einheiten und 2048 Gewinn je Unternehmen. Die Gesamtmenge beträgt 128, der unter den symmetrischen Bedingungen gemeinsame Preis 52 und die Gewinnsumme 4096.",
+    "source": "Industrieökonomik · Teil 7 · Folien 181–182"
+  },
+  {
+    "id": "ioek-7-q4",
+    "topicId": "ioek-teil-7",
+    "type": "single",
+    "question": "Warum kann laut Skript eine wahrnehmbare Produktdifferenzierung einen ruinösen Preiskampf abschwächen?",
+    "options": [
+      "Weil dadurch jede Reaktion der Wettbewerber rechtlich ausgeschlossen wird.",
+      "Weil sämtliche Produktionskosten automatisch verschwinden.",
+      "Weil die Güter dann nicht mehr vollkommen substituierbar sind und eine minimale Unterbietung nicht mehr dieselbe vollständige Austauschbarkeit voraussetzt.",
+      "Weil Differenzierung die Unternehmen zwingend zu einer bindenden Preisabsprache führt."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Folie 200 beschreibt bei substituierbaren Gütern vollständige Nachfragewechsel nach kleinen Preissenkungen und anschließende Gegenunterbietungen. Hinreichend wahrnehmbare Differenzierung kann die vollständige Substituierbarkeit aufheben und so laut Quelle ruinösen Wettbewerb vermeiden helfen.",
+    "source": "Industrieökonomik · Teil 7 · Folie 200"
   }
 ];

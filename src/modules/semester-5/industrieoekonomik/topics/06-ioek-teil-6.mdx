@@ -1,0 +1,382 @@
+<section id="ioek-6-absprache">
+
+## Warum sprechen sich Oligopolisten nicht einfach ab?
+
+
+Teil 6 führt Kapitel **9 · Oligopole und spieltheoretische Behandlung** fort. Die Unternehmen legen ihre Mengen gleichzeitig und individuell fest. Das Skript betrachtet zunächst eine Absprache **abseits der wettbewerbsrechtlichen Regelung**.
+
+
+<DataTable caption="Vergleich je Unternehmen (Folien 128–129)" columns={[{key:'fall',label:'Fall'},{key:'menge',label:'Menge je Unternehmen'},{key:'gewinn',label:'Gewinn je Unternehmen'}]} rows={[
+{fall:'Cournot-Duopol',menge:'53,3',gewinn:'1422,22 €'},
+{fall:'Je die halbe Monopolmenge',menge:'40',gewinn:'1600 €'},
+]} />
+
+
+<Card title="Gemeinsam mehr Gewinn, individuell ein Abweichungsanreiz" tone="accent" exam>
+
+- Die Monopol-Gewinnsumme ist größer als die Gewinnsumme der beiden Oligopolisten.
+- Der Gewinn eines einzelnen Oligopolisten ist kleiner als die Hälfte des Monopolgewinns.
+- Produzieren beide nur die halbe Monopolmenge, steigt der Preis durch künstliche Verknappung.
+- Ein Unternehmen kann sich besser stellen, wenn es bei eingehaltenen 40 Stück des anderen selbst **53,3 Stück** produziert. Der Preis fällt etwas, aber der eigene Gewinn steigt.
+- Ohne bindende Verträge besteht Unsicherheit darüber, ob der andere die Absprache einhält. Das Skript nennt **OPEC** als Wirtschaftsbeispiel.
+
+</Card>
+
+
+Zur Erinnerung nennt Folie 131 den **Monopolpreis von 60 €** und den **Oligopolpreis von 46,67 €**. Beim einseitigen Abweichen liegt der folgende Preis dazwischen.
+
+<Formula title="Preis beim einseitigen Abweichen (Folie 131)" expr="p^{\mathrm{Betrug}}=100-0{,}5(40+53{,}3)=53{,}35\;\text{€}" />
+
+
+<Formula title="Gewinn des Unternehmens, das die Absprache einhält" expr="\pi_1=53{,}35\cdot40-20\cdot40=1334\;\text{€}" />
+
+
+<Formula title="Gewinn des Abweichers: Rechenansatz der Quelle" expr="\pi_2=53{,}35\cdot53{,}3-20\cdot53{,}3" />
+
+
+Das Unternehmen, das sich an die Absprache hält, erhält mit **1334 € sogar weniger als die 1422,22 € im Oligopolfall**.
+
+<Callout type="warn" title="Rundungsinkonsistenz in Folie 131">
+Die Quelle nennt für den Abweicher **1780 €**; mit den dort ausgeschriebenen gerundeten Faktoren ergibt sich **1777,555 €**, also rund **1777,56 €**. Die folgenden Quellmatrizen verwenden durchgehend 1780 € und werden mit diesem gedruckten Wert erhalten. Auch 53,35 € (Preis) und 53,3 (Menge) sind verschiedene Größen; ihre Ähnlichkeit ist laut Quelle Zufall.
+</Callout>
+
+
+<Callout type="pitfall" title="Welche Menge wird halbiert?">
+40 Stück sind die **halbe Monopolmenge je Unternehmen**. Die Formulierung „einer die Monopolmenge“ auf Folie 131 ist im dortigen Rechenansatz tatsächlich mit 40 eingesetzt. Die Fußnote von Folie 130 spricht pauschal von jeder Menge oberhalb der halben Monopolmenge; gezeigt und berechnet wird hier ausschließlich das konkrete Abweichen auf 53,3.
+</Callout>
+
+
+<SourceNote>Industrieökonomik · Teil 6 · Folien 128–132</SourceNote>
+</section>
+
+
+<section id="ioek-6-normalform">
+
+## Normalform und dominante Strategien
+
+
+<DefinitionBox term="Normalform">Die Zeilen und Spalten enthalten die möglichen Strategien beider Unternehmen. Jede Zelle enthält die beiden individuellen Gewinne für genau diese Kombination. Unten links steht Unternehmen 1, oben rechts Unternehmen 2.</DefinitionBox>
+
+
+<SchematicFigure title="Normalform des Mengenentscheidungsproblems" source="Folie 133" width={605} height={390} minWidth={605} description="Auszahlungsmatrix; Zeilen: Unternehmen 1, Spalten: Unternehmen 2. Beide individuellen Werte stehen in jeder diagonal geteilten Zelle." elements={[{"kind": "text", "x": 395.0, "y": 25, "text": "Unternehmen 2", "fontSize": 15, "anchor": "middle", "weight": 600}, {"kind": "text", "x": 10, "y": 107, "text": "Unternehmen 1", "fontSize": 15, "weight": 600}, {"kind": "rect", "x": 210, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 302.5, "y": 75, "text": "Oligopolmenge\\n(53,3)", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 487.5, "y": 75, "text": "Halbe Monopol-\\nmenge (40)", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 125, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 157, "text": "Oligopolmenge\\n(53,3)", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 125, "x2": 395, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 258, "y": 190, "text": "1422,22 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 153, "text": "1422,22 €", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 125, "x2": 580, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 443, "y": 190, "text": "1780 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 153, "text": "1334 €", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 210, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 242, "text": "Halbe Monopol-\\nmenge (40)", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 210, "x2": 395, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 258, "y": 275, "text": "1334 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 238, "text": "1780 €", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 210, "x2": 580, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 443, "y": 275, "text": "1600 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 238, "text": "1600 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 10, "y": 340, "text": "Je Zelle: unten links = Unternehmen 1.", "fontSize": 15}, {"kind": "text", "x": 10, "y": 366, "text": "Oben rechts = Unternehmen 2.", "fontSize": 15}]} />
+
+
+
+
+### Die vier Einzelvergleiche
+
+
+<SchematicFigure title="Unternehmen 1: Unternehmen 2 produziert 53,3" source="Folie 134" width={605} height={390} minWidth={605} description="Auszahlungsmatrix; Zeilen: Unternehmen 1, Spalten: Unternehmen 2. Beide individuellen Werte stehen in jeder diagonal geteilten Zelle." elements={[{"kind": "text", "x": 395.0, "y": 25, "text": "Unternehmen 2", "fontSize": 15, "anchor": "middle", "weight": 600}, {"kind": "text", "x": 10, "y": 107, "text": "Unternehmen 1", "fontSize": 15, "weight": 600}, {"kind": "rect", "x": 210, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 302.5, "y": 75, "text": "Oligopolmenge\\n(53,3)", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 487.5, "y": 75, "text": "Halbe Monopol-\\nmenge (40)", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 125, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 157, "text": "Oligopolmenge\\n(53,3)", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 125, "x2": 395, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 258, "y": 190, "text": "1422,22 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 153, "text": "1422,22 €", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 125, "x2": 580, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 443, "y": 190, "text": "1780 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 153, "text": "1334 €", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 210, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 242, "text": "Halbe Monopol-\\nmenge (40)", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 210, "x2": 395, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 258, "y": 275, "text": "1334 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 238, "text": "1780 €", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 210, "x2": 580, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 443, "y": 275, "text": "1600 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 238, "text": "1600 €", "fontSize": 15, "anchor": "middle"}, {"kind": "ellipse", "cx": 258, "cy": 185, "rx": 40, "ry": 18, "tone": "negative"}, {"kind": "text", "x": 10, "y": 340, "text": "Je Zelle: unten links = Unternehmen 1.", "fontSize": 15}, {"kind": "text", "x": 10, "y": 366, "text": "Oben rechts = Unternehmen 2.", "fontSize": 15}]} />
+
+
+
+
+1422,22 € bei eigener Oligopolmenge statt 1334 € bei eigener halber Monopolmenge.
+
+
+<SchematicFigure title="Unternehmen 1: Unternehmen 2 produziert 40" source="Folie 135" width={605} height={390} minWidth={605} description="Auszahlungsmatrix; Zeilen: Unternehmen 1, Spalten: Unternehmen 2. Beide individuellen Werte stehen in jeder diagonal geteilten Zelle." elements={[{"kind": "text", "x": 395.0, "y": 25, "text": "Unternehmen 2", "fontSize": 15, "anchor": "middle", "weight": 600}, {"kind": "text", "x": 10, "y": 107, "text": "Unternehmen 1", "fontSize": 15, "weight": 600}, {"kind": "rect", "x": 210, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 302.5, "y": 75, "text": "Oligopolmenge\\n(53,3)", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 487.5, "y": 75, "text": "Halbe Monopol-\\nmenge (40)", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 125, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 157, "text": "Oligopolmenge\\n(53,3)", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 125, "x2": 395, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 258, "y": 190, "text": "1422,22 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 153, "text": "1422,22 €", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 125, "x2": 580, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 443, "y": 190, "text": "1780 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 153, "text": "1334 €", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 210, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 242, "text": "Halbe Monopol-\\nmenge (40)", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 210, "x2": 395, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 258, "y": 275, "text": "1334 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 238, "text": "1780 €", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 210, "x2": 580, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 443, "y": 275, "text": "1600 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 238, "text": "1600 €", "fontSize": 15, "anchor": "middle"}, {"kind": "ellipse", "cx": 443, "cy": 185, "rx": 40, "ry": 18, "tone": "negative"}, {"kind": "text", "x": 10, "y": 340, "text": "Je Zelle: unten links = Unternehmen 1.", "fontSize": 15}, {"kind": "text", "x": 10, "y": 366, "text": "Oben rechts = Unternehmen 2.", "fontSize": 15}]} />
+
+
+
+
+1780 € bei eigener Oligopolmenge statt 1600 € bei eigener halber Monopolmenge.
+
+
+<SchematicFigure title="Unternehmen 2: Unternehmen 1 produziert 53,3" source="Folie 136" width={605} height={390} minWidth={605} description="Auszahlungsmatrix; Zeilen: Unternehmen 1, Spalten: Unternehmen 2. Beide individuellen Werte stehen in jeder diagonal geteilten Zelle." elements={[{"kind": "text", "x": 395.0, "y": 25, "text": "Unternehmen 2", "fontSize": 15, "anchor": "middle", "weight": 600}, {"kind": "text", "x": 10, "y": 107, "text": "Unternehmen 1", "fontSize": 15, "weight": 600}, {"kind": "rect", "x": 210, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 302.5, "y": 75, "text": "Oligopolmenge\\n(53,3)", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 487.5, "y": 75, "text": "Halbe Monopol-\\nmenge (40)", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 125, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 157, "text": "Oligopolmenge\\n(53,3)", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 125, "x2": 395, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 258, "y": 190, "text": "1422,22 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 153, "text": "1422,22 €", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 125, "x2": 580, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 443, "y": 190, "text": "1780 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 153, "text": "1334 €", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 210, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 242, "text": "Halbe Monopol-\\nmenge (40)", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 210, "x2": 395, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 258, "y": 275, "text": "1334 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 238, "text": "1780 €", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 210, "x2": 580, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 443, "y": 275, "text": "1600 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 238, "text": "1600 €", "fontSize": 15, "anchor": "middle"}, {"kind": "ellipse", "cx": 355, "cy": 149, "rx": 40, "ry": 18, "tone": "accent"}, {"kind": "text", "x": 10, "y": 340, "text": "Je Zelle: unten links = Unternehmen 1.", "fontSize": 15}, {"kind": "text", "x": 10, "y": 366, "text": "Oben rechts = Unternehmen 2.", "fontSize": 15}]} />
+
+
+
+
+1422,22 € bei eigener Oligopolmenge statt 1334 € bei eigener halber Monopolmenge.
+
+
+<SchematicFigure title="Unternehmen 2: Unternehmen 1 produziert 40" source="Folie 137" width={605} height={390} minWidth={605} description="Auszahlungsmatrix; Zeilen: Unternehmen 1, Spalten: Unternehmen 2. Beide individuellen Werte stehen in jeder diagonal geteilten Zelle." elements={[{"kind": "text", "x": 395.0, "y": 25, "text": "Unternehmen 2", "fontSize": 15, "anchor": "middle", "weight": 600}, {"kind": "text", "x": 10, "y": 107, "text": "Unternehmen 1", "fontSize": 15, "weight": 600}, {"kind": "rect", "x": 210, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 302.5, "y": 75, "text": "Oligopolmenge\\n(53,3)", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 487.5, "y": 75, "text": "Halbe Monopol-\\nmenge (40)", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 125, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 157, "text": "Oligopolmenge\\n(53,3)", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 125, "x2": 395, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 258, "y": 190, "text": "1422,22 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 153, "text": "1422,22 €", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 125, "x2": 580, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 443, "y": 190, "text": "1780 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 153, "text": "1334 €", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 210, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 242, "text": "Halbe Monopol-\\nmenge (40)", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 210, "x2": 395, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 258, "y": 275, "text": "1334 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 238, "text": "1780 €", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 210, "x2": 580, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 443, "y": 275, "text": "1600 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 238, "text": "1600 €", "fontSize": 15, "anchor": "middle"}, {"kind": "ellipse", "cx": 355, "cy": 234, "rx": 40, "ry": 18, "tone": "accent"}, {"kind": "text", "x": 10, "y": 340, "text": "Je Zelle: unten links = Unternehmen 1.", "fontSize": 15}, {"kind": "text", "x": 10, "y": 366, "text": "Oben rechts = Unternehmen 2.", "fontSize": 15}]} />
+
+
+
+
+1780 € bei eigener Oligopolmenge statt 1600 € bei eigener halber Monopolmenge.
+
+
+<SchematicFigure title="Stabile Lösung: beide wählen die Oligopolmenge" source="Folie 138" width={605} height={390} minWidth={605} description="Auszahlungsmatrix; Zeilen: Unternehmen 1, Spalten: Unternehmen 2. Beide individuellen Werte stehen in jeder diagonal geteilten Zelle." elements={[{"kind": "text", "x": 395.0, "y": 25, "text": "Unternehmen 2", "fontSize": 15, "anchor": "middle", "weight": 600}, {"kind": "text", "x": 10, "y": 107, "text": "Unternehmen 1", "fontSize": 15, "weight": 600}, {"kind": "rect", "x": 210, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 302.5, "y": 75, "text": "Oligopolmenge\\n(53,3)", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 487.5, "y": 75, "text": "Halbe Monopol-\\nmenge (40)", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 125, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 157, "text": "Oligopolmenge\\n(53,3)", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 125, "x2": 395, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 258, "y": 190, "text": "1422,22 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 153, "text": "1422,22 €", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 125, "x2": 580, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 443, "y": 190, "text": "1780 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 153, "text": "1334 €", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 210, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 242, "text": "Halbe Monopol-\\nmenge (40)", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 210, "x2": 395, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 258, "y": 275, "text": "1334 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 238, "text": "1780 €", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 210, "x2": 580, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 443, "y": 275, "text": "1600 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 238, "text": "1600 €", "fontSize": 15, "anchor": "middle"}, {"kind": "ellipse", "cx": 258, "cy": 185, "rx": 40, "ry": 18, "tone": "negative"}, {"kind": "ellipse", "cx": 355, "cy": 149, "rx": 40, "ry": 18, "tone": "accent"}, {"kind": "text", "x": 10, "y": 340, "text": "Je Zelle: unten links = Unternehmen 1.", "fontSize": 15}, {"kind": "text", "x": 10, "y": 366, "text": "Oben rechts = Unternehmen 2.", "fontSize": 15}]} />
+
+
+
+
+<DefinitionBox term="Dominante Strategie">In diesem Spiel ist die Oligopolmenge für jedes Unternehmen die günstigere Wahl, unabhängig davon, welche der beiden Strategien der andere wählt. Die Wahl der Oligopolmenge ist deshalb für beide dominant.</DefinitionBox>
+
+
+<SchematicFigure title="Absprache: beide wählen 40" source="Folie 139" width={605} height={390} minWidth={605} description="Auszahlungsmatrix; Zeilen: Unternehmen 1, Spalten: Unternehmen 2. Beide individuellen Werte stehen in jeder diagonal geteilten Zelle." elements={[{"kind": "text", "x": 395.0, "y": 25, "text": "Unternehmen 2", "fontSize": 15, "anchor": "middle", "weight": 600}, {"kind": "text", "x": 10, "y": 107, "text": "Unternehmen 1", "fontSize": 15, "weight": 600}, {"kind": "rect", "x": 210, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 302.5, "y": 75, "text": "Oligopolmenge\\n(53,3)", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 487.5, "y": 75, "text": "Halbe Monopol-\\nmenge (40)", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 125, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 157, "text": "Oligopolmenge\\n(53,3)", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 125, "x2": 395, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 258, "y": 190, "text": "1422,22 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 153, "text": "1422,22 €", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 125, "x2": 580, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 443, "y": 190, "text": "1780 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 153, "text": "1334 €", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 210, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 242, "text": "Halbe Monopol-\\nmenge (40)", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 210, "x2": 395, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 258, "y": 275, "text": "1334 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 238, "text": "1780 €", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 210, "x2": 580, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 443, "y": 275, "text": "1600 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 238, "text": "1600 €", "fontSize": 15, "anchor": "middle"}, {"kind": "ellipse", "cx": 443, "cy": 270, "rx": 40, "ry": 18, "tone": "negative"}, {"kind": "ellipse", "cx": 540, "cy": 234, "rx": 40, "ry": 18, "tone": "accent"}, {"kind": "text", "x": 10, "y": 340, "text": "Je Zelle: unten links = Unternehmen 1.", "fontSize": 15}, {"kind": "text", "x": 10, "y": 366, "text": "Oben rechts = Unternehmen 2.", "fontSize": 15}]} />
+
+
+
+
+<SchematicFigure title="Abweichungsanreiz: 1780 statt 1600" source="Folie 140" width={605} height={390} minWidth={605} description="Auszahlungsmatrix; Zeilen: Unternehmen 1, Spalten: Unternehmen 2. Beide individuellen Werte stehen in jeder diagonal geteilten Zelle." elements={[{"kind": "text", "x": 395.0, "y": 25, "text": "Unternehmen 2", "fontSize": 15, "anchor": "middle", "weight": 600}, {"kind": "text", "x": 10, "y": 107, "text": "Unternehmen 1", "fontSize": 15, "weight": 600}, {"kind": "rect", "x": 210, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 302.5, "y": 75, "text": "Oligopolmenge\\n(53,3)", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 487.5, "y": 75, "text": "Halbe Monopol-\\nmenge (40)", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 125, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 157, "text": "Oligopolmenge\\n(53,3)", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 125, "x2": 395, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 258, "y": 190, "text": "1422,22 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 153, "text": "1422,22 €", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 125, "x2": 580, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 443, "y": 190, "text": "1780 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 153, "text": "1334 €", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 210, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 242, "text": "Halbe Monopol-\\nmenge (40)", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 210, "x2": 395, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 258, "y": 275, "text": "1334 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 238, "text": "1780 €", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 210, "x2": 580, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 443, "y": 275, "text": "1600 €", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 238, "text": "1600 €", "fontSize": 15, "anchor": "middle"}, {"kind": "ellipse", "cx": 443, "cy": 270, "rx": 40, "ry": 18, "tone": "negative"}, {"kind": "ellipse", "cx": 540, "cy": 234, "rx": 40, "ry": 18, "tone": "accent"}, {"kind": "ellipse", "cx": 443, "cy": 185, "rx": 40, "ry": 18, "tone": "positive"}, {"kind": "ellipse", "cx": 355, "cy": 234, "rx": 40, "ry": 18, "tone": "positive"}, {"kind": "line", "x1": 443, "y1": 250, "x2": 443, "y2": 205, "tone": "positive", "arrowEnd": true}, {"kind": "line", "x1": 498, "y1": 234, "x2": 397, "y2": 234, "tone": "positive", "arrowEnd": true}, {"kind": "text", "x": 10, "y": 340, "text": "Je Zelle: unten links = Unternehmen 1.", "fontSize": 15}, {"kind": "text", "x": 10, "y": 366, "text": "Oben rechts = Unternehmen 2.", "fontSize": 15}]} />
+
+
+
+
+<Callout type="merksatz">Die gemeinsame Absprache wäre für beide ertragreicher. Trotzdem hat jeder einen Anreiz, einseitig davon abzuweichen. Bei der Kombination beider Oligopolmengen besteht dieser Anreiz im betrachteten Spiel nicht.</Callout>
+
+
+<SourceNote>Industrieökonomik · Teil 6 · Folien 133–140</SourceNote>
+</section>
+
+
+<section id="ioek-6-gefangenendilemma">
+
+## Gefangenen­dilemma: individuell und kollektiv rational
+
+
+Zwei Bankräuber werden getrennt eingesperrt. Die Quelle stellt die Frage, ob sie ihre Verabredung, **nicht zu gestehen**, einhalten. Beispielwerte nach **Münter, S. 372**, gemäß Folie 141.
+
+
+<SchematicFigure title="Gefangenendilemma: Absprache und Abweichen" source="Folien 141–142" width={605} height={390} minWidth={605} description="Auszahlungsmatrix; Zeilen: Gefangener 1, Spalten: Gefangener 2. Beide individuellen Werte stehen in jeder diagonal geteilten Zelle." elements={[{"kind": "text", "x": 395.0, "y": 25, "text": "Gefangener 2", "fontSize": 15, "anchor": "middle", "weight": 600}, {"kind": "text", "x": 10, "y": 107, "text": "Gefangener 1", "fontSize": 15, "weight": 600}, {"kind": "rect", "x": 210, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 302.5, "y": 75, "text": "Geständnis", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 487.5, "y": 75, "text": "Kein Geständnis", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 125, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 157, "text": "Geständnis", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 125, "x2": 395, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 258, "y": 190, "text": "-6", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 153, "text": "-6", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 125, "x2": 580, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 443, "y": 190, "text": "-1", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 153, "text": "-10", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 210, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 242, "text": "Kein Geständnis", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 210, "x2": 395, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 258, "y": 275, "text": "-10", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 238, "text": "-1", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 210, "x2": 580, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 443, "y": 275, "text": "-3", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 238, "text": "-3", "fontSize": 15, "anchor": "middle"}, {"kind": "ellipse", "cx": 443, "cy": 270, "rx": 40, "ry": 18, "tone": "negative"}, {"kind": "ellipse", "cx": 540, "cy": 234, "rx": 40, "ry": 18, "tone": "accent"}, {"kind": "ellipse", "cx": 443, "cy": 185, "rx": 40, "ry": 18, "tone": "positive"}, {"kind": "ellipse", "cx": 355, "cy": 234, "rx": 40, "ry": 18, "tone": "positive"}, {"kind": "text", "x": 10, "y": 340, "text": "Je Zelle: unten links = Gefangener 1.", "fontSize": 15}, {"kind": "text", "x": 10, "y": 366, "text": "Oben rechts = Gefangener 2.", "fontSize": 15}]} />
+
+
+
+
+<CompareCard items={[
+{title:'Beide schweigen',points:['Absprache: Wir sagen nichts!','Jeder erhält 3 Jahre Haft; Auszahlung jeweils −3.'],accent:'accent'},
+{title:'Einer gesteht',points:['Der Geständige erhält 1 Jahr, der Schweigende 10 Jahre.','Jeder hat bei Schweigen des anderen einen Anreiz zum Geständnis.'],accent:'warning'},
+{title:'Beide gestehen',points:['Jeder erhält 6 Jahre Haft; Auszahlung jeweils −6.','Dies ist die stabile Lösung.'],accent:'negative'},
+]} />
+
+
+<SchematicFigure title="Stabile Lösung: beide gestehen" source="Folie 143" width={605} height={390} minWidth={605} description="Auszahlungsmatrix; Zeilen: Gefangener 1, Spalten: Gefangener 2. Beide individuellen Werte stehen in jeder diagonal geteilten Zelle." elements={[{"kind": "text", "x": 395.0, "y": 25, "text": "Gefangener 2", "fontSize": 15, "anchor": "middle", "weight": 600}, {"kind": "text", "x": 10, "y": 107, "text": "Gefangener 1", "fontSize": 15, "weight": 600}, {"kind": "rect", "x": 210, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 302.5, "y": 75, "text": "Geständnis", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 487.5, "y": 75, "text": "Kein Geständnis", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 125, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 157, "text": "Geständnis", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 125, "x2": 395, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 258, "y": 190, "text": "-6", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 153, "text": "-6", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 125, "x2": 580, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 443, "y": 190, "text": "-1", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 153, "text": "-10", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 210, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 242, "text": "Kein Geständnis", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 210, "x2": 395, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 258, "y": 275, "text": "-10", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 238, "text": "-1", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 210, "x2": 580, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 443, "y": 275, "text": "-3", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 238, "text": "-3", "fontSize": 15, "anchor": "middle"}, {"kind": "ellipse", "cx": 258, "cy": 185, "rx": 40, "ry": 18, "tone": "positive"}, {"kind": "ellipse", "cx": 355, "cy": 149, "rx": 40, "ry": 18, "tone": "positive"}, {"kind": "text", "x": 10, "y": 340, "text": "Je Zelle: unten links = Gefangener 1.", "fontSize": 15}, {"kind": "text", "x": 10, "y": 366, "text": "Oben rechts = Gefangener 2.", "fontSize": 15}]} />
+
+
+
+
+<Card title="Individuelle und kollektive Rationalität" exam>
+
+- Verbindliches gemeinsames Schweigen wäre für beide günstiger: zweimal −3 statt zweimal −6.
+- Im Unternehmensspiel wären zweimal 1600 € günstiger als zweimal 1422,22 €.
+- Die individuelle Entscheidung ohne gesicherte Kooperation führt in beiden Quellbeispielen zum **für beide schlechteren gemeinsamen Ergebnis**.
+- Die auf Folie 144 nebeneinander wiederholten Matrizen sind dieselben wie oben; die Gegenüberstellung zeigt die gemeinsame Struktur.
+
+</Card>
+
+
+<SourceNote>Industrieökonomik · Teil 6 · Folien 141–144</SourceNote>
+</section>
+
+
+<section id="ioek-6-beste-antwort">
+
+## Dominante Strategie eines Spielers und beste Antwort des anderen
+
+
+<Callout type="info">Ob ein Spiel zum Abweichen verleitet, hängt von den Auszahlungen ab. Nicht in jedem Spiel besitzen beide Teilnehmer eine dominante Strategie.</Callout>
+
+
+**L’Oréal und Unilever** entscheiden über die Einführung eines Neuprodukts. Für Unilever ist die Einführung unabhängig von L’Oréals Entscheidung günstiger; L’Oréals Wahl hängt von Unilever ab. Beispiel nach **Münter, S. 366**, gemäß Folie 146.
+
+
+<SchematicFigure title="Neuprodukteinführung: Ausgangsmatrix" source="Folien 146–148" width={605} height={390} minWidth={605} description="Auszahlungsmatrix; Zeilen: L’Oréal, Spalten: Unilever. Beide individuellen Werte stehen in jeder diagonal geteilten Zelle." elements={[{"kind": "text", "x": 395.0, "y": 25, "text": "Unilever", "fontSize": 15, "anchor": "middle", "weight": 600}, {"kind": "text", "x": 10, "y": 107, "text": "L’Oréal", "fontSize": 15, "weight": 600}, {"kind": "rect", "x": 210, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 302.5, "y": 75, "text": "Neuprodukt", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 487.5, "y": 75, "text": "Kein Neuprodukt", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 125, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 157, "text": "Neuprodukt", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 125, "x2": 395, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 258, "y": 190, "text": "10", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 153, "text": "5", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 125, "x2": 580, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 443, "y": 190, "text": "15", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 153, "text": "0", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 210, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 242, "text": "Kein Neuprodukt", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 210, "x2": 395, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 258, "y": 275, "text": "6", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 238, "text": "8", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 210, "x2": 580, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 443, "y": 275, "text": "20", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 238, "text": "2", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 10, "y": 340, "text": "Je Zelle: unten links = L’Oréal.", "fontSize": 15}, {"kind": "text", "x": 10, "y": 366, "text": "Oben rechts = Unilever.", "fontSize": 15}]} />
+
+
+
+
+<Columns count={2}>
+<Card title="Unilever: dominante Strategie" tone="accent">
+
+- L’Oréal führt ein: eigene Einführung ergibt **5 statt 0**.
+- L’Oréal führt nicht ein: eigene Einführung ergibt **8 statt 2**.
+- Somit: **immer einführen**.
+
+</Card>
+<Card title="L’Oréal: bedingte beste Antwort" tone="purple">
+
+- Unilever führt ein: selbst einführen ergibt **10 statt 6**.
+- Unilever führt nicht ein: nicht einführen ergibt **20 statt 15**.
+- Somit: **keine dominante Strategie**.
+
+</Card>
+</Columns>
+
+
+<DefinitionBox term="Beste Antwort">Der Spieler ohne dominante Strategie kennt die Auszahlungen und damit die dominante Strategie des anderen. Er wählt die für sich günstigste Antwort auf diese Strategie.</DefinitionBox>
+
+
+<SchematicFigure title="Stabile Strategiewahl: beide führen ein" source="Folie 149" width={605} height={390} minWidth={605} description="Auszahlungsmatrix; Zeilen: L’Oréal, Spalten: Unilever. Beide individuellen Werte stehen in jeder diagonal geteilten Zelle." elements={[{"kind": "text", "x": 395.0, "y": 25, "text": "Unilever", "fontSize": 15, "anchor": "middle", "weight": 600}, {"kind": "text", "x": 10, "y": 107, "text": "L’Oréal", "fontSize": 15, "weight": 600}, {"kind": "rect", "x": 210, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 302.5, "y": 75, "text": "Neuprodukt", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 487.5, "y": 75, "text": "Kein Neuprodukt", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 125, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 157, "text": "Neuprodukt", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 125, "x2": 395, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 258, "y": 190, "text": "10", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 153, "text": "5", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 125, "x2": 580, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 443, "y": 190, "text": "15", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 153, "text": "0", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 210, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 242, "text": "Kein Neuprodukt", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 210, "x2": 395, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 258, "y": 275, "text": "6", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 238, "text": "8", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 210, "x2": 580, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 443, "y": 275, "text": "20", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 238, "text": "2", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 214, "y": 129, "width": 177, "height": 77, "tone": "positive", "strokeWidth": 3}, {"kind": "text", "x": 10, "y": 340, "text": "Je Zelle: unten links = L’Oréal.", "fontSize": 15}, {"kind": "text", "x": 10, "y": 366, "text": "Oben rechts = Unilever.", "fontSize": 15}]} />
+
+
+
+
+L’Oréal weiß, dass Unilever einführen wird, und führt als beste Antwort ebenfalls ein. Die Kombination ist stabil.
+
+
+<SourceNote>Industrieökonomik · Teil 6 · Folien 145–149</SourceNote>
+</section>
+
+
+<section id="ioek-6-nash">
+
+## Nash-Gleichgewicht wechselseitig bester Antworten
+
+
+**Volkswagen und Toyota** können eine **kleine, mittlere oder große Fabrik** bauen. Der Gewinn hängt von der Fabrikgröße des Konkurrenten ab. In diesem Beispiel hat **keiner eine dominante Strategie**. Beispiel nach **Münter, S. 367**, gemäß Folie 151.
+
+
+<SchematicFigure title="Zahlungsmatrix der Fabrikgrößen" source="Folie 151" width={790} height={475} minWidth={790} description="Auszahlungsmatrix; Zeilen: Toyota, Spalten: Volkswagen. Beide individuellen Werte stehen in jeder diagonal geteilten Zelle." elements={[{"kind": "text", "x": 487.5, "y": 25, "text": "Volkswagen", "fontSize": 15, "anchor": "middle", "weight": 600}, {"kind": "text", "x": 10, "y": 107, "text": "Toyota", "fontSize": 15, "weight": 600}, {"kind": "rect", "x": 210, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 302.5, "y": 75, "text": "klein", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 487.5, "y": 75, "text": "mittel", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 580, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 672.5, "y": 75, "text": "groß", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 125, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 157, "text": "klein", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 125, "x2": 395, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 258, "y": 190, "text": "105", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 153, "text": "105", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 125, "x2": 580, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 443, "y": 190, "text": "85", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 153, "text": "125", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 580, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 580, "y1": 125, "x2": 765, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 628, "y": 190, "text": "50", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 725, "y": 153, "text": "105", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 210, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 242, "text": "mittel", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 210, "x2": 395, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 258, "y": 275, "text": "125", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 238, "text": "85", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 210, "x2": 580, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 443, "y": 275, "text": "100", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 238, "text": "100", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 580, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 580, "y1": 210, "x2": 765, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 628, "y": 275, "text": "40", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 725, "y": 238, "text": "70", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 295, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 327, "text": "groß", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 295, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 295, "x2": 395, "y2": 380, "tone": "muted"}, {"kind": "text", "x": 258, "y": 360, "text": "105", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 323, "text": "50", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 295, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 295, "x2": 580, "y2": 380, "tone": "muted"}, {"kind": "text", "x": 443, "y": 360, "text": "70", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 323, "text": "40", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 580, "y": 295, "width": 185, "height": 85}, {"kind": "line", "x1": 580, "y1": 295, "x2": 765, "y2": 380, "tone": "muted"}, {"kind": "text", "x": 628, "y": 360, "text": "0", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 725, "y": 323, "text": "0", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 10, "y": 425, "text": "Je Zelle: unten links = Toyota.", "fontSize": 15}, {"kind": "text", "x": 10, "y": 451, "text": "Oben rechts = Volkswagen.", "fontSize": 15}]} />
+
+
+
+
+### Drei Ausgangspunkte führen zum gleichen Ergebnis
+
+
+<Diagram title="Ausgangspunkt 1: VW spielt klein" minWidth="content" chart={`graph TD
+A["VW: klein"] --> B["Toyota: mittel"] --> C["VW: mittel"] --> D["Toyota: mittel · stabil"]
+`} />
+
+
+<Diagram title="Ausgangspunkt 2: VW spielt mittel" minWidth="content" chart={`graph TD
+A["VW: mittel"] --> B["Toyota: mittel"] --> C["VW: mittel · stabil"]
+`} />
+
+
+<Diagram title="Ausgangspunkt 3: VW spielt groß" minWidth="content" chart={`graph TD
+A["VW: groß"] --> B["Toyota: klein"] --> C["VW: mittel"] --> D["Toyota: mittel"] --> E["VW: mittel · stabil"]
+`} />
+
+
+<SchematicFigure title="Beste Antworten: Rechtecke VW, Dreiecke Toyota" source="Folie 155" width={790} height={475} minWidth={790} description="Auszahlungsmatrix; Zeilen: Toyota, Spalten: Volkswagen. Beide individuellen Werte stehen in jeder diagonal geteilten Zelle." elements={[{"kind": "text", "x": 487.5, "y": 25, "text": "Volkswagen", "fontSize": 15, "anchor": "middle", "weight": 600}, {"kind": "text", "x": 10, "y": 107, "text": "Toyota", "fontSize": 15, "weight": 600}, {"kind": "rect", "x": 210, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 302.5, "y": 75, "text": "klein", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 487.5, "y": 75, "text": "mittel", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 580, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 672.5, "y": 75, "text": "groß", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 125, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 157, "text": "klein", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 125, "x2": 395, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 258, "y": 190, "text": "105", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 153, "text": "105", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 125, "x2": 580, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 443, "y": 190, "text": "85", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 153, "text": "125", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 580, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 580, "y1": 125, "x2": 765, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 628, "y": 190, "text": "50", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 725, "y": 153, "text": "105", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 210, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 242, "text": "mittel", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 210, "x2": 395, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 258, "y": 275, "text": "125", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 238, "text": "85", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 210, "x2": 580, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 443, "y": 275, "text": "100", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 238, "text": "100", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 580, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 580, "y1": 210, "x2": 765, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 628, "y": 275, "text": "40", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 725, "y": 238, "text": "70", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 295, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 327, "text": "groß", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 295, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 295, "x2": 395, "y2": 380, "tone": "muted"}, {"kind": "text", "x": 258, "y": 360, "text": "105", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 323, "text": "50", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 295, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 295, "x2": 580, "y2": 380, "tone": "muted"}, {"kind": "text", "x": 443, "y": 360, "text": "70", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 323, "text": "40", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 580, "y": 295, "width": 185, "height": 85}, {"kind": "line", "x1": 580, "y1": 295, "x2": 765, "y2": 380, "tone": "muted"}, {"kind": "text", "x": 628, "y": 360, "text": "0", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 725, "y": 323, "text": "0", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 512, "y": 132, "width": 56, "height": 34, "tone": "accent"}, {"kind": "rect", "x": 512, "y": 217, "width": 56, "height": 34, "tone": "accent"}, {"kind": "rect", "x": 327, "y": 302, "width": 56, "height": 34, "tone": "accent"}, {"kind": "polygon", "points": [[258, 246], [227, 286], [289, 286]], "tone": "negative"}, {"kind": "polygon", "points": [[443, 246], [412, 286], [474, 286]], "tone": "negative"}, {"kind": "polygon", "points": [[628, 161], [597, 201], [659, 201]], "tone": "negative"}, {"kind": "rect", "x": 399, "y": 214, "width": 177, "height": 77, "tone": "positive", "strokeWidth": 3}, {"kind": "text", "x": 10, "y": 425, "text": "Je Zelle: unten links = Toyota.", "fontSize": 15}, {"kind": "text", "x": 10, "y": 451, "text": "Oben rechts = Volkswagen.", "fontSize": 15}]} />
+
+
+
+
+<DefinitionBox term="Nash-Gleichgewicht der besten Antworten">Bei **[mittel; mittel]** spielen beide eine beste Antwort auf die Entscheidung des jeweils anderen. Keiner hat einen Anreiz, einseitig abzuweichen; andernfalls würde er sich im Beispiel verschlechtern.</DefinitionBox>
+
+
+<SourceNote>Industrieökonomik · Teil 6 · Folien 150–155</SourceNote>
+</section>
+
+
+<section id="ioek-6-cournot-nash">
+
+## Cournot und Nash: Einordnung der Ergänzungen
+
+
+<CompareCard items={[
+{title:'Bekanntes Prinzip',points:['Auch im Oligopol maximiert das Unternehmen seinen Gewinn.','Das Ziel unterscheidet sich nicht grundsätzlich von dem bei vollkommener Konkurrenz.'],accent:'neutral'},
+{title:'Cournot: Reaktionsverbundenheit',points:['Die Entscheidung berücksichtigt die Reaktion der Konkurrenten.','Das Duopol ist der Ausgangsfall mit zwei Anbietern.'],accent:'accent'},
+{title:'Nash: individuelle und gemeinsame Ergebnisse',points:['Das Skript betont: Individuell gewinnmaximierendes Verhalten kann zu einem für beide schlechteren gemeinsamen Ergebnis führen.','Die Absprache ist im Mengenbeispiel gemeinsam ertragreicher, aber nicht stabil.'],accent:'purple'},
+]} />
+
+
+<Card title="Exkurs 2 · Abgrenzung zu Konkurrenz und Monopol">
+
+- Vollkommene Konkurrenz: Der einzelne Anbieter nimmt den Preis als gegeben hin.
+- Monopol: Einziger Anbieter; die Nachfrage begrenzt seinen Spielraum, eine Reaktion anderer Anbieter steht nicht im Mittelpunkt.
+- Cournot **(1801–1877)** legt nach dem Skript den Grundstein zur Untersuchung des Verhaltens bei zu berücksichtigenden Konkurrenzreaktionen.
+- **Chamberlin und Robinson (1933)** ergänzen diese Überlegungen mit dem Modell der monopolistischen Konkurrenz.
+- Folie 159 ordnet Cournots Überlegung als Vorgriff auf die spätere, anders hergeleitete Berücksichtigung fremder Reaktionen beim Nash-Gleichgewicht ein.
+
+</Card>
+
+
+<Callout type="warn" title="Unvollständiger Satz in Folie 158">Die Folie schreibt, die Realität liege „zwischen vollkommenem Wettbewerb und vollkommener ) Konkurrenz“. Die zweite Vergleichsgröße ist im PDF sprachlich beschädigt; sie wird hier nicht stillschweigend ergänzt.</Callout>
+
+
+<SourceNote>Industrieökonomik · Teil 6 · Folien 156–159</SourceNote>
+</section>
+
+
+<section id="ioek-6-theoriegeschichte">
+
+## Eigennutz, unsichtbare Hand und Grenzen der Koordination
+
+
+Der Exkurs stellt die Entwicklung als **vereinfachte Theoriegeschichte gemäß dem Skript** dar. Adam Smiths *Wealth of Nations* erklärt dort, unter welchen Voraussetzungen unkoordiniertes Handeln Wohlstand hervorbringen kann.
+
+
+<Columns count={2}>
+<Card title="1 · Individuelles Kalkül" tone="accent">
+
+- Jeder handelt gemäß seinem eigenen Vorteil.
+- Das Metzger-/Brauer-/Bäcker-Beispiel erläutert, dass das Abendessen vom Eigeninteresse der Anbieter und nicht von ihrer Wohltätigkeit abhängt.
+- Die Quelle zitiert die deutsche Ausgabe von **Max Stirner, Erster Band, Leipzig 1846, S. 26**.
+
+</Card>
+<Card title="2 · Koordination auf dem Markt" tone="teal">
+
+- Die individuellen Pläne treffen auf dem Markt zusammen.
+- Der Gleichgewichtspreis koordiniert sie durch die **unsichtbare Hand**.
+- Der Exkurs unterstellt in dieser vereinfachten Darstellung kein Marktversagen.
+
+</Card>
+</Columns>
+
+
+<Card title="Atomistische Konkurrenz und Ergänzung laut Exkurs">
+
+- Eigennutz und unsichtbare Hand führen in der dargestellten Theorie zu maximalem Wohlstand im Gleichgewicht.
+- Folie 162 bezieht diese Überlegung besonders auf eine große Zahl von Konsumenten und Produzenten; planwirtschaftliche Koordination ihrer Pläne sei schwerlich möglich.
+- Vollkommener Wettbewerb heißt auch **atomistische Konkurrenz** und wird im Skript als erstes Grundmodell der modernen Ökonomie eingeordnet.
+- Folie 163 schreibt Nash eine Ergänzung zu: Reaktionen anderer und das gemeinsame Ergebnis müssen mitbedacht werden; bloße individuelle Maximierung könne eine gemeinsam günstigere Lösung verhindern.
+
+</Card>
+
+
+### Quellbeispiel: ein weiterer Zeitschriftenladen
+
+
+<CompareCard items={[
+{title:'Vereinfachter Marktmechanismus',subtitle:'Folie 164',points:['An einer Straße zur U-Bahn gibt es bereits fünf Zeitschriftenläden. Ein sechster öffnet.','Bei zunächst gleichen Preisen entsteht ein Überangebot; Preise sinken, der Markt wird geräumt.','Die Gesellschaft ist besser versorgt; mögliche Schließungen einzelner Unternehmen stehen in dieser Betrachtung nicht im Vordergrund.'],accent:'accent'},
+{title:'Reaktion und Gegenreaktion',subtitle:'Folie 165',points:['Bestehende Läden unterbieten Preise oder ergänzen Coffee To Go.','Der neue Anbieter reagiert mit Änderungen seiner Preise oder Produktpalette.','Weitere Gegenreaktionen folgen; einige Anbieter verlassen den Markt.','Die Gewinne fallen bis zu einem Marktgleichgewicht, das die Quelle vermutlich wieder mit vollkommenem Wettbewerb erklärt.'],accent:'orange'},
+]} />
+
+
+<Callout type="examfocus" title="Aussage des Exkurses richtig einordnen">
+Folien 166–167 betonen anhand des Gefangenendilemmas: Fehlende Kooperation kann ein gemeinsam besseres Ergebnis verhindern. Im Mengenbeispiel bedeutet „besser“ **höhere Gewinne der beiden Unternehmen** bei der halben Monopolmenge. Dies ist die Perspektive dieser Spielmatrix; „gemeinsamer Unternehmensgewinn“ und „gesamtgesellschaftliche Wohlfahrt“ dürfen dabei nicht gleichgesetzt werden. Die Wohlfahrtsbetrachtung des Monopols steht in Teil 3.
+</Callout>
+
+
+Die Quelle nennt die Szene aus **„A Beautiful Mind“** als Illustration kooperativen Verhaltens: [Filmverweis aus Folie 167](https://www.youtube.com/watch?v=frcjRXb5ZrI). Der externe Clip ist für das Verständnis des vollständig sichtbaren Lerninhalts nicht erforderlich.
+
+
+<SourceNote>Industrieökonomik · Teil 6 · Folien 160–167</SourceNote>
+</section>
+
+
+<section id="ioek-6-vertiefung">
+
+## Vertiefung und Wiederholung · Teil 6
+
+
+<Callout type="info" title="Keine Musterlösungen im Vertiefungsblatt">Die vier Aufgaben und die Auszahlungsmatrix sind vollständig aus dem Blatt übernommen. Es enthält keine Musterlösungen; deshalb werden keine eigenen Rechnungen als Quelllösung ausgegeben.</Callout>
+
+
+<Exercise title="1 · Einzelunternehmer" question="Ein Einzelunternehmer trifft auf eine Nachfrage und muss zur Gewinnmaximierung 100 Stück ausbringen. Gehen Sie von einer normalen Preis-Absatz-Funktion mit Reservationspreis 50 und Steigmaß 0,3 aus. Wie hoch ist der Preis?">
+Im Vertiefungsblatt ist keine Musterlösung angegeben.
+</Exercise>
+
+
+<Exercise title="2 · Zwei Oligopolisten" question="Zwei Oligopolisten bringen gemeinsam 120 Stück, je 60, aus. a) Wie hoch ist der Preis, wenn Sie die obige Formel anwenden? b) Beide haben Grenzkosten von 10. Wie hoch ist ihr gemeinsamer Gewinn? Vernachlässigen Sie Fixkosten.">
+Im Vertiefungsblatt ist keine Musterlösung angegeben.
+</Exercise>
+
+
+**Aufgabe 3 · Ölexportierende Länder:** Zwei Länder vereinbaren, ihre Fördermengen gegenüber der bisherigen höheren Förderung zu drosseln. Die folgende Matrix zeigt die Gewinnmöglichkeiten.
+
+
+<SchematicFigure title="Gewinnmöglichkeiten beider Ölländer" source="Vertiefung Teil 6 · S. 1 · Aufgabe 3" width={605} height={390} minWidth={605} description="Auszahlungsmatrix; Zeilen: Land 2, Spalten: Land 1. Beide individuellen Werte stehen in jeder diagonal geteilten Zelle." elements={[{"kind": "text", "x": 395.0, "y": 25, "text": "Land 1", "fontSize": 15, "anchor": "middle", "weight": 600}, {"kind": "text", "x": 10, "y": 107, "text": "Land 2", "fontSize": 15, "weight": 600}, {"kind": "rect", "x": 210, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 302.5, "y": 75, "text": "Geringere Förderung\\n(Absprache)", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 45, "width": 185, "height": 80, "fill": "muted"}, {"kind": "text", "x": 487.5, "y": 75, "text": "Förderung wie bisher\\n(vor Absprache)", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 125, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 157, "text": "Geringere Förderung\\n(Absprache)", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 125, "x2": 395, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 258, "y": 190, "text": "1000", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 153, "text": "1000", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 125, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 125, "x2": 580, "y2": 210, "tone": "muted"}, {"kind": "text", "x": 443, "y": 190, "text": "700", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 153, "text": "1200", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 10, "y": 210, "width": 200, "height": 85, "fill": "muted"}, {"kind": "text", "x": 20, "y": 242, "text": "Förderung wie bisher\\n(vor Absprache)", "fontSize": 15}, {"kind": "rect", "x": 210, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 210, "y1": 210, "x2": 395, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 258, "y": 275, "text": "1200", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 355, "y": 238, "text": "700", "fontSize": 15, "anchor": "middle"}, {"kind": "rect", "x": 395, "y": 210, "width": 185, "height": 85}, {"kind": "line", "x1": 395, "y1": 210, "x2": 580, "y2": 295, "tone": "muted"}, {"kind": "text", "x": 443, "y": 275, "text": "800", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 540, "y": 238, "text": "800", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 10, "y": 340, "text": "Je Zelle: unten links = Land 2.", "fontSize": 15}, {"kind": "text", "x": 10, "y": 366, "text": "Oben rechts = Land 1.", "fontSize": 15}]} />
+
+
+
+
+<Exercise title="3 · Stabile Lösung" question="Erklären Sie, wie es zu einer stabilen Lösung kommt, wenn Sie vom Fall der Absprache ausgehend argumentieren.">
+Im Vertiefungsblatt ist keine Musterlösung angegeben.
+</Exercise>
+
+
+<Exercise title="4 · Dominante Strategie" question="Was ist eine dominante Strategie?">
+Im Vertiefungsblatt ist keine Musterlösung angegeben.
+</Exercise>
+
+
+<SourceNote>Industrieökonomik · Teil 6 · Vertiefung Teil 6 · S. 1 · Aufgaben 1–4</SourceNote>
+</section>
+

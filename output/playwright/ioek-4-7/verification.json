@@ -1,0 +1,626 @@
+{
+  "routes": [
+    {
+      "slug": "ioek-teil-4",
+      "width": 1440,
+      "theme": "light",
+      "title": "Teil 4 · Monopolistische Konkurrenz und Oligopol-Einstieg",
+      "sections": [
+        {
+          "id": "ioek-4-annahmen",
+          "heading": "Differenzierte Produkte und Preisspielraum"
+        },
+        {
+          "id": "ioek-4-kosten",
+          "heading": "Exkurs: Kosten und Minimalkostenmenge"
+        },
+        {
+          "id": "ioek-4-erster-anbieter",
+          "heading": "Der erste Anbieter: Übergewinn"
+        },
+        {
+          "id": "ioek-4-markteintritt",
+          "heading": "Markteintritt und sinkender Gewinn"
+        },
+        {
+          "id": "ioek-4-langfristig",
+          "heading": "Das Ende des Eintrittsprozesses"
+        },
+        {
+          "id": "ioek-4-vergleich",
+          "heading": "Wohlfahrt und Vergleich der Marktformen"
+        },
+        {
+          "id": "ioek-4-oligopol",
+          "heading": "Einführung in das Oligopol"
+        },
+        {
+          "id": "ioek-4-vertiefung",
+          "heading": "Vertiefung und Wiederholung"
+        }
+      ],
+      "pageOverflow": false,
+      "brokenImages": [],
+      "mathErrors": [],
+      "mermaidErrors": false,
+      "overflowing": []
+    },
+    {
+      "slug": "ioek-teil-5",
+      "width": 1440,
+      "theme": "light",
+      "title": "Teil 5 · Cournot: simultane Mengenentscheidungen",
+      "sections": [
+        {
+          "id": "ioek-5-modelle",
+          "heading": "Oligopolmodelle und Cournot-Annahmen"
+        },
+        {
+          "id": "ioek-5-optimierung",
+          "heading": "Vom Gewinn zur Reaktionsfunktion"
+        },
+        {
+          "id": "ioek-5-reaktionsdiagramme",
+          "heading": "Reaktionsfunktionen und Verschiebungen"
+        },
+        {
+          "id": "ioek-5-gleichgewicht",
+          "heading": "Gleichgewicht: Mengen, Preis und Gewinne"
+        },
+        {
+          "id": "ioek-5-marktformen",
+          "heading": "Vergleich mit Monopol und Konkurrenz"
+        },
+        {
+          "id": "ioek-5-rechenbeispiel",
+          "heading": "Rechenbeispiel und Ergebnistabelle"
+        },
+        {
+          "id": "ioek-5-wohlfahrt",
+          "heading": "Wohlfahrt im Gesamtmarkt"
+        }
+      ],
+      "pageOverflow": false,
+      "brokenImages": [],
+      "mathErrors": [],
+      "mermaidErrors": false,
+      "overflowing": []
+    },
+    {
+      "slug": "ioek-teil-6",
+      "width": 1440,
+      "theme": "light",
+      "title": "Teil 6 · Spieltheorie, Gefangenendilemma und Nash-Gleichgewicht",
+      "sections": [
+        {
+          "id": "ioek-6-absprache",
+          "heading": "Warum sprechen sich Oligopolisten nicht einfach ab?"
+        },
+        {
+          "id": "ioek-6-normalform",
+          "heading": "Normalform und dominante Strategien"
+        },
+        {
+          "id": "ioek-6-gefangenendilemma",
+          "heading": "Gefangenendilemma: individuell und kollektiv rational"
+        },
+        {
+          "id": "ioek-6-beste-antwort",
+          "heading": "Dominante Strategie eines Spielers und beste Antwort des anderen"
+        },
+        {
+          "id": "ioek-6-nash",
+          "heading": "Nash-Gleichgewicht wechselseitig bester Antworten"
+        },
+        {
+          "id": "ioek-6-cournot-nash",
+          "heading": "Cournot und Nash: Einordnung der Ergänzungen"
+        },
+        {
+          "id": "ioek-6-theoriegeschichte",
+          "heading": "Eigennutz, unsichtbare Hand und Grenzen der Koordination"
+        },
+        {
+          "id": "ioek-6-vertiefung",
+          "heading": "Vertiefung und Wiederholung · Teil 6"
+        }
+      ],
+      "pageOverflow": false,
+      "brokenImages": [],
+      "mathErrors": [],
+      "mermaidErrors": false,
+      "overflowing": []
+    },
+    {
+      "slug": "ioek-teil-7",
+      "width": 1440,
+      "theme": "light",
+      "title": "Teil 7 · Produktdifferenzierung, Stackelberg und Preiskampf",
+      "sections": [
+        {
+          "id": "ioek-7-differenzierung",
+          "heading": "Produktdifferenzierung und Gamma"
+        },
+        {
+          "id": "ioek-7-symmetrisch",
+          "heading": "Das symmetrische Mengenmodell"
+        },
+        {
+          "id": "ioek-7-erweiterung",
+          "heading": "Unterschiedliche Märkte und Kosten"
+        },
+        {
+          "id": "ioek-7-beispiel",
+          "heading": "Produktdifferenzierung berechnen und vergleichen"
+        },
+        {
+          "id": "ioek-7-stackelberg",
+          "heading": "Stackelberg: Rollen und Mengenentscheidung"
+        },
+        {
+          "id": "ioek-7-vergleich",
+          "heading": "Stackelberg: Preis, Gewinne und Marktformen"
+        },
+        {
+          "id": "ioek-7-wohlfahrt",
+          "heading": "Stackelberg: Rechenbeispiel und Wohlfahrt"
+        },
+        {
+          "id": "ioek-7-preiskampf",
+          "heading": "Oligopol und Preiskampf"
+        }
+      ],
+      "pageOverflow": false,
+      "brokenImages": [],
+      "mathErrors": [],
+      "mermaidErrors": false,
+      "overflowing": []
+    },
+    {
+      "route": "module",
+      "width": 1440,
+      "overflow": false,
+      "topicLinks": 8
+    },
+    {
+      "slug": "ioek-teil-4",
+      "width": 390,
+      "theme": "dark",
+      "title": "Teil 4 · Monopolistische Konkurrenz und Oligopol-Einstieg",
+      "sections": [
+        {
+          "id": "ioek-4-annahmen",
+          "heading": "Differenzierte Produkte und Preisspielraum"
+        },
+        {
+          "id": "ioek-4-kosten",
+          "heading": "Exkurs: Kosten und Minimalkostenmenge"
+        },
+        {
+          "id": "ioek-4-erster-anbieter",
+          "heading": "Der erste Anbieter: Übergewinn"
+        },
+        {
+          "id": "ioek-4-markteintritt",
+          "heading": "Markteintritt und sinkender Gewinn"
+        },
+        {
+          "id": "ioek-4-langfristig",
+          "heading": "Das Ende des Eintrittsprozesses"
+        },
+        {
+          "id": "ioek-4-vergleich",
+          "heading": "Wohlfahrt und Vergleich der Marktformen"
+        },
+        {
+          "id": "ioek-4-oligopol",
+          "heading": "Einführung in das Oligopol"
+        },
+        {
+          "id": "ioek-4-vertiefung",
+          "heading": "Vertiefung und Wiederholung"
+        }
+      ],
+      "pageOverflow": false,
+      "brokenImages": [],
+      "mathErrors": [],
+      "mermaidErrors": false,
+      "overflowing": []
+    },
+    {
+      "slug": "ioek-teil-5",
+      "width": 390,
+      "theme": "dark",
+      "title": "Teil 5 · Cournot: simultane Mengenentscheidungen",
+      "sections": [
+        {
+          "id": "ioek-5-modelle",
+          "heading": "Oligopolmodelle und Cournot-Annahmen"
+        },
+        {
+          "id": "ioek-5-optimierung",
+          "heading": "Vom Gewinn zur Reaktionsfunktion"
+        },
+        {
+          "id": "ioek-5-reaktionsdiagramme",
+          "heading": "Reaktionsfunktionen und Verschiebungen"
+        },
+        {
+          "id": "ioek-5-gleichgewicht",
+          "heading": "Gleichgewicht: Mengen, Preis und Gewinne"
+        },
+        {
+          "id": "ioek-5-marktformen",
+          "heading": "Vergleich mit Monopol und Konkurrenz"
+        },
+        {
+          "id": "ioek-5-rechenbeispiel",
+          "heading": "Rechenbeispiel und Ergebnistabelle"
+        },
+        {
+          "id": "ioek-5-wohlfahrt",
+          "heading": "Wohlfahrt im Gesamtmarkt"
+        }
+      ],
+      "pageOverflow": false,
+      "brokenImages": [],
+      "mathErrors": [],
+      "mermaidErrors": false,
+      "overflowing": []
+    },
+    {
+      "slug": "ioek-teil-6",
+      "width": 390,
+      "theme": "dark",
+      "title": "Teil 6 · Spieltheorie, Gefangenendilemma und Nash-Gleichgewicht",
+      "sections": [
+        {
+          "id": "ioek-6-absprache",
+          "heading": "Warum sprechen sich Oligopolisten nicht einfach ab?"
+        },
+        {
+          "id": "ioek-6-normalform",
+          "heading": "Normalform und dominante Strategien"
+        },
+        {
+          "id": "ioek-6-gefangenendilemma",
+          "heading": "Gefangenendilemma: individuell und kollektiv rational"
+        },
+        {
+          "id": "ioek-6-beste-antwort",
+          "heading": "Dominante Strategie eines Spielers und beste Antwort des anderen"
+        },
+        {
+          "id": "ioek-6-nash",
+          "heading": "Nash-Gleichgewicht wechselseitig bester Antworten"
+        },
+        {
+          "id": "ioek-6-cournot-nash",
+          "heading": "Cournot und Nash: Einordnung der Ergänzungen"
+        },
+        {
+          "id": "ioek-6-theoriegeschichte",
+          "heading": "Eigennutz, unsichtbare Hand und Grenzen der Koordination"
+        },
+        {
+          "id": "ioek-6-vertiefung",
+          "heading": "Vertiefung und Wiederholung · Teil 6"
+        }
+      ],
+      "pageOverflow": false,
+      "brokenImages": [],
+      "mathErrors": [],
+      "mermaidErrors": false,
+      "overflowing": []
+    },
+    {
+      "slug": "ioek-teil-7",
+      "width": 390,
+      "theme": "dark",
+      "title": "Teil 7 · Produktdifferenzierung, Stackelberg und Preiskampf",
+      "sections": [
+        {
+          "id": "ioek-7-differenzierung",
+          "heading": "Produktdifferenzierung und Gamma"
+        },
+        {
+          "id": "ioek-7-symmetrisch",
+          "heading": "Das symmetrische Mengenmodell"
+        },
+        {
+          "id": "ioek-7-erweiterung",
+          "heading": "Unterschiedliche Märkte und Kosten"
+        },
+        {
+          "id": "ioek-7-beispiel",
+          "heading": "Produktdifferenzierung berechnen und vergleichen"
+        },
+        {
+          "id": "ioek-7-stackelberg",
+          "heading": "Stackelberg: Rollen und Mengenentscheidung"
+        },
+        {
+          "id": "ioek-7-vergleich",
+          "heading": "Stackelberg: Preis, Gewinne und Marktformen"
+        },
+        {
+          "id": "ioek-7-wohlfahrt",
+          "heading": "Stackelberg: Rechenbeispiel und Wohlfahrt"
+        },
+        {
+          "id": "ioek-7-preiskampf",
+          "heading": "Oligopol und Preiskampf"
+        }
+      ],
+      "pageOverflow": false,
+      "brokenImages": [],
+      "mathErrors": [],
+      "mermaidErrors": false,
+      "overflowing": []
+    },
+    {
+      "route": "module",
+      "width": 390,
+      "overflow": false,
+      "topicLinks": 8
+    },
+    {
+      "slug": "ioek-teil-4",
+      "width": 360,
+      "theme": "dark",
+      "title": "Teil 4 · Monopolistische Konkurrenz und Oligopol-Einstieg",
+      "sections": [
+        {
+          "id": "ioek-4-annahmen",
+          "heading": "Differenzierte Produkte und Preisspielraum"
+        },
+        {
+          "id": "ioek-4-kosten",
+          "heading": "Exkurs: Kosten und Minimalkostenmenge"
+        },
+        {
+          "id": "ioek-4-erster-anbieter",
+          "heading": "Der erste Anbieter: Übergewinn"
+        },
+        {
+          "id": "ioek-4-markteintritt",
+          "heading": "Markteintritt und sinkender Gewinn"
+        },
+        {
+          "id": "ioek-4-langfristig",
+          "heading": "Das Ende des Eintrittsprozesses"
+        },
+        {
+          "id": "ioek-4-vergleich",
+          "heading": "Wohlfahrt und Vergleich der Marktformen"
+        },
+        {
+          "id": "ioek-4-oligopol",
+          "heading": "Einführung in das Oligopol"
+        },
+        {
+          "id": "ioek-4-vertiefung",
+          "heading": "Vertiefung und Wiederholung"
+        }
+      ],
+      "pageOverflow": false,
+      "brokenImages": [],
+      "mathErrors": [],
+      "mermaidErrors": false,
+      "overflowing": []
+    },
+    {
+      "slug": "ioek-teil-5",
+      "width": 360,
+      "theme": "dark",
+      "title": "Teil 5 · Cournot: simultane Mengenentscheidungen",
+      "sections": [
+        {
+          "id": "ioek-5-modelle",
+          "heading": "Oligopolmodelle und Cournot-Annahmen"
+        },
+        {
+          "id": "ioek-5-optimierung",
+          "heading": "Vom Gewinn zur Reaktionsfunktion"
+        },
+        {
+          "id": "ioek-5-reaktionsdiagramme",
+          "heading": "Reaktionsfunktionen und Verschiebungen"
+        },
+        {
+          "id": "ioek-5-gleichgewicht",
+          "heading": "Gleichgewicht: Mengen, Preis und Gewinne"
+        },
+        {
+          "id": "ioek-5-marktformen",
+          "heading": "Vergleich mit Monopol und Konkurrenz"
+        },
+        {
+          "id": "ioek-5-rechenbeispiel",
+          "heading": "Rechenbeispiel und Ergebnistabelle"
+        },
+        {
+          "id": "ioek-5-wohlfahrt",
+          "heading": "Wohlfahrt im Gesamtmarkt"
+        }
+      ],
+      "pageOverflow": false,
+      "brokenImages": [],
+      "mathErrors": [],
+      "mermaidErrors": false,
+      "overflowing": []
+    },
+    {
+      "slug": "ioek-teil-6",
+      "width": 360,
+      "theme": "dark",
+      "title": "Teil 6 · Spieltheorie, Gefangenendilemma und Nash-Gleichgewicht",
+      "sections": [
+        {
+          "id": "ioek-6-absprache",
+          "heading": "Warum sprechen sich Oligopolisten nicht einfach ab?"
+        },
+        {
+          "id": "ioek-6-normalform",
+          "heading": "Normalform und dominante Strategien"
+        },
+        {
+          "id": "ioek-6-gefangenendilemma",
+          "heading": "Gefangenendilemma: individuell und kollektiv rational"
+        },
+        {
+          "id": "ioek-6-beste-antwort",
+          "heading": "Dominante Strategie eines Spielers und beste Antwort des anderen"
+        },
+        {
+          "id": "ioek-6-nash",
+          "heading": "Nash-Gleichgewicht wechselseitig bester Antworten"
+        },
+        {
+          "id": "ioek-6-cournot-nash",
+          "heading": "Cournot und Nash: Einordnung der Ergänzungen"
+        },
+        {
+          "id": "ioek-6-theoriegeschichte",
+          "heading": "Eigennutz, unsichtbare Hand und Grenzen der Koordination"
+        },
+        {
+          "id": "ioek-6-vertiefung",
+          "heading": "Vertiefung und Wiederholung · Teil 6"
+        }
+      ],
+      "pageOverflow": false,
+      "brokenImages": [],
+      "mathErrors": [],
+      "mermaidErrors": false,
+      "overflowing": []
+    },
+    {
+      "slug": "ioek-teil-7",
+      "width": 360,
+      "theme": "dark",
+      "title": "Teil 7 · Produktdifferenzierung, Stackelberg und Preiskampf",
+      "sections": [
+        {
+          "id": "ioek-7-differenzierung",
+          "heading": "Produktdifferenzierung und Gamma"
+        },
+        {
+          "id": "ioek-7-symmetrisch",
+          "heading": "Das symmetrische Mengenmodell"
+        },
+        {
+          "id": "ioek-7-erweiterung",
+          "heading": "Unterschiedliche Märkte und Kosten"
+        },
+        {
+          "id": "ioek-7-beispiel",
+          "heading": "Produktdifferenzierung berechnen und vergleichen"
+        },
+        {
+          "id": "ioek-7-stackelberg",
+          "heading": "Stackelberg: Rollen und Mengenentscheidung"
+        },
+        {
+          "id": "ioek-7-vergleich",
+          "heading": "Stackelberg: Preis, Gewinne und Marktformen"
+        },
+        {
+          "id": "ioek-7-wohlfahrt",
+          "heading": "Stackelberg: Rechenbeispiel und Wohlfahrt"
+        },
+        {
+          "id": "ioek-7-preiskampf",
+          "heading": "Oligopol und Preiskampf"
+        }
+      ],
+      "pageOverflow": false,
+      "brokenImages": [],
+      "mathErrors": [],
+      "mermaidErrors": false,
+      "overflowing": []
+    },
+    {
+      "route": "module",
+      "width": 360,
+      "overflow": false,
+      "topicLinks": 8
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "sources": [
+    {
+      "url": "http://127.0.0.1:4175/assets/Industrie%C3%B6konomik%20WS%2026-27%20Teil%201-Cf8XOYd_.pdf",
+      "status": 200,
+      "type": "application/pdf"
+    },
+    {
+      "url": "http://127.0.0.1:4175/assets/Industrie%C3%B6konomik%20WS%2026-27%20Teil%202-BpX14MwV.pdf",
+      "status": 200,
+      "type": "application/pdf"
+    },
+    {
+      "url": "http://127.0.0.1:4175/assets/Industrie%C3%B6konomik%20WS%2026-27%20Teil%203-BjzhjYGh.pdf",
+      "status": 200,
+      "type": "application/pdf"
+    },
+    {
+      "url": "http://127.0.0.1:4175/assets/Industrie%C3%B6konomik%20WS%2026-27%20Teil%204-BZZVXrED.pdf",
+      "status": 200,
+      "type": "application/pdf"
+    },
+    {
+      "url": "http://127.0.0.1:4175/assets/Industrie%C3%B6konomik%20WS%2026-27%20Teil%205-CNefybLn.pdf",
+      "status": 200,
+      "type": "application/pdf"
+    },
+    {
+      "url": "http://127.0.0.1:4175/assets/Industrie%C3%B6konomik%20WS%2026-27%20Teil%206-Dg4MiD5q.pdf",
+      "status": 200,
+      "type": "application/pdf"
+    },
+    {
+      "url": "http://127.0.0.1:4175/assets/Industrie%C3%B6konomik%20WS%2026-27%20Teil%207-MbfQlju0.pdf",
+      "status": 200,
+      "type": "application/pdf"
+    },
+    {
+      "url": "http://127.0.0.1:4175/assets/I%C3%96K%20Vertiefung%20und%20Wiederholung%20Teil%201-KVXX5itT.pdf",
+      "status": 200,
+      "type": "application/pdf"
+    },
+    {
+      "url": "http://127.0.0.1:4175/assets/I%C3%96K%20Vertiefung%20und%20Wiederholung%20Teil%202-BisZK6XE.pdf",
+      "status": 200,
+      "type": "application/pdf"
+    },
+    {
+      "url": "http://127.0.0.1:4175/assets/I%C3%96K%20Vertiefung%20und%20Wiederholung%20Teil%203-DPFKtuXS.pdf",
+      "status": 200,
+      "type": "application/pdf"
+    },
+    {
+      "url": "http://127.0.0.1:4175/assets/I%C3%96K%20Vertiefung%20und%20Wiederholung%20Teil%204-ByolMDeh.pdf",
+      "status": 200,
+      "type": "application/pdf"
+    },
+    {
+      "url": "http://127.0.0.1:4175/assets/I%C3%96K%20Vertiefung%20und%20Wiederholung%20Teil%205-CN_7NaeK.pdf",
+      "status": 200,
+      "type": "application/pdf"
+    },
+    {
+      "url": "http://127.0.0.1:4175/assets/I%C3%96K%20Vertiefung%20und%20Wiederholung%20Teil%206-DeFKPVqd.pdf",
+      "status": 200,
+      "type": "application/pdf"
+    },
+    {
+      "url": "http://127.0.0.1:4175/assets/I%C3%96K%20Vertiefung%20und%20Wiederholung%20Teil%207-CtlbXSZK.pdf",
+      "status": 200,
+      "type": "application/pdf"
+    }
+  ],
+  "toc": true,
+  "progressPersists": true
+}

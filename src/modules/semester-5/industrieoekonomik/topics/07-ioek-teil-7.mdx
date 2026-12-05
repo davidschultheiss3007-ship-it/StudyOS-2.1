@@ -1,0 +1,354 @@
+<section id="ioek-7-differenzierung">
+
+## Produkt­differenzierung und Gamma
+
+<CompareCard items={[
+  { title: 'Vertikale Produktdifferenzierung', accent: 'accent', points: ['Unterschiedliche funktionale Produkteigenschaften und Produktqualität – zwischen Anbietern oder innerhalb eines Unternehmens.', 'Quellbeispiel: BMW 3er, 5er und 7er.', 'Im erweiterten Modell unterscheiden sich Reservationspreis a und Marktgröße beziehungsweise Steigungsmaß b.'] },
+  { title: 'Horizontale Produktdifferenzierung', accent: 'purple', points: ['Funktionale Eigenschaften und Qualität unterscheiden sich kaum; entscheidend sind Geschmack, Look and Feel.', 'Reservationspreis und Marktgröße bleiben gleich.', 'Ein Proportionalitätsfaktor gewichtet den Einfluss der Konkurrenzmenge.'] },
+]} />
+
+<Card title="Beispiele ähnlicher Produkte und Dienstleistungen">
+
+- Raiffeisenbanken und Sparkassen.
+- BMW und Mercedes.
+- Lufthansa und Delta.
+- Die Quelle ordnet diese Paare nicht eindeutig nur einer Differenzierungsart zu.
+
+</Card>
+
+Der Oligopolist maximiert weiterhin seinen Gewinn. Durch Differenzierung muss er aber **nicht mehr die gesamte Konkurrenzmenge** wie ein identisches Gut berücksichtigen: Die Mengenentscheidung der Konkurrenz wirkt unterproportional.
+
+<SpectrumAxis min="γ = 0 · starke Differenzierung" max="γ = 1 · gleiche Produkte" markers={[
+  { at: 0, label: 'Konkurrenzmenge ohne Einfluss', sub: 'Monopol-Grenzfall je Unternehmen' },
+  { at: 100, label: 'Konkurrenzmenge wirkt vollständig', sub: 'Standard-Cournot' },
+]} caption="Gamma steigt mit der Ähnlichkeit der Produkte, nicht mit ihrer Differenzierung." />
+
+<Formula title="Bisherige Preis-Absatz-Funktion" expr="p=a-b(x_1+x_2)=a-bx_1-bx_2" />
+<Formula title="Modifikation für Unternehmen 1" expr="p_1=a-b(x_1+\gamma x_2),\qquad 0<\gamma<1" />
+
+Für die Grenzfälle betrachtet die Quelle auch 0 und 1: Bei 1 entsteht die normale PAF ohne Differenzierung; bei 0 entfällt der Einfluss des zweiten Unternehmens. Die PAF hat dann die Form einer isolierten Nachfrage, wie sie zuvor auch beim Monopol und im Konkurrenz-Gesamtmodell verwendet wurde. Das Gleiche gilt spiegelbildlich für Unternehmen 2.
+
+<Exercise title="Vertiefung 1" question="Erklären Sie den Unterschied zwischen vertikaler und horizontaler Produktdifferenzierung.">
+Das Vertiefungsblatt enthält keine Musterlösung. Die Definitionen und das BMW-Beispiel stehen auf Folie 168.
+</Exercise>
+
+<SourceNote>Industrieökonomik · Teil 7 · Folien 168–173 · Vertiefung Teil 7, S. 1, Aufgabe 1</SourceNote>
+</section>
+
+<section id="ioek-7-symmetrisch">
+
+## Das symmetrische Mengenmodell
+
+<Card title="Annahmen der Herleitung" exam>
+Gleiche Reservationspreise, gleiche Steigungsmaße sowie gleiche konstante Grenz- und Fixkosten. Beide Unternehmen reagieren auf die Menge des anderen; Gamma liegt im Modell zwischen 0 und 1.
+</Card>
+
+<Formula title="(4.1.a/b) Individuelle Preise" expr="\begin{aligned}p_1&=a-bx_1-\gamma bx_2\\p_2&=a-bx_2-\gamma bx_1\end{aligned}" />
+<Formula title="(4.2) Kosten" expr="\begin{aligned}K_1&=GK\,x_1+FK\\K_2&=GK\,x_2+FK\end{aligned}" />
+<Formula title="(4.3) Gewinn des ersten Unternehmens" expr="\pi_1=(a-bx_1-b\gamma x_2)x_1-GK\,x_1-FK" />
+<Formula title="(4.4) Gewinnmaximum" expr="\frac{\partial\pi_1}{\partial x_1}=a-2bx_1-b\gamma x_2-GK=0" />
+<Formula expr="2bx_1=a-GK-b\gamma x_2" />
+<Formula title="(4.5) Die beiden Reaktionsfunktionen" expr="\begin{aligned}x_1&=\frac{a-GK}{2b}-\frac{\gamma x_2}{2}\\x_2&=\frac{a-GK}{2b}-\frac{\gamma x_1}{2}\end{aligned}" />
+
+### Gleichzeitiges Gewinnmaximum durch Einsetzen
+
+<Formula expr="x_1=\frac{a-GK}{2b}-\frac{\gamma}{2}\left(\frac{a-GK}{2b}-\frac{\gamma x_1}{2}\right)" />
+<Formula title="(4.6) Optimale Einzelmenge" expr="x_1^*=\frac{(a-GK)(2-\gamma)}{b(4-\gamma^2)}" />
+
+<Columns count={2}>
+<Card title="γ = 1: substituierbare Güter">
+<Formula expr="x_1^*=\frac{a-GK}{3b}" />
+Cournot ohne Differenzierung. Folie 123 zeigt die dazugehörige Gesamtmenge als zweimal diese Einzelmenge.
+</Card>
+<Card title="γ = 0: maximale Differenzierung">
+<Formula expr="x_1^*=\frac{a-GK}{2b}" />
+Die Menge entspricht der Monopolmenge je Unternehmen. Die Güter sind nicht mehr vergleichbar.
+</Card>
+</Columns>
+
+<Formula title="(4.7) Gesamtmenge" expr="x^*=x_1^*+x_2^*=2\frac{(a-GK)(2-\gamma)}{b(4-\gamma^2)}" />
+<Formula title="(4.8) Preise aus den individuellen PAF" expr="\begin{aligned}p_1&=a-b(x_1^*+\gamma x_2^*)\\p_2&=a-b(\gamma x_1^*+x_2^*)\end{aligned}" />
+<Formula title="(4.9) Gewinne ohne Fixkosten" expr="\begin{aligned}\pi_1&=(p_1-GK)x_1^*\\\pi_2&=(p_2-GK)x_2^*\end{aligned}" />
+
+<Callout type="pitfall">Jedes Unternehmen erzielt **seinen Preis**. Die ungewichtete Gesamtmenge in die Klammer einzusetzen ergibt bei Produktdifferenzierung falsche Ergebnisse. Die Gewinnformeln (4.9) lassen Fixkosten weg; die allgemeine Gewinnfunktion (4.3) enthält sie.</Callout>
+
+<Exercise title="Vertiefung 2" question="Zwei Unternehmen haben identische Grenzkosten und teilen sich einen einzigen Markt. a) Welche Modifikationen der Standard-PAF erfordert Produktdifferenzierung? b) Stellen Sie die Gewinnfunktion von Unternehmen 2 auf. c) Leiten Sie dessen Reaktionsfunktion her.">
+Keine Musterlösung im Vertiefungsblatt. Die symmetrische Herleitung auf Folie 174 liefert den Bezug für alle drei Teilfragen.
+</Exercise>
+
+<Formula title="Vorgegeben in Vertiefung 3" expr="x_1^*=\frac{(a-GK)(2-\gamma)}{b(4-\gamma^2)}" />
+<Exercise title="Vertiefung 3 · Teilfragen a, b und d" question="a) Unter welchen Umständen wird die gewinnmaximale Einzelmenge zur angebotenen Menge eines Monopols? b) Was passiert mit x1*, wenn der Grad der Produktdifferenzierung („γ“) maximal ist? d) Wie lautet der Preis für Unternehmen 1 bei symmetrischen Unternehmen? Achtung: Es entsteht eine große Formel.">
+Das Blatt enthält keine Musterlösung und nummeriert a, b, d. Grenzfälle auf Folie 175 und Preisgleichungen auf Folie 176 dienen als Quellenbezug.
+</Exercise>
+
+<Callout type="warn" title="Mehrdeutige Formulierung in Vertiefung 3b">Das Blatt nennt Gamma den „Grad der Produktdifferenzierung“. Im Vorlesungsmodell gilt jedoch: maximale Differenzierung entspricht Gamma 0; der maximale Wert Gamma 1 bedeutet vollständige Ähnlichkeit. Die beiden Lesarten dürfen nicht gleichgesetzt werden.</Callout>
+
+<SourceNote>Industrieökonomik · Teil 7 · Folien 174–176 · Vertiefung Teil 7, S. 1, Aufgaben 2–3</SourceNote>
+</section>
+
+<section id="ioek-7-erweiterung">
+
+## Unterschiedliche Märkte und Kosten
+
+<DefinitionBox term="Erweiterung des Grundmodells" source="Folie 177">
+Bei vertikaler Differenzierung unterscheiden sich die beiden PAF in Reservationspreis und Steigungsmaß. Die Unternehmen reagieren weiterhin nach Cournot, berücksichtigen die Konkurrenzmenge aber mit Gamma unterproportional.
+</DefinitionBox>
+
+<Formula title="(4.1.a/b) Zwei unterschiedliche PAF" expr="\begin{aligned}p_1&=a_1-b_1x_1-\gamma b_2x_2\\p_2&=a_2-b_2x_2-\gamma b_1x_1\end{aligned}" />
+<Formula title="(4.2) Kostenfunktionen" expr="\begin{aligned}K_1&=GK_1x_1+FK_1\\K_2&=GK_2x_2+FK_2\end{aligned}" />
+<Formula title="(4.3) Gewinnfunktion Unternehmen 1" expr="\pi_1=(a_1-b_1x_1-\gamma b_2x_2)x_1-GK_1x_1-FK" />
+Folie 178 listet zunächst getrennte Fixkosten und nimmt in der anschließenden Gewinnfunktion gleiche Fixkosten für beide an.
+
+<Formula title="(4.4) Ableiten und umstellen" expr="\begin{aligned}0&=a_1-2b_1x_1-\gamma b_2x_2-GK_1\\2b_1x_1&=a_1-GK_1-\gamma b_2x_2\end{aligned}" />
+<Formula title="(4.5) Reaktionsfunktionen" expr="\begin{aligned}x_1&=\frac{a_1-GK_1}{2b_1}-\frac{\gamma b_2x_2}{2b_1}\\x_2&=\frac{a_2-GK_2}{2b_2}-\frac{\gamma b_1x_1}{2b_2}\end{aligned}" />
+
+### Einsetzen und ausmultiplizieren
+
+<Formula expr="x_1=\frac{a_1-GK_1}{2b_1}-\frac{\gamma b_2}{2b_1}\left(\frac{a_2-GK_2}{2b_2}-\frac{\gamma b_1x_1}{2b_2}\right)" />
+<Formula expr="x_1=\frac{a_1-GK_1}{2b_1}-\frac{\gamma b_2a_2-\gamma b_2GK_2-\gamma^2b_2b_1x_1}{4b_1b_2}" />
+<Formula expr="\begin{aligned}x_1&=\frac{a_1-GK_1}{2b_1}-\frac{\gamma(a_2-GK_2)}{4b_1}+\frac{\gamma^2x_1}{4}\\&=\frac{2a_1-2GK_1-\gamma(a_2-GK_2)}{4b_1}+\frac{\gamma^2x_1}{4}\end{aligned}" />
+<Formula expr="\begin{aligned}4b_1x_1-b_1\gamma^2x_1&=2a_1-2GK_1-\gamma(a_2-GK_2)\\b_1(4-\gamma^2)x_1&=2(a_1-GK_1)-\gamma(a_2-GK_2)\end{aligned}" />
+<Formula title="(4.6) Optimale Mengen" expr="\begin{aligned}x_1^*&=\frac{2(a_1-GK_1)-\gamma(a_2-GK_2)}{b_1(4-\gamma^2)}\\x_2^*&=\frac{2(a_2-GK_2)-\gamma(a_1-GK_1)}{b_2(4-\gamma^2)}\end{aligned}" />
+
+<Card title="Rückkehr zu bekannten Fällen">
+
+Bei Gamma 1 und gleichen a und b ergibt sich der Cournot-Fall mit möglicherweise unterschiedlichen Grenzkosten:
+
+<Formula expr="\begin{aligned}x_1^*&=\frac{a-2GK_1+GK_2}{3b}\\x_2^*&=\frac{a-2GK_2+GK_1}{3b}\end{aligned}" />
+
+Bei Gamma 0 ergibt sich die jeweilige Monopolmenge. Folie 180 verwendet für gleiche a und b die Kurzschreibweise:
+
+<Formula expr="x_1^*=\frac{a-GK}{2b}" />
+
+Die Indizes an a und b ändern laut Fußnote den Charakter dieses Ergebnisses nicht. Die Quelle verzichtet hier auf die allgemeine Berechnung von Preisen und Gewinnen und greift sie im Beispiel wieder auf.
+
+</Card>
+
+<SourceNote>Industrieökonomik · Teil 7 · Folien 177–180</SourceNote>
+</section>
+
+<section id="ioek-7-beispiel">
+
+## Produkt­differenzierung berechnen und vergleichen
+
+<KpiGrid items={[
+  { value: '100', label: 'Reservationspreis a' }, { value: '0,5', label: 'Steigungsmaß b' },
+  { value: '20', label: 'GK beider Unternehmen' }, { value: '0,5', label: 'Gamma', accent: 'accent' },
+]} />
+
+<Exercise title="Rechenbeispiel · Folien 181–182" question="Bei den angegebenen identischen Parametern und FK = 0: a) Berechnen Sie die optimalen Einzelmengen und die Gesamtmenge. b) Bestimmen Sie die Preise. c) Ermitteln Sie Einzelgewinne und Gesamtgewinn.">
+<Formula expr="x_1^*=x_2^*=\frac{(100-20)(2-0{,}5)}{0{,}5(4-0{,}5^2)}=64" />
+<Formula expr="x^*=2\cdot64=128" />
+<Formula expr="p_1=100-0{,}5(64+0{,}5\cdot64)=52=p_2" />
+<Formula expr="\pi_1=\pi_2=(52-20)\cdot64=2048" />
+<Formula expr="\pi_1+\pi_2=4096" />
+Musterergebnisse von Folie 182. Unter den hier symmetrischen Bedingungen erzielen beide Unternehmen denselben Preis.
+</Exercise>
+
+<DataTable caption="Folie 183 · Gleiche Grundparameter, keine Fixkosten" columns={[
+  { key: 'size', label: 'Größe' }, { key: 'pd', label: 'Oligopol mit PD (γ = 0,5)' }, { key: 'c', label: 'Oligopol' }, { key: 'm', label: 'Monopol' }, { key: 'v', label: 'Vollkommener Wettbewerb' },
+]} rows={[
+  { size: 'Menge gesamt', pd: '128 (64 je Unternehmen)', c: '106,6 (53,3 je Unternehmen)', m: '80', v: '160' },
+  { size: 'Preis', pd: '52', c: '46,67', m: '60', v: '20' },
+  { size: 'Gewinn gesamt', pd: '4096 (2048 je Unternehmen)', c: '2844,44 (1422,22 je Unternehmen)', m: '3200', v: '0' },
+]} />
+
+<Callout type="info">Die Cournot-Mengen 53,3 und 106,6 sind so im Skript gedruckt und verkürzte Dezimaldarstellungen. Die gedruckten Preise und Gewinne werden ebenfalls beibehalten.</Callout>
+
+<Callout type="merksatz" title="Warum die Gesamtmenge steigt">Die Unternehmen müssen sich bei Produktdifferenzierung nicht mehr vollständig denselben Markt teilen. Die Quelle erklärt dies mit Konsumenten, die bei beiden Unternehmen kaufen. Werden die Produkte völlig unvergleichbar, kann jedes Unternehmen am Ende Monopolmenge, Monopolpreis und Monopolgewinn erreichen.</Callout>
+
+<Exercise title="Vertiefung 4" question="Warum stellen zwei Oligopolisten bei einem gewissen Grad an Produktdifferenzierung zusammen mehr her als ohne Produktdifferenzierung?">
+Keine Musterlösung im Vertiefungsblatt. Folien 170, 183 und 184 erläutern die unterproportionale Berücksichtigung der Konkurrenzmenge und den Vergleich.
+</Exercise>
+
+<SourceNote>Industrieökonomik · Teil 7 · Folien 181–184 · Vertiefung Teil 7, S. 1, Aufgabe 4</SourceNote>
+</section>
+
+<section id="ioek-7-stackelberg">
+
+## Stackelberg: Rollen und Mengen­entscheidung
+
+<Callout type="warn" title="Stoffhinweis der Quelle">Die Folien 185–197 tragen den Banner „Punkt 11 ist nicht Bestandteil des Stoffes in der Vorlesung WS 25-26“. Das vorliegende Skript ist als WS 26/27 bezeichnet. Ob der Ausschluss auch jetzt gilt, ist nicht belegt; Kapitel 11 bleibt hier vollständig erhalten.</Callout>
+
+<Columns count={2}>
+<Card title="Marktumfeld">
+
+- Zwei Anbieter, viele Nachfrager.
+- Hohe Markteintrittsbarrieren und ein substituierbares Gut.
+- Mengenentscheidungen bestimmen die Preise.
+- Der Führer berücksichtigt die ihm bekannte Reaktion der Konkurrenz; der Folger entscheidet entlang seiner Reaktionsfunktion.
+- Die Quelle bezeichnet den Gewinn des Führers im Modell als größer als den des Folgers.
+
+</Card>
+<Card title="Damit das Modell funktioniert">
+
+- Klare und akzeptierte Rollenverteilung; der Folger versucht nicht, selbst die Führung zu übernehmen.
+- Glaubwürdiges Commitment des Führers, das er aufgrund hoher Kosten verfolgt.
+- Hohe Transparenz seiner Entscheidungen, damit der Folger reagieren und der Führer diese Reaktion einplanen kann.
+- Niedrige Eintrittsbarrieren oder Unkenntnis des Folgers über die Führerentscheidung würden das Modell untergraben.
+
+</Card>
+</Columns>
+
+<CompareCard items={[
+  { title: 'Akzeptierte Führung aus der Vergangenheit', points: ['Deutsche Bahn', 'Telekom'] },
+  { title: 'Eintrittsbarrieren', points: ['Pharmaindustrie, etwa Pfizer', 'Flughafengesellschaften'] },
+  { title: 'Transparenz', points: ['Quartalsberichte mit Vertriebsplänen', 'Technologiestandards: Intel und Linux-Betriebssystem'] },
+]} />
+
+Einzelne Quellbeispiele erfüllen mehrere Kriterien. Der entscheidende Unterschied zu Cournot ist die **Reihenfolge**; die Quelle bezeichnet den Führer wegen seiner Kenntnis der Folgerreaktion häufig als den „Klügeren“.
+
+<Timeline events={[
+  { label: '1', title: 'Führer legt sich fest', text: 'Er wählt zuerst die Outputmenge und kennt dabei die Reaktionsfunktion des Folgers.' },
+  { label: '2', title: 'Folger reagiert', text: 'Er maximiert seinen Gewinn anhand der vom Führer übrig gelassenen Restnachfrage.' },
+  { label: '3', title: 'Preis ergibt sich', text: 'Beide Mengen zusammen bestimmen den gemeinsamen Marktpreis.' },
+]} />
+
+### Herleitung bei zunächst unterschiedlichen Grenzkosten
+
+<Formula title="(5.1) PAF ohne Produktdifferenzierung" expr="p=a-b(x_1+x_2)" />
+<Formula title="(5.2) Kosten" expr="\begin{aligned}K_1&=GK_1x_1+FK_1\\K_2&=GK_2x_2+FK_2\end{aligned}" />
+Für die weitere Rechnung vernachlässigt die Quelle Fixkosten und nimmt konstante Grenzkosten an.
+
+<Formula title="(5.3) Folgergewinn" expr="\begin{aligned}\pi_2&=[a-b(x_1+x_2)]x_2-GK_2x_2\\&=ax_2-bx_2^2-bx_1x_2-GK_2x_2\end{aligned}" />
+<Formula title="(5.4) Ableitung" expr="\frac{\partial\pi_2}{\partial x_2}=0\quad\Longrightarrow\quad 2bx_2=a-bx_1-GK_2" />
+<Formula title="(5.5) Bekannte Cournot-Reaktion des Folgers" expr="x_2=\frac{a-GK_2}{2b}-\frac{x_1}{2}" />
+<Formula title="Der Führer setzt diese Reaktion ein" expr="\pi_1=\left[a-b\left(x_1+\frac{a-GK_2}{2b}-\frac{x_1}{2}\right)\right]x_1-GK_1x_1" />
+<Formula expr="\pi_1=ax_1-bx_1^2-b\frac{a-GK_2}{2b}x_1+\frac{bx_1^2}{2}-GK_1x_1" />
+<Callout type="warn" title="Zwischenzeile auf Folie 189">Die ausmultiplizierte Quellzeile enthält innerhalb der Klammer bereits den Term minus x1/2 und fügt danach nochmals den positiven quadratischen Term hinzu. Das zählt ihn doppelt. Die hier gezeigte ausmultiplizierte Zeile ist ausdrücklich anhand der eingesetzten Gewinnfunktion berichtigt; die folgende Ableitung und das Endergebnis entsprechen der Quelle.</Callout>
+<Formula expr="\frac{\partial\pi_1}{\partial x_1}=a-2bx_1-b\frac{a-GK_2}{2b}+bx_1-GK_1=0" />
+<Formula title="(5.6.a) Optimale Führermenge" expr="x_1^{SL}=\frac{a-GK_1}{b}-\frac{a-GK_2}{2b}" />
+<Formula title="(5.6.b) Wieder in die Folgerreaktion einsetzen" expr="\begin{aligned}x_2^{SF}&=\frac{a-GK_2}{2b}-\frac12\left(\frac{a-GK_1}{b}-\frac{a-GK_2}{2b}\right)\\&=\frac{a}{4b}-\frac{3GK_2}{4b}+\frac{GK_1}{2b}\end{aligned}" />
+
+### Vergleichsfall mit gleichen Grenzkosten
+
+<Formula expr="GK_1=GK_2=GK" />
+<Formula expr="x_1^{SL}=\frac{a-GK}{b}-\frac{a-GK}{2b}=\frac12\frac{a-GK}{b}" />
+<Formula expr="x_2^{SF}=\frac{a}{4b}-\frac{3GK}{4b}+\frac{GK}{2b}=\frac14\frac{a-GK}{b}" />
+<Formula title="(5.7) Gesamtmenge" expr="x^S=x_1^{SL}+x_2^{SF}=\frac34\frac{a-GK}{b}" />
+
+<SourceNote>Industrieökonomik · Teil 7 · Folien 185–190</SourceNote>
+</section>
+
+<section id="ioek-7-vergleich">
+
+## Stackelberg: Preis, Gewinne und Marktformen
+
+<Callout type="info">Kapitel 11 ist in der Quelle für WS 25/26 ausgeschlossen; die Geltung für WS 26/27 ist offen. Die folgenden Ergebnisse verwenden gleiche konstante GK und keine Fixkosten.</Callout>
+
+<Formula title="Marktpreis" expr="p^S=\frac14(a+3GK)" />
+<Formula title="Gewinn des Stackelberg-Führers" expr="\pi^{SL}=(p^S-GK)x_1^{SL}=\frac{(a-GK)^2}{8b}" />
+<Formula title="Gewinn des Stackelberg-Folgers" expr="\pi^{SF}=(p^S-GK)x_2^{SF}=\frac{(a-GK)^2}{16b}" />
+<Formula title="Gesamtgewinn" expr="\pi^S=\frac{(a-GK)^2}{8b}+\frac{(a-GK)^2}{16b}=\frac{3(a-GK)^2}{16b}" />
+
+<Callout type="warn" title="Index und Quellenankündigung">Folie 191 verwendet beim Folger teilweise den Index 1; gemeint ist die Menge des Unternehmens 2. Folie 192 kündigt an, kein Rechenbeispiel aufzuführen; Folien 194–196 enthalten dennoch eines.</Callout>
+
+<DataTable caption="Folie 192 · Allgemeiner Vergleich, Spaltenreihenfolge der Quelle" columns={[
+  { key: 'k', label: 'Größe' }, { key: 's', label: 'Stackelberg' }, { key: 'c', label: 'Oligopol ohne PD' }, { key: 'm', label: 'Monopol' }, { key: 'v', label: 'Vollkommener Wettbewerb' },
+]} rows={[
+  { k: 'Gesamtmenge', s: <Formula inline expr="\frac34\frac{a-GK}{b}" />, c: <Formula inline expr="\frac23\frac{a-GK}{b}" />, m: <Formula inline expr="\frac{a-GK}{2b}" />, v: <Formula inline expr="\frac{a-GK}{b}" /> },
+  { k: 'Einzelmengen', s: <Formula inline expr="x_1^{SL}=\frac12\frac{a-GK}{b},\;x_2^{SF}=\frac14\frac{a-GK}{b}" />, c: <Formula inline expr="x_i^*=\frac13\frac{a-GK}{b}" />, m: 'Ein Anbieter', v: '–' },
+  { k: 'Preis', s: <Formula inline expr="\frac{a+3GK}{4}" />, c: <Formula inline expr="\frac{a+2GK}{3}" />, m: <Formula inline expr="\frac{a+GK}{2}" />, v: <Formula inline expr="GK" /> },
+  { k: 'Gesamtgewinn (ohne FK)', s: <Formula inline expr="\frac{3(a-GK)^2}{16b}" />, c: <Formula inline expr="\frac{2(a-GK)^2}{9b}" />, m: <Formula inline expr="\frac{(a-GK)^2}{4b}" />, v: '0' },
+  { k: 'Einzelgewinne', s: <Formula inline expr="\pi^{SL}=\frac{(a-GK)^2}{8b},\;\pi^{SF}=\frac{(a-GK)^2}{16b}" />, c: <Formula inline expr="\pi_i=\frac{(a-GK)^2}{9b}" />, m: 'Ein Anbieter', v: '–' },
+]} />
+
+### Rangfolgen der Quelle
+
+<Formula title="Gesamtmengen" expr="\frac{a-GK}{b}>\frac34\frac{a-GK}{b}>\frac23\frac{a-GK}{b}>\frac12\frac{a-GK}{b}" />
+<Card title="Vollkommene Konkurrenz → Stackelberg → Cournot → Monopol">In dieser Reihenfolge nehmen die Gesamtmengen ab.</Card>
+<Formula title="Gesamtgewinne" expr="\frac{(a-GK)^2}{4b}>\frac{2(a-GK)^2}{9b}>\frac{3(a-GK)^2}{16b}>0" />
+<Card title="Monopol → Cournot → Stackelberg → vollkommene Konkurrenz">In dieser Reihenfolge nehmen die Gesamtgewinne ab. Der größere Führergewinn ist nicht mit einem höheren Gesamtgewinn als bei Cournot gleichzusetzen.</Card>
+<Callout type="warn">Die Gewinnrangfolge auf Folie 193 enthält vor der Null die zusätzliche Zeichenfolge „&gt;)&gt;“. Hier ist dieser Satzfehler benannt und die mathematische Rangfolge lesbar wiedergegeben.</Callout>
+
+<SourceNote>Industrieökonomik · Teil 7 · Folien 191–193</SourceNote>
+</section>
+
+<section id="ioek-7-wohlfahrt">
+
+## Stackelberg: Rechenbeispiel und Wohlfahrt
+
+<Callout type="info">Auch diese Folien tragen den Ausschluss-Hinweis für WS 25/26; für WS 26/27 bleibt die Stoffzuordnung offen.</Callout>
+
+<Exercise title="Rechenbeispiel · Folien 194–195" question="Gegeben sind a = 100, b = 0,5, identische konstante GK = 20 und FK = 0. a) Berechnen Sie Führer-, Folger- und Gesamtmenge. b) Welcher Preis wird erzielt? c) Wie hoch sind die Einzelgewinne und der Gesamtgewinn?">
+<Formula expr="\begin{aligned}x_1^{SL}&=\frac12\frac{100-20}{0{,}5}=80\\x_2^{SF}&=\frac14\frac{100-20}{0{,}5}=40\end{aligned}" />
+<Formula expr="x^S=\frac34\frac{100-20}{0{,}5}=120" />
+<Formula expr="p^S=\frac14(100+3\cdot20)=40" />
+<Formula expr="\pi^{SL}=\frac{(100-20)^2}{8\cdot0{,}5}=1600" />
+<Formula expr="\begin{aligned}\pi^{SF}&=\frac{(100-20)^2}{16\cdot0{,}5}=800\\\pi^S&=2400\end{aligned}" />
+Dies sind die Musterergebnisse auf Folie 195.
+</Exercise>
+
+<DataTable caption="Folie 196 · Numerischer Marktformvergleich" columns={[
+  { key: 'k', label: 'Größe' }, { key: 's', label: 'Sequentielles Oligopol' }, { key: 'c', label: 'Oligopol' }, { key: 'm', label: 'Monopol' }, { key: 'v', label: 'Vollkommener Wettbewerb' },
+]} rows={[
+  { k: 'Menge gesamt', s: '120 (Führer 80, Folger 40)', c: '106,6 (53,3 je Unternehmen)', m: '80', v: '160' },
+  { k: 'Preis', s: '40', c: '46,67', m: '60', v: '20' },
+  { k: 'Gewinn gesamt', s: '2400 (Führer 1600, Folger 800)', c: '2844,44 (1422,22 je Unternehmen)', m: '3200', v: '0' },
+]} />
+
+Die Cournot-Dezimalwerte bleiben wie gedruckt. Folie 196 verwendet bei der Folgermenge den Index 1; gemeint ist Unternehmen 2.
+
+<EconDiagram title="Folie 197 · Wohlfahrtsvergleich" alt="Fallende Nachfrage, konstante Grenzkosten, Preis- und Mengenmarken für Monopol, Cournot, Stackelberg und vollkommene Konkurrenz; Verlustdreiecke HDE, GCE und FBE." xMax={205} yMax={195} minWidth={610}
+  xTicks={[{at:63.347,label:'xᴹ'},{at:81.997,label:'xᶜ'},{at:98.337,label:'xˢ'},{at:116.997,label:'xᵛ·ᴷ'}]}
+  yTicks={[{at:125.987,label:'pᴹ'},{at:112.067,label:'pᶜ'},{at:93.467,label:'pˢ'},{at:76.777,label:'pᵛ·ᴷ'}]}
+  curves={[
+    {points:[[0.997,182.517],[164.627,34.387]],tone:'demand',label:'Nachfrage = Durchschnittserlös',labelAt:[200,29],anchor:'end'},
+    {points:[[3.04,76.787],[201.017,76.777]],tone:'cost',label:'Grenzkosten',labelAt:[125,81]},
+  ]}
+  guides={[
+    {points:[[0,125.987],[63.347,125.987],[63.347,0]]},
+    {points:[[0,112.067],[81.997,112.067],[81.997,0]]},
+    {points:[[0,93.467],[98.337,93.467],[98.337,0]]},
+    {points:[[116.997,76.777],[116.997,0]]},
+  ]}
+  markers={[
+    {at:[0,182.517],label:'A',dx:-17,dy:0,dot:false},
+    {at:[63.347,125.987],label:'H',dot:false},
+    {at:[81.997,112.067],label:'G',dot:false},
+    {at:[98.337,93.467],label:'F',dot:false},
+    {at:[116.997,76.777],label:'E',dot:false},
+    {at:[63.347,76.777],label:'D',dx:-14,dy:-7,dot:false},
+    {at:[81.997,76.777],label:'C',dx:-13,dy:-7,dot:false},
+    {at:[98.337,76.777],label:'B',dx:-13,dy:-7,dot:false},
+  ]}
+  notes={[{at:[91,7],text:'Grenzerlös (Quellbeschriftung)',tone:'muted'}]}
+  source="Geometrie aus PDF-Vektorkoordinaten rekonstruiert; symbolische Achsen, keine zusätzlichen ökonomischen Zahlen. In der Quelle ist nur die Beschriftung Grenzerlös sichtbar, keine zugehörige Kurve eindeutig vorhanden. Der diagonale Stoffhinweis verdeckt Teile der Grafik; seine Aussage steht oberhalb." />
+
+<DataTable caption="Verlustzuordnung der Quellgrafik" columns={[{key:'form',label:'Marktform'},{key:'loss',label:'Wohlfahrtsverlust'}]} rows={[
+  {form:'Monopol',loss:'HDE'},{form:'Oligopol (Cournot)',loss:'GCE'},{form:'Stackelberg',loss:'FBE'},{form:'Vollkommene Konkurrenz',loss:'Null'},
+]} />
+
+<SourceNote>Industrieökonomik · Teil 7 · Folien 194–197</SourceNote>
+</section>
+
+<section id="ioek-7-preiskampf">
+
+## Oligopol und Preiskampf
+
+<DefinitionBox term="Preisentscheidung statt Mengenentscheidung" source="Folie 198">
+Zwei Anbieter und viele Nachfrager handeln ein substituierbares Gut bei hohen Eintrittsbarrieren. Entscheidungen und Gewinne hängen von der Reaktion des Mitbewerbers ab. Die **Mengen ergeben sich als Resultat der Preisentscheidung**.
+</DefinitionBox>
+
+<Card title="Quellbeispiele">
+
+- Branchen, in denen Preise zentral und Produkte oder Dienstleistungen sehr ähnlich und fast vollständig substituierbar sind.
+- Fluggesellschaften.
+- Mineralölkonzerne.
+- Banken bei normierten Dienstleistungen, beispielsweise Kontoführungsgebühren.
+
+</Card>
+
+Die Unternehmen kennen Kosten und Struktur ihrer Wettbewerber.
+
+<Timeline events={[
+  { label:'1', title:'Minimale Preisunterbietung', text:'Ein Unternehmen senkt den Preis nur geringfügig.' },
+  { label:'2', title:'Nachfrager wechseln vollständig', text:'Die gesamte Nachfrage wandert zum günstigeren Unternehmen; der Wettbewerber geht leer aus.' },
+  { label:'3', title:'Sofortige Gegenunterbietung', text:'Das andere Unternehmen senkt seinerseits den Preis, um die Konsumenten zurückzugewinnen.' },
+  { label:'4', title:'Möglicher ruinöser Preiswettbewerb', text:'Die wechselseitige Unterbietung kann in einen ruinösen Wettbewerb münden.' },
+]} />
+
+<Callout type="merksatz" title="Produktdifferenzierung als Ausweg">Gelingt eine hinreichend wahrnehmbare Differenzierung, sind die Güter nicht mehr vollkommen substituierbar. Laut Quelle könnte so ruinöser Wettbewerb vermieden werden und beide Unternehmen könnten hinreichend Gewinn erwirtschaften.</Callout>
+
+<SourceNote>Industrieökonomik · Teil 7 · Folien 198–200</SourceNote>
+</section>
