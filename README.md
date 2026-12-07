@@ -55,6 +55,12 @@ Der vollständige Vertrag einschließlich Komponenten-API steht in `docs/TOPIC_B
 
 `src/styles/tokens.css` ist die einzige Palette. `src/styles/globals.css` verbindet diese Tokens mit den semantischen Tailwind-/shadcn-Variablen. Lerninhalte verwenden ausschließlich die zentrale Komponentenpalette unter `src/components/learning/visuals/`; Topic-spezifisches CSS ist nicht vorgesehen.
 
+## Deployment-Dateien
+
+`npm run build` erzeugt die veröffentlichte App in `dist/`. Diesen Ordner bei Cloudflare Pages und Vercel als Ausgabeordner verwenden. PDFs unter `sources/` dienen ausschließlich der Inhaltserstellung: nicht in die App importieren und nicht unter `public/` ablegen. Quellenangaben bleiben als Text in den Moduldaten und Lerninhalten erhalten. Der Build-Assetcheck verhindert PDFs im Ausgabeordner und prüft die Cloudflare-Dateigrößengrenze.
+
+Bei einer Git-Anbindung können versionierte Quelldateien weiterhin in der Build-Umgebung des Hosters vorhanden sein; sie gehören dadurch nicht zur veröffentlichten Website.
+
 ## Weitere Dokumentation
 
 - `AGENTS.md`: Repo- und Agentenregeln

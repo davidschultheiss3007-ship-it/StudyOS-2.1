@@ -1,0 +1,181 @@
+{
+  "failures": [],
+  "results": [
+    {
+      "mode": "desktop",
+      "topic": "ml-controlling-grundlagen",
+      "overflow": false,
+      "duplicateIds": [],
+      "figureCount": 8,
+      "sections": 6,
+      "smallLabels": [],
+      "clippedText": [],
+      "clippedSvgText": [],
+      "diagramErrors": [],
+      "paletteCards": 23,
+      "tocLabels": [
+        "Einordnung, Lehrinhalte und LiteraturPDF-Seiten 1–7 · S 1–6 und Deckblatt",
+        "Manager und ControllerPDF-Seite 8 · S 7",
+        "Entscheidungen aus mehreren PerspektivenPDF-Seiten 9–10 · S 8–9",
+        "Controllerfähigkeiten und RationalitätssicherungPDF-Seiten 11–12 · S 10–11",
+        "Ergänzen, entlasten und begrenzenPDF-Seite 13 · S 12",
+        "Controlling-Ebenen und Gap-AnalysePDF-Seiten 14–15 · S 13–14"
+      ]
+    },
+    {
+      "mode": "desktop",
+      "topic": "ml-kennzahlen-und-wertorientierung",
+      "overflow": false,
+      "duplicateIds": [],
+      "figureCount": 13,
+      "sections": 7,
+      "smallLabels": [],
+      "clippedText": [],
+      "clippedSvgText": [],
+      "diagramErrors": [],
+      "paletteCards": 49,
+      "tocLabels": [
+        "Basis, Verwendung und Funktionen von KennzahlenPDF-Seiten 16–19 · S 15–18",
+        "Traditionelle Kennzahlen und BranchenvergleichPDF-Seiten 20–21 · S 19–20",
+        "Die richtigen Kennzahlen auswählenPDF-Seiten 22–23 · S 21–22",
+        "Wertorientierte Systeme, EVA und MVAPDF-Seiten 24–26 · S 23–25",
+        "Vom Accounting Model zum Economic ModelPDF-Seite 27 · S 26",
+        "EVA und DCF am Beispiel der Lizenz GmbHPDF-Seiten 28–30 · S 27–29",
+        "Werthebel, Nutzen und GrenzenPDF-Seiten 31–32 · S 30–31"
+      ]
+    },
+    {
+      "mode": "desktop",
+      "topic": "ml-ziele-regelkreise-und-organisation",
+      "overflow": false,
+      "duplicateIds": [],
+      "figureCount": 10,
+      "sections": 7,
+      "smallLabels": [],
+      "clippedText": [],
+      "clippedSvgText": [],
+      "diagramErrors": [],
+      "paletteCards": 18,
+      "tocLabels": [
+        "Zielkategorien und BetrachtungsebenenPDF-Seiten 33–35 · S 32–34",
+        "Sachziele, Erfolgsziele und LiquiditätszielePDF-Seite 36 · S 35",
+        "Controlling im UnternehmenssystemPDF-Seiten 37 und 40 · S 36 und 39",
+        "Die allgemeinen Controlling-RegelkreisePDF-Seiten 38–39 · S 37–38",
+        "Strategischer und operativer RegelkreisPDF-Seiten 41–42 · S 40–41",
+        "Divisionale Organisation und Dotted LinePDF-Seiten 43–45 · S 42–44",
+        "Skriptabschluss und QuellenumfangPDF-Seiten 46–48 · S 45–47"
+      ]
+    },
+    {
+      "mode": "desktop",
+      "topic": "ml-fuehrungspersoenlichkeit",
+      "overflow": false,
+      "duplicateIds": [],
+      "figureCount": 9,
+      "sections": 8,
+      "smallLabels": [],
+      "clippedText": [],
+      "clippedSvgText": [],
+      "diagramErrors": [],
+      "paletteCards": 37,
+      "tocLabels": [
+        "Führung als VerantwortungFolien 1–10",
+        "Scientific Management nach TaylorFolien 11–15",
+        "Passung und Aspekte der FührungFolien 16–18",
+        "Hierarchie und FührungsentscheidungenFolien 19–21",
+        "Das Profil einer FührungskraftFolie 22",
+        "Bedingungen des FührungserfolgsFolien 23–24",
+        "Körpersprache und VerhaltenskomponentenFolien 25–26",
+        "Selbstreflexion und WeiterentwicklungFolien 27–30"
+      ]
+    },
+    {
+      "mode": "mobile",
+      "topic": "ml-controlling-grundlagen",
+      "overflow": false,
+      "duplicateIds": [],
+      "figureCount": 8,
+      "sections": 6,
+      "smallLabels": [],
+      "clippedText": [],
+      "clippedSvgText": [],
+      "diagramErrors": [],
+      "paletteCards": 23,
+      "tocLabels": [
+        "Einordnung, Lehrinhalte und LiteraturPDF-Seiten 1–7 · S 1–6 und Deckblatt",
+        "Manager und ControllerPDF-Seite 8 · S 7",
+        "Entscheidungen aus mehreren PerspektivenPDF-Seiten 9–10 · S 8–9",
+        "Controllerfähigkeiten und RationalitätssicherungPDF-Seiten 11–12 · S 10–11",
+        "Ergänzen, entlasten und begrenzenPDF-Seite 13 · S 12",
+        "Controlling-Ebenen und Gap-AnalysePDF-Seiten 14–15 · S 13–14"
+      ]
+    },
+    {
+      "mode": "mobile",
+      "topic": "ml-kennzahlen-und-wertorientierung",
+      "overflow": false,
+      "duplicateIds": [],
+      "figureCount": 13,
+      "sections": 7,
+      "smallLabels": [],
+      "clippedText": [],
+      "clippedSvgText": [],
+      "diagramErrors": [],
+      "paletteCards": 49,
+      "tocLabels": [
+        "Basis, Verwendung und Funktionen von KennzahlenPDF-Seiten 16–19 · S 15–18",
+        "Traditionelle Kennzahlen und BranchenvergleichPDF-Seiten 20–21 · S 19–20",
+        "Die richtigen Kennzahlen auswählenPDF-Seiten 22–23 · S 21–22",
+        "Wertorientierte Systeme, EVA und MVAPDF-Seiten 24–26 · S 23–25",
+        "Vom Accounting Model zum Economic ModelPDF-Seite 27 · S 26",
+        "EVA und DCF am Beispiel der Lizenz GmbHPDF-Seiten 28–30 · S 27–29",
+        "Werthebel, Nutzen und GrenzenPDF-Seiten 31–32 · S 30–31"
+      ]
+    },
+    {
+      "mode": "mobile",
+      "topic": "ml-ziele-regelkreise-und-organisation",
+      "overflow": false,
+      "duplicateIds": [],
+      "figureCount": 10,
+      "sections": 7,
+      "smallLabels": [],
+      "clippedText": [],
+      "clippedSvgText": [],
+      "diagramErrors": [],
+      "paletteCards": 18,
+      "tocLabels": [
+        "Zielkategorien und BetrachtungsebenenPDF-Seiten 33–35 · S 32–34",
+        "Sachziele, Erfolgsziele und LiquiditätszielePDF-Seite 36 · S 35",
+        "Controlling im UnternehmenssystemPDF-Seiten 37 und 40 · S 36 und 39",
+        "Die allgemeinen Controlling-RegelkreisePDF-Seiten 38–39 · S 37–38",
+        "Strategischer und operativer RegelkreisPDF-Seiten 41–42 · S 40–41",
+        "Divisionale Organisation und Dotted LinePDF-Seiten 43–45 · S 42–44",
+        "Skriptabschluss und QuellenumfangPDF-Seiten 46–48 · S 45–47"
+      ]
+    },
+    {
+      "mode": "mobile",
+      "topic": "ml-fuehrungspersoenlichkeit",
+      "overflow": false,
+      "duplicateIds": [],
+      "figureCount": 9,
+      "sections": 8,
+      "smallLabels": [],
+      "clippedText": [],
+      "clippedSvgText": [],
+      "diagramErrors": [],
+      "paletteCards": 37,
+      "tocLabels": [
+        "Führung als VerantwortungFolien 1–10",
+        "Scientific Management nach TaylorFolien 11–15",
+        "Passung und Aspekte der FührungFolien 16–18",
+        "Hierarchie und FührungsentscheidungenFolien 19–21",
+        "Das Profil einer FührungskraftFolie 22",
+        "Bedingungen des FührungserfolgsFolien 23–24",
+        "Körpersprache und VerhaltenskomponentenFolien 25–26",
+        "Selbstreflexion und WeiterentwicklungFolien 27–30"
+      ]
+    }
+  ]
+}

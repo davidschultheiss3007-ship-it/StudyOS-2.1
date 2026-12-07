@@ -43,8 +43,10 @@ for (const { file } of entries) {
   assert(registry.includes(`./${file.replace(/\.js$/, '.mdx')}`), `MDX registered: ${file}`);
 }
 const sourcePaths = [...moduleSource.matchAll(/from ['"]([^'"]+\.pdf)\?url['"]/g)].map(match => match[1]);
-assert.equal(sourcePaths.length, 9, 'Nine source PDF downloads');
-for (const source of sourcePaths) assert(fs.existsSync(path.resolve(base, source)), `Source exists: ${source}`);
+assert.equal(sourcePaths.length, 0, 'Source PDFs stay outside the app bundle');
+const { module: moduleData } = await load(`${base}/module.js`);
+assert.equal(moduleData.sources.length, 9, 'Nine bibliographic source references');
+assert(moduleData.sources.every(source => source.title && source.detail && !source.href));
 assert(read('src/data/moduleRegistry.js').includes(`../modules/semester-5/wirtschaftsrecht/index.js`));
 assert(read('src/data/semesters.js').includes("'wirtschaftsrecht'"));
 assert(/\{\s*module,\s*topics,\s*questions,\s*exams\s*\}/.test(read(`${base}/index.js`)), 'Full bundle export');
@@ -83,7 +85,7 @@ for (const exam of exams) {
   assert.equal(new Set(taskIds).size, taskIds.length, `${exam.id}: unique task IDs`);
   assert.deepEqual([...covered].sort(), [...lectureIds].sort(), `${exam.id}: all eight lectures covered`);
 }
-console.log(JSON.stringify({ result: 'PASS', topics: 10, lectures: 8, sourceDownloads: 9,
+console.log(JSON.stringify({ result: 'PASS', topics: 10, lectures: 8, sourceDownloads: 0,
   overallChapters: 9, paletteFigures: figureCount, questions: questions.length,
   questionsPerLecture: counts, practiceExams: exams.length,
   limits: 'Structural coverage; source-fidelity and visual quality additionally use the PDF check and documented browser audit.' }, null, 2));

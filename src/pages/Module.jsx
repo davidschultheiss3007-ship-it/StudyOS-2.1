@@ -151,18 +151,18 @@ export function Module() {
             </div>
 
             <aside className="min-w-0 lg:sticky lg:top-6 lg:self-start">
-              <h3 className="mb-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Quellen &amp; Skripte</h3>
+              <h3 className="mb-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Quellen</h3>
               {mod.sources?.length > 0 ? (
                 <ul className="flex flex-col gap-3">
                   {mod.sources.map(source => (
-                    <li key={source.href}>
-                      <a href={source.href} target="_blank" rel="noreferrer" className="flex items-start gap-3 rounded-xl border border-border bg-card p-4 text-sm transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                    <li key={source.title}>
+                      <div className="flex items-start gap-3 rounded-xl border border-border bg-card p-4 text-sm">
                         <FileText className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
                         <span className="min-w-0">
                           <span className="block font-semibold text-foreground">{source.title}</span>
-                          <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{source.detail} · öffnet in neuem Tab</span>
+                          <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{source.detail}</span>
                         </span>
-                      </a>
+                      </div>
                     </li>
                   ))}
                 </ul>
@@ -173,7 +173,7 @@ export function Module() {
                   </span>
                   <p className="text-sm font-medium text-foreground">Noch keine Quellen</p>
                   <p className="max-w-[22ch] text-xs leading-relaxed text-muted-foreground">
-                    Skripte und Foliensätze erscheinen hier, sobald sie hinterlegt sind.
+                    Quellenangaben erscheinen hier, sobald sie hinterlegt sind.
                   </p>
                 </div>
               )}

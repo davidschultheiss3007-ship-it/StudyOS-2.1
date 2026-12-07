@@ -30,16 +30,12 @@ try {
     const topics = await page.locator('a[href^="/topic/wirtschaftsrecht/"]').count();
     assert(topics >= 10, 'All topics reachable from module');
     const sources = await page.locator('a[href*=".pdf"]').evaluateAll(links => links.map(link => link.href));
-    assert.equal(sources.length, 9, 'Nine source links');
-    const clippedLinks = await page.locator('main a[href^="/topic/wirtschaftsrecht/"], main aside a').evaluateAll(links =>
+    assert.equal(sources.length, 0, 'No PDF downloads');
+    assert.equal(await page.locator('main aside li').count(), 9, 'Nine bibliographic source references');
+    const clippedLinks = await page.locator('main a[href^="/topic/wirtschaftsrecht/"], main aside li').evaluateAll(links =>
       links.filter(link => link.getBoundingClientRect().right > innerWidth + 1 || link.getBoundingClientRect().left < -1)
         .map(link => link.textContent));
     assert.deepEqual(clippedLinks, [], 'Topic/source links fit the viewport, including inside clipping ancestors');
-    for (const source of sources) {
-      const response = await context.request.get(source);
-      assert.equal(response.status(), 200, source);
-      assert((response.headers()['content-type'] ?? '').includes('pdf'), source);
-    }
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: `${output}/${mode.name}-module.png`, fullPage: true });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, 'Module page overflow');

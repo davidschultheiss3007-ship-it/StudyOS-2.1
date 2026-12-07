@@ -1,6 +1,3 @@
-import introductionPdf from '../../../../sources/semester-5/Corporate Financial Management/1.CorpFM - Vorlesung 1.pdf?url';
-import financialReportsPdf from '../../../../sources/semester-5/Corporate Financial Management/2-CorpFM - Vorlesung 2 Grundlagen.pdf?url';
-import shareholderValuePdf from '../../../../sources/semester-5/Corporate Financial Management/3.CorpFM - Vorlesung 2.2 Shareholder Value Management.pdf?url';
 import { meta as introduction } from './topics/01-cfm-einfuehrung.js';
 import { meta as financialReports } from './topics/02-cfm-finanzberichte-und-kennzahlen.js';
 import { meta as shareholderValue } from './topics/03-cfm-shareholder-value-management.js';
@@ -19,9 +16,9 @@ export const module = {
     source: 'Vorlesung 1 · Folie 5 · Stand V26-10-13',
   },
   sources: [
-    { title: 'Einführung und Organisation', detail: 'Originalskript · Folien 1–16 · PDF', href: introductionPdf },
-    { title: 'Grundlagen: Finanzberichte und Kennzahlen', detail: 'Originalskript · Folien 1–47 · PDF', href: financialReportsPdf },
-    { title: 'Shareholder Value, WACC und CAPM', detail: 'Originalskript · Folien 1–34 · PDF', href: shareholderValuePdf },
+    { title: 'Einführung und Organisation', detail: 'Originalskript · Folien 1–16 · PDF' },
+    { title: 'Grundlagen: Finanzberichte und Kennzahlen', detail: 'Originalskript · Folien 1–47 · PDF' },
+    { title: 'Shareholder Value, WACC und CAPM', detail: 'Originalskript · Folien 1–34 · PDF' },
   ],
   topics: [introduction, financialReports, shareholderValue].map(meta => ({
     ...meta, status: 'available', hasContent: true,

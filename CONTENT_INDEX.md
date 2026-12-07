@@ -17,6 +17,11 @@
 | Corporate Financial Management | `src/modules/semester-5/corporate-financial-management/topics/` | `questions.js` (18 Fragen) | `exams.js` (45-Punkte-Training) | Alle drei vorliegenden Skripte: Einführung, 2.1 Finanzberichte, 2.2/2.3 Shareholder Value und Kapitalkosten |
 | Industrieökonomik | `src/modules/semester-5/industrieoekonomik/topics/` | `questions.js` (28 Fragen) | `exams.js` (leer; Prüfungsform nicht belegt) | Alle sieben vorliegenden Vorlesungsteile einschließlich Vertiefung; Quellen und Abbildungsinventare unter `docs/IOEK_SOURCE_MAP.md` |
 
+Multidimensional Leadership ist unter `src/modules/semester-5/multidimensional-leadership/topics/`
+registriert: vier Topics aus beiden vorliegenden PDFs (78 Seiten), siehe
+`docs/ML_SOURCE_MAP.md`. Quiz und Probeklausuren sind leer; Originalübungen stehen
+in den Topics. Das angekündigte Controlling-Skript 2 liegt noch nicht vor.
+
 Quelleninventar und Plan für die weiteren Kapitel: `docs/SEMESTER_5_PREPARATION.md`.
 
 ## Verbindlicher Topic-Vertrag

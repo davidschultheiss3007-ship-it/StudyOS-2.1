@@ -1,0 +1,236 @@
+<section id="ml-kennzahlen-basis">
+
+## Basis, Verwendung und Funktionen von Kennzahlen
+
+<DefinitionBox term="Kennzahlen" source="PDF-Seite 17 · S 16 · Weber/Schäffer">Kennzahlen sind **quantitative Daten**, die als bewusste **Verdichtung der komplexen Realität** über zahlenmäßig erfassbare betriebswirtschaftliche Sachverhalte informieren sollen.</DefinitionBox>
+<Columns count={3}>
+<Card title={"Basis"} tone="teal">
+
+- Kaufmännische Basissysteme.
+- Leistungsrechnung.
+- Prozessnahe Systeme, etwa Betriebsdatenerfassungssysteme.
+- Fallweise erfasste Daten, eher als Ausnahme.
+
+</Card>
+<Card title={"Definition"} tone="accent">
+
+Quantitative Daten verdichten bewusst die komplexe Realität und informieren über zahlenmäßig erfassbare betriebswirtschaftliche Sachverhalte.
+
+</Card>
+<Card title={"Zweck"} tone="neutral">
+
+Schnell und prägnant über ein ökonomisches Aufgabenfeld berichten. Eine Vielzahl relevanter Einzelinformationen liegt prinzipiell vor; deren vollständige Auswertung wäre für bestimmte Informationsbedarfe zu zeitintensiv und aufwändig.
+
+</Card>
+</Columns>
+<DataChart type="bar" layout="vertical" stacked preserveSeriesOrder minWidth={850} categoryWidth={210} title="Top Managern regelmäßig zur Verfügung gestellte Kennzahlen" height={390} xKey="gruppe" xLabel="Anteil der Nennungen in %" xDomain={[0,100]} xTicks={[{value:0,label:"0"},{value:25,label:"25"},{value:50,label:"50"},{value:75,label:"75"},{value:100,label:"100"}]} data={[{"gruppe": "Finanzkennzahlen", "wenige": 12, "mittel": 33, "viele": 55}, {"gruppe": "Markt-/Kundenkennzahlen", "wenige": 53, "mittel": 20, "viele": 27}, {"gruppe": "Prozesskennzahlen", "wenige": 50, "mittel": 22, "viele": 28}, {"gruppe": "Mitarbeiterkennzahlen", "wenige": 72, "mittel": 19, "viele": 9}, {"gruppe": "Innovationskennzahlen", "wenige": 12, "mittel": 33, "viele": 55}]} series={[{key:"wenige",color:"color-mix(in srgb, var(--color-module-blue) 60%, var(--color-bg-card))",name:"weniger als 5 Kennzahlen",valueLabels:true,labelPosition:"center"},{key:"mittel",color:"color-mix(in srgb, var(--color-module-blue) 30%, var(--color-bg-card))",name:"5–10 Kennzahlen",valueLabels:true,labelPosition:"center"},{key:"viele",color:"var(--color-bg-elevated)",name:"mehr als 10 Kennzahlen",valueLabels:true,labelPosition:"center"}]} source="PDF-Seite 18 · S 17 · Weber/Sandt 2001, S. 13; gedruckte Prozentwerte" />
+<DataTable caption={"Prozentwerte der gestapelten Balken · S 17"} columns={[{"key": "c0", "label": "Kennzahlengruppe"}, {"key": "c1", "label": "Weniger als 5"}, {"key": "c2", "label": "5–10"}, {"key": "c3", "label": "Mehr als 10"}]} rows={[{"c0": "Finanzkennzahlen", "c1": 12, "c2": 33, "c3": 55}, {"c0": "Markt-/Kundenkennzahlen", "c1": 53, "c2": 20, "c3": 27}, {"c0": "Prozesskennzahlen", "c1": 50, "c2": 22, "c3": 28}, {"c0": "Mitarbeiterkennzahlen", "c1": 72, "c2": 19, "c3": 9}, {"c0": "Innovationskennzahlen", "c1": 12, "c2": 33, "c3": 55}]} />
+<Columns count={2}>
+<Card title={"Operationalisierungsfunktion"} tone="accent">
+
+Ziele konkret fass- und messbar machen.
+
+</Card>
+<Card title={"Vorgabefunktion"} tone="teal">
+
+Kritische Zielwerte als Vorgabe für Teilbereiche des Unternehmens festlegen.
+
+</Card>
+<Card title={"Steuerungsfunktion"} tone="neutral">
+
+Komplexe Steuerungsprozesse durch eine oder wenige Kennzahlen vereinfachen.
+
+</Card>
+<Card title={"Kontrollfunktion"} tone="neutral">
+
+Basis für Soll-Ist-Vergleiche und Ursachenanalysen.
+
+</Card>
+</Columns>
+<Callout type="info">Die Quelle stellt einen höheren Erfolg von „Measurement-managed Organizations“ gegenüber Unternehmen ohne diese Eigenschaft heraus (Weber/Schäffer, S. 172 f.). Die Folie nennt hierzu keine konkrete Erfolgskennzahl oder Effektgröße.</Callout>
+
+<SourceNote>Multidimensional Leadership · Skript 1 · PDF-Seiten 16–19 · S 15–18</SourceNote>
+</section>
+
+<section id="ml-traditionelle-kennzahlen">
+
+## Traditionelle Kennzahlen und Branchenvergleich
+
+<Diagram minWidth="content" title={"Traditionelle Finanzkennzahlen: Kategorien und Aussagefragen"} chart={"flowchart LR\nF[\"Finanzkennzahlen\"] --> G[\"Gesamtergebnis\"]\nF --> O[\"Ergebnis der operativen Geschäftstätigkeit\"]\nG --> A[\"Absolut\"] --> J[\"Jahresüberschuss\"] --> JQ[\"Wie hoch ist das für die Eigenkapitalgeber<br/>erwirtschaftete Ergebnis des Unternehmens?\"]\nG --> R[\"Relativ\"]\nR --> ROS[\"Umsatzbezug: ROS\"] --> ROSQ[\"Wie viel Erfolg hat das Unternehmen<br/>je Euro Umsatz erzielt?\"]\nR --> ROE[\"EK-Bezug: ROE\"] --> ROEQ[\"Wie erfolgreich hat das Unternehmen mit dem<br/>zur Verfügung gestellten Eigenkapital gearbeitet?\"]\nR --> ROA[\"GK-Bezug: ROA\"] --> ROAQ[\"Wie erfolgreich wurde mit dem insgesamt<br/>investierten Kapital gearbeitet?\"]\nO --> OA[\"Absolut\"]\nOA --> EBIT[\"EBIT\"] --> EQ[\"Wie hoch ist das Ergebnis aus der<br/>operativen Tätigkeit des Unternehmens?\"]\nOA --> EBITDA[\"EBITDA\"] --> EDQ[\"Wie hoch ist das Ergebnis aus operativer<br/>Tätigkeit vor Investitionsaufwand?\"]\nO --> OR[\"Relativ\"] --> ROCE[\"ROCE\"] --> RQ[\"Wie erfolgreich wurde mit dem gebundenen<br/>bzw. operativ eingesetzten Kapital gearbeitet?\"]"} source={"PDF-Seite 20 · S 19 · Weber/Schäffer"} height={670} />
+<Callout type="examfocus">Rentabilität ist **immer auch branchenabhängig** zu bewerten. Die vier Quellgrafiken zeigen dieselben Wirtschaftszweige in jeweils anderer Reihenfolge. Die historischen Werte der Folie sind Vergleichsmaterial des Skripts.</Callout>
+<DataChart type="bar" layout="vertical" minWidth={850} categoryWidth={300} height={650} valueLabels xKey="branche" xLabel="ROS in %" title="ROS nach Wirtschaftszweig" data={[{"branche": "Chemie-/Pharmaindustrie", "wert": 7.9}, {"branche": "Dienstleistungen", "wert": 7.4}, {"branche": "Information und Kommunikation", "wert": 6.9}, {"branche": "Maschinenbau", "wert": 6.5}, {"branche": "Baugewerbe", "wert": 6.0}, {"branche": "Textilindustrie", "wert": 5.1}, {"branche": "Produzierendes Gewerbe", "wert": 4.8}, {"branche": "Verarbeitendes Gewerbe", "wert": 4.7}, {"branche": "Energie- und Wasserversorgung", "wert": 4.3}, {"branche": "Metallindustrie", "wert": 4.1}, {"branche": "Fahrzeugbau", "wert": 3.8}, {"branche": "Nahrungsmittelindustrie", "wert": 3.6}, {"branche": "Verkehr und Logistik", "wert": 3.5}, {"branche": "Handel", "wert": 2.8}, {"branche": "Alle Wirtschaftszweige", "wert": 4.4}]} series={[{key:"wert",name:"ROS in %"}]} source="PDF-Seite 21 · S 20 · Weber/Schäffer; alle Zahlen aus den gedruckten Balkenbeschriftungen, Reihenfolge unverändert" />
+<DataChart type="bar" layout="vertical" minWidth={850} categoryWidth={300} height={650} valueLabels xKey="branche" xLabel="ROE in %" title="ROE nach Wirtschaftszweig" data={[{"branche": "Baugewerbe", "wert": 48.7}, {"branche": "Dienstleistungen", "wert": 38.6}, {"branche": "Handel", "wert": 27.0}, {"branche": "Maschinenbau", "wert": 22.0}, {"branche": "Textilindustrie", "wert": 18.6}, {"branche": "Nahrungsmittelindustrie", "wert": 17.4}, {"branche": "Energie- und Wasserversorgung", "wert": 17.1}, {"branche": "Produzierendes Gewerbe", "wert": 16.6}, {"branche": "Metallindustrie", "wert": 15.6}, {"branche": "Verarbeitendes Gewerbe", "wert": 14.8}, {"branche": "Chemie-/Pharmaindustrie", "wert": 14.4}, {"branche": "Information und Kommunikation", "wert": 12.0}, {"branche": "Fahrzeugbau", "wert": 8.7}, {"branche": "Verkehr und Logistik", "wert": 7.8}, {"branche": "Alle Wirtschaftszweige", "wert": 18.7}]} series={[{key:"wert",name:"ROE in %"}]} source="PDF-Seite 21 · S 20 · Weber/Schäffer; alle Zahlen aus den gedruckten Balkenbeschriftungen, Reihenfolge unverändert" />
+<DataChart type="bar" layout="vertical" minWidth={850} categoryWidth={300} height={650} valueLabels xKey="branche" xLabel="ROA in %" title="ROA nach Wirtschaftszweig" data={[{"branche": "Dienstleistungen", "wert": 10.4}, {"branche": "Handel", "wert": 8.6}, {"branche": "Textilindustrie", "wert": 8.6}, {"branche": "Baugewerbe", "wert": 8.3}, {"branche": "Maschinenbau", "wert": 8.0}, {"branche": "Nahrungsmittelindustrie", "wert": 7.3}, {"branche": "Chemie-/Pharmaindustrie", "wert": 7.1}, {"branche": "Metallindustrie", "wert": 7.0}, {"branche": "Produzierendes Gewerbe", "wert": 6.4}, {"branche": "Energie- und Wasserversorgung", "wert": 6.4}, {"branche": "Verarbeitendes Gewerbe", "wert": 6.2}, {"branche": "Information und Kommunikation", "wert": 5.3}, {"branche": "Verkehr und Logistik", "wert": 4.1}, {"branche": "Fahrzeugbau", "wert": 4.1}, {"branche": "Alle Wirtschaftszweige", "wert": 6.9}]} series={[{key:"wert",name:"ROA in %"}]} source="PDF-Seite 21 · S 20 · Weber/Schäffer; alle Zahlen aus den gedruckten Balkenbeschriftungen, Reihenfolge unverändert" />
+<DataChart type="bar" layout="vertical" minWidth={850} categoryWidth={300} height={650} valueLabels xKey="branche" xLabel="ROCE in %" title="ROCE nach Wirtschaftszweig" data={[{"branche": "Baugewerbe", "wert": 22.4}, {"branche": "Dienstleistungen", "wert": 21.8}, {"branche": "Maschinenbau", "wert": 18.9}, {"branche": "Handel", "wert": 18.2}, {"branche": "Textilindustrie", "wert": 15.8}, {"branche": "Produzierendes Gewerbe", "wert": 13.9}, {"branche": "Nahrungsmittelindustrie", "wert": 13.5}, {"branche": "Metallindustrie", "wert": 13.4}, {"branche": "Chemie-/Pharmaindustrie", "wert": 13.3}, {"branche": "Verarbeitendes Gewerbe", "wert": 13.3}, {"branche": "Energie- und Wasserversorgung", "wert": 12.9}, {"branche": "Fahrzeugbau", "wert": 10.7}, {"branche": "Information und Kommunikation", "wert": 9.8}, {"branche": "Verkehr und Logistik", "wert": 6.8}, {"branche": "Alle Wirtschaftszweige", "wert": 14.3}]} series={[{key:"wert",name:"ROCE in %"}]} source="PDF-Seite 21 · S 20 · Weber/Schäffer; alle Zahlen aus den gedruckten Balkenbeschriftungen, Reihenfolge unverändert" />
+<Callout type="info">Die Quelle druckt Prozentwerte an den Balken, aber keine numerischen Achsenticks. Die ergänzten Achsenticks der App dienen der Lesbarkeit; die Balkenwerte und ihre Reihenfolge entsprechen der Quelle.</Callout>
+
+<SourceNote>Multidimensional Leadership · Skript 1 · PDF-Seiten 20–21 · S 19–20</SourceNote>
+</section>
+
+<section id="ml-kennzahlen-auswahl">
+
+## Die richtigen Kennzahlen auswählen
+
+<Columns count={3}>
+<Card title={"Werden die richtigen Dinge gemessen?"} tone="accent">
+
+- Ist der Strategiebezug der Kennzahlen sichergestellt?
+- Ist eine angemessene Balance zwischen Leistungstreibern und finanziellen Aspekten realisiert?
+- Wie viele Kennzahlen sind optimal?
+- Welche Kennzahlen stehen im Fokus der Betrachtung?
+
+</Card>
+<Card title={"Werden die Dinge richtig gemessen?"} tone="teal">
+
+- Decken die Kennzahlen das zu Messende hinreichend ab?
+- Sind die Kennzahlen so objektiv wie möglich?
+- Ist die Qualität der zugrunde liegenden Daten ausreichend?
+- Sind Informationserfassung und -bereitstellung wirtschaftlich?
+
+</Card>
+<Card title={"Erzielen die Kennzahlen die richtige Wirkung?"} tone="neutral">
+
+- In welchem Maß sollten die Verantwortlichen sie beeinflussen können?
+- Wurden mögliche dysfunktionale Verhaltenswirkungen geprüft?
+- Sind die Kennzahlen nachvollziehbar und gut verständlich?
+- Wurden die Verantwortlichen hinreichend in ihre Definition eingebunden?
+
+</Card>
+</Columns>
+<Exercise title="Quellenübung · S 22" question="Recherchieren Sie wesentliche Kennzahlen!">Die Quelle enthält für diese offene Rechercheaufgabe keine Musterlösung. Die vorangehenden Folien nennen Jahresüberschuss, ROS, ROE, ROA, EBIT, EBITDA und ROCE; sie bilden den Quellenbezug für die Bearbeitung, ohne eine vollständige Recherchelösung vorzugeben.</Exercise>
+
+<SourceNote>Multidimensional Leadership · Skript 1 · PDF-Seiten 22–23 · S 21–22</SourceNote>
+</section>
+
+<section id="ml-eva-system">
+
+## Wertorientierte Systeme, EVA und MVA
+
+<CompareCard items={[{"title": "Wertorientierte Steuerungssysteme", "accent": "accent", "points": ["Cash Flows / WACC, EVA, CVA und CFROI, ERIC.", "Unterschiede zwischen Kennzahlen primär im technischen Detail und in der Terminologie.", "Plus: basieren auf Cashflows.", "Plus: berücksichtigen Opportunitätskosten des Kapitals.", "Plus: erfordern neue Systeme und Methoden zur Ermittlung (Plus-Markierung gemäß Quelle).", "Minus: erfordern neue Denkweise."]}, {"title": "Traditionelle Rechnungswesensysteme", "points": ["Jahresüberschuss, Betriebsergebnis (EBIT), Buchwerte.", "Werden laut Quelle zunehmend in der Praxis verdrängt.", "Plus: dem Management vertraut.", "Plus: relativ einfach zu berechnen.", "Plus: Zahlen aus dem Rechnungswesen verfügbar.", "Minus: ignorieren Opportunitätskosten des Kapitals sowie Wachstum.", "Minus: Verzerrungen durch Bilanzpolitik."]}]} />
+<Diagram minWidth="content" title={"EVA als Kennzahlensystem: vollständiger Treiberbaum"} chart={"flowchart LR\nE[\"EVA\"] -->|\"+\"| N[\"NOPAT\"]\nE -->|\"−\"| G[\"Gesamtkapitalkosten\"]\nN -->|\"+\"| U[\"Umsatz\"]\nN -->|\"−\"| S[\"Betriebliche Steuern\"]\nN -->|\"−\"| K[\"Betriebliche Kosten\"]\nG -->|\"+\"| EK[\"Eigenkapitalkosten\"]\nG -->|\"+\"| FK[\"Fremdkapitalkosten\"]\nU -->|\"×\"| P[\"Preis\"]\nU -->|\"×\"| A[\"Absatzmenge\"]\nK -->|\"+\"| V[\"Variable Kosten\"]\nK -->|\"+\"| F[\"Fixkosten\"]\nV -->|\"×\"| A\nV -->|\"×\"| VS[\"Variable Stückkosten\"]\nP --> W[\"Wettbewerbsintensität\"]\nP --> L[\"Produktlebenszyklus\"]\nP --> Q[\"Produktqualität\"]\nP --> B[\"Kundenbindung\"]\nP --> M[\"Marktvolumen\"]\nP --> X[\"…\"]\nVS --> VB[\"Variable Beschaffungskosten\"]\nVS --> VP[\"Variable Produktionskosten\"]\nVS --> VV[\"Variable Vertriebskosten\"]\nVS --> KB[\"Kundenbetreuungskosten\"]\nVS --> Y[\"…\"]\nS -.- S1[\"…\"]\nF -.- F1[\"…\"]\nEK -.- E1[\"…\"]\nFK -.- F2[\"…\"]"} source={"PDF-Seite 25 · S 24 · Weber/Schäffer"} height={720} />
+<DefinitionBox term="Economic Value Added (EVA)" source="PDF-Seite 26 · S 25">EVA misst das Unternehmensergebnis **einer Periode nach Abzug der Kapitalkosten**. Durch Abschätzung zukünftiger EVA-Werte und entsprechende Abzinsung entsteht die Wertgröße **Market Value Added (MVA)**.</DefinitionBox>
+<Formula expr="EVA_t = NOPAT_t - WACC \cdot GK_t" title="EVA einer Periode" legend={[{sym:"NOPAT",desc:"net operating profit after tax"},{sym:"WACC",desc:"Kapitalkostensatz in der Quellenformel"},{sym:"GK",desc:"Kapitalbasis in der Quellenformel"}]} />
+<Formula expr="MVA = \sum_{t=1}^{\infty} \frac{EVA_t}{(1+k)^t}" title="Barwert zukünftiger EVA" />
+
+<SourceNote>Multidimensional Leadership · Skript 1 · PDF-Seiten 24–26 · S 23–25</SourceNote>
+</section>
+
+<section id="ml-nopat-conversions">
+
+## Vom Accounting Model zum Economic Model
+
+<Columns count={2}>
+<Card title={"Operating Conversion"} tone="accent">
+
+- Nicht betriebliche Komponenten eliminieren.
+- Außergewöhnlicher Aufwand/Ertrag.
+- Nicht betriebsnotwendiges Vermögen.
+- Anlagen im Bau.
+
+</Card>
+<Card title={"Funding Conversion"} tone="teal">
+
+- Alle Finanzierungsmittel vollständig erfassen.
+- Miet- und Leasingverpflichtungen aktivieren und Kosten korrigieren; im NOPAT wirkt die Tilgung vergleichbar zur Abschreibung.
+- Recourse Factoring als Kredit darstellen.
+- Übernommene Bürgschaften als Investment aktivieren und entsprechende Fremdkapitalzinsen in das Finanzergebnis übertragen.
+
+</Card>
+<Card title={"Shareholder Conversion"} tone="purple">
+
+- Vermögensbasis durch Aktivierung „strategischer Kosten“ steigern.
+- FuE-Projekte.
+- Restrukturierungen.
+- Einführung neuer Produkte.
+
+</Card>
+<Card title={"Tax Conversion"} tone="neutral">
+
+- Zusätzlich zur Ermittlung der tatsächlichen Steuerbelastung für den NOPAT.
+- Steuerbelastungen und -entlastungen anrechnen, die durch die anderen Conversions entstanden sind.
+
+</Card>
+</Columns>
+<Callout type="merksatz">Die Quelle leitet das **Economic Model** durch vier Conversions aus dem **Accounting Model** her. Die Anpassungen betreffen Ergebnis und Vermögens-/Kapitalbasis; sie können aufwändig sein.</Callout>
+
+<SourceNote>Multidimensional Leadership · Skript 1 · PDF-Seite 27 · S 26</SourceNote>
+</section>
+
+<section id="ml-lizenz-gmbh">
+
+## EVA und DCF am Beispiel der Lizenz GmbH
+
+<Card title={"Die Lizenz GmbH · Aufgabenstellung"} tone="accent" exam>
+
+- Softwarelizenz für **2.500 TEUR**, linear über **5 Jahre** abgeschrieben.
+- Die GmbH wird zur Softwarenutzung gegründet; die Ergebnisplanung enthält sämtliche Maßnahmen von Gründung bis vollständiger Abwicklung.
+- Kapitalkostensatz: **10 %**.
+
+</Card>
+<DataTable caption={"Geplanter NOPAT in TEUR · S 27"} columns={[{"key": "c0", "label": "Jahr"}, {"key": "c1", "label": "0"}, {"key": "c2", "label": "1"}, {"key": "c3", "label": "2"}, {"key": "c4", "label": "3"}, {"key": "c5", "label": "4"}, {"key": "c6", "label": "5"}]} rows={[{"c0": "NOPAT", "c1": 0, "c2": 100, "c3": 500, "c4": 500, "c5": 500, "c6": 200}]} />
+<Exercise title="Quellenübung: Lizenz GmbH · S 27–28" question="Ermitteln Sie die EVA-Werte über fünf Jahre, den MVA zum Startzeitpunkt und den DCF-Wertbeitrag (Shareholder Value) zum Startzeitpunkt.">Die Lösung auf S 28 nennt EVA-Werte −150, 300, 350, 400 und 150 TEUR sowie **MVA = 741 TEUR** und **DCF-Wertbeitrag = 741 TEUR**. Die vollständige Lösungstabelle steht unmittelbar darunter dauerhaft sichtbar.</Exercise>
+<DataTable caption={"Vollständige Lösung der Quelle · alle Beträge in TEUR, außer Satz/Faktor"} columns={[{"key": "c0", "label": "Position / Jahr"}, {"key": "c1", "label": "0"}, {"key": "c2", "label": "1"}, {"key": "c3", "label": "2"}, {"key": "c4", "label": "3"}, {"key": "c5", "label": "4"}, {"key": "c6", "label": "5"}]} rows={[{"c0": "Kapitalbasis zu Periodenbeginn", "c1": "0", "c2": "2.500", "c3": "2.000", "c4": "1.500", "c5": "1.000", "c6": "500"}, {"c0": "Kapitalkostensatz", "c1": "10 %", "c2": "10 %", "c3": "10 %", "c4": "10 %", "c5": "10 %", "c6": "10 %"}, {"c0": "Kapitalkosten der Periode", "c1": "0", "c2": "250", "c3": "200", "c4": "150", "c5": "100", "c6": "50"}, {"c0": "NOPAT", "c1": "0", "c2": "100", "c3": "500", "c4": "500", "c5": "500", "c6": "200"}, {"c0": "− Kapitalkosten der Periode", "c1": "0", "c2": "−250", "c3": "−200", "c4": "−150", "c5": "−100", "c6": "−50"}, {"c0": "EVA der Periode", "c1": "0", "c2": "−150", "c3": "300", "c4": "350", "c5": "400", "c6": "150"}, {"c0": "Barwertfaktor", "c1": "1,00", "c2": "0,91", "c3": "0,83", "c4": "0,75", "c5": "0,68", "c6": "0,62"}, {"c0": "Barwerte der EVA", "c1": "0", "c2": "−136", "c3": "248", "c4": "263", "c5": "273", "c6": "93"}, {"c0": "MVA", "c1": "741", "c2": "", "c3": "", "c4": "", "c5": "", "c6": ""}, {"c0": "NOPAT", "c1": "0", "c2": "100", "c3": "500", "c4": "500", "c5": "500", "c6": "200"}, {"c0": "+ Abschreibung", "c1": "0", "c2": "500", "c3": "500", "c4": "500", "c5": "500", "c6": "500"}, {"c0": "+/− Investitionen", "c1": "−2.500", "c2": "0", "c3": "0", "c4": "0", "c5": "0", "c6": "0"}, {"c0": "= FCF (Free Cash Flow der Periode)", "c1": "−2.500", "c2": "600", "c3": "1.000", "c4": "1.000", "c5": "1.000", "c6": "700"}, {"c0": "Barwerte der FCF", "c1": "−2.500", "c2": "545", "c3": "826", "c4": "751", "c5": "683", "c6": "435"}, {"c0": "DCF (Discounted Cash Flow)", "c1": "741", "c2": "", "c3": "", "c4": "", "c5": "", "c6": ""}]} />
+<Callout type="warn" title="Rundungen der Quelltabelle erhalten">Die Quelle druckt gerundete Barwertfaktoren und Barwerte. Die gedruckten FCF-Barwerte summieren sich zu **740 TEUR**, während der Gesamtwert **741 TEUR** lautet. Der mit ungerundeten Faktoren berechnete Gesamtwert rundet auf 741 TEUR. Die Tabelle übernimmt die gedruckten Einzel- und Gesamtwerte unverändert; die Faktoren nicht vorzeitig runden.</Callout>
+<Columns count={2}>
+<Card title={"Wann MVA und DCF-Wertbeitrag übereinstimmen"} tone="accent">
+
+Die Folie nennt idealisierte Bedingungen: vollständig abgeschlossenes Projekt, Kapitalbindung am Anfang und Ende der Investitionsperiode jeweils null (**Totalrechnung**). Unter diesen Bedingungen ist der MVA gleich dem DCF-Wertbeitrag.
+
+</Card>
+<Card title={"Warum periodischer EVA kritisch bleibt"} tone="warning">
+
+- Auch insgesamt profitable Projekte können zeitweise negativen EVA haben.
+- Neue Investitionen/Akquisitionen belasten den EVA.
+- Alterung der Investitionsbasis kann EVA ohne operative Verbesserung erhöhen.
+- Trotz vieler Überleitungen aus Bilanz/GuV zu Kapitalbasis und NOPAT muss die Aussage hinterfragt werden.
+
+</Card>
+</Columns>
+<Card title={"Eignung im Konzern und Portfolio"} tone="teal">
+
+Der ganzheitliche Blick auf Ergebnis, gebundenes Kapital und Kapitalkosten macht EVA laut Quelle besonders geeignet, die Performance unterschiedlicher Geschäftseinheiten und ihrer Manager zu vergleichen.
+
+</Card>
+
+<SourceNote>Multidimensional Leadership · Skript 1 · PDF-Seiten 28–30 · S 27–29</SourceNote>
+</section>
+
+<section id="ml-werthebel">
+
+## Werthebel, Nutzen und Grenzen
+
+<Columns count={2}>
+<Card title={"Optimierung des Portfolios"} tone="accent">
+
+- Wachstumsinvestitionen in Bereichen, in denen die Kapitalrendite nachhaltig über den Kapitalkosten liegt.
+- Desinvestitionen.
+
+</Card>
+<Card title={"Senkung der Kapitalkosten"} tone="teal">
+
+- Finanzierungsstruktur optimieren.
+- Kapitalmarktorientierte Ausschüttungspolitik.
+- Risikooptimierende Investitionspolitik.
+
+</Card>
+<Card title={"Erhöhung der Kapitalproduktivität"} tone="purple">
+
+- Vorrats- und Forderungsmanagement.
+- Nicht betriebsnotwendiges Anlagevermögen veräußern.
+
+</Card>
+<Card title={"Steigerung der Leistungsrentabilität"} tone="neutral">
+
+- Kostensenkung.
+- Preiserhöhung.
+- Volumensteigerung.
+
+</Card>
+</Columns>
+<SchematicFigure title={"Werthebel zwischen Ergebnis, Vermögen und Kapitalkosten"} width={950} height={450} minWidth={950} description={"Vier Ebenen wie im Quellschema; geometrische Positionen sind keine Messwerte."} source={"PDF-Seite 31 · S 30 · Aders 2001"} elements={[{"kind": "line", "x1": 320, "y1": 400, "x2": 200, "y2": 40, "arrowEnd": true}, {"kind": "line", "x1": 500, "y1": 400, "x2": 500, "y2": 40, "arrowEnd": true}, {"kind": "line", "x1": 680, "y1": 400, "x2": 800, "y2": 40, "arrowEnd": true}, {"kind": "text", "x": 180, "y": 25, "text": "Ergebnis"}, {"kind": "text", "x": 460, "y": 25, "text": "Vermögen"}, {"kind": "text", "x": 750, "y": 25, "text": "Kapitalkosten"}, {"kind": "ellipse", "cx": 500, "cy": 110, "rx": 290, "ry": 28, "tone": "orange", "fill": "surface", "opacity": 1}, {"kind": "text", "x": 500, "y": 115, "text": "Optimierung des Portfolios", "anchor": "middle", "fontSize": 14}, {"kind": "ellipse", "cx": 500, "cy": 210, "rx": 240, "ry": 28, "tone": "orange", "fill": "surface", "opacity": 1}, {"kind": "text", "x": 500, "y": 215, "text": "Senkung der Kapitalkosten", "anchor": "middle", "fontSize": 14}, {"kind": "ellipse", "cx": 500, "cy": 300, "rx": 185, "ry": 28, "tone": "orange", "fill": "surface", "opacity": 1}, {"kind": "text", "x": 500, "y": 305, "text": "Erhöhung der Kapitalproduktivität", "anchor": "middle", "fontSize": 14}, {"kind": "ellipse", "cx": 500, "cy": 390, "rx": 140, "ry": 28, "tone": "orange", "fill": "surface", "opacity": 1}, {"kind": "text", "x": 500, "y": 395, "text": "Steigerung der Leistungsrentabilität", "anchor": "middle", "fontSize": 14}]} />
+<CompareCard items={[{"title": "Nutzen wertbasierter Ansätze", "accent": "accent", "points": ["Ganzheitlicher Blick auf Ergebnis, Kapitalbasis, Markt und Risiko: unverzichtbarer Teil der Unternehmenssteuerung.", "Klassischer Shareholder Value zur Bewertung von Unternehmen und Projekten.", "EVA und ähnliche Ansätze für Unternehmen mit unterschiedlichen Geschäftsfeldern."]}, {"title": "Grenzen laut Skript", "accent": "warning", "points": ["Komplexität und Menge der Anpassungen begrenzen die Akzeptanz auch in großen Aktiengesellschaften (Weber 2009).", "Methodische Vereinfachungen führen zu Ungenauigkeiten (Schneider 2001).", "CAPM-Annahmen zur statistischen Risikowirkung sind empirisch umstritten, insbesondere bei starken Marktänderungen bzw. Black Swan Events (Taleb 2007)."]}]} />
+<Callout type="merksatz">Wertbasierte Methoden lösen das **Prognose- und Unsicherheitsproblem** der Unternehmensführung nicht. Sie bieten einen Rahmen für einen strukturierten und transparenten Umgang damit.</Callout>
+
+<SourceNote>Multidimensional Leadership · Skript 1 · PDF-Seiten 31–32 · S 30–31</SourceNote>
+</section>
+

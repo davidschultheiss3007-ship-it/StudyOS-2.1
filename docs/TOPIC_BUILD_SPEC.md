@@ -216,6 +216,8 @@ lazy-loaded inside `DataChart` / `Diagram` / `Scene3D` / `Surface3D`.
   - fidelity options: `referenceLines={[{x|y|segment, label?, position?, labelPosition?, color?, dashed?, strokeWidth?}]}`
     (means, medians, thresholds, regression lines), `xTicks` / `yTicks={[{value,label}]}` (exact source ticks),
     `stacked` (stacked bars / mosaic shares), `barCategoryGap={0}` (histograms), `tooltip={false}`
+  - `series[].valueLabels` + `series[].labelPosition="center"` place printed values inside stacked segments;
+    `preserveSeriesOrder` keeps the legend in series/source order instead of alphabetical order (opt-in).
 - `<BoxPlot groups={[{label,low,q1,median,q3,high,outliers?}]} domain={[min,max]} ticks={[…]} xLabel? title? source? decimal?="," />`
   (horizontal; `low`/`high` = whisker ends)
 - `<Exercise title? question="…" options={[…]} answer={index|[indices]}>Lösung / Erklärung</Exercise>`
