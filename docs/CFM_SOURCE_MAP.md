@@ -1,5 +1,39 @@
 # Corporate Financial Management: Quellen und Umsetzung
 
+Abschlussstand 2026-12-09: Alle 13 vorhandenen PDFs sind zwölf Topics zugeordnet (PDF 6 ist eine Dublette). 87 Sections, neun Skriptübungen, 74 Quizfragen und drei Trainings mit 24 Aufgaben. Workflow einschließlich unabhängiger Quellenprüfungen und Produktionsbrowserabnahme abgeschlossen; Nachweise und verbleibende Quellgrenzen: `CFM_WORKFLOW.md`.
+
+Aktualisiert: 2026-12-09. PDFs sind die Primärquelle; Markdown dient ausschließlich der Klärung und Gegenprüfung. Quellenordner: `sources/semester-5/Corporate Financial Management/`.
+
+## Verbindliche Zuordnung aller vorhandenen PDFs
+
+| PDF | Seiten / lokale Folien | Topic-ID | Einordnung |
+| --- | --- | --- | --- |
+| `1.CorpFM - Vorlesung 1.pdf` | 1–16 | `cfm-einfuehrung` | Einführung und Prüfungsrahmen |
+| `2-CorpFM - Vorlesung 2 Grundlagen.pdf` | 1–47 | `cfm-finanzberichte-und-kennzahlen` | Kapitel 2.1 |
+| `3-CorpFM - Vorlesung - Kapitel 2.1-Übung.pdf` | 1–7 | `cfm-finanzkennzahlen-uebung` | Wiederholung, Global-Rechenfälle |
+| `4-CorpFM - Vorlesung 2.2 Shareholder Value Management.pdf` | 1–34 | `cfm-shareholder-value-management` | Kapitel 2.2 und 2.3 ab Folie 15 |
+| `5-CorpFM - Vorlesung - Kapital 2.2-Übung.pdf` | 1–4 | `cfm-shareholder-value-uebung` | Kenneth Cole / DCF |
+| `6-CorpFM - Vorlesung - Kapitel 2.3.pdf` | 1–20 | `cfm-shareholder-value-management` | Vollständige Dublette von PDF 4, Folien 15–34 |
+| `7-CorpFM - Vorlesung - Kapitel 2.4.pdf` | 1–19 | `cfm-principal-agent-theorie` | Principal-Agency-Theory |
+| `8-CorpFM - Vorlesung - Kapital 3-3.1.pdf` | 1–40 | `cfm-eigenkapitalfinanzierung` | Eigenkapital / Private Equity |
+| `9-CorpFM - Vorlesung - Kapital 3.2.pdf` | 1–32 | `cfm-ipo` | Börsengang |
+| `10-CorpFM - Vorlesung - Kapitel 4-4.2.pdf` | 1–48 | `cfm-fremdkapital-grundlagen` | Grundlagen und kurzfristige Finanzierung |
+| `11-CorpFM - Vorlesung - Kapital 4.3.pdf` | 1–22 | `cfm-langfristige-fremdfinanzierung` | Langfristige Finanzierung |
+| `12-CorpFM - Vorlesung - Kapitel 4.4.pdf` | 1–23 | `cfm-ratings` | (Marktimplizite) Ratings |
+| `13-CorpFM - Vorlesung - Kapitel 4.5.pdf` | 1–56 | `cfm-sonderformen-fremdfinanzierung` | Mezzanine und Kreditsurrogate |
+
+13 Dateien, 368 PDF-Seiten, 348 unterschiedliche Quellseiten. Die 20 Seiten von PDF 6 stimmen nach Normalisierung von Versionsdatum/Foliennummer textlich vollständig mit PDF 4 überein; eingebettete Bildbytes sind pro Seite identisch, ebenso die Vektorobjektzahlen. Deshalb zwölf Topics und kein künstlicher zusätzlicher Eintrag 06. Die bestehende ID des Shareholder-Value-Topics bleibt erhalten.
+
+Die Lernreihenfolge ist 01, 02, 04 (Übung 2.1), 03, 05 (Übung 2.2), 07–13. Foliennummern beginnen je PDF neu; Quellenbezüge nennen deshalb Kapitel/Skript. Die Gesamtagenda kündigt zusätzlich Finanzierungspolitik und Risikomanagement an; dafür liegen weiterhin keine eigenen PDFs vor. Der Modulstatus bleibt `in-progress`.
+
+Workflow und Abnahmestand: `CFM_WORKFLOW.md`. Seiten-/Abbildungsinventare, Ableitungen und Quellenfehler: `CFM_BUILD_ROOT.md`, `CFM_BUILD_A.md`, `CFM_BUILD_B.md`, `CFM_BUILD_C.md`.
+
+Original-PDFs bleiben ausschließlich im lokalen Quellenordner; sie werden seit der Projektentscheidung vom 2026-12-07 nicht veröffentlicht oder durch Vite gebündelt. Bibliografische Angaben bleiben sichtbar. Diagramme, Schemata, Tabellen und Formeln werden mit zentralen Learning-Komponenten nachgebaut.
+
+## Historischer Prüfstand der ersten drei Topics (2026-11-03)
+
+Die folgenden Angaben dokumentieren den damaligen Stand. Neue Gesamtzahlen und die aktuelle technische Abnahme stehen im Workflowbericht. Historische Dateinamen und PDF-Downloadchecks sind überholt; maßgeblich sind die Tabelle oben und die Entscheidung vom 2026-12-07.
+
 Stand: 2026-11-03. PDF ist auf ausdrücklichen Nutzerwunsch die Primärquelle; Markdown dient ausschließlich zur Klärung und Gegenprüfung. Keine externe fachliche Ergänzung.
 
 | Topic-ID | PDF unter `sources/semester-5/Corporate Financial Management/` | Abdeckung |

@@ -1,0 +1,458 @@
+{
+  "failures": [
+    {
+      "mode": "desktop",
+      "topic": "cfm-eigenkapitalfinanzierung",
+      "metrics": {
+        "overflow": false,
+        "sections": 8,
+        "figures": 33,
+        "katexErrors": 0,
+        "duplicateIds": [],
+        "clippedText": [],
+        "svgClips": [
+          "Kapitalfluss"
+        ],
+        "smallLabels": [],
+        "images": [
+          {
+            "alt": "Historisches Gruppenfoto: Microsoft Corp., 1978, wie auf den Folien8 und40 gezeigt.",
+            "ok": true
+          }
+        ],
+        "diagramErrors": [],
+        "expanded": {
+          "overflow": false,
+          "sections": 8,
+          "figures": 33,
+          "katexErrors": 0,
+          "duplicateIds": [],
+          "clippedText": [],
+          "svgClips": [
+            "Kapitalfluss"
+          ],
+          "smallLabels": [],
+          "images": [
+            {
+              "alt": "Historisches Gruppenfoto: Microsoft Corp., 1978, wie auf den Folien8 und40 gezeigt.",
+              "ok": true
+            }
+          ],
+          "diagramErrors": []
+        }
+      }
+    },
+    {
+      "mode": "desktop",
+      "topic": "cfm-eigenkapitalfinanzierung",
+      "metrics": {
+        "overflow": false,
+        "sections": 8,
+        "figures": 33,
+        "katexErrors": 0,
+        "duplicateIds": [],
+        "clippedText": [],
+        "svgClips": [
+          "Kapitalfluss"
+        ],
+        "smallLabels": [],
+        "images": [
+          {
+            "alt": "Historisches Gruppenfoto: Microsoft Corp., 1978, wie auf den Folien8 und40 gezeigt.",
+            "ok": true
+          }
+        ],
+        "diagramErrors": []
+      }
+    },
+    {
+      "mode": "desktop",
+      "topic": "cfm-ipo",
+      "metrics": {
+        "overflow": false,
+        "sections": 8,
+        "figures": 23,
+        "katexErrors": 0,
+        "duplicateIds": [],
+        "clippedText": [],
+        "svgClips": [
+          "Quelle: Deutsche Börse (2009)"
+        ],
+        "smallLabels": [],
+        "images": [],
+        "diagramErrors": [],
+        "expanded": {
+          "overflow": false,
+          "sections": 8,
+          "figures": 23,
+          "katexErrors": 0,
+          "duplicateIds": [],
+          "clippedText": [],
+          "svgClips": [
+            "Quelle: Deutsche Börse (2009)"
+          ],
+          "smallLabels": [],
+          "images": [],
+          "diagramErrors": []
+        }
+      }
+    },
+    {
+      "mode": "desktop",
+      "topic": "cfm-ipo",
+      "metrics": {
+        "overflow": false,
+        "sections": 8,
+        "figures": 23,
+        "katexErrors": 0,
+        "duplicateIds": [],
+        "clippedText": [],
+        "svgClips": [
+          "Quelle: Deutsche Börse (2009)"
+        ],
+        "smallLabels": [],
+        "images": [],
+        "diagramErrors": []
+      }
+    },
+    {
+      "mode": "mobile",
+      "topic": "cfm-eigenkapitalfinanzierung",
+      "metrics": {
+        "overflow": false,
+        "sections": 8,
+        "figures": 33,
+        "katexErrors": 0,
+        "duplicateIds": [],
+        "clippedText": [],
+        "svgClips": [
+          "Kapitalfluss"
+        ],
+        "smallLabels": [],
+        "images": [
+          {
+            "alt": "Historisches Gruppenfoto: Microsoft Corp., 1978, wie auf den Folien8 und40 gezeigt.",
+            "ok": true
+          }
+        ],
+        "diagramErrors": [],
+        "expanded": {
+          "overflow": false,
+          "sections": 8,
+          "figures": 33,
+          "katexErrors": 0,
+          "duplicateIds": [],
+          "clippedText": [],
+          "svgClips": [
+            "Kapitalfluss"
+          ],
+          "smallLabels": [],
+          "images": [
+            {
+              "alt": "Historisches Gruppenfoto: Microsoft Corp., 1978, wie auf den Folien8 und40 gezeigt.",
+              "ok": true
+            }
+          ],
+          "diagramErrors": []
+        }
+      }
+    },
+    {
+      "mode": "mobile",
+      "topic": "cfm-eigenkapitalfinanzierung",
+      "metrics": {
+        "overflow": false,
+        "sections": 8,
+        "figures": 33,
+        "katexErrors": 0,
+        "duplicateIds": [],
+        "clippedText": [],
+        "svgClips": [
+          "Kapitalfluss"
+        ],
+        "smallLabels": [],
+        "images": [
+          {
+            "alt": "Historisches Gruppenfoto: Microsoft Corp., 1978, wie auf den Folien8 und40 gezeigt.",
+            "ok": true
+          }
+        ],
+        "diagramErrors": []
+      }
+    }
+  ],
+  "results": [
+    {
+      "mode": "desktop",
+      "topic": "cfm-eigenkapitalfinanzierung",
+      "overflow": false,
+      "sections": 8,
+      "figures": 33,
+      "katexErrors": 0,
+      "duplicateIds": [],
+      "clippedText": [],
+      "svgClips": [
+        "Kapitalfluss"
+      ],
+      "smallLabels": [],
+      "images": [
+        {
+          "alt": "Historisches Gruppenfoto: Microsoft Corp., 1978, wie auf den Folien8 und40 gezeigt.",
+          "ok": true
+        }
+      ],
+      "diagramErrors": [],
+      "expanded": {
+        "overflow": false,
+        "sections": 8,
+        "figures": 33,
+        "katexErrors": 0,
+        "duplicateIds": [],
+        "clippedText": [],
+        "svgClips": [
+          "Kapitalfluss"
+        ],
+        "smallLabels": [],
+        "images": [
+          {
+            "alt": "Historisches Gruppenfoto: Microsoft Corp., 1978, wie auf den Folien8 und40 gezeigt.",
+            "ok": true
+          }
+        ],
+        "diagramErrors": []
+      },
+      "exerciseCount": 1,
+      "figureCaptions": [
+        "Eigenkapital versus Fremdkapital · Folie 3",
+        "Beteiligungsfinanzierung ohne Börsenzugang · Folie 6",
+        "Private Equity als Anlageklasse · Folie 9",
+        "Formen der Beteiligungsfinanzierung · Folien 9–11",
+        "Venture-Capital-Struktur · Folie 13",
+        "PE- und Familien-/Gründeranteile an M&A-Deals (%)",
+        "M&A-Deals in der DACH-Region nach beteiligten Parteien",
+        "Gedruckte M&A-Gesamtsummen · Folie 14",
+        "PE-Investments im Verhältnis zum BIP · Durchschnitt 2021–2025",
+        "Breites Investmentspektrum · Folie 17",
+        "Unternehmensphasen, qualitative Kurven und Finanzierungsquellen",
+        "Kriterien für eine Investitionsentscheidung (%)",
+        "PE-Marktteilnehmer: LP, GP, Portfoliounternehmen und Intermediäre",
+        "Direkte und indirekte Private-Equity-Struktur mit Kapitalrückfluss",
+        "PE-Beteiligungsprozess: Vorprüfung bis Management",
+        "Dealtrichter: aus vielen Chancen werden wenige Abschlüsse",
+        "Due Diligence · Folie 25",
+        "Exit-Strategien · Folie 26",
+        "Exit-Alternativen · Folie 26",
+        "Der J-Curve-Effekt eines PE-Fonds",
+        "IRR: Kapitalwert einschließlich Restvermögen gleich null",
+        "Distributions to Paid-In",
+        "Residual Value to Paid-In Capital",
+        "Total Value to Paid-In Capital",
+        "Anwendungen von PE-Indizes · Folie 34",
+        "Globales geschlossenes PE-Fundraising nach Subanlageklasse",
+        "Gedruckte Fundraising-Gesamtsummen · Folie 35",
+        "PE-gestützte Exits: Anteile der Transaktionstypen",
+        "PE-gestützte Exit-Werte nach Transaktionstyp",
+        "Gedruckte Exit-Gesamtsummen · Folie 37",
+        "Buyout-Fonds und öffentliche Marktindizes: einjährige gepoolte IRR",
+        "Buyout pooled IRR 2022–2025 nach Vintage",
+        "Dasselbe echte Foto eröffnet und schließt die Quelle."
+      ]
+    },
+    {
+      "mode": "desktop",
+      "topic": "cfm-ipo",
+      "overflow": false,
+      "sections": 8,
+      "figures": 23,
+      "katexErrors": 0,
+      "duplicateIds": [],
+      "clippedText": [],
+      "svgClips": [
+        "Quelle: Deutsche Börse (2009)"
+      ],
+      "smallLabels": [],
+      "images": [],
+      "diagramErrors": [],
+      "expanded": {
+        "overflow": false,
+        "sections": 8,
+        "figures": 23,
+        "katexErrors": 0,
+        "duplicateIds": [],
+        "clippedText": [],
+        "svgClips": [
+          "Quelle: Deutsche Börse (2009)"
+        ],
+        "smallLabels": [],
+        "images": [],
+        "diagramErrors": []
+      },
+      "exerciseCount": 0,
+      "figureCaptions": [
+        "Unternehmensphasen: IPO in der Divesting Stage",
+        "Drei Motivgruppen · Folie 5, Pape (2022)",
+        "Beispielunternehmen: Emissionsvolumen 100 Mio. EUR · Folie 10",
+        "Relative Emissionskosten nach Emissionsvolumen",
+        "Planung und Strukturierung des IPO: fünf aufsteigende Phasen",
+        "Aufgaben je IPO-Phase · Folie 12",
+        "IPO-Zeitplan: Gantt-Beispiel über fünf Monate",
+        "Emissionsvolumen der Börsengänge in Deutschland 2001–2024",
+        "German activity: IPOs und neue Emittenten",
+        "Veränderungen im Quellenvergleich · Folie 15",
+        "Letzte fünf deutsche IPOs laut Quelle · Folie 15",
+        "Größte deutsche Börsengänge seit2000",
+        "Telekom-Platzierungen · Folie 16 · Quelle Deutsche Telekom",
+        "Größte US-Börsengänge nach Emissionsvolumen · Grafikstand Januar2024",
+        "Emissionsvolumen",
+        "Platzierungsverfahren · Folien 18–20",
+        "Bookbuilding: sechs Schritte",
+        "Markt und Segment: zwei Regelungsbereiche",
+        "Regulierter Markt versus Open Market / Scale · Folie23",
+        "Prime-Standard-Pflichten gemäß Folie25",
+        "Financial Community: Kapitalgeber und Multiplikatoren",
+        "Bezugsverhältnis",
+        "Rechnerischer Wert des Bezugsrechts"
+      ]
+    },
+    {
+      "mode": "desktop",
+      "topic": "cfm-fremdkapital-grundlagen",
+      "overflow": false,
+      "sections": 8,
+      "figures": 35,
+      "katexErrors": 0,
+      "duplicateIds": [],
+      "clippedText": [],
+      "svgClips": [],
+      "smallLabels": [],
+      "images": [],
+      "diagramErrors": [],
+      "expanded": {
+        "overflow": false,
+        "sections": 8,
+        "figures": 35,
+        "katexErrors": 0,
+        "duplicateIds": [],
+        "clippedText": [],
+        "svgClips": [],
+        "smallLabels": [],
+        "images": [],
+        "diagramErrors": []
+      },
+      "exerciseCount": 1,
+      "figureCaptions": [
+        "ESG-Risikofelder · Folie3",
+        "Beispiel EbAV: vier Ebenen der Normenhierarchie",
+        "Physische Klimarisiken: Wirkung auf Wirtschaft und Finanzsystem",
+        "Transitionsrisiken: Wirkung auf Wirtschaft und Finanzsystem",
+        "Rent Premium: Forestplot der Einzelstudien und Gesamteffekt",
+        "Studienwerte des Forestplots · Folie8",
+        "Typisierung der Fremdkapitalgeber",
+        "Kreditprozess: vier Schritte",
+        "Ratingarten und Kreditrating-Unterarten",
+        "Bedeutung der Ratingarten · Folie15",
+        "Ratingvarianten",
+        "Internes versus externes Rating · Folie16",
+        "Ratingklassen-Matrix · Folie17 · Quelle Deutsche Börse, Abruf09.11.2025",
+        "Bankinternes Rating-System · Folie18 · Bundesverband deutscher Banken(2010)",
+        "Kreditwürdigkeitsprüfung: vier Säulen und Zuordnung zu Bonitäts-/Kreditrating",
+        "Kreditsicherheiten: Personal und Real",
+        "Verbindung zum Kredit × rechtlicher Charakter · Folie23",
+        "Bürgschaft: drei Beteiligte und Zahlungsrichtungen",
+        "Arten der Bürgschaft · Folie25",
+        "Realsicherheiten und Vermögenszuordnung",
+        "Pfandrecht: Eigentum und Besitz",
+        "Voraussetzungen der Pfandverwertung · Folie30",
+        "Sicherungsübereignung: Eigentümer und Besitzer",
+        "Zession: Forderungsübertragung und Kredit",
+        "Zwei Grundpfandrechte",
+        "Drei Covenant-Kategorien · Folie37",
+        "Zinsdeckungsgrad",
+        "Schuldendienstdeckungsgrad",
+        "Nettoverschuldungsgrad",
+        "Praxisrelevante Financial Covenants · Folie38",
+        "Kurzfristige Fremdfinanzierung",
+        "Lieferantenkredit aus beiden Perspektiven · Folie42",
+        "Verzinsung des Lieferantenkredits",
+        "Musterrechnung der Quelle",
+        "Beispiele für Avalkredite · Folie48"
+      ]
+    },
+    {
+      "mode": "mobile",
+      "topic": "cfm-eigenkapitalfinanzierung",
+      "overflow": false,
+      "sections": 8,
+      "figures": 33,
+      "katexErrors": 0,
+      "duplicateIds": [],
+      "clippedText": [],
+      "svgClips": [
+        "Kapitalfluss"
+      ],
+      "smallLabels": [],
+      "images": [
+        {
+          "alt": "Historisches Gruppenfoto: Microsoft Corp., 1978, wie auf den Folien8 und40 gezeigt.",
+          "ok": true
+        }
+      ],
+      "diagramErrors": [],
+      "expanded": {
+        "overflow": false,
+        "sections": 8,
+        "figures": 33,
+        "katexErrors": 0,
+        "duplicateIds": [],
+        "clippedText": [],
+        "svgClips": [
+          "Kapitalfluss"
+        ],
+        "smallLabels": [],
+        "images": [
+          {
+            "alt": "Historisches Gruppenfoto: Microsoft Corp., 1978, wie auf den Folien8 und40 gezeigt.",
+            "ok": true
+          }
+        ],
+        "diagramErrors": []
+      },
+      "exerciseCount": 1,
+      "figureCaptions": [
+        "Eigenkapital versus Fremdkapital · Folie 3",
+        "Beteiligungsfinanzierung ohne Börsenzugang · Folie 6",
+        "Private Equity als Anlageklasse · Folie 9",
+        "Formen der Beteiligungsfinanzierung · Folien 9–11",
+        "Venture-Capital-Struktur · Folie 13",
+        "PE- und Familien-/Gründeranteile an M&A-Deals (%)",
+        "M&A-Deals in der DACH-Region nach beteiligten Parteien",
+        "Gedruckte M&A-Gesamtsummen · Folie 14",
+        "PE-Investments im Verhältnis zum BIP · Durchschnitt 2021–2025",
+        "Breites Investmentspektrum · Folie 17",
+        "Unternehmensphasen, qualitative Kurven und Finanzierungsquellen",
+        "Kriterien für eine Investitionsentscheidung (%)",
+        "PE-Marktteilnehmer: LP, GP, Portfoliounternehmen und Intermediäre",
+        "Direkte und indirekte Private-Equity-Struktur mit Kapitalrückfluss",
+        "PE-Beteiligungsprozess: Vorprüfung bis Management",
+        "Dealtrichter: aus vielen Chancen werden wenige Abschlüsse",
+        "Due Diligence · Folie 25",
+        "Exit-Strategien · Folie 26",
+        "Exit-Alternativen · Folie 26",
+        "Der J-Curve-Effekt eines PE-Fonds",
+        "IRR: Kapitalwert einschließlich Restvermögen gleich null",
+        "Distributions to Paid-In",
+        "Residual Value to Paid-In Capital",
+        "Total Value to Paid-In Capital",
+        "Anwendungen von PE-Indizes · Folie 34",
+        "Globales geschlossenes PE-Fundraising nach Subanlageklasse",
+        "Gedruckte Fundraising-Gesamtsummen · Folie 35",
+        "PE-gestützte Exits: Anteile der Transaktionstypen",
+        "PE-gestützte Exit-Werte nach Transaktionstyp",
+        "Gedruckte Exit-Gesamtsummen · Folie 37",
+        "Buyout-Fonds und öffentliche Marktindizes: einjährige gepoolte IRR",
+        "Buyout pooled IRR 2022–2025 nach Vintage",
+        "Dasselbe echte Foto eröffnet und schließt die Quelle."
+      ]
+    }
+  ]
+}

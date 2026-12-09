@@ -1,0 +1,56 @@
+{
+  "errors": [],
+  "externalRequests": [],
+  "results": [
+    {
+      "mode": "desktop",
+      "exam": "cfm-grundlagen-training",
+      "tasks": 7,
+      "overflow": false,
+      "clipped": []
+    },
+    {
+      "mode": "desktop",
+      "exam": "cfm-bewertung-eigenkapital-training",
+      "tasks": 8,
+      "overflow": false,
+      "clipped": []
+    },
+    {
+      "mode": "desktop",
+      "exam": "cfm-fremdfinanzierung-training",
+      "tasks": 9,
+      "overflow": false,
+      "clipped": []
+    },
+    {
+      "mode": "mobile",
+      "exam": "cfm-grundlagen-training",
+      "tasks": 7,
+      "overflow": false,
+      "clipped": []
+    },
+    {
+      "mode": "mobile",
+      "exam": "cfm-bewertung-eigenkapital-training",
+      "tasks": 8,
+      "overflow": false,
+      "clipped": []
+    },
+    {
+      "mode": "mobile",
+      "exam": "cfm-fremdfinanzierung-training",
+      "tasks": 9,
+      "overflow": false,
+      "clipped": []
+    },
+    {
+      "mode": "mobile",
+      "quiz": {
+        "score": 74,
+        "total": 74,
+        "timestamp": 1796834123197
+      }
+    }
+  ]
+}

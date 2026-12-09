@@ -14,6 +14,8 @@ import { meta as edaZusammenhang } from './07-ds-eda-zusammenhaenge.js';
 import EdaZusammenhangContent from './07-ds-eda-zusammenhaenge.mdx';
 import { meta as edaZusammenfassung } from './08-ds-eda-zusammenfassung.js';
 import EdaZusammenfassungContent from './08-ds-eda-zusammenfassung.mdx';
+import { meta as normalverteilung } from './09-ds-normalverteilung.js';
+import NormalverteilungContent from './09-ds-normalverteilung.mdx';
 
 export const topics = [
   { ...einfuehrung, Content: EinfuehrungContent },
@@ -24,4 +26,5 @@ export const topics = [
   { ...edaNumerisch, Content: EdaNumerischContent },
   { ...edaZusammenhang, Content: EdaZusammenhangContent },
   { ...edaZusammenfassung, Content: EdaZusammenfassungContent },
+  { ...normalverteilung, Content: NormalverteilungContent },
 ];

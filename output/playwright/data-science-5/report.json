@@ -1,0 +1,33 @@
+{
+  "failures": [],
+  "results": [
+    {
+      "mode": "desktop",
+      "overflow": false,
+      "sections": 8,
+      "figures": 48,
+      "katexErrors": 0,
+      "duplicateIds": [],
+      "clippedText": [],
+      "svgClips": [],
+      "diagramErrors": [],
+      "sourceExercises": 7,
+      "printSections": true,
+      "printSolutions": true
+    },
+    {
+      "mode": "mobile",
+      "overflow": false,
+      "sections": 8,
+      "figures": 48,
+      "katexErrors": 0,
+      "duplicateIds": [],
+      "clippedText": [],
+      "svgClips": [],
+      "diagramErrors": [],
+      "sourceExercises": 7,
+      "printSections": true,
+      "printSolutions": true
+    }
+  ]
+}

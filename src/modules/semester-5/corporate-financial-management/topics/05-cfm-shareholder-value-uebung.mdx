@@ -1,0 +1,104 @@
+<section id="cfm-svu-fall">
+
+## Bewertungsfall und Annahmen
+
+Die Quelle bewertet die **Kenneth-Cole-Aktie (KCP) zu Beginn 2006**. Der Umsatz 2005 beträgt **518 Mio. USD**. Die Fallstudie und ihre Zahlen sind historischer Quellenbestand.
+
+<DataTable caption="Sämtliche Bewertungsannahmen · Folie 2" columns={[{key:'p',label:'Angabe'},{key:'w',label:'Wert / Bezugsgröße'}]} rows={[
+{p:'Umsatz 2005',w:'518 Mio. USD'},
+{p:'Umsatzwachstum 2006',w:'9 %'},
+{p:'Entwicklung bis 2011',w:'Jährlich ein Prozentpunkt weniger; ab 2011 langfristig 4 %'},
+{p:'EBIT-Marge',w:'9 % des Umsatzes'},
+{p:'Zunahme Nettoumlaufvermögen',w:'10 % der Umsatzsteigerung'},
+{p:'Nettoinvestitionen',w:'8 % der Umsatzsteigerung'},
+{p:'Liquide Mittel',w:'100 Mio. USD'},
+{p:'Schulden',w:'3 Mio. USD'},
+{p:'Ausstehende Aktien',w:'21 Mio.'},
+{p:'Steuersatz',w:'37 %'},
+{p:'Gewichteter Kapitalkostensatz',w:'11 %'}
+]} />
+
+<Exercise title="Unternehmensbewertung · Folie 2" question="Wie lautet Ihre Schätzung des Wertes der KCP-Aktie zu Beginn des Jahres 2006 unter den angegebenen Wachstums-, Rentabilitäts-, Investitions- und Finanzierungsannahmen?">
+
+Die Quelle ermittelt **24,85 USD je Aktie**. Ihre vollständige Planung, Fortführungswertrechnung und Wertbrücke sind in den folgenden Abschnitten statisch nachgebaut: **operativer Unternehmenswert 424,8 Mio. USD**, **Fortführungswert 2011 558,6 Mio. USD**.
+
+</Exercise>
+
+<SourceNote>Corporate Financial Management · Übung 2.2 · Folien 1–2 · V26-11-04 · dort: Berk/DeMarzo (2021), S. 306/307. Die Copyrightzeile nennt 2025, der Versionsstand 2026.</SourceNote>
+</section>
+
+<section id="cfm-svu-planung">
+
+## Free Cash Flows planen
+
+**Umsatzniveau und Umsatzsteigerung sind unterschiedliche Bezugsgrößen:** EBIT und Steuern entstehen aus dem Umsatz bzw. EBIT; Nettoinvestitionen und zusätzlicher Working-Capital-Bedarf aus der Umsatzsteigerung.
+
+<DataTable caption="Lösung I · Kenneth Cole · Mio. USD · Folie 3, sämtliche gedruckten Werte" columns={[{key:'p',label:'Position'},{key:'y05',label:'2005',align:'right'},{key:'y06',label:'2006',align:'right'},{key:'y07',label:'2007',align:'right'},{key:'y08',label:'2008',align:'right'},{key:'y09',label:'2009',align:'right'},{key:'y10',label:'2010',align:'right'},{key:'y11',label:'2011',align:'right'}]} rows={[
+{p:'Umsatz',y05:'518,0',y06:'564,6',y07:'609,8',y08:'652,5',y09:'691,6',y10:'726,2',y11:'755,3'},
+{p:'WR (%)',y05:'',y06:'9 %',y07:'8 %',y08:'7 %',y09:'6 %',y10:'5 %',y11:'4 %'},
+{p:'EBIT (9 %)',y05:'',y06:'50,8',y07:'54,9',y08:'58,7',y09:'62,2',y10:'65,4',y11:'68,0'},
+{p:'minus Ertragsteuer (37 %)',y05:'',y06:'18,8',y07:'20,3',y08:'21,7',y09:'23,0',y10:'24,2',y11:'25,1'},
+{p:'minus Δ Nettoinvestition',y05:'',y06:'3,7',y07:'3,6',y08:'3,4',y09:'3,1',y10:'2,8',y11:'2,3'},
+{p:'minus Δ Netto-UV',y05:'',y06:'4,7',y07:'4,5',y08:'4,3',y09:'3,9',y10:'3,5',y11:'2,9'},
+{p:'FCFU',y05:'',y06:'23,6',y07:'26,4',y08:'29,3',y09:'32,2',y10:'35,0',y11:'37,6'}
+]} />
+
+<Columns count={2}>
+<Card title="Rentabilität" tone="accent">
+
+Die operative Marge bleibt **9 %**, während das Umsatzwachstum von **9 % auf 4 %** sinkt. Die Umsätze steigen weiterhin.
+
+</Card>
+<Card title="Investitionsbedarf">
+
+Je **Umsatzsteigerung** gehen **8 % in Nettoinvestitionen** und **10 % in Nettoumlaufvermögen**. Beide Abzüge verringern den verfügbaren FCFU.
+
+</Card>
+</Columns>
+
+<Callout type="info" title="Quellenwerte sind gerundet">
+Alle Tabellenzahlen sind die gedruckten Werte der Musterlösung. Eine Rechnung ausschließlich mit den gerundeten Zellen kann im Detail abweichen; die Zahlen werden nicht still nachgerechnet und ersetzt.
+</Callout>
+
+<SourceNote>Corporate Financial Management · Übung 2.2 · Folie 3 · Berk/DeMarzo (2021), S. 306/307.</SourceNote>
+</section>
+
+<section id="cfm-svu-terminal">
+
+## Fortführungswert 2011
+
+Ab 2011 bleibt die langfristige Wachstumsrate bei **4 %**. Der Fortführungswert erfasst die Cashflows **nach der expliziten Planungsphase**.
+
+<Formula title="Fortführungswert am Ende 2011 · Schreibweise der Quelle" expr="UW_{2011}=\frac{1+g_{FCF}}{WACC_{FCF}-g_{FCF}}\,FCF_{2011}" legend={[{sym:'g_{FCF}',desc:'Langfristiges Cashflow-Wachstum: 4 %'},{sym:'WACC_{FCF}',desc:'Gewichteter Kapitalkostensatz: 11 %'}]} />
+
+<Formula title="Lösung I · Mio. USD" expr="UW_{2011}=\frac{1{,}04}{0{,}11-0{,}04}\cdot37{,}6=558{,}6" />
+
+<Callout type="pitfall" title="Bewertungszeitpunkt beachten">
+**558,6 Mio. USD** ist der Fortführungswert **Ende 2011**. Er ist noch kein Barwert zu Beginn 2006. Die Bedingung **WACC größer als langfristiges Wachstum** ist mit 11 % und 4 % erfüllt.
+</Callout>
+
+<SourceNote>Corporate Financial Management · Übung 2.2 · Folie 3 · Berk/DeMarzo (2021), S. 306/307. Gerundete Quellenlösung.</SourceNote>
+</section>
+
+<section id="cfm-svu-aktienwert">
+
+## Unternehmenswert und Aktienwert
+
+Die expliziten Free Cash Flows werden mit **11 %** diskontiert. In Periode 6 stehen **FCF 2011 und Fortführungswert 2011 gemeinsam** im Zähler.
+
+<Formula title="Lösung II: operativer Unternehmenswert · Mio. USD" expr="UW=\frac{23{,}6}{1{,}11}+\frac{26{,}4}{1{,}11^2}+\frac{29{,}3}{1{,}11^3}+\frac{32{,}2}{1{,}11^4}+\frac{35{,}0}{1{,}11^5}+\frac{37{,}6+558{,}6}{1{,}11^6}=424{,}8" />
+
+<Timeline events={[
+{title:'Operativer Unternehmenswert',text:'424,8 Mio. USD aus der diskontierten Planung und dem Fortführungswert.'},
+{title:'Wert des Eigenkapitals',text:'Liquide Mittel von 100 Mio. USD hinzufügen, Schulden von 3 Mio. USD abziehen.'},
+{title:'Wert je Aktie',text:'Durch die 21 Mio. ausstehenden Aktien teilen.'}
+]} />
+
+<Formula title="Wert einer KCP-Aktie zu Beginn 2006" expr="P=\frac{424{,}8+100-3}{21}=24{,}85\;\mathrm{USD}" legend={[{sym:'P',desc:'Wert einer Aktie von KCP gemäß Musterlösung'}]} />
+
+<Callout type="merksatz" title="Die Wertbrücke">
+Der **operative Unternehmenswert** ist noch nicht der Aktienwert: **liquide Mittel addieren, Schulden abziehen und durch die Aktienzahl teilen**.
+</Callout>
+
+<SourceNote>Corporate Financial Management · Übung 2.2 · Folie 4 · Berk/DeMarzo (2021), S. 306/307. Gedruckte Ergebnisse und Rundungen erhalten.</SourceNote>
+</section>

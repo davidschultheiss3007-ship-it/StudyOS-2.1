@@ -1,7 +1,8 @@
 import {
   ResponsiveContainer, LineChart, Line, BarChart, Bar, AreaChart, Area,
-  ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ReferenceDot, ReferenceLine,
+  ScatterChart, Scatter, XAxis, YAxis, ZAxis, CartesianGrid, Tooltip, Legend, ReferenceDot, ReferenceLine, ReferenceArea,
   ComposedChart, RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis, LabelList,
+  PieChart, Pie, Cell,
 } from 'recharts';
 
 // Recharts implementation. Loaded lazily via DataChart.jsx so recharts stays
@@ -9,6 +10,36 @@ import {
 const GRID = 'var(--learning-grid-line)';
 const AXIS = 'var(--learning-axis-line)';
 const PALETTE = ['var(--color-module-blue)', 'var(--color-module-purple)', 'var(--color-module-teal)', 'var(--color-module-orange)', 'var(--color-module-pink)'];
+
+function IntervalDiamond({ x, y, width, height, fill, stroke }) {
+  if (![x, y, width, height].every(Number.isFinite)) return null;
+  return <polygon points={`${x},${y + height / 2} ${x + width / 2},${y} ${x + width},${y + height / 2} ${x + width / 2},${y + height}`} fill={fill} stroke={stroke} />;
+}
+
+// Spread crowded pie labels in two columns while preserving the original slices.
+function spreadPieLabels(props, data, valueKey) {
+  const values = data.map(row => Math.max(0, Number(row[valueKey]) || 0));
+  const before = values.slice(0, props.index).reduce((a, b) => a + b, 0);
+  const degreesPerUnit = values[props.index] ? (props.endAngle - props.startAngle) / values[props.index] : 0;
+  const start = props.startAngle - before * degreesPerUnit;
+  let sum = 0;
+  const labels = values.map((value, index) => {
+    const angle = (start + (sum + value / 2) * degreesPerUnit) * Math.PI / 180;
+    sum += value;
+    const right = Math.cos(angle) >= 0;
+    return { index, right, x: props.cx + (right ? 1 : -1) * (props.outerRadius + 28),
+      y: props.cy - Math.sin(angle) * (props.outerRadius + 20),
+      edgeX: props.cx + Math.cos(angle) * props.outerRadius,
+      edgeY: props.cy - Math.sin(angle) * props.outerRadius };
+  });
+  for (const right of [false, true]) {
+    const side = labels.filter(label => label.right === right).sort((a, b) => a.y - b.y);
+    const top = props.cy - props.outerRadius - 16, bottom = props.cy + props.outerRadius + 16;
+    side.forEach((label, index) => { label.y = Math.max(label.y, index ? side[index - 1].y + 18 : top); });
+    for (let i = side.length - 1; i >= 0; i--) side[i].y = Math.min(side[i].y, i === side.length - 1 ? bottom : side[i + 1].y - 18);
+  }
+  return labels[props.index];
+}
 
 function axisProps(label, key) {
   return {
@@ -45,6 +76,7 @@ function renderReferenceLines(lines) {
         x={l.x}
         y={l.y}
         segment={l.segment}
+        yAxisId={l.yAxisId ?? 0}
         position={l.position}
         stroke={color}
         strokeWidth={l.strokeWidth ?? 2}
@@ -63,6 +95,9 @@ export default function DataChartImpl({
   xType = 'category', showGrid = true,
   layout = 'horizontal', valueLabels = false, categoryWidth = 180, curve = 'linear', yAxisWidth,
   preserveSeriesOrder = false,
+  rightYAxis, pieLabelKey, pieLabelLayout,
+  sizeKey, sizeRange, sizeDomain,
+  intervalDiamonds = [],
 }) {
   // Recharts enter-animations are JS-driven, so the global CSS reduced-motion
   // rule does not reach them — gate them explicitly.
@@ -78,6 +113,27 @@ export default function DataChartImpl({
     ? { ticks: yTicks.map(t => t.value), tickFormatter: v => yTicks.find(t => t.value === v)?.label ?? v, allowDecimals: true, interval: 0 }
     : {};
 
+  if (type === 'pie') {
+    return (
+      <ResponsiveContainer width="100%" height={height}>
+        <PieChart margin={{ top: 24, right: 32, bottom: 12, left: 32 }}>
+          <Pie data={data} dataKey={yKey} nameKey={xKey} outerRadius="65%" isAnimationActive={animate}
+            labelLine={pieLabelLayout === 'spread' ? false : { stroke: AXIS }}
+            label={props => {
+              const label = pieLabelLayout === 'spread' ? spreadPieLabels(props, data, yKey) : null;
+              return label ? <g><polyline points={`${label.edgeX},${label.edgeY} ${label.x + (label.right ? -8 : 8)},${label.y}`} fill="none" stroke={AXIS} /><text x={label.x} y={label.y} textAnchor={label.right ? 'start' : 'end'} dominantBaseline="central" fill="var(--color-text-primary)" fontSize={12}>{props.payload[xKey]}: {props.payload[pieLabelKey ?? yKey]}</text></g>
+                : <text x={props.x} y={props.y} textAnchor={props.textAnchor} dominantBaseline="central" fill="var(--color-text-primary)" fontSize={12}>{props.payload[pieLabelKey ?? yKey]}</text>;
+            }}>
+            {data.map((row, i) => <Cell key={row[xKey] ?? i} fill={row.color ?? PALETTE[i % PALETTE.length]} stroke="var(--color-bg-card)" />)}
+          </Pie>
+          {tooltip && <Tooltip {...tooltipStyle} />}
+          <Legend {...legendProps()} itemSorter={item => data.findIndex(row => row[xKey] === item.value)}
+            formatter={value => <span style={{ color: 'var(--color-text-secondary)' }}>{value} · {data.find(row => row[xKey] === value)?.[pieLabelKey ?? yKey]}</span>} />
+        </PieChart>
+      </ResponsiveContainer>
+    );
+  }
+
   if (type === 'scatter') {
     const groups = series.length > 0 ? series : [{ key: yKey, name: yLabel ?? 'Serie', color: PALETTE[0] }];
     return (
@@ -86,14 +142,17 @@ export default function DataChartImpl({
           {common}
           <XAxis type="number" dataKey={xKey} domain={xDomain} {...tickProps} {...axisProps(xLabel, 'x')} />
           <YAxis type="number" dataKey={yKey} domain={yDomain} width={yAxisWidth} {...yTickProps} {...axisProps(yLabel, 'y')} />
+          {sizeKey && <ZAxis dataKey={sizeKey} range={sizeRange ?? [16, 100]} domain={sizeDomain} />}
           {tooltip && <Tooltip {...tooltipStyle} cursor={{ strokeDasharray: '3 3' }} />}
           {groups.length > 1 && <Legend {...legendProps(xLabel, preserveSeriesOrder ? groups : undefined)} />}
+          {/* Recharts sizes symbols by area; radius is an opt-in for dense plots. */}
           {groups.map((s, i) => (
-            <Scatter key={s.key ?? i} name={s.name} data={s.data ?? data} fill={s.color ?? PALETTE[i % PALETTE.length]} line={s.line ? { stroke: s.color ?? PALETTE[i % PALETTE.length] } : false} isAnimationActive={animate} />
+            <Scatter key={s.key ?? i} name={s.name} data={s.data ?? data} fill={s.color ?? PALETTE[i % PALETTE.length]} line={s.line ? { stroke: s.color ?? PALETTE[i % PALETTE.length] } : false} shape={Number.isFinite(s.pointRadius) && s.pointRadius > 0 ? { type: s.pointShape ?? 'circle', size: Math.PI * s.pointRadius ** 2 } : s.pointShape} isAnimationActive={animate} />
           ))}
           {renderReferenceLines(referenceLines)}
+          {intervalDiamonds.map((d, i) => <ReferenceArea key={`diamond-${i}`} x1={d.low} x2={d.high} y1={d.y - (d.halfHeight ?? 0.4)} y2={d.y + (d.halfHeight ?? 0.4)} fill={d.color ?? PALETTE[0]} stroke={d.color ?? PALETTE[0]} shape={IntervalDiamond} />)}
           {markers.map((m, i) => (
-            <ReferenceDot key={i} x={m.x} y={m.y} r={5} fill={m.color ?? 'var(--color-error)'} stroke="var(--color-bg-card)" strokeWidth={2} label={{ value: m.label, position: 'top', fontSize: 11, fill: 'var(--color-text-primary)' }} />
+            <ReferenceDot key={i} x={m.x} y={m.y} r={5} fill={m.color ?? 'var(--color-error)'} stroke="var(--color-bg-card)" strokeWidth={2} label={{ value: m.label, position: 'top', fontSize: 12, fill: 'var(--color-text-primary)' }} />
           ))}
         </ScatterChart>
       </ResponsiveContainer>
@@ -123,15 +182,18 @@ export default function DataChartImpl({
         {common}
         <XAxis type={horizontalBars ? 'number' : xType} dataKey={horizontalBars ? undefined : xKey} domain={xDomain} {...tickProps} {...axisProps(xLabel, 'x')} />
         <YAxis type={horizontalBars ? 'category' : 'number'} dataKey={horizontalBars ? xKey : undefined} width={horizontalBars ? categoryWidth : yAxisWidth} interval={horizontalBars ? 0 : undefined} domain={yDomain} {...yTickProps} {...axisProps(yLabel, 'y')} />
+        {rightYAxis && <YAxis yAxisId="right" orientation="right" type="number" domain={rightYAxis.domain} width={rightYAxis.width ?? 60}
+          {...(rightYAxis.ticks ? { ticks: rightYAxis.ticks.map(t => t.value), tickFormatter: v => rightYAxis.ticks.find(t => t.value === v)?.label ?? v, interval: 0 } : {})}
+          {...axisProps(rightYAxis.label, 'y')} />}
         {tooltip && <Tooltip {...tooltipStyle} cursor={{ fill: 'var(--color-accent-subtle)' }} />}
         {series.length > 1 && <Legend {...legendProps(xLabel, preserveSeriesOrder ? series : undefined)} />}
         {series.map((s, i) => {
           const color = s.color ?? PALETTE[i % PALETTE.length];
           const seriesType = type === 'composed' ? s.type ?? 'line' : type;
           const labels = (s.valueLabels ?? valueLabels) && <LabelList dataKey={s.key} position={s.labelPosition ?? (horizontalBars ? 'right' : 'top')} fill="var(--color-text-primary)" fontSize={12} formatter={value => typeof value === 'number' ? value.toLocaleString('de-DE') : value} />;
-          if (seriesType === 'bar') return <Bar key={s.key} dataKey={s.key} name={s.name} fill={color} stackId={stacked ? 'stack' : undefined} radius={stacked ? 0 : horizontalBars ? [0, 4, 4, 0] : [4, 4, 0, 0]} isAnimationActive={animate}>{labels}</Bar>;
-          if (seriesType === 'area') return <Area key={s.key} type={curve} dataKey={s.key} name={s.name} stroke={color} fill={color} fillOpacity={0.18} strokeWidth={2} isAnimationActive={animate}>{labels}</Area>;
-          return <Line key={s.key} type={curve} dataKey={s.key} name={s.name} stroke={color} strokeWidth={2} dot={s.dot ?? false} isAnimationActive={animate}>{labels}</Line>;
+          if (seriesType === 'bar') return <Bar key={s.key} yAxisId={s.yAxisId ?? 0} dataKey={s.key} name={s.name} fill={color} stackId={stacked ? 'stack' : undefined} radius={stacked ? 0 : horizontalBars ? [0, 4, 4, 0] : [4, 4, 0, 0]} isAnimationActive={animate}>{labels}</Bar>;
+          if (seriesType === 'area') return <Area key={s.key} yAxisId={s.yAxisId ?? 0} stackId={stacked ? 'stack' : undefined} type={curve} dataKey={s.key} name={s.name} stroke={color} fill={color} fillOpacity={0.18} strokeWidth={2} isAnimationActive={animate}>{labels}</Area>;
+          return <Line key={s.key} yAxisId={s.yAxisId ?? 0} type={curve} dataKey={s.key} name={s.name} stroke={color} strokeWidth={2} dot={s.dot ?? false} isAnimationActive={animate}>{labels}</Line>;
         })}
         {renderReferenceLines(referenceLines)}
       </Chart>

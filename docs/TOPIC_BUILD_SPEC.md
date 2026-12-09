@@ -218,6 +218,18 @@ lazy-loaded inside `DataChart` / `Diagram` / `Scene3D` / `Surface3D`.
     `stacked` (stacked bars / mosaic shares), `barCategoryGap={0}` (histograms), `tooltip={false}`
   - `series[].valueLabels` + `series[].labelPosition="center"` place printed values inside stacked segments;
     `preserveSeriesOrder` keeps the legend in series/source order instead of alphabetical order (opt-in).
+  - `series[].pointRadius` optionally sets scatter-point radius in pixels (positive number); omitted values
+    retain the existing Recharts default. Use smaller points for dense QQ plots without hiding observations.
+  - `type="pie"` uses `xKey` for categories and `yKey` for values; optional `pieLabelKey` selects the
+    source's printed slice labels. Category colours can use `data[].color` tokens; a legend is always shown.
+    `pieLabelLayout="spread"` optionally separates crowded labels into two columns with leader lines;
+    slice geometry/order and the default label layout remain unchanged.
+  - `rightYAxis={{domain, ticks:[{value,label}], label, width?}}` adds an optional right numeric axis;
+    assign a series with `series[].yAxisId="right"` (default left is `0`). `stacked` also supports areas.
+  - Scatter supports `sizeKey`, `sizeRange={[minArea,maxArea]}`, optional `sizeDomain`, and
+    `series[].pointShape="circle|square|diamond"` for weighted source plots; `pointRadius` overrides size.
+    `intervalDiamonds={[{low,high,y,halfHeight?,color?}]}` draws a summary diamond whose horizontal
+    endpoints use the actual numeric interval (e.g. a forest-plot confidence interval).
 - `<BoxPlot groups={[{label,low,q1,median,q3,high,outliers?}]} domain={[min,max]} ticks={[…]} xLabel? title? source? decimal?="," />`
   (horizontal; `low`/`high` = whisker ends)
 - `<Exercise title? question="…" options={[…]} answer={index|[indices]}>Lösung / Erklärung</Exercise>`
@@ -230,6 +242,9 @@ lazy-loaded inside `DataChart` / `Diagram` / `Scene3D` / `Surface3D`.
 - `<Diagram chart={\`graph LR; A-->B\`} title? source? height?={260} minWidth?={number|"content"} />` (mermaid syntax)
   `minWidth="content"` erhält die gemessene Originalbreite und damit die Schriftgröße dichter
   Quellschemata; auf schmalen Ansichten scrollt nur der Diagrammbereich horizontal.
+- `<SchematicFigure title source description? width height minWidth? elements={[…]} />` rebuilds
+  annotated non-metric source geometry (rect/ellipse/circle/line/path/polyline/polygon/text). Coordinates
+  describe layout only; use DataChart for measured series and Diagram for ordinary node/edge graphs.
 - `<Timeline events={[{label?,title,text?}]} />`
 - `<DecisionTree nodes={[{label,detail?,children?:[…]}]} />`
 - `<QuadrantMatrix xLabel yLabel xLow xHigh yLow yHigh caption? quadrants={[{pos:'tl|tr|bl|br',title,points?:[],accent?}]} />`
@@ -291,7 +306,19 @@ For this module the PDFs are the primary source by explicit user instruction; Ma
 | --- | --- | --- | --- |
 | 01 | `cfm-einfuehrung` | `1.CorpFM - Vorlesung 1.pdf` | 1–16 |
 | 02 | `cfm-finanzberichte-und-kennzahlen` | `2-CorpFM - Vorlesung 2 Grundlagen.pdf` | 1–47 |
-| 03 | `cfm-shareholder-value-management` | `3.CorpFM - Vorlesung 2.2 Shareholder Value Management.pdf` | 1–34 (includes chapter 2.3) |
+| 03 | `cfm-shareholder-value-management` | `4-CorpFM - Vorlesung 2.2 Shareholder Value Management.pdf` | 1–34 (includes chapter 2.3); PDF 6 duplicates slides 15–34 |
+| 04 | `cfm-finanzkennzahlen-uebung` | `3-CorpFM - Vorlesung - Kapitel 2.1-Übung.pdf` | 1–7 |
+| 05 | `cfm-shareholder-value-uebung` | `5-CorpFM - Vorlesung - Kapital 2.2-Übung.pdf` | 1–4 |
+| 07 | `cfm-principal-agent-theorie` | `7-CorpFM - Vorlesung - Kapitel 2.4.pdf` | 1–19 |
+| 08 | `cfm-eigenkapitalfinanzierung` | `8-CorpFM - Vorlesung - Kapital 3-3.1.pdf` | 1–40 |
+| 09 | `cfm-ipo` | `9-CorpFM - Vorlesung - Kapital 3.2.pdf` | 1–32 |
+| 10 | `cfm-fremdkapital-grundlagen` | `10-CorpFM - Vorlesung - Kapitel 4-4.2.pdf` | 1–48 |
+| 11 | `cfm-langfristige-fremdfinanzierung` | `11-CorpFM - Vorlesung - Kapital 4.3.pdf` | 1–22 |
+| 12 | `cfm-ratings` | `12-CorpFM - Vorlesung - Kapitel 4.4.pdf` | 1–23 |
+| 13 | `cfm-sonderformen-fremdfinanzierung` | `13-CorpFM - Vorlesung - Kapitel 4.5.pdf` | 1–56 |
+
+No topic 06 is created: `6-CorpFM - Vorlesung - Kapitel 2.3.pdf` is fully covered by topic 03.
+Learning order places exercise 04 after topic 02 and exercise 05 after topic 03; existing IDs stay stable.
 
 Figure handling follows §2.0 (applies to all modules).
 
@@ -379,6 +406,7 @@ Use the `ds-` topic-ID prefix to keep progress IDs distinct across modules.
 | 06 | `ds-eda-numerische-daten` | same source, slides 140–194 | Built |
 | 07 | `ds-eda-zusammenhaenge` | same source, slides 195–225 | Built |
 | 08 | `ds-eda-zusammenfassung` | same source, slides 226–229 | Built |
+| 09 | `ds-normalverteilung` | `5_Data_Science_WS26_Kapitel_5.pdf`, slides 230–274 | Built |
 
 Read `docs/SEMESTER_5_PREPARATION.md` for the verified source inventory and proposed remaining
 topic mapping. PDFs are authoritative for broken OCR, figures and exact numbers. The module

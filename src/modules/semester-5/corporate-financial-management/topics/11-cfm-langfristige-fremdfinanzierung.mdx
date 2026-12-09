@@ -1,0 +1,262 @@
+<section id="cfm-lf-formen">
+
+## Langfristiges Fremdkapital: Vertrag oder Wertpapier
+
+<DataTable caption="Unverbriefte und verbriefte Finanzierung · Folie 2" columns={[{"key":"c0","label":"Merkmal"},{"key":"c1","label":"Unverbrieft"},{"key":"c2","label":"Verbrieft"}]} rows={[{"c0":"Rechtliche Form","c1":"Vertrag","c2":"Wertpapier"},{"c0":"Handelbarkeit","c1":"Im Prinzip nicht handelbar","c2":"Handelbar"},{"c0":"Markt","c1":"Im Wesentlichen Banken","c2":"Kapitalmarkt"},{"c0":"Ausprägung","c1":"Darlehen, Schuldscheindarlehen","c2":"Anleihen"}]} />
+
+Weitere Unterschiede betreffen **Bilanzierung, Finanzierungsstrategie, Kosten und Flexibilität**.
+
+<DefinitionBox term="Darlehen" source="Folie 3">Klassische Form der langfristigen Kreditfinanzierung; Kreditbeträge sind flexibel, die Laufzeiten liegen laut Skript zwischen **5 und 30 Jahren**.</DefinitionBox>
+
+<Columns count={2}>
+<Card title="Vertrag und Verwendung" tone="accent">
+
+- Langfristige Finanzierung von Investitions- oder Immobilienprojekten.
+- Der **Kreditvertrag** ist die Grundlage für die Auszahlung.
+- Kreditnehmer: alle; Kreditgeber meist Kreditinstitute oder öffentliche Hand über die Hausbank.
+
+</Card>
+
+<Card title="Konditionen und Vorteile">
+
+- Besicherung üblich, etwa Hypothekendarlehen.
+- In der Regel Festzins, Disagio und Tilgungsplan.
+- Vorteile der Quelle: **Flexibilität und Kosten**.
+
+</Card>
+
+</Columns>
+
+<Callout type="warn" title="Disagio: Vorzeichen im Skript">Folie 3 beschreibt das Disagio als Differenz „Auszahlungsbetrag – Nominalbetrag“. Die folgenden Beispiele verwenden hingegen einen positiven Abschlag: Bei 5 % Disagio auf 100.000 EUR werden 95.000 EUR ausgezahlt. Diese Vorzeichenabweichung bleibt ausdrücklich benannt.</Callout>
+
+
+<SourceNote>Corporate Financial Management · Kapitel 4.3 · Folien 1–3</SourceNote>
+</section>
+
+<section id="cfm-lf-effektivzins">
+
+## Darlehen und Effektivverzinsung
+
+<DefinitionBox term="Effektivverzinsung" source="Folie 4">Der interne Zinsfuß der mit dem Darlehen verbundenen Zahlungsreihe zeigt die tatsächlichen Finanzierungskosten.</DefinitionBox>
+
+<Formula title="Interner Zinsfuß" expr={"-A_0+\\sum_{t=1}^{n}Z_t(1+i_{\\mathrm{eff}})^{-t}+R_n(1+i_{\\mathrm{eff}})^{-n}=0"} />
+
+<DataTable caption="Variablen · Folie 4" columns={[{"key":"c0","label":"Symbol"},{"key":"c1","label":"Bedeutung"}]} rows={[{"c0":"A₀","c1":"Auszahlungsbetrag im Zeitpunkt 0"},{"c0":"Zₜ","c1":"Zinszahlung im Zeitpunkt t"},{"c0":"Rₙ","c1":"Rückzahlungsbetrag im Zeitpunkt n"},{"c0":"n","c1":"Darlehenslaufzeit"},{"c0":"i_eff","c1":"Effektiver Zinssatz"}]} />
+
+<Formula title="Näherung: endfälliges Darlehen mit konstanter Nominalverzinsung" expr={"i'_{\\mathrm{eff}}=\\frac{Z+\\frac{R_n-A_0}{n}}{A_0}"} />
+
+<Exercise title="Holzwurm GmbH · Folie 5" question="Endfälliges Darlehen: Nominalbetrag 100.000 EUR, Laufzeit 5 Jahre, Nominalzins 8 %, Disagio 5 %. Berechnen Sie den Effektivzins mit der Näherungsformel.">
+
+Die Quelle setzt **A₀ = 95.000 EUR, Z = 8.000 EUR, Rₙ = 100.000 EUR, n = 5** ein.
+<Formula expr={"i'_{\\mathrm{eff}}=\\frac{8.000+(100.000-95.000)/5}{95.000}=0{,}0947=9{,}47\\%"} />
+
+</Exercise>
+
+<Exercise title="Exakte Effektivverzinsung · Folie 6" question="Darlehen über 1.000 EUR, 5 % Nominalzins, zwei Jahre Laufzeit und 5 % Disagio: Wie lautet die Effektivverzinsung?">
+
+Auszahlung 950 EUR; Zinszahlungen jeweils 50 EUR; Rückzahlung 1.000 EUR am Ende von Jahr 2.
+<Formula expr={"-950+\\frac{50}{1+i_{\\mathrm{eff}}}+\\frac{1.050}{(1+i_{\\mathrm{eff}})^2}=0"} />
+
+<Formula expr={"-950(1+i_{\\mathrm{eff}})^2+50(1+i_{\\mathrm{eff}})+1.050=0"} />
+
+<Formula expr={"q=1+i_{\\mathrm{eff}},\\quad -950q^2+50q+1.050=0"} />
+
+<Formula expr={"q=\\frac{50+\\sqrt{50^2+4\\cdot950\\cdot1.050}}{1.900}"} />
+
+<Formula expr={"i_{\\mathrm{eff}}\\approx1{,}077960-1=0{,}077960=7{,}80\\%\\ \\text{pro Jahr}"} />
+
+</Exercise>
+
+<Callout type="pitfall">Die Näherungsformel und die exakte interne-Zinsfuß-Rechnung sind unterschiedliche Verfahren. Nominalzins und Effektivzins fallen bei einem Disagio auseinander.</Callout>
+
+
+<SourceNote>Corporate Financial Management · Kapitel 4.3 · Folien 4–6</SourceNote>
+</section>
+
+<section id="cfm-lf-schuldschein">
+
+## Schuldscheindarlehen und Marktstruktur
+
+<DefinitionBox term="Schuldscheindarlehen" source="Folie 7">Mittel- bis langfristige Großkredite mit einer Beweisurkunde; der Schuldschein ist **kein Wertpapier**.</DefinitionBox>
+
+<Columns count={2}>
+<Card title="Volumen, Laufzeit und Übertragung" tone="accent">
+
+- Meist über **20 Mio. EUR**, bis über **1 Mrd. EUR**.
+- Laufzeiten **1–15 Jahre**.
+- Nicht börsenfähig; außerbörsliche Abtretung an andere Gläubiger durch **Zession** möglich.
+- Makler meist Kreditinstitute.
+
+</Card>
+
+<Card title="Kreditnehmer und Vorteile">
+
+- Schuldner mit **hoher Bonität**, häufig öffentliche Haushalte.
+- Anleiheähnlich niedrige Zinssätze.
+- Keine Kosten für Emission, Börsenzulassung, Veröffentlichung oder Kurspflege.
+- In der Regel unbesichert, keine Publizitätspflicht.
+
+</Card>
+
+</Columns>
+
+<DataChart type={"composed"} title={"SSD-Primärmarktvolumen und Anzahl 2004–2025e"} source={"Folie 8 · LBBW Debt Capital Markets/LBBW Research · aus kalibrierten Quellpixeln rekonstruiert; 2025e ist die Schätzung der Quelle."} data={[{"x":"2004","volume":3.98,"count":15.3},{"x":"2005","volume":3.54,"count":20.6},{"x":"2006","volume":4.79,"count":37.7},{"x":"2007","volume":6.03,"count":43.0},{"x":"2008","volume":18.53,"count":88.9},{"x":"2009","volume":15.98,"count":72.3},{"x":"2010","volume":3.98,"count":41.7},{"x":"2011","volume":9.7,"count":79.0},{"x":"2012","volume":12.0,"count":97.7},{"x":"2013","volume":8.21,"count":78.7},{"x":"2014","volume":11.5,"count":95.1},{"x":"2015","volume":19.58,"count":104.7},{"x":"2016","volume":26.98,"count":126.0},{"x":"2017","volume":27.1,"count":154.6},{"x":"2018","volume":23.19,"count":139.6},{"x":"2019","volume":26.98,"count":134.0},{"x":"2020","volume":18.53,"count":98.2},{"x":"2021","volume":18.34,"count":104.1},{"x":"2022","volume":31.02,"count":138.9},{"x":"2023","volume":22.75,"count":106.8},{"x":"2024","volume":20.7,"count":96.4},{"x":"2025e","volume":20.7,"count":96.2}]} series={[{"key":"volume","name":"Volumen (Mrd. EUR)","type":"bar"},{"key":"count","name":"Anzahl","type":"line","yAxisId":"right"}]} xKey={"x"} height={320} tooltip={false} yDomain={[0,35]} yTicks={[{"value":0,"label":"0"},{"value":5,"label":"5"},{"value":10,"label":"10"},{"value":15,"label":"15"},{"value":20,"label":"20"},{"value":25,"label":"25"},{"value":30,"label":"30"},{"value":35,"label":"35"}]} yLabel={"Mrd. EUR"} rightYAxis={{"domain":[0,180],"ticks":[{"value":0,"label":"0"},{"value":20,"label":"20"},{"value":40,"label":"40"},{"value":60,"label":"60"},{"value":80,"label":"80"},{"value":100,"label":"100"},{"value":120,"label":"120"},{"value":140,"label":"140"},{"value":160,"label":"160"},{"value":180,"label":"180"}],"label":"Anzahl","width":65}} minWidth={1000} />
+
+<KpiGrid items={[{value:'225 Mio. EUR',label:'Durchschnittsvolumen im 4. Quartal 2024'},{value:'4–7 Jahre',label:'Unterschiedliche Laufzeiten der Tranchen'}]} />
+
+<DataChart type={"pie"} title={"Herkunftsländer der SSD-Emittenten"} source={"Folie 9 · LBBW Debt Capital Markets/LBBW Research · gedruckte Anteile an der SSD-Anzahl."} data={[{"name":"Deutschland","value":66,"label":"66 %"},{"name":"Österreich","value":8,"label":"8 %"},{"name":"Frankreich","value":8,"label":"8 %"},{"name":"Italien","value":7,"label":"7 %"},{"name":"Schweiz","value":5,"label":"5 %"},{"name":"Niederlande","value":2,"label":"2 %"},{"name":"Restliches Europa","value":3,"label":"3 %"}]} xKey={"name"} yKey={"value"} pieLabelKey={"label"} height={380} minWidth={620} tooltip={false} />
+
+<DataChart type={"pie"} title={"Branchen der SSD-Unternehmen"} source={"Folie 9 · LBBW Debt Capital Markets/LBBW Research · gedruckte Anteile an der SSD-Anzahl."} data={[{"name":"Grundstoffe, Chemie, Bau u.a. Industrie","value":24,"label":"24 %"},{"name":"Nicht-zyklischer Konsum","value":13,"label":"13 %"},{"name":"Dienstleistungen","value":13,"label":"13 %"},{"name":"Automobil","value":11,"label":"11 %"},{"name":"Energie","value":8,"label":"8 %"},{"name":"Gesundheitswesen","value":7,"label":"7 %"},{"name":"IT","value":7,"label":"7 %"},{"name":"Maschinenbau","value":6,"label":"6 %"},{"name":"Technologie & Elektronik","value":6,"label":"6 %"},{"name":"Telekommunikation","value":2,"label":"2 %"},{"name":"Medien","value":2,"label":"2 %"},{"name":"Immobilien","value":1,"label":"1 %"}]} xKey={"name"} yKey={"value"} pieLabelKey={"label"} height={380} minWidth={620} tooltip={false} />
+
+<Callout type="info" title="Rundungsgrenze">Die gedruckten Länderanteile summieren sich auf 99 %. Sie werden unverändert übernommen; die Kreisgeometrie normalisiert diese gerundeten Anteile.</Callout>
+
+<Card title="Quellenbeispiel: Blockchain trifft Schuldschein · Folie 10">
+Der in der Folie abgebildete Artikel berichtet über einen von UniCredit arrangierten **tokenisierten Schuldschein** mit einem Münchner Immobilienunternehmen als Testfall. Die Frage nach der Entwicklung über das Proof-of-Concept-Stadium hinaus bleibt die Fragestellung der Quelle.
+
+Quellenverweis: DerTreasurer, „Blockchain trifft Schuldschein: UniCredit testet neue Mittelstandsfinanzierung“, Artikelnummer 54068.
+</Card>
+
+
+<SourceNote>Corporate Financial Management · Kapitel 4.3 · Folien 7–10</SourceNote>
+</section>
+
+<section id="cfm-lf-anleihen">
+
+## Anleihen und ihre Ausstattung
+
+<DefinitionBox term="Anleihe" source="Folie 11">Ein **als Wertpapier verbrieftes Forderungsrecht**. Synonyme: Renten(papiere), Schuldverschreibungen, Obligationen und Bonds.</DefinitionBox>
+
+- Emittent unabhängig von der Rechtsform; Käufer wird Gläubiger, Emittent Schuldner.
+- Zins- und Tilgungspflichten zu fest definierten Zeitpunkten.
+- Verkauf ohne Zustimmung des Gläubigers möglich.
+- Umfangreiche Dokumentation: Anleihebedingungen, gegebenenfalls Wertpapierprospekt.
+- Börsennotierte Inhaberschuldverschreibungen als Normalfall; daneben nicht börsennotierte Namensschuldverschreibungen (Registered Bonds, Namenspfandbriefe, Kommunalobligationen, Landesbodenbriefe).
+<DataChart type={"bar"} title={"Anleiheemissionen der US-Plattformunternehmen"} source={"Folie 12 · Bloomberg/J.P. Morgan Asset Management · Datenstand 31. Juli 2026 · Segmenthöhen aus kalibrierten Quellpixeln rekonstruiert."} data={[{"x":"2021","amazon":43.03,"alphabet":0,"meta":0,"oracle":13.33,"microsoft":6.67},{"x":"2022","amazon":19.39,"alphabet":0,"meta":29.7,"oracle":6.06,"microsoft":0},{"x":"2023","amazon":0,"alphabet":0,"meta":6.67,"oracle":4.24,"microsoft":12.73},{"x":"2024","amazon":0,"alphabet":0,"meta":9.09,"oracle":20.0,"microsoft":1.82},{"x":"2025","amazon":13.33,"alphabet":36.36,"meta":29.7,"oracle":24.24,"microsoft":0},{"x":"2026","amazon":90.91,"alphabet":50.91,"meta":28.48,"oracle":23.64,"microsoft":0}]} series={[{"key":"amazon","name":"Amazon","valueLabels":false},{"key":"alphabet","name":"Alphabet","valueLabels":false},{"key":"meta","name":"Meta Platforms","valueLabels":false},{"key":"oracle","name":"Oracle","valueLabels":false},{"key":"microsoft","name":"Microsoft","valueLabels":false}]} xKey={"x"} height={320} tooltip={false} stacked={true} yDomain={[0,240]} yTicks={[{"value":0,"label":"0"},{"value":40,"label":"40"},{"value":80,"label":"80"},{"value":120,"label":"120"},{"value":160,"label":"160"},{"value":200,"label":"200"},{"value":240,"label":"240"}]} yLabel={"Milliarden US-Dollar"} preserveSeriesOrder={true} minWidth={650} />
+
+<DataTable caption="Aktie versus Unternehmensanleihe · Folie 13" columns={[{"key":"c0","label":"Merkmal"},{"key":"c1","label":"Aktie"},{"key":"c2","label":"Unternehmensanleihe"}]} rows={[{"c0":"Laufender Ertrag","c1":"Dividendenausschüttung","c2":"Zinszahlung auf Nominalwert"},{"c0":"Finanzprobleme","c1":"Kürzung/Ausfall der Dividende durch Beschluss der Hauptversammlung möglich","c2":"Kupon im Wertpapierprospekt festgelegt; Quelle: Kürzung nicht möglich, Zinsausfall nur bei Insolvenz"},{"c0":"Insolvenz","c1":"Aktionär an letzter Stelle; kaum signifikante Erlöse","c2":"Gläubiger zuerst befriedigt; Ausnahme Nachrang- und Hybridpapiere"},{"c0":"Exit","c1":"Zeitpunkt und Erlös ungewiss; Warten auf Kursgewinne","c2":"Fälligkeit und Rückzahlungsbetrag in der Regel bekannt"},{"c0":"Handelbarkeit","c1":"Täglich über Börse, zumeist hohe Liquidität","c2":"Täglich über Börse, oft geringe Liquidität; oder OTC"}]} />
+
+<DefinitionBox term="Festverzinsliche Anleihe / Straight Bond" source="Folie 14">Während der gesamten Laufzeit werden feste, vorab vereinbarte Zinsen gezahlt; der Anleihebetrag wird am Ende der Laufzeit zurückgezahlt. Anleger erwerben Stückelungen und können diese an der Börse verkaufen.</DefinitionBox>
+
+<DataTable caption="BASF SE · 2,5%-Anleihe 2014/2024 · Folie 14, Pape (2018), S. 182" columns={[{"key":"c0","label":"Ausstattung"},{"key":"c1","label":"Quellenangabe"}]} rows={[{"c0":"Nominalzins / Kupon","c1":"2,5 % p.a."},{"c0":"Zinszahlung","c1":"Jährlich nachträglich am 22.01.; erstmals 22.01.2015"},{"c0":"Laufzeit","c1":"10 Jahre"},{"c0":"Ausgabedatum/-kurs","c1":"22.01.2014 zu 99,42 %"},{"c0":"Rückzahlungsdatum/-kurs","c1":"22.01.2024 zu 100 %"},{"c0":"Wertpapierart","c1":"Unternehmensanleihe"},{"c0":"Finanzierungsvolumen","c1":"500.000.000 EUR"},{"c0":"Stückelung","c1":"1.000 EUR"},{"c0":"Emittent","c1":"BASF SE, Ludwigshafen"},{"c0":"Emittentenrating","c1":"A+ (Standard & Poor’s), A1 (Moody’s)"},{"c0":"Besicherung","c1":"Negativerklärung der BASF SE, Ludwigshafen"},{"c0":"ISIN","c1":"XS1017833242"}]} />
+
+<DataTable caption="Wichtigste Merkmale festverzinslicher Anleihen · Folie 15" columns={[{"key":"c0","label":"Merkmal"},{"key":"c1","label":"Inhalt"}]} rows={[{"c0":"Zinssatz","c1":"Kapitalmarktzins bei Emission; Auf-/Abschläge nach Bonität und Handelbarkeit"},{"c0":"Einmalige Emissionskosten","c1":"Ca. 2,5 % Bankenprovision für Verkauf, Börseneinführung und Emissionsgarantie; Druckkosten"},{"c0":"Laufende Verwaltungskosten","c1":"Zinsscheineinlösung, Kurspflege, gegebenenfalls Auslosung"},{"c0":"Schnelligkeit","c1":"Sehr gering; langfristige, umfangreiche Vorbereitung"},{"c0":"Besicherung","c1":"Sicherungsvereinbarungen, insbesondere Negativklauseln; bei Inlandsanleihen auch Grundpfandrechte und staatliche Bürgschaften"},{"c0":"Laufzeit","c1":"Durchschnittlich 8–15 Jahre"},{"c0":"Kündigung","c1":"Schuldner gemäß Bedingungen; Gläubiger in der Regel keine Kündigung, aber Verkauf an Börse"},{"c0":"Vorteile","c1":"Kostenersparnis ohne zwischengeschaltete Kapitalsammelstellen; leicht liquidierbare Vermögensform"},{"c0":"Nachteile","c1":"Emissionsfähigkeit notwendig; erst ab bestimmter Größenordnung wirtschaftlich"}]} />
+
+<Callout type="info">Alle Markt-, Rating- und Konditionsangaben sind der historische Quellenstand. Die tabellarischen Aussagen sind keine Aktualitätsbehauptung.</Callout>
+
+
+<SourceNote>Corporate Financial Management · Kapitel 4.3 · Folien 11–15</SourceNote>
+</section>
+
+<section id="cfm-lf-varianten">
+
+## Floater, Zero Bonds und Mittelstandsanleihen
+
+<Columns count={2}>
+<Card title="Floater / Floating Rate Notes" tone="accent">
+
+- Variable Verzinsung nach externer Referenzgröße.
+- Meist **EURIBOR** (1 Woche, 1/3/6/12 Monate) plus **Credit-Spread**.
+- Der Spread hängt von erwarteter Ausfallwahrscheinlichkeit und Recovery Rate ab.
+- Anpassung meist alle **3/6 Monate**; dadurch begrenztes Kursrisiko für Anleger.
+- Laufzeiten **5–7 Jahre**.
+- Cap Floater begrenzen das Zinsänderungsrisiko für Emittenten.
+- Varianten: Floor Floater, Collared/Mini-Max Floater, Reverse Floater, Index-/Inflation-Linked-Bonds.
+- Quellenfußnote: EURIBOR wird täglich vom European Money Markets Institute berechnet.
+
+</Card>
+
+<Card title="Nullkuponanleihe / Zero Bond" tone="purple">
+
+- Keine laufenden Zinskupons; thesaurierte Zinsen werden bei Fälligkeit zusammen mit dem Nominal ausgeschüttet.
+- Zinseffekt aus Ausgabe-/Rückzahlungsdifferenz: Disagio zum Nennwert oder Ausgabe zu pari und Tilgung über pari (Zuwachsanleihe).
+- Laufzeiten **10–30 Jahre**.
+- Emittent braucht nicht zwingend laufende Cashflows für Zinszahlungen.
+- Gläubiger: Verlagerung von Zinseinnahmen/Steuern; kein Wiederanlagerisiko.
+- Hohes Kurspotenzial bei rückläufigen Zinsen.
+
+</Card>
+
+</Columns>
+
+### Mittelstandsanleihen
+Die Quelle beschreibt eine vergleichsweise neue Refinanzierungsform mit historisch hohen Ausfallraten, häufig von Privatanlegern gezeichnet.
+<DataTable caption="Zulassungsbedingungen in Scale (vormals Entry Standard) · Folie 18" columns={[{"key":"c0","label":"Kriterium"},{"key":"c1","label":"Quellenangabe"}]} rows={[{"c0":"Ratings","c1":"Erst- und Folgerating von Emittent oder Anleihe"},{"c0":"Finanzkennzahlen","c1":"Erfüllung vorgegebener Kennzahlen"},{"c0":"Historie","c1":"Mindestens 2 Jahre"},{"c0":"Mindestrating","c1":"Keines; Eignungsprüfung durch Capital Market Partner der Deutschen Börse"},{"c0":"Volumen / Stückelung","c1":"Mindestens 20 Mio. EUR; Stückelung maximal 1.000 EUR"},{"c0":"Publizität","c1":"Unter anderem Jahres- und Halbjahresabschluss"}]} />
+
+<Card title="Typische Ausstattung laut Folie 19">
+
+- Mehrheitlich **5 Jahre** Laufzeit.
+- Breite Ratingspanne im inzwischen geschlossenen Entry Standard: **A− bis CCC−**.
+- Rating meist Creditreform und Scope; früher auch Euler Hermes, 2021 von Scope übernommen.
+- Teilweise GmbH, sonst dominiert AG.
+- Angestrebte Emissionsvolumina oft nicht erreicht.
+- Hohe Nominalverzinsung; Spreads von **500–700 Basispunkten** über fünfjährigen Bundesanleihen nicht unüblich.
+- Emissionsvolumen in der Regel **15–150 Mio. EUR**.
+
+</Card>
+
+
+<SourceNote>Corporate Financial Management · Kapitel 4.3 · Folien 16–19</SourceNote>
+</section>
+
+<section id="cfm-lf-weltmarkt">
+
+## Aktien und Anleihen im globalen Vergleich
+
+<KpiGrid items={[{value:'157,8 Bio. USD',label:'Globale Aktienmarktkapitalisierung 2025'},{value:'160,7 Bio. USD',label:'Globale ausstehende Fixed-Income-Papiere 2025'}]} />
+
+<DataChart type={"pie"} title={"Global Equity Market Capitalisation · 2025"} source={"Folie 20 · SIFMA Capital Markets Fact Book 2026 · gedruckte Länder-/Regionenanteile."} data={[{"name":"US","value":43.7,"label":"43.7 %"},{"name":"China","value":9.8,"label":"9.8 %"},{"name":"EU","value":9.8,"label":"9.8 %"},{"name":"DM","value":8.6,"label":"8.6 %"},{"name":"India","value":6.7,"label":"6.7 %"},{"name":"Japan","value":4.8,"label":"4.8 %"},{"name":"EM","value":4.4,"label":"4.4 %"},{"name":"HK","value":3.9,"label":"3.9 %"},{"name":"UK","value":3.6,"label":"3.6 %"},{"name":"Canada","value":2.9,"label":"2.9 %"},{"name":"Australia","value":1.3,"label":"1.3 %"},{"name":"Singapore","value":0.5,"label":"0.5 %"}]} xKey={"name"} yKey={"value"} pieLabelKey={"label"} height={380} minWidth={620} tooltip={false} />
+
+<DataChart pieLabelLayout="spread" type={"pie"} title={"Global Fixed Income Market Outstanding · 2025"} source={"Folie 20 · SIFMA Capital Markets Fact Book 2026 · gedruckte Länder-/Regionenanteile."} data={[{"name":"US","value":38.1,"label":"38.1 %"},{"name":"EU","value":19.4,"label":"19.4 %"},{"name":"China","value":17.9,"label":"17.9 %"},{"name":"Japan","value":6.7,"label":"6.7 %"},{"name":"EM","value":5.2,"label":"5.2 %"},{"name":"UK","value":4.3,"label":"4.3 %"},{"name":"Canada","value":2.9,"label":"2.9 %"},{"name":"DM","value":2.6,"label":"2.6 %"},{"name":"Australia","value":1.6,"label":"1.6 %"},{"name":"Switzerland","value":0.6,"label":"0.6 %"},{"name":"Singapore","value":0.6,"label":"0.6 %"},{"name":"HK","value":0.2,"label":"0.2 %"}]} xKey={"name"} yKey={"value"} pieLabelKey={"label"} height={380} minWidth={620} tooltip={false} />
+
+<Callout type="info">Abkürzungen und Reihenfolge entsprechen den Grafiken. Kleine Summenabweichungen entstehen aus den gedruckten Rundungen; Werte werden nicht still angepasst.</Callout>
+
+
+<SourceNote>Corporate Financial Management · Kapitel 4.3 · Folie 20</SourceNote>
+</section>
+
+<section id="cfm-lf-strukturen">
+
+## Finanzierungsstrukturen nichtfinanzieller Unternehmen
+
+<DataChart type={"bar"} title={"Financing of Non-Financial Corporations · 2025"} source={"Folie 21 · SIFMA Capital Markets Fact Book 2026 · gedruckte Prozentwerte. Die Quelle umkreist US-Eigenkapital und -Schuldtitel."} data={[{"x":"US","equity":73.8,"securities":7.4,"loans":4.5,"other":14.3},{"x":"UK","equity":65,"securities":7,"loans":21.8,"other":6.3},{"x":"Euro Area","equity":58.4,"securities":3.4,"loans":25.4,"other":12.7},{"x":"Japan","equity":62.6,"securities":3.7,"loans":22.4,"other":11.2},{"x":"China","equity":4.2,"securities":2,"loans":93.8,"other":0}]} series={[{"key":"equity","name":"Equity","valueLabels":true,"labelPosition":"center"},{"key":"securities","name":"Debt Securities","valueLabels":true,"labelPosition":"center"},{"key":"loans","name":"Loans","valueLabels":true,"labelPosition":"center"},{"key":"other","name":"Other","valueLabels":true,"labelPosition":"center"}]} xKey={"x"} height={320} tooltip={false} stacked={true} yDomain={[0,100]} yTicks={[{"value":0,"label":"0 %"},{"value":10,"label":"10 %"},{"value":20,"label":"20 %"},{"value":30,"label":"30 %"},{"value":40,"label":"40 %"},{"value":50,"label":"50 %"},{"value":60,"label":"60 %"},{"value":70,"label":"70 %"},{"value":80,"label":"80 %"},{"value":90,"label":"90 %"},{"value":100,"label":"100 %"}]} minWidth={760} preserveSeriesOrder={true} />
+
+<DataChart type={"bar"} title={"Composition of Debt Outstanding · 2025"} source={"Folie 21 · SIFMA Capital Markets Fact Book 2026 · gedruckte Prozentwerte; US-Debt-Securities-Anteil 77,5 % in der Quelle umkreist."} data={[{"x":"US","securities":77.5,"banks":22.5},{"x":"UK","securities":27.6,"banks":72.4},{"x":"Euro Area","securities":11.9,"banks":88.1},{"x":"Japan","securities":18.4,"banks":81.6},{"x":"China","securities":2.1,"banks":97.9}]} series={[{"key":"securities","name":"Debt Securities","valueLabels":true,"labelPosition":"center"},{"key":"banks","name":"Bank Lending","valueLabels":true,"labelPosition":"center"}]} xKey={"x"} height={320} tooltip={false} stacked={true} yDomain={[0,100]} yTicks={[{"value":0,"label":"0 %"},{"value":10,"label":"10 %"},{"value":20,"label":"20 %"},{"value":30,"label":"30 %"},{"value":40,"label":"40 %"},{"value":50,"label":"50 %"},{"value":60,"label":"60 %"},{"value":70,"label":"70 %"},{"value":80,"label":"80 %"},{"value":90,"label":"90 %"},{"value":100,"label":"100 %"}]} minWidth={650} preserveSeriesOrder={true} />
+
+<Callout type="merksatz">Die Quelle hebt für die USA **73,8 % Eigenkapital** an der Gesamtfinanzierung und **77,5 % Debt Securities** innerhalb des Fremdkapitals hervor. Die beiden Diagramme haben unterschiedliche Bezugsgrößen.</Callout>
+
+
+<SourceNote>Corporate Financial Management · Kapitel 4.3 · Folie 21</SourceNote>
+</section>
+
+<section id="cfm-lf-green">
+
+## Green Bonds
+
+<DefinitionBox term="Green Bonds" source="Folie 22">Anleihen zur Finanzierung umweltfreundlicher Projekte und zur Unterstützung des Übergangs zu einer CO₂-armen Wirtschaft.</DefinitionBox>
+
+<DataChart type={"bar"} title={"Euro area green bonds: ausstehendes Volumen 2014–2023"} source={"Folie 22 · Banque de France (2025), Pricing of Green Bonds and the Role of Retail Investors · Segmenthöhen aus kalibrierten Quellpixeln rekonstruiert. Die Quellachse nennt keine Einheit."} data={[{"x":"2014","assurance":3.19,"green":0,"aligned":0},{"x":"2015","assurance":17.54,"green":3.19,"aligned":4.78},{"x":"2016","assurance":38.28,"green":3.19,"aligned":3.19},{"x":"2017","assurance":106.86,"green":4.78,"aligned":4.78},{"x":"2018","assurance":157.89,"green":4.78,"aligned":4.78},{"x":"2019","assurance":239.23,"green":6.38,"aligned":6.38},{"x":"2020","assurance":339.71,"green":6.38,"aligned":6.38},{"x":"2021","assurance":545.45,"green":4.78,"aligned":4.78},{"x":"2022","assurance":717.7,"green":1.59,"aligned":4.78},{"x":"2023","assurance":889.95,"green":1.59,"aligned":3.19}]} series={[{"key":"assurance","name":"Green principles + Assurance provider"},{"key":"aligned","name":"Green principles aligned"},{"key":"green","name":"Green"}]} xKey={"x"} height={320} tooltip={false} stacked={true} yDomain={[0,1000]} yTicks={[{"value":0,"label":"0"},{"value":100,"label":"100"},{"value":200,"label":"200"},{"value":300,"label":"300"},{"value":400,"label":"400"},{"value":500,"label":"500"},{"value":600,"label":"600"},{"value":700,"label":"700"},{"value":800,"label":"800"},{"value":900,"label":"900"},{"value":1000,"label":"1000"}]} minWidth={760} preserveSeriesOrder={true} />
+
+<Columns count={2}>
+<Card title="Markt und Emittenten" tone="accent">
+
+- Starkes Wachstum, bislang Nischenprodukt: etwa **2 % Marktanteil weltweit**, etwa **4 % der Neuemissionen** laut Folie.
+- Öffentliche Banken, etwa EIB und KfW.
+- Unternehmen, etwa E.ON, EDF, VW und Mercedes.
+
+</Card>
+
+<Card title="Prinzipien und Greenium">
+
+- Strenge Anforderungen der **ICMA Green Bond Principles**.
+- Die zitierte Banque-de-France-Studie findet ein **Greenium von ca. 4 Basispunkten**, also geringere Renditeanforderungen.
+- „Green“: grün klassifiziert, nicht alle ICMA-Prinzipien erfüllt.
+- „Green principles aligned“: alle ICMA-Prinzipien erfüllt.
+- „+ Assurance provider“: zusätzlich extern überprüft.
+
+</Card>
+
+</Columns>
+
+
+<SourceNote>Corporate Financial Management · Kapitel 4.3 · Folie 22</SourceNote>
+</section>

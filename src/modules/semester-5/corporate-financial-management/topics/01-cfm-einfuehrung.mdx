@@ -1,7 +1,3 @@
-import bilanzbeispiel from '../assets/01-bilanzbeispiel.png';
-import unternehmensziele from '../assets/01-unternehmensziele.png';
-import zieldreieck from '../assets/01-zieldreieck.png';
-import kennzahlenZusammenhang from '../assets/01-kennzahlen-zusammenhang.png';
 
 <section id="cfm-modul-und-orientierung">
 
@@ -120,22 +116,423 @@ Theorien und Techniken der **Kapitalaufbringung (Finanzierung)** und **Kapitalan
 
 ### Bilanzbeispiel aus dem Skript
 
-<a href={bilanzbeispiel} target="_blank" rel="noreferrer" title="Originalabbildung in voller Auflösung öffnen" aria-label="Abbildung vergrößern: Original-Bilanzbeispiel für 2009 und 2008: Sachanlagen, Umlaufvermögen und Rechnungsabgrenzung auf der Aktivseite stehen Eigenkapital, Sonderposten, Rückstellungen, Verbindlichkeiten und Rechnungsabgrenzung auf der Passivseite gegenüber. Die Bilanzsummen betragen auf beiden Seiten 19.812 beziehungsweise 16.379.">
-<img src={bilanzbeispiel} alt="Original-Bilanzbeispiel für 2009 und 2008: Sachanlagen, Umlaufvermögen und Rechnungsabgrenzung auf der Aktivseite stehen Eigenkapital, Sonderposten, Rückstellungen, Verbindlichkeiten und Rechnungsabgrenzung auf der Passivseite gegenüber. Die Bilanzsummen betragen auf beiden Seiten 19.812 beziehungsweise 16.379." />
-Abbildung vergrößern
-</a>
+<DataTable caption="Bilanzbeispiel · Folie 11 · Zahlen und leere Felder gemäß Quelle" columns={[
+  {
+    "key": "a",
+    "label": "Aktivseite"
+  },
+  {
+    "key": "a09",
+    "label": "2009",
+    "align": "right"
+  },
+  {
+    "key": "a08",
+    "label": "2008",
+    "align": "right"
+  },
+  {
+    "key": "p",
+    "label": "Passivseite"
+  },
+  {
+    "key": "p09",
+    "label": "2009",
+    "align": "right"
+  },
+  {
+    "key": "p08",
+    "label": "2008",
+    "align": "right"
+  }
+]} rows={[
+  {
+    "a": "A Sachanlagen",
+    "a09": "11.152",
+    "a08": "7.956",
+    "p": "A Eigenkapital",
+    "p09": "443",
+    "p08": "506"
+  },
+  {
+    "a": "1. Immaterielles Vermögen",
+    "a09": "1.020",
+    "a08": "928",
+    "p": "Gezeichnetes Kapital",
+    "p09": "2.600",
+    "p08": "2.600"
+  },
+  {
+    "a": "2. Sachanlagen",
+    "a09": "6.920",
+    "a08": "6.694",
+    "p": "Kapitalrücklage",
+    "p09": "12",
+    "p08": "12"
+  },
+  {
+    "a": "3. Finanzanlagen",
+    "a09": "3.212",
+    "a08": "334",
+    "p": "Gewinnrücklage",
+    "p09": "–",
+    "p08": "–"
+  },
+  {
+    "a": "",
+    "a09": "",
+    "a08": "",
+    "p": "Verlustvortrag",
+    "p09": "−6.113",
+    "p08": "−6.009"
+  },
+  {
+    "a": "",
+    "a09": "",
+    "a08": "",
+    "p": "Jahresüberschuss",
+    "p09": "3.944",
+    "p08": "3.903"
+  },
+  {
+    "a": "",
+    "a09": "",
+    "a08": "",
+    "p": "B Sonderposten",
+    "p09": "4.000",
+    "p08": ""
+  },
+  {
+    "a": "B Umlaufvermögen",
+    "a09": "8.234",
+    "a08": "8.268",
+    "p": "C Rückstellungen",
+    "p09": "446",
+    "p08": "521"
+  },
+  {
+    "a": "1. Vorräte",
+    "a09": "1",
+    "a08": "1",
+    "p": "D Verbindlichkeiten",
+    "p09": "9.608",
+    "p08": "10.900"
+  },
+  {
+    "a": "2. Forderungen (kurzfristig)",
+    "a09": "7.200",
+    "a08": "7.899",
+    "p": "1. davon kurzfristige Verb.",
+    "p09": "7.369",
+    "p08": "6.899"
+  },
+  {
+    "a": "3. Wertpapiere",
+    "a09": "–",
+    "a08": "–",
+    "p": "2. davon mittelfristige Verb.",
+    "p09": "110",
+    "p08": "130"
+  },
+  {
+    "a": "4. Liquide Mittel",
+    "a09": "1.033",
+    "a08": "368",
+    "p": "3. davon langfristige Verb.",
+    "p09": "2.129",
+    "p08": "3.871"
+  },
+  {
+    "a": "C Rechnungsabgrenzung",
+    "a09": "426",
+    "a08": "155",
+    "p": "E Rechnungsabgrenzung",
+    "p09": "5.315",
+    "p08": "4.452"
+  },
+  {
+    "a": "D Bilanzsumme",
+    "a09": "19.812",
+    "a08": "16.379",
+    "p": "F Bilanzsumme",
+    "p09": "19.812",
+    "p08": "16.379"
+  }
+]} />
 
-<SourceNote>Corporate Financial Management · Vorlesung 1 · Folie 11 · Original-Bilanzbeispiel; Quelle der Folie: Pape (2023), S. 334</SourceNote>
+<SourceNote>Corporate Financial Management · Vorlesung 1 · Folie 11 · Nachgebautes Bilanzbeispiel; Quelle der Folie: Pape (2023), S. 334</SourceNote>
 </section>
 
 <section id="cfm-ziele-und-anspruchsgruppen">
 
 ## Unternehmensziele und Anspruchsgruppen
 
-<a href={unternehmensziele} target="_blank" rel="noreferrer" title="Originalabbildung in voller Auflösung öffnen" aria-label="Abbildung vergrößern: Original-Zielsystem: Eigentümer, Gläubiger, Management, Arbeitnehmer, Kunden und Lieferanten sowie Gesellschaft sind mit langfristiger Existenz- und Erfolgssicherung verbunden. Darunter stehen Sachziele, Finanzziele und Sozialziele mit ihren Beispielen.">
-<img src={unternehmensziele} alt="Original-Zielsystem: Eigentümer, Gläubiger, Management, Arbeitnehmer, Kunden und Lieferanten sowie Gesellschaft sind mit langfristiger Existenz- und Erfolgssicherung verbunden. Darunter stehen Sachziele, Finanzziele und Sozialziele mit ihren Beispielen." />
-Abbildung vergrößern
-</a>
+<SchematicFigure title={"Unternehmensziele und Anspruchsgruppen"} source="Vorlesung 1 · Folie 12 · Struktur der Quelle nachgebaut; Koordinaten dienen nur dem Layout." width={870} height={365} elements={[
+  {
+    "kind": "rect",
+    "x": 15,
+    "y": 15,
+    "width": 130,
+    "height": 65,
+    "fill": "accent",
+    "tone": "accent"
+  },
+  {
+    "kind": "text",
+    "x": 80.0,
+    "y": 39,
+    "text": "Eigentümer",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 80,
+    "y1": 110,
+    "x2": 80,
+    "y2": 80,
+    "arrowEnd": true
+  },
+  {
+    "kind": "rect",
+    "x": 155,
+    "y": 15,
+    "width": 130,
+    "height": 65,
+    "fill": "accent",
+    "tone": "accent"
+  },
+  {
+    "kind": "text",
+    "x": 220.0,
+    "y": 39,
+    "text": "Gläubiger",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 220,
+    "y1": 110,
+    "x2": 220,
+    "y2": 80,
+    "arrowEnd": true
+  },
+  {
+    "kind": "rect",
+    "x": 295,
+    "y": 15,
+    "width": 130,
+    "height": 65,
+    "fill": "accent",
+    "tone": "accent"
+  },
+  {
+    "kind": "text",
+    "x": 360.0,
+    "y": 39,
+    "text": "Management",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 360,
+    "y1": 110,
+    "x2": 360,
+    "y2": 80,
+    "arrowEnd": true
+  },
+  {
+    "kind": "rect",
+    "x": 435,
+    "y": 15,
+    "width": 130,
+    "height": 65,
+    "fill": "accent",
+    "tone": "accent"
+  },
+  {
+    "kind": "text",
+    "x": 500.0,
+    "y": 39,
+    "text": "Arbeitnehmer",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 500,
+    "y1": 110,
+    "x2": 500,
+    "y2": 80,
+    "arrowEnd": true
+  },
+  {
+    "kind": "rect",
+    "x": 575,
+    "y": 15,
+    "width": 130,
+    "height": 65,
+    "fill": "accent",
+    "tone": "accent"
+  },
+  {
+    "kind": "text",
+    "x": 640.0,
+    "y": 39,
+    "text": "Kunden u.\nLieferanten",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 640,
+    "y1": 110,
+    "x2": 640,
+    "y2": 80,
+    "arrowEnd": true
+  },
+  {
+    "kind": "rect",
+    "x": 715,
+    "y": 15,
+    "width": 130,
+    "height": 65,
+    "fill": "accent",
+    "tone": "accent"
+  },
+  {
+    "kind": "text",
+    "x": 780.0,
+    "y": 39,
+    "text": "Gesellschaft",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 780,
+    "y1": 110,
+    "x2": 780,
+    "y2": 80,
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 80,
+    "y1": 110,
+    "x2": 780,
+    "y2": 110
+  },
+  {
+    "kind": "line",
+    "x1": 430,
+    "y1": 110,
+    "x2": 430,
+    "y2": 155,
+    "arrowEnd": true
+  },
+  {
+    "kind": "rect",
+    "x": 140,
+    "y": 155,
+    "width": 580,
+    "height": 60,
+    "fill": "accent",
+    "tone": "accent"
+  },
+  {
+    "kind": "text",
+    "x": 430.0,
+    "y": 179,
+    "text": "Langfristige Existenz- und\nErfolgssicherung",
+    "anchor": "middle",
+    "weight": 600
+  },
+  {
+    "kind": "line",
+    "x1": 430,
+    "y1": 215,
+    "x2": 430,
+    "y2": 260,
+    "arrowStart": true,
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 145,
+    "y1": 260,
+    "x2": 715,
+    "y2": 260
+  },
+  {
+    "kind": "line",
+    "x1": 145,
+    "y1": 260,
+    "x2": 145,
+    "y2": 290,
+    "arrowEnd": true
+  },
+  {
+    "kind": "rect",
+    "x": 30,
+    "y": 290,
+    "width": 230,
+    "height": 55,
+    "fill": "accent",
+    "tone": "accent"
+  },
+  {
+    "kind": "text",
+    "x": 145.0,
+    "y": 314,
+    "text": "Sachziele",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 430,
+    "y1": 260,
+    "x2": 430,
+    "y2": 290,
+    "arrowEnd": true
+  },
+  {
+    "kind": "rect",
+    "x": 315,
+    "y": 290,
+    "width": 230,
+    "height": 55,
+    "fill": "accent",
+    "tone": "accent"
+  },
+  {
+    "kind": "text",
+    "x": 430.0,
+    "y": 314,
+    "text": "Finanzziele",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 715,
+    "y1": 260,
+    "x2": 715,
+    "y2": 290,
+    "arrowEnd": true
+  },
+  {
+    "kind": "rect",
+    "x": 600,
+    "y": 290,
+    "width": 230,
+    "height": 55,
+    "fill": "accent",
+    "tone": "accent"
+  },
+  {
+    "kind": "text",
+    "x": 715.0,
+    "y": 314,
+    "text": "Sozialziele",
+    "anchor": "middle"
+  }
+]} />
 
 <Columns count={3}>
 <Card title="Sachziele" compact>
@@ -161,17 +558,114 @@ Abbildung vergrößern
 
 <Callout type="merksatz">Die gemeinsame Orientierung ist die **langfristige Existenz- und Erfolgssicherung**. Das Zielsystem verbindet die sechs Anspruchsgruppen mit allen drei Zielarten.</Callout>
 
-<SourceNote>Corporate Financial Management · Vorlesung 1 · Folie 12 · Original-Zielsystem; Quelle der Folie: Pape (2023), S. 17</SourceNote>
+<SourceNote>Corporate Financial Management · Vorlesung 1 · Folie 12 · Nachgebautes Zielsystem; Quelle der Folie: Pape (2023), S. 17</SourceNote>
 </section>
 
 <section id="cfm-entscheidungskriterien">
 
 ## Kriterien der Finanzwirtschaft
 
-<a href={zieldreieck} target="_blank" rel="noreferrer" title="Originalabbildung in voller Auflösung öffnen" aria-label="Abbildung vergrößern: Original-Zieldreieck mit Liquidität oben, Sicherheit unten links und Rentabilität unten rechts. Doppelpfeile verbinden die drei Kriterien. Unabhängigkeit ergänzt das Dreieck als viertes Kriterium.">
-<img src={zieldreieck} alt="Original-Zieldreieck mit Liquidität oben, Sicherheit unten links und Rentabilität unten rechts. Doppelpfeile verbinden die drei Kriterien. Unabhängigkeit ergänzt das Dreieck als viertes Kriterium." />
-Abbildung vergrößern
-</a>
+<SchematicFigure title={"Traditionelle finanzwirtschaftliche Entscheidungskriterien"} source="Vorlesung 1 · Folie 13 · Struktur der Quelle nachgebaut; Koordinaten dienen nur dem Layout." width={930} height={290} elements={[
+  {
+    "kind": "rect",
+    "x": 240,
+    "y": 15,
+    "width": 180,
+    "height": 60,
+    "fill": "accent",
+    "tone": "accent"
+  },
+  {
+    "kind": "text",
+    "x": 330.0,
+    "y": 39,
+    "text": "Liquidität",
+    "anchor": "middle"
+  },
+  {
+    "kind": "rect",
+    "x": 30,
+    "y": 205,
+    "width": 180,
+    "height": 60,
+    "fill": "accent",
+    "tone": "accent"
+  },
+  {
+    "kind": "text",
+    "x": 120.0,
+    "y": 229,
+    "text": "Sicherheit",
+    "anchor": "middle"
+  },
+  {
+    "kind": "rect",
+    "x": 450,
+    "y": 205,
+    "width": 180,
+    "height": 60,
+    "fill": "accent",
+    "tone": "accent"
+  },
+  {
+    "kind": "text",
+    "x": 540.0,
+    "y": 229,
+    "text": "Rentabilität",
+    "anchor": "middle"
+  },
+  {
+    "kind": "line",
+    "x1": 250,
+    "y1": 90,
+    "x2": 175,
+    "y2": 185,
+    "arrowStart": true,
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 410,
+    "y1": 90,
+    "x2": 485,
+    "y2": 185,
+    "arrowStart": true,
+    "arrowEnd": true
+  },
+  {
+    "kind": "line",
+    "x1": 230,
+    "y1": 235,
+    "x2": 430,
+    "y2": 235,
+    "arrowStart": true,
+    "arrowEnd": true
+  },
+  {
+    "kind": "text",
+    "x": 665,
+    "y": 160,
+    "text": "+",
+    "fontSize": 30,
+    "weight": 600
+  },
+  {
+    "kind": "rect",
+    "x": 720,
+    "y": 120,
+    "width": 190,
+    "height": 65,
+    "fill": "accent",
+    "tone": "accent"
+  },
+  {
+    "kind": "text",
+    "x": 815.0,
+    "y": 144,
+    "text": "Unabhängigkeit",
+    "anchor": "middle"
+  }
+]} />
 
 <Callout type="examfocus" title="Drei Kriterien, häufig ein viertes">
 **Liquidität, Rentabilität und Sicherheit** bilden die traditionellen finanzwirtschaftlichen Entscheidungskriterien. Häufig kommt **Unabhängigkeit** hinzu. Das Skript stellt ihre Beziehung als Dreieck mit wechselseitigen Pfeilen dar.
@@ -184,10 +678,288 @@ Abbildung vergrößern
 
 ## Kennzahlen aus dem Jahresabschluss
 
-<a href={kennzahlenZusammenhang} target="_blank" rel="noreferrer" title="Originalabbildung in voller Auflösung öffnen" aria-label="Abbildung vergrößern: Originalschema der Kennzahlenableitung: Kapitalflussrechnung links mit Einzahlungen, Auszahlungen und Veränderung der liquiden Mittel; Bilanz in der Mitte; Gewinn- und Verlustrechnung rechts mit Erträgen, Aufwendungen und Jahresüberschuss. Pfeile führen die Veränderung liquider Mittel zur Aktivseite und den Jahresüberschuss zur Eigenkapitalseite. Unten sind Liquiditäts- und Rentabilitätskennzahlen zugeordnet.">
-<img src={kennzahlenZusammenhang} alt="Originalschema der Kennzahlenableitung: Kapitalflussrechnung links mit Einzahlungen, Auszahlungen und Veränderung der liquiden Mittel; Bilanz in der Mitte; Gewinn- und Verlustrechnung rechts mit Erträgen, Aufwendungen und Jahresüberschuss. Pfeile führen die Veränderung liquider Mittel zur Aktivseite und den Jahresüberschuss zur Eigenkapitalseite. Unten sind Liquiditäts- und Rentabilitätskennzahlen zugeordnet." />
-Abbildung vergrößern
-</a>
+<SchematicFigure title={"Kennzahlen aus dem Jahresabschluss: Berichte und Verbindungen"} source="Vorlesung 1 · Folie 14 · Struktur der Quelle nachgebaut; Koordinaten dienen nur dem Layout." width={960} height={515} elements={[
+  {
+    "kind": "text",
+    "x": 105,
+    "y": 20,
+    "text": "Kapitalfluss-\nrechnung",
+    "anchor": "middle",
+    "weight": 600
+  },
+  {
+    "kind": "text",
+    "x": 470,
+    "y": 75,
+    "text": "Bilanz",
+    "anchor": "middle",
+    "weight": 600
+  },
+  {
+    "kind": "text",
+    "x": 840,
+    "y": 20,
+    "text": "Gewinn- und\nVerlustrechnung",
+    "anchor": "middle",
+    "weight": 600
+  },
+  {
+    "kind": "rect",
+    "x": 15,
+    "y": 65,
+    "width": 200,
+    "height": 180,
+    "rx": 0
+  },
+  {
+    "kind": "rect",
+    "x": 265,
+    "y": 105,
+    "width": 410,
+    "height": 265,
+    "rx": 0
+  },
+  {
+    "kind": "rect",
+    "x": 740,
+    "y": 65,
+    "width": 200,
+    "height": 180,
+    "rx": 0
+  },
+  {
+    "kind": "line",
+    "x1": 15,
+    "y1": 120,
+    "x2": 215,
+    "y2": 120
+  },
+  {
+    "kind": "line",
+    "x1": 15,
+    "y1": 175,
+    "x2": 215,
+    "y2": 175
+  },
+  {
+    "kind": "text",
+    "x": 30,
+    "y": 95,
+    "text": "Einzahlungen"
+  },
+  {
+    "kind": "text",
+    "x": 30,
+    "y": 150,
+    "text": "Auszahlungen"
+  },
+  {
+    "kind": "text",
+    "x": 30,
+    "y": 202,
+    "text": "Veränderung der\nliquiden Mittel"
+  },
+  {
+    "kind": "line",
+    "x1": 470,
+    "y1": 105,
+    "x2": 470,
+    "y2": 370
+  },
+  {
+    "kind": "line",
+    "x1": 265,
+    "y1": 315,
+    "x2": 470,
+    "y2": 315
+  },
+  {
+    "kind": "line",
+    "x1": 470,
+    "y1": 200,
+    "x2": 675,
+    "y2": 200
+  },
+  {
+    "kind": "line",
+    "x1": 470,
+    "y1": 260,
+    "x2": 675,
+    "y2": 260
+  },
+  {
+    "kind": "text",
+    "x": 280,
+    "y": 140,
+    "text": "Anlage- und\nUmlaufvermögen"
+  },
+  {
+    "kind": "text",
+    "x": 280,
+    "y": 343,
+    "text": "Liquide Mittel"
+  },
+  {
+    "kind": "text",
+    "x": 485,
+    "y": 140,
+    "text": "Eigenkapital"
+  },
+  {
+    "kind": "text",
+    "x": 485,
+    "y": 228,
+    "text": "Jahresüberschuss"
+  },
+  {
+    "kind": "text",
+    "x": 485,
+    "y": 295,
+    "text": "Fremdkapital"
+  },
+  {
+    "kind": "line",
+    "x1": 740,
+    "y1": 120,
+    "x2": 940,
+    "y2": 120
+  },
+  {
+    "kind": "line",
+    "x1": 740,
+    "y1": 175,
+    "x2": 940,
+    "y2": 175
+  },
+  {
+    "kind": "text",
+    "x": 755,
+    "y": 95,
+    "text": "Erträge"
+  },
+  {
+    "kind": "text",
+    "x": 755,
+    "y": 150,
+    "text": "Aufwendungen"
+  },
+  {
+    "kind": "text",
+    "x": 755,
+    "y": 202,
+    "text": "Jahresüberschuss"
+  },
+  {
+    "kind": "polyline",
+    "points": [
+      [
+        115,
+        245
+      ],
+      [
+        115,
+        342
+      ],
+      [
+        260,
+        342
+      ]
+    ],
+    "arrowEnd": true
+  },
+  {
+    "kind": "polyline",
+    "points": [
+      [
+        840,
+        245
+      ],
+      [
+        840,
+        230
+      ],
+      [
+        680,
+        230
+      ]
+    ],
+    "arrowEnd": true
+  },
+  {
+    "kind": "polyline",
+    "points": [
+      [
+        15,
+        395
+      ],
+      [
+        15,
+        410
+      ],
+      [
+        470,
+        410
+      ],
+      [
+        470,
+        395
+      ]
+    ]
+  },
+  {
+    "kind": "polyline",
+    "points": [
+      [
+        480,
+        395
+      ],
+      [
+        480,
+        410
+      ],
+      [
+        940,
+        410
+      ],
+      [
+        940,
+        395
+      ]
+    ]
+  },
+  {
+    "kind": "rect",
+    "x": 90,
+    "y": 440,
+    "width": 310,
+    "height": 55,
+    "fill": "accent",
+    "tone": "accent"
+  },
+  {
+    "kind": "text",
+    "x": 245.0,
+    "y": 464,
+    "text": "Liquiditätskennzahlen",
+    "anchor": "middle"
+  },
+  {
+    "kind": "rect",
+    "x": 575,
+    "y": 440,
+    "width": 310,
+    "height": 55,
+    "fill": "accent",
+    "tone": "accent"
+  },
+  {
+    "kind": "text",
+    "x": 730.0,
+    "y": 464,
+    "text": "Rentabilitätskennzahlen",
+    "anchor": "middle"
+  }
+]} />
 
 <DataTable caption="Das Schema lesen" columns={[{key:'bericht',label:'Bericht'},{key:'groessen',label:'Dargestellte Größen'},{key:'verbindung',label:'Verbindung zur Bilanz'}]} rows={[
   {bericht:'Kapitalflussrechnung',groessen:'Einzahlungen · Auszahlungen · Veränderung der liquiden Mittel',verbindung:'Liquide Mittel auf der Aktivseite'},
@@ -195,7 +967,7 @@ Abbildung vergrößern
   {bericht:'Gewinn- und Verlustrechnung',groessen:'Erträge · Aufwendungen · Jahresüberschuss',verbindung:'Jahresüberschuss auf der Eigenkapitalseite'},
 ]} />
 
-<SourceNote>Corporate Financial Management · Vorlesung 1 · Folie 14 · Originalschema; Quelle der Folie: Pape (2023), S. 295</SourceNote>
+<SourceNote>Corporate Financial Management · Vorlesung 1 · Folie 14 · Nachgebautes Schema; Quelle der Folie: Pape (2023), S. 295</SourceNote>
 </section>
 
 <section id="cfm-liquiditaet">

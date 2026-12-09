@@ -1,0 +1,548 @@
+{
+  "failures": [
+    "desktop: In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <h4> p \n\n  ...\n    <Topic>\n      <TopicEdgeNavigation>\n      <PageShell wide={true} className=\"pt-16 lg:p...\">\n        <div className=\"mx-auto w-...\">\n          <div className=\"mx-auto ma...\">\n            <Breadcrumbs>\n            <div>\n            <div>\n            <div>\n            <div className=\"mt-8\">\n              <FullContentView topic={{id:\"cfm-ra...\", ...}}>\n                <button>\n                <button>\n                <nav>\n                <article className=\"rounded-2x...\">\n                  <TopicContent Content={function MDXContent}>\n                    <MDXProvider components={{h2:function h2, ...}}>\n                      <div className={\"topic-pr...\"}>\n                        <MDXContent>\n                          <section id=\"cfm-rat-gr...\">\n                            <h2>\n                            <p>\n>                             <p className=\"leading-relaxed text-[var(--color-text-secondary)]\">\n                                <DefinitionBox term=\"Rating\" source=\"Folie 2\">\n                                  <div className=\"my-2 round...\">\n                                    <div className=\"mb-2 flex ...\">\n                                      <BookMarked>\n>                                     <h4 className=\"font-semibold text-foreground\">\n                                    ...\n                                ...\n                            ...\n                          ...\n                  ...\n            ...\n",
+    "desktop: <%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. p <h4>",
+    "desktop: In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <div> p \n\n  ...\n    <Topic>\n      <TopicEdgeNavigation>\n      <PageShell wide={true} className=\"pt-16 lg:p...\">\n        <div className=\"mx-auto w-...\">\n          <div className=\"mx-auto ma...\">\n            <Breadcrumbs>\n            <div>\n            <div>\n            <div>\n            <div className=\"mt-8\">\n              <FullContentView topic={{id:\"cfm-ra...\", ...}}>\n                <button>\n                <button>\n                <nav>\n                <article className=\"rounded-2x...\">\n                  <TopicContent Content={function MDXContent}>\n                    <MDXProvider components={{h2:function h2, ...}}>\n                      <div className={\"topic-pr...\"}>\n                        <MDXContent>\n                          <section id=\"cfm-rat-gr...\">\n                            <h2>\n                            <p>\n>                             <p className=\"leading-relaxed text-[var(--color-text-secondary)]\">\n                                <DefinitionBox term=\"Rating\" source=\"Folie 2\">\n                                  <div className=\"my-2 round...\">\n>                                   <div className=\"mb-2 flex items-center gap-2\">\n                                    ...\n                                ...\n                            ...\n                          ...\n                  ...\n            ...\n",
+    "desktop: <%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. p <div>",
+    "desktop: In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <p> p \n\n  ...\n    <Topic>\n      <TopicEdgeNavigation>\n      <PageShell wide={true} className=\"pt-16 lg:p...\">\n        <div className=\"mx-auto w-...\">\n          <div className=\"mx-auto ma...\">\n            <Breadcrumbs>\n            <div>\n            <div>\n            <div>\n            <div className=\"mt-8\">\n              <FullContentView topic={{id:\"cfm-ra...\", ...}}>\n                <button>\n                <button>\n                <nav>\n                <article className=\"rounded-2x...\">\n                  <TopicContent Content={function MDXContent}>\n                    <MDXProvider components={{h2:function h2, ...}}>\n                      <div className={\"topic-pr...\"}>\n                        <MDXContent>\n                          <section id=\"cfm-rat-gr...\">\n                            <h2>\n                            <p>\n>                             <p className=\"leading-relaxed text-[var(--color-text-secondary)]\">\n                                <DefinitionBox term=\"Rating\" source=\"Folie 2\">\n                                  <div className=\"my-2 round...\">\n                                    <div>\n                                    <div>\n>                                   <p className=\"mt-3 text-xs italic text-muted-foreground\">\n                                ...\n                            ...\n                          ...\n                  ...\n            ...\n",
+    "desktop: <%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. p <p>",
+    "desktop: In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <h4> p \n\n  ...\n    <Topic>\n      <TopicEdgeNavigation>\n      <PageShell wide={true} className=\"pt-16 lg:p...\">\n        <div className=\"mx-auto w-...\">\n          <div className=\"mx-auto ma...\">\n            <Breadcrumbs>\n            <div>\n            <div>\n            <div>\n            <div className=\"mt-8\">\n              <FullContentView topic={{id:\"cfm-ra...\", ...}}>\n                <button>\n                <button>\n                <nav>\n                <article className=\"rounded-2x...\">\n                  <TopicContent Content={function MDXContent}>\n                    <MDXProvider components={{h2:function h2, ...}}>\n                      <div className={\"topic-pr...\"}>\n                        <MDXContent>\n                          <section id=\"cfm-rat-gr...\">\n                            <h2>\n                            <p>\n>                             <p className=\"leading-relaxed text-[var(--color-text-secondary)]\">\n                                <DefinitionBox term=\"Rating\" source=\"Folie 2\">\n                                  <div className=\"my-2 round...\">\n                                    <div className=\"mb-2 flex ...\">\n                                      <BookMarked>\n>                                     <h4 className=\"font-semibold text-foreground\">\n                                    ...\n                                ...\n                            ...\n                          ...\n                  ...\n            ...\n",
+    "desktop: <%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. p <h4>",
+    "desktop: In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <div> p \n\n  ...\n    <Topic>\n      <TopicEdgeNavigation>\n      <PageShell wide={true} className=\"pt-16 lg:p...\">\n        <div className=\"mx-auto w-...\">\n          <div className=\"mx-auto ma...\">\n            <Breadcrumbs>\n            <div>\n            <div>\n            <div>\n            <div className=\"mt-8\">\n              <FullContentView topic={{id:\"cfm-ra...\", ...}}>\n                <button>\n                <button>\n                <nav>\n                <article className=\"rounded-2x...\">\n                  <TopicContent Content={function MDXContent}>\n                    <MDXProvider components={{h2:function h2, ...}}>\n                      <div className={\"topic-pr...\"}>\n                        <MDXContent>\n                          <section id=\"cfm-rat-gr...\">\n                            <h2>\n                            <p>\n>                             <p className=\"leading-relaxed text-[var(--color-text-secondary)]\">\n                                <DefinitionBox term=\"Rating\" source=\"Folie 2\">\n                                  <div className=\"my-2 round...\">\n>                                   <div className=\"mb-2 flex items-center gap-2\">\n                                    ...\n                                ...\n                            ...\n                          ...\n                  ...\n            ...\n",
+    "desktop: <%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. p <div>",
+    "desktop: In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <p> p \n\n  ...\n    <Topic>\n      <TopicEdgeNavigation>\n      <PageShell wide={true} className=\"pt-16 lg:p...\">\n        <div className=\"mx-auto w-...\">\n          <div className=\"mx-auto ma...\">\n            <Breadcrumbs>\n            <div>\n            <div>\n            <div>\n            <div className=\"mt-8\">\n              <FullContentView topic={{id:\"cfm-ra...\", ...}}>\n                <button>\n                <button>\n                <nav>\n                <article className=\"rounded-2x...\">\n                  <TopicContent Content={function MDXContent}>\n                    <MDXProvider components={{h2:function h2, ...}}>\n                      <div className={\"topic-pr...\"}>\n                        <MDXContent>\n                          <section id=\"cfm-rat-gr...\">\n                            <h2>\n                            <p>\n>                             <p className=\"leading-relaxed text-[var(--color-text-secondary)]\">\n                                <DefinitionBox term=\"Rating\" source=\"Folie 2\">\n                                  <div className=\"my-2 round...\">\n                                    <div>\n                                    <div>\n>                                   <p className=\"mt-3 text-xs italic text-muted-foreground\">\n                                ...\n                            ...\n                          ...\n                  ...\n            ...\n",
+    "desktop: <%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. p <p>",
+    "desktop: In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <h4> p \n\n  ...\n    <Topic>\n      <TopicEdgeNavigation>\n      <PageShell wide={true} className=\"pt-16 lg:p...\">\n        <div className=\"mx-auto w-...\">\n          <div className=\"mx-auto ma...\">\n            <Breadcrumbs>\n            <div>\n            <div>\n            <div>\n            <div className=\"mt-8\">\n              <FullContentView topic={{id:\"cfm-so...\", ...}}>\n                <button>\n                <button>\n                <nav>\n                <article className=\"rounded-2x...\">\n                  <TopicContent Content={function MDXContent}>\n                    <MDXProvider components={{h2:function h2, ...}}>\n                      <div className={\"topic-pr...\"}>\n                        <MDXContent>\n                          <section>\n                          <section>\n                          <section id=\"cfm-sf-lea...\">\n                            <h2>\n                            <p>\n>                             <p className=\"leading-relaxed text-[var(--color-text-secondary)]\">\n                                <DefinitionBox term=\"Kreditsurr...\" source=\"Folie 14\">\n                                  <div className=\"my-2 round...\">\n                                    <div className=\"mb-2 flex ...\">\n                                      <BookMarked>\n>                                     <h4 className=\"font-semibold text-foreground\">\n                                    ...\n                                ...\n                            ...\n                          ...\n                  ...\n            ...\n",
+    "desktop: <%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. p <h4>",
+    "desktop: In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <div> p \n\n  ...\n    <Topic>\n      <TopicEdgeNavigation>\n      <PageShell wide={true} className=\"pt-16 lg:p...\">\n        <div className=\"mx-auto w-...\">\n          <div className=\"mx-auto ma...\">\n            <Breadcrumbs>\n            <div>\n            <div>\n            <div>\n            <div className=\"mt-8\">\n              <FullContentView topic={{id:\"cfm-so...\", ...}}>\n                <button>\n                <button>\n                <nav>\n                <article className=\"rounded-2x...\">\n                  <TopicContent Content={function MDXContent}>\n                    <MDXProvider components={{h2:function h2, ...}}>\n                      <div className={\"topic-pr...\"}>\n                        <MDXContent>\n                          <section>\n                          <section>\n                          <section id=\"cfm-sf-lea...\">\n                            <h2>\n                            <p>\n>                             <p className=\"leading-relaxed text-[var(--color-text-secondary)]\">\n                                <DefinitionBox term=\"Kreditsurr...\" source=\"Folie 14\">\n                                  <div className=\"my-2 round...\">\n>                                   <div className=\"mb-2 flex items-center gap-2\">\n                                    ...\n                                ...\n                            ...\n                          ...\n                  ...\n            ...\n",
+    "desktop: <%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. p <div>",
+    "desktop: In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <p> p \n\n  ...\n    <Topic>\n      <TopicEdgeNavigation>\n      <PageShell wide={true} className=\"pt-16 lg:p...\">\n        <div className=\"mx-auto w-...\">\n          <div className=\"mx-auto ma...\">\n            <Breadcrumbs>\n            <div>\n            <div>\n            <div>\n            <div className=\"mt-8\">\n              <FullContentView topic={{id:\"cfm-so...\", ...}}>\n                <button>\n                <button>\n                <nav>\n                <article className=\"rounded-2x...\">\n                  <TopicContent Content={function MDXContent}>\n                    <MDXProvider components={{h2:function h2, ...}}>\n                      <div className={\"topic-pr...\"}>\n                        <MDXContent>\n                          <section>\n                          <section>\n                          <section id=\"cfm-sf-lea...\">\n                            <h2>\n                            <p>\n>                             <p className=\"leading-relaxed text-[var(--color-text-secondary)]\">\n                                <DefinitionBox term=\"Kreditsurr...\" source=\"Folie 14\">\n                                  <div className=\"my-2 round...\">\n                                    <div>\n                                    <div>\n>                                   <p className=\"mt-3 text-xs italic text-muted-foreground\">\n                                ...\n                            ...\n                          ...\n                  ...\n            ...\n",
+    "desktop: <%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. p <p>",
+    {
+      "mode": "desktop",
+      "topic": "cfm-sonderformen-fremdfinanzierung",
+      "metrics": {
+        "overflow": false,
+        "sections": 8,
+        "figures": 31,
+        "katexErrors": 0,
+        "duplicateIds": [],
+        "clippedText": [],
+        "svgClips": [
+          "Prozent langfristig (60+ Tage)"
+        ],
+        "smallLabels": [],
+        "images": [
+          {
+            "alt": "US-Karte: Anteile der Hypotheken mit Negative Equity nach Bundesstaat. Legende: 50 Prozent oder mehr, 25 bis 50, 10 bis 25, bis 10 Prozent sowie keine Angabe; CoreLogic Q1 2011.",
+            "ok": true
+          }
+        ],
+        "diagramErrors": [],
+        "expanded": {
+          "overflow": false,
+          "sections": 8,
+          "figures": 31,
+          "katexErrors": 0,
+          "duplicateIds": [],
+          "clippedText": [],
+          "svgClips": [
+            "Prozent langfristig (60+ Tage)"
+          ],
+          "smallLabels": [],
+          "images": [
+            {
+              "alt": "US-Karte: Anteile der Hypotheken mit Negative Equity nach Bundesstaat. Legende: 50 Prozent oder mehr, 25 bis 50, 10 bis 25, bis 10 Prozent sowie keine Angabe; CoreLogic Q1 2011.",
+              "ok": true
+            }
+          ],
+          "diagramErrors": []
+        }
+      }
+    },
+    {
+      "mode": "desktop",
+      "topic": "cfm-sonderformen-fremdfinanzierung",
+      "metrics": {
+        "overflow": false,
+        "sections": 8,
+        "figures": 31,
+        "katexErrors": 0,
+        "duplicateIds": [],
+        "clippedText": [],
+        "svgClips": [
+          "Prozent langfristig (60+ Tage)"
+        ],
+        "smallLabels": [],
+        "images": [
+          {
+            "alt": "US-Karte: Anteile der Hypotheken mit Negative Equity nach Bundesstaat. Legende: 50 Prozent oder mehr, 25 bis 50, 10 bis 25, bis 10 Prozent sowie keine Angabe; CoreLogic Q1 2011.",
+            "ok": true
+          }
+        ],
+        "diagramErrors": []
+      }
+    },
+    "desktop: In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <h4> p \n\n  ...\n    <Topic>\n      <TopicEdgeNavigation>\n      <PageShell wide={true} className=\"pt-16 lg:p...\">\n        <div className=\"mx-auto w-...\">\n          <div className=\"mx-auto ma...\">\n            <Breadcrumbs>\n            <div>\n            <div>\n            <div>\n            <div className=\"mt-8\">\n              <FullContentView topic={{id:\"cfm-so...\", ...}}>\n                <button>\n                <button>\n                <nav>\n                <article className=\"rounded-2x...\">\n                  <TopicContent Content={function MDXContent}>\n                    <MDXProvider components={{h2:function h2, ...}}>\n                      <div className={\"topic-pr...\"}>\n                        <MDXContent>\n                          <section>\n                          <section>\n                          <section id=\"cfm-sf-lea...\">\n                            <h2>\n                            <p>\n>                             <p className=\"leading-relaxed text-[var(--color-text-secondary)]\">\n                                <DefinitionBox term=\"Kreditsurr...\" source=\"Folie 14\">\n                                  <div className=\"my-2 round...\">\n                                    <div className=\"mb-2 flex ...\">\n                                      <BookMarked>\n>                                     <h4 className=\"font-semibold text-foreground\">\n                                    ...\n                                ...\n                            ...\n                          ...\n                  ...\n            ...\n",
+    "desktop: <%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. p <h4>",
+    "desktop: In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <div> p \n\n  ...\n    <Topic>\n      <TopicEdgeNavigation>\n      <PageShell wide={true} className=\"pt-16 lg:p...\">\n        <div className=\"mx-auto w-...\">\n          <div className=\"mx-auto ma...\">\n            <Breadcrumbs>\n            <div>\n            <div>\n            <div>\n            <div className=\"mt-8\">\n              <FullContentView topic={{id:\"cfm-so...\", ...}}>\n                <button>\n                <button>\n                <nav>\n                <article className=\"rounded-2x...\">\n                  <TopicContent Content={function MDXContent}>\n                    <MDXProvider components={{h2:function h2, ...}}>\n                      <div className={\"topic-pr...\"}>\n                        <MDXContent>\n                          <section>\n                          <section>\n                          <section id=\"cfm-sf-lea...\">\n                            <h2>\n                            <p>\n>                             <p className=\"leading-relaxed text-[var(--color-text-secondary)]\">\n                                <DefinitionBox term=\"Kreditsurr...\" source=\"Folie 14\">\n                                  <div className=\"my-2 round...\">\n>                                   <div className=\"mb-2 flex items-center gap-2\">\n                                    ...\n                                ...\n                            ...\n                          ...\n                  ...\n            ...\n",
+    "desktop: <%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. p <div>",
+    "desktop: In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <p> p \n\n  ...\n    <Topic>\n      <TopicEdgeNavigation>\n      <PageShell wide={true} className=\"pt-16 lg:p...\">\n        <div className=\"mx-auto w-...\">\n          <div className=\"mx-auto ma...\">\n            <Breadcrumbs>\n            <div>\n            <div>\n            <div>\n            <div className=\"mt-8\">\n              <FullContentView topic={{id:\"cfm-so...\", ...}}>\n                <button>\n                <button>\n                <nav>\n                <article className=\"rounded-2x...\">\n                  <TopicContent Content={function MDXContent}>\n                    <MDXProvider components={{h2:function h2, ...}}>\n                      <div className={\"topic-pr...\"}>\n                        <MDXContent>\n                          <section>\n                          <section>\n                          <section id=\"cfm-sf-lea...\">\n                            <h2>\n                            <p>\n>                             <p className=\"leading-relaxed text-[var(--color-text-secondary)]\">\n                                <DefinitionBox term=\"Kreditsurr...\" source=\"Folie 14\">\n                                  <div className=\"my-2 round...\">\n                                    <div>\n                                    <div>\n>                                   <p className=\"mt-3 text-xs italic text-muted-foreground\">\n                                ...\n                            ...\n                          ...\n                  ...\n            ...\n",
+    "desktop: <%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. p <p>",
+    "mobile: In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <h4> p \n\n  ...\n    <Topic>\n      <TopicEdgeNavigation>\n      <PageShell wide={true} className=\"pt-16 lg:p...\">\n        <div className=\"mx-auto w-...\">\n          <div className=\"mx-auto ma...\">\n            <Breadcrumbs>\n            <div>\n            <div>\n            <div>\n            <div className=\"mt-8\">\n              <FullContentView topic={{id:\"cfm-ra...\", ...}}>\n                <button>\n                <button>\n                <nav>\n                <article className=\"rounded-2x...\">\n                  <TopicContent Content={function MDXContent}>\n                    <MDXProvider components={{h2:function h2, ...}}>\n                      <div className={\"topic-pr...\"}>\n                        <MDXContent>\n                          <section id=\"cfm-rat-gr...\">\n                            <h2>\n                            <p>\n>                             <p className=\"leading-relaxed text-[var(--color-text-secondary)]\">\n                                <DefinitionBox term=\"Rating\" source=\"Folie 2\">\n                                  <div className=\"my-2 round...\">\n                                    <div className=\"mb-2 flex ...\">\n                                      <BookMarked>\n>                                     <h4 className=\"font-semibold text-foreground\">\n                                    ...\n                                ...\n                            ...\n                          ...\n                  ...\n            ...\n",
+    "mobile: <%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. p <h4>",
+    "mobile: In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <div> p \n\n  ...\n    <Topic>\n      <TopicEdgeNavigation>\n      <PageShell wide={true} className=\"pt-16 lg:p...\">\n        <div className=\"mx-auto w-...\">\n          <div className=\"mx-auto ma...\">\n            <Breadcrumbs>\n            <div>\n            <div>\n            <div>\n            <div className=\"mt-8\">\n              <FullContentView topic={{id:\"cfm-ra...\", ...}}>\n                <button>\n                <button>\n                <nav>\n                <article className=\"rounded-2x...\">\n                  <TopicContent Content={function MDXContent}>\n                    <MDXProvider components={{h2:function h2, ...}}>\n                      <div className={\"topic-pr...\"}>\n                        <MDXContent>\n                          <section id=\"cfm-rat-gr...\">\n                            <h2>\n                            <p>\n>                             <p className=\"leading-relaxed text-[var(--color-text-secondary)]\">\n                                <DefinitionBox term=\"Rating\" source=\"Folie 2\">\n                                  <div className=\"my-2 round...\">\n>                                   <div className=\"mb-2 flex items-center gap-2\">\n                                    ...\n                                ...\n                            ...\n                          ...\n                  ...\n            ...\n",
+    "mobile: <%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. p <div>",
+    "mobile: In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <p> p \n\n  ...\n    <Topic>\n      <TopicEdgeNavigation>\n      <PageShell wide={true} className=\"pt-16 lg:p...\">\n        <div className=\"mx-auto w-...\">\n          <div className=\"mx-auto ma...\">\n            <Breadcrumbs>\n            <div>\n            <div>\n            <div>\n            <div className=\"mt-8\">\n              <FullContentView topic={{id:\"cfm-ra...\", ...}}>\n                <button>\n                <button>\n                <nav>\n                <article className=\"rounded-2x...\">\n                  <TopicContent Content={function MDXContent}>\n                    <MDXProvider components={{h2:function h2, ...}}>\n                      <div className={\"topic-pr...\"}>\n                        <MDXContent>\n                          <section id=\"cfm-rat-gr...\">\n                            <h2>\n                            <p>\n>                             <p className=\"leading-relaxed text-[var(--color-text-secondary)]\">\n                                <DefinitionBox term=\"Rating\" source=\"Folie 2\">\n                                  <div className=\"my-2 round...\">\n                                    <div>\n                                    <div>\n>                                   <p className=\"mt-3 text-xs italic text-muted-foreground\">\n                                ...\n                            ...\n                          ...\n                  ...\n            ...\n",
+    "mobile: <%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. p <p>",
+    "mobile: In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <h4> p \n\n  ...\n    <Topic>\n      <TopicEdgeNavigation>\n      <PageShell wide={true} className=\"pt-16 lg:p...\">\n        <div className=\"mx-auto w-...\">\n          <div className=\"mx-auto ma...\">\n            <Breadcrumbs>\n            <div>\n            <div>\n            <div>\n            <div className=\"mt-8\">\n              <FullContentView topic={{id:\"cfm-ra...\", ...}}>\n                <button>\n                <button>\n                <nav>\n                <article className=\"rounded-2x...\">\n                  <TopicContent Content={function MDXContent}>\n                    <MDXProvider components={{h2:function h2, ...}}>\n                      <div className={\"topic-pr...\"}>\n                        <MDXContent>\n                          <section id=\"cfm-rat-gr...\">\n                            <h2>\n                            <p>\n>                             <p className=\"leading-relaxed text-[var(--color-text-secondary)]\">\n                                <DefinitionBox term=\"Rating\" source=\"Folie 2\">\n                                  <div className=\"my-2 round...\">\n                                    <div className=\"mb-2 flex ...\">\n                                      <BookMarked>\n>                                     <h4 className=\"font-semibold text-foreground\">\n                                    ...\n                                ...\n                            ...\n                          ...\n                  ...\n            ...\n",
+    "mobile: <%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. p <h4>",
+    "mobile: In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <div> p \n\n  ...\n    <Topic>\n      <TopicEdgeNavigation>\n      <PageShell wide={true} className=\"pt-16 lg:p...\">\n        <div className=\"mx-auto w-...\">\n          <div className=\"mx-auto ma...\">\n            <Breadcrumbs>\n            <div>\n            <div>\n            <div>\n            <div className=\"mt-8\">\n              <FullContentView topic={{id:\"cfm-ra...\", ...}}>\n                <button>\n                <button>\n                <nav>\n                <article className=\"rounded-2x...\">\n                  <TopicContent Content={function MDXContent}>\n                    <MDXProvider components={{h2:function h2, ...}}>\n                      <div className={\"topic-pr...\"}>\n                        <MDXContent>\n                          <section id=\"cfm-rat-gr...\">\n                            <h2>\n                            <p>\n>                             <p className=\"leading-relaxed text-[var(--color-text-secondary)]\">\n                                <DefinitionBox term=\"Rating\" source=\"Folie 2\">\n                                  <div className=\"my-2 round...\">\n>                                   <div className=\"mb-2 flex items-center gap-2\">\n                                    ...\n                                ...\n                            ...\n                          ...\n                  ...\n            ...\n",
+    "mobile: <%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. p <div>",
+    "mobile: In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <p> p \n\n  ...\n    <Topic>\n      <TopicEdgeNavigation>\n      <PageShell wide={true} className=\"pt-16 lg:p...\">\n        <div className=\"mx-auto w-...\">\n          <div className=\"mx-auto ma...\">\n            <Breadcrumbs>\n            <div>\n            <div>\n            <div>\n            <div className=\"mt-8\">\n              <FullContentView topic={{id:\"cfm-ra...\", ...}}>\n                <button>\n                <button>\n                <nav>\n                <article className=\"rounded-2x...\">\n                  <TopicContent Content={function MDXContent}>\n                    <MDXProvider components={{h2:function h2, ...}}>\n                      <div className={\"topic-pr...\"}>\n                        <MDXContent>\n                          <section id=\"cfm-rat-gr...\">\n                            <h2>\n                            <p>\n>                             <p className=\"leading-relaxed text-[var(--color-text-secondary)]\">\n                                <DefinitionBox term=\"Rating\" source=\"Folie 2\">\n                                  <div className=\"my-2 round...\">\n                                    <div>\n                                    <div>\n>                                   <p className=\"mt-3 text-xs italic text-muted-foreground\">\n                                ...\n                            ...\n                          ...\n                  ...\n            ...\n",
+    "mobile: <%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. p <p>",
+    "mobile: In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <h4> p \n\n  ...\n    <Topic>\n      <TopicEdgeNavigation>\n      <PageShell wide={true} className=\"pt-16 lg:p...\">\n        <div className=\"mx-auto w-...\">\n          <div className=\"mx-auto ma...\">\n            <Breadcrumbs>\n            <div>\n            <div>\n            <div>\n            <div className=\"mt-8\">\n              <FullContentView topic={{id:\"cfm-so...\", ...}}>\n                <button>\n                <button>\n                <nav>\n                <article className=\"rounded-2x...\">\n                  <TopicContent Content={function MDXContent}>\n                    <MDXProvider components={{h2:function h2, ...}}>\n                      <div className={\"topic-pr...\"}>\n                        <MDXContent>\n                          <section>\n                          <section>\n                          <section id=\"cfm-sf-lea...\">\n                            <h2>\n                            <p>\n>                             <p className=\"leading-relaxed text-[var(--color-text-secondary)]\">\n                                <DefinitionBox term=\"Kreditsurr...\" source=\"Folie 14\">\n                                  <div className=\"my-2 round...\">\n                                    <div className=\"mb-2 flex ...\">\n                                      <BookMarked>\n>                                     <h4 className=\"font-semibold text-foreground\">\n                                    ...\n                                ...\n                            ...\n                          ...\n                  ...\n            ...\n",
+    "mobile: <%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. p <h4>",
+    "mobile: In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <div> p \n\n  ...\n    <Topic>\n      <TopicEdgeNavigation>\n      <PageShell wide={true} className=\"pt-16 lg:p...\">\n        <div className=\"mx-auto w-...\">\n          <div className=\"mx-auto ma...\">\n            <Breadcrumbs>\n            <div>\n            <div>\n            <div>\n            <div className=\"mt-8\">\n              <FullContentView topic={{id:\"cfm-so...\", ...}}>\n                <button>\n                <button>\n                <nav>\n                <article className=\"rounded-2x...\">\n                  <TopicContent Content={function MDXContent}>\n                    <MDXProvider components={{h2:function h2, ...}}>\n                      <div className={\"topic-pr...\"}>\n                        <MDXContent>\n                          <section>\n                          <section>\n                          <section id=\"cfm-sf-lea...\">\n                            <h2>\n                            <p>\n>                             <p className=\"leading-relaxed text-[var(--color-text-secondary)]\">\n                                <DefinitionBox term=\"Kreditsurr...\" source=\"Folie 14\">\n                                  <div className=\"my-2 round...\">\n>                                   <div className=\"mb-2 flex items-center gap-2\">\n                                    ...\n                                ...\n                            ...\n                          ...\n                  ...\n            ...\n",
+    "mobile: <%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. p <div>",
+    "mobile: In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <p> p \n\n  ...\n    <Topic>\n      <TopicEdgeNavigation>\n      <PageShell wide={true} className=\"pt-16 lg:p...\">\n        <div className=\"mx-auto w-...\">\n          <div className=\"mx-auto ma...\">\n            <Breadcrumbs>\n            <div>\n            <div>\n            <div>\n            <div className=\"mt-8\">\n              <FullContentView topic={{id:\"cfm-so...\", ...}}>\n                <button>\n                <button>\n                <nav>\n                <article className=\"rounded-2x...\">\n                  <TopicContent Content={function MDXContent}>\n                    <MDXProvider components={{h2:function h2, ...}}>\n                      <div className={\"topic-pr...\"}>\n                        <MDXContent>\n                          <section>\n                          <section>\n                          <section id=\"cfm-sf-lea...\">\n                            <h2>\n                            <p>\n>                             <p className=\"leading-relaxed text-[var(--color-text-secondary)]\">\n                                <DefinitionBox term=\"Kreditsurr...\" source=\"Folie 14\">\n                                  <div className=\"my-2 round...\">\n                                    <div>\n                                    <div>\n>                                   <p className=\"mt-3 text-xs italic text-muted-foreground\">\n                                ...\n                            ...\n                          ...\n                  ...\n            ...\n",
+    "mobile: <%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. p <p>",
+    {
+      "mode": "mobile",
+      "topic": "cfm-sonderformen-fremdfinanzierung",
+      "metrics": {
+        "overflow": false,
+        "sections": 8,
+        "figures": 31,
+        "katexErrors": 0,
+        "duplicateIds": [],
+        "clippedText": [],
+        "svgClips": [
+          "Prozent langfristig (60+ Tage)"
+        ],
+        "smallLabels": [],
+        "images": [
+          {
+            "alt": "US-Karte: Anteile der Hypotheken mit Negative Equity nach Bundesstaat. Legende: 50 Prozent oder mehr, 25 bis 50, 10 bis 25, bis 10 Prozent sowie keine Angabe; CoreLogic Q1 2011.",
+            "ok": true
+          }
+        ],
+        "diagramErrors": [],
+        "expanded": {
+          "overflow": false,
+          "sections": 8,
+          "figures": 31,
+          "katexErrors": 0,
+          "duplicateIds": [],
+          "clippedText": [],
+          "svgClips": [
+            "Prozent langfristig (60+ Tage)"
+          ],
+          "smallLabels": [],
+          "images": [
+            {
+              "alt": "US-Karte: Anteile der Hypotheken mit Negative Equity nach Bundesstaat. Legende: 50 Prozent oder mehr, 25 bis 50, 10 bis 25, bis 10 Prozent sowie keine Angabe; CoreLogic Q1 2011.",
+              "ok": true
+            }
+          ],
+          "diagramErrors": []
+        }
+      }
+    },
+    {
+      "mode": "mobile",
+      "topic": "cfm-sonderformen-fremdfinanzierung",
+      "metrics": {
+        "overflow": false,
+        "sections": 8,
+        "figures": 31,
+        "katexErrors": 0,
+        "duplicateIds": [],
+        "clippedText": [],
+        "svgClips": [
+          "Prozent langfristig (60+ Tage)"
+        ],
+        "smallLabels": [],
+        "images": [
+          {
+            "alt": "US-Karte: Anteile der Hypotheken mit Negative Equity nach Bundesstaat. Legende: 50 Prozent oder mehr, 25 bis 50, 10 bis 25, bis 10 Prozent sowie keine Angabe; CoreLogic Q1 2011.",
+            "ok": true
+          }
+        ],
+        "diagramErrors": []
+      }
+    },
+    "mobile: In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <h4> p \n\n  ...\n    <Topic>\n      <TopicEdgeNavigation>\n      <PageShell wide={true} className=\"pt-16 lg:p...\">\n        <div className=\"mx-auto w-...\">\n          <div className=\"mx-auto ma...\">\n            <Breadcrumbs>\n            <div>\n            <div>\n            <div>\n            <div className=\"mt-8\">\n              <FullContentView topic={{id:\"cfm-so...\", ...}}>\n                <button>\n                <button>\n                <nav>\n                <article className=\"rounded-2x...\">\n                  <TopicContent Content={function MDXContent}>\n                    <MDXProvider components={{h2:function h2, ...}}>\n                      <div className={\"topic-pr...\"}>\n                        <MDXContent>\n                          <section>\n                          <section>\n                          <section id=\"cfm-sf-lea...\">\n                            <h2>\n                            <p>\n>                             <p className=\"leading-relaxed text-[var(--color-text-secondary)]\">\n                                <DefinitionBox term=\"Kreditsurr...\" source=\"Folie 14\">\n                                  <div className=\"my-2 round...\">\n                                    <div className=\"mb-2 flex ...\">\n                                      <BookMarked>\n>                                     <h4 className=\"font-semibold text-foreground\">\n                                    ...\n                                ...\n                            ...\n                          ...\n                  ...\n            ...\n",
+    "mobile: <%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. p <h4>",
+    "mobile: In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <div> p \n\n  ...\n    <Topic>\n      <TopicEdgeNavigation>\n      <PageShell wide={true} className=\"pt-16 lg:p...\">\n        <div className=\"mx-auto w-...\">\n          <div className=\"mx-auto ma...\">\n            <Breadcrumbs>\n            <div>\n            <div>\n            <div>\n            <div className=\"mt-8\">\n              <FullContentView topic={{id:\"cfm-so...\", ...}}>\n                <button>\n                <button>\n                <nav>\n                <article className=\"rounded-2x...\">\n                  <TopicContent Content={function MDXContent}>\n                    <MDXProvider components={{h2:function h2, ...}}>\n                      <div className={\"topic-pr...\"}>\n                        <MDXContent>\n                          <section>\n                          <section>\n                          <section id=\"cfm-sf-lea...\">\n                            <h2>\n                            <p>\n>                             <p className=\"leading-relaxed text-[var(--color-text-secondary)]\">\n                                <DefinitionBox term=\"Kreditsurr...\" source=\"Folie 14\">\n                                  <div className=\"my-2 round...\">\n>                                   <div className=\"mb-2 flex items-center gap-2\">\n                                    ...\n                                ...\n                            ...\n                          ...\n                  ...\n            ...\n",
+    "mobile: <%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. p <div>",
+    "mobile: In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <p> p \n\n  ...\n    <Topic>\n      <TopicEdgeNavigation>\n      <PageShell wide={true} className=\"pt-16 lg:p...\">\n        <div className=\"mx-auto w-...\">\n          <div className=\"mx-auto ma...\">\n            <Breadcrumbs>\n            <div>\n            <div>\n            <div>\n            <div className=\"mt-8\">\n              <FullContentView topic={{id:\"cfm-so...\", ...}}>\n                <button>\n                <button>\n                <nav>\n                <article className=\"rounded-2x...\">\n                  <TopicContent Content={function MDXContent}>\n                    <MDXProvider components={{h2:function h2, ...}}>\n                      <div className={\"topic-pr...\"}>\n                        <MDXContent>\n                          <section>\n                          <section>\n                          <section id=\"cfm-sf-lea...\">\n                            <h2>\n                            <p>\n>                             <p className=\"leading-relaxed text-[var(--color-text-secondary)]\">\n                                <DefinitionBox term=\"Kreditsurr...\" source=\"Folie 14\">\n                                  <div className=\"my-2 round...\">\n                                    <div>\n                                    <div>\n>                                   <p className=\"mt-3 text-xs italic text-muted-foreground\">\n                                ...\n                            ...\n                          ...\n                  ...\n            ...\n",
+    "mobile: <%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. p <p>"
+  ],
+  "results": [
+    {
+      "mode": "desktop",
+      "topic": "cfm-langfristige-fremdfinanzierung",
+      "overflow": false,
+      "sections": 8,
+      "figures": 23,
+      "katexErrors": 0,
+      "duplicateIds": [],
+      "clippedText": [],
+      "svgClips": [],
+      "smallLabels": [],
+      "images": [],
+      "diagramErrors": [],
+      "expanded": {
+        "overflow": false,
+        "sections": 8,
+        "figures": 23,
+        "katexErrors": 0,
+        "duplicateIds": [],
+        "clippedText": [],
+        "svgClips": [],
+        "smallLabels": [],
+        "images": [],
+        "diagramErrors": []
+      },
+      "exerciseCount": 2,
+      "figureCaptions": [
+        "Unverbriefte und verbriefte Finanzierung · Folie 2",
+        "Interner Zinsfuß",
+        "Variablen · Folie 4",
+        "Näherung: endfälliges Darlehen mit konstanter Nominalverzinsung",
+        "Formel/Abbildung",
+        "Formel/Abbildung",
+        "Formel/Abbildung",
+        "Formel/Abbildung",
+        "Formel/Abbildung",
+        "Formel/Abbildung",
+        "SSD-Primärmarktvolumen und Anzahl 2004–2025e",
+        "Herkunftsländer der SSD-Emittenten",
+        "Branchen der SSD-Unternehmen",
+        "Anleiheemissionen der US-Plattformunternehmen",
+        "Aktie versus Unternehmensanleihe · Folie 13",
+        "BASF SE · 2,5%-Anleihe 2014/2024 · Folie 14, Pape (2018), S. 182",
+        "Wichtigste Merkmale festverzinslicher Anleihen · Folie 15",
+        "Zulassungsbedingungen in Scale (vormals Entry Standard) · Folie 18",
+        "Global Equity Market Capitalisation · 2025",
+        "Global Fixed Income Market Outstanding · 2025",
+        "Financing of Non-Financial Corporations · 2025",
+        "Composition of Debt Outstanding · 2025",
+        "Euro area green bonds: ausstehendes Volumen 2014–2023"
+      ]
+    },
+    {
+      "mode": "desktop",
+      "topic": "cfm-ratings",
+      "overflow": false,
+      "sections": 8,
+      "figures": 27,
+      "katexErrors": 0,
+      "duplicateIds": [],
+      "clippedText": [],
+      "svgClips": [],
+      "smallLabels": [],
+      "images": [],
+      "diagramErrors": [],
+      "expanded": {
+        "overflow": false,
+        "sections": 8,
+        "figures": 27,
+        "katexErrors": 0,
+        "duplicateIds": [],
+        "clippedText": [],
+        "svgClips": [],
+        "smallLabels": [],
+        "images": [],
+        "diagramErrors": []
+      },
+      "exerciseCount": 0,
+      "figureCaptions": [
+        "Ratingvarianten · Folie 3",
+        "Gemeinsamkeit: Ausfallrisiko in einer Kennzahl · Folie 3",
+        "Idealtypische Komponenten eines bankinternen Ratingsystems · Folie 4",
+        "Praxisrelevante Financial Covenants · Folie 6",
+        "Formel/Abbildung",
+        "Formel/Abbildung",
+        "Formel/Abbildung",
+        "Kreditrenditen und Marktrenditen: unterschiedliche Verteilungsformen",
+        "Unternehmen mit Eigenkapital E und Fremdkapital D; Nullkuponanleihe bis T",
+        "Zahlungen im Zeitpunkt T · Folie 13",
+        "Eigenkapital-Payoff · Folie 14",
+        "Fremdkapital-Payoff · Folie 14",
+        "Gegenwärtiger Eigenkapitalpreis · Schreibweise der Folien 14–15",
+        "Formel/Abbildung",
+        "Insolvenzwahrscheinlichkeit: Nichtausübung der Kaufoption",
+        "Markierte Einflussgrößen in der Formel · Folie 15",
+        "Vereinfachtes Beispiel · Folie 16",
+        "Formel/Abbildung",
+        "Formel/Abbildung",
+        "Formel/Abbildung",
+        "Formel/Abbildung",
+        "CDS: laufende Beziehung und Kreditfall · Folie 20",
+        "CDS: Zahlungsströme im Ausfall · Folie 20",
+        "Abwicklung bei Kreditereignis · Folie 21",
+        "Credit Events nach ISDA · Folie 22",
+        "Total CDS Market Activity",
+        "Gedruckte Summen der CDS-Marktaktivität · Folie 23"
+      ]
+    },
+    {
+      "mode": "desktop",
+      "topic": "cfm-sonderformen-fremdfinanzierung",
+      "overflow": false,
+      "sections": 8,
+      "figures": 31,
+      "katexErrors": 0,
+      "duplicateIds": [],
+      "clippedText": [],
+      "svgClips": [
+        "Prozent langfristig (60+ Tage)"
+      ],
+      "smallLabels": [],
+      "images": [
+        {
+          "alt": "US-Karte: Anteile der Hypotheken mit Negative Equity nach Bundesstaat. Legende: 50 Prozent oder mehr, 25 bis 50, 10 bis 25, bis 10 Prozent sowie keine Angabe; CoreLogic Q1 2011.",
+          "ok": true
+        }
+      ],
+      "diagramErrors": [],
+      "expanded": {
+        "overflow": false,
+        "sections": 8,
+        "figures": 31,
+        "katexErrors": 0,
+        "duplicateIds": [],
+        "clippedText": [],
+        "svgClips": [
+          "Prozent langfristig (60+ Tage)"
+        ],
+        "smallLabels": [],
+        "images": [
+          {
+            "alt": "US-Karte: Anteile der Hypotheken mit Negative Equity nach Bundesstaat. Legende: 50 Prozent oder mehr, 25 bis 50, 10 bis 25, bis 10 Prozent sowie keine Angabe; CoreLogic Q1 2011.",
+            "ok": true
+          }
+        ],
+        "diagramErrors": []
+      },
+      "exerciseCount": 0,
+      "figureCaptions": [
+        "Bilanzstruktur der Quellabbildung · Folie 4, Pape (2023), S. 244",
+        "Mezzanine-Kapital versus Eigen- und Fremdkapital · Folie 5, Pape (2023), S. 237",
+        "Risiko-Rendite-Profil der Finanzierungsinstrumente",
+        "Private und Public Mezzanine · Folie 7, Pape (2023), S. 239",
+        "Mezzanine-Instrumente im Überblick · Folie 8, Pape (2023), S. 242",
+        "Wert einer Wandelanleihe",
+        "Arten von Leasingverträgen · Folie 17, Pape (2023), S. 226",
+        "Operate versus Finance Leasing · Folien 18–19",
+        "Factoring-Struktur · Folie 24, Pape (2023), S. 229",
+        "Funktionen und Arten · Folie 26",
+        "Voraussetzungen, Kosten und Nutzen · Folie 27",
+        "Bilanzen vor Verkauf, nach Verkauf und nach Tilgung · Folie 28",
+        "Passivseite derselben drei Bilanzen · Folie 28",
+        "Begriffsstruktur der Quellabbildung · Folie 30",
+        "ABS nach Wertpapierarten und Assetklassen · Folien 31–32",
+        "Struktur einer ABS-Transaktion · Folie 33",
+        "Pooling, Priorisierung und Weiterverbriefung · Folie 34, Berk/DeMarzo (2021)",
+        "Tranchen einer ABS-Transaktion · Folie 35, Pape (2023), S. 215",
+        "Private credit fundraising by strategy type",
+        "Investor base in US private credit",
+        "Private credit over time: Regionen",
+        "Private credit: Anteil an den gesamten Deals nach Branche",
+        "A · BDCs have a lower cost of equity",
+        "B · …but a higher cost of debt than banks",
+        "C · The cost of capital has converged",
+        "S&P/Case-Shiller Composite 20 Home Price Index",
+        "Studie der Deka-Bank · Folie 46",
+        "MBS-Emissionen und US-Leitzins 1990–2007",
+        "Ausfallquoten von Subprime-Mortgages",
+        "Folie 51 · Percentage of Mortgages with Negative Equity · CoreLogic, Q1 2011. Die Karte bleibt als Original erhalten; alle gedruckten Bundesstaatenwerte und die Legende sind im Vergrößern-Link zugänglich.",
+        "ABX.Home Equity Index Serie 07-1: RMBS-Ratingtranchen"
+      ]
+    },
+    {
+      "mode": "mobile",
+      "topic": "cfm-langfristige-fremdfinanzierung",
+      "overflow": false,
+      "sections": 8,
+      "figures": 23,
+      "katexErrors": 0,
+      "duplicateIds": [],
+      "clippedText": [],
+      "svgClips": [],
+      "smallLabels": [],
+      "images": [],
+      "diagramErrors": [],
+      "expanded": {
+        "overflow": false,
+        "sections": 8,
+        "figures": 23,
+        "katexErrors": 0,
+        "duplicateIds": [],
+        "clippedText": [],
+        "svgClips": [],
+        "smallLabels": [],
+        "images": [],
+        "diagramErrors": []
+      },
+      "exerciseCount": 2,
+      "figureCaptions": [
+        "Unverbriefte und verbriefte Finanzierung · Folie 2",
+        "Interner Zinsfuß",
+        "Variablen · Folie 4",
+        "Näherung: endfälliges Darlehen mit konstanter Nominalverzinsung",
+        "Formel/Abbildung",
+        "Formel/Abbildung",
+        "Formel/Abbildung",
+        "Formel/Abbildung",
+        "Formel/Abbildung",
+        "Formel/Abbildung",
+        "SSD-Primärmarktvolumen und Anzahl 2004–2025e",
+        "Herkunftsländer der SSD-Emittenten",
+        "Branchen der SSD-Unternehmen",
+        "Anleiheemissionen der US-Plattformunternehmen",
+        "Aktie versus Unternehmensanleihe · Folie 13",
+        "BASF SE · 2,5%-Anleihe 2014/2024 · Folie 14, Pape (2018), S. 182",
+        "Wichtigste Merkmale festverzinslicher Anleihen · Folie 15",
+        "Zulassungsbedingungen in Scale (vormals Entry Standard) · Folie 18",
+        "Global Equity Market Capitalisation · 2025",
+        "Global Fixed Income Market Outstanding · 2025",
+        "Financing of Non-Financial Corporations · 2025",
+        "Composition of Debt Outstanding · 2025",
+        "Euro area green bonds: ausstehendes Volumen 2014–2023"
+      ]
+    },
+    {
+      "mode": "mobile",
+      "topic": "cfm-ratings",
+      "overflow": false,
+      "sections": 8,
+      "figures": 27,
+      "katexErrors": 0,
+      "duplicateIds": [],
+      "clippedText": [],
+      "svgClips": [],
+      "smallLabels": [],
+      "images": [],
+      "diagramErrors": [],
+      "expanded": {
+        "overflow": false,
+        "sections": 8,
+        "figures": 27,
+        "katexErrors": 0,
+        "duplicateIds": [],
+        "clippedText": [],
+        "svgClips": [],
+        "smallLabels": [],
+        "images": [],
+        "diagramErrors": []
+      },
+      "exerciseCount": 0,
+      "figureCaptions": [
+        "Ratingvarianten · Folie 3",
+        "Gemeinsamkeit: Ausfallrisiko in einer Kennzahl · Folie 3",
+        "Idealtypische Komponenten eines bankinternen Ratingsystems · Folie 4",
+        "Praxisrelevante Financial Covenants · Folie 6",
+        "Formel/Abbildung",
+        "Formel/Abbildung",
+        "Formel/Abbildung",
+        "Kreditrenditen und Marktrenditen: unterschiedliche Verteilungsformen",
+        "Unternehmen mit Eigenkapital E und Fremdkapital D; Nullkuponanleihe bis T",
+        "Zahlungen im Zeitpunkt T · Folie 13",
+        "Eigenkapital-Payoff · Folie 14",
+        "Fremdkapital-Payoff · Folie 14",
+        "Gegenwärtiger Eigenkapitalpreis · Schreibweise der Folien 14–15",
+        "Formel/Abbildung",
+        "Insolvenzwahrscheinlichkeit: Nichtausübung der Kaufoption",
+        "Markierte Einflussgrößen in der Formel · Folie 15",
+        "Vereinfachtes Beispiel · Folie 16",
+        "Formel/Abbildung",
+        "Formel/Abbildung",
+        "Formel/Abbildung",
+        "Formel/Abbildung",
+        "CDS: laufende Beziehung und Kreditfall · Folie 20",
+        "CDS: Zahlungsströme im Ausfall · Folie 20",
+        "Abwicklung bei Kreditereignis · Folie 21",
+        "Credit Events nach ISDA · Folie 22",
+        "Total CDS Market Activity",
+        "Gedruckte Summen der CDS-Marktaktivität · Folie 23"
+      ]
+    },
+    {
+      "mode": "mobile",
+      "topic": "cfm-sonderformen-fremdfinanzierung",
+      "overflow": false,
+      "sections": 8,
+      "figures": 31,
+      "katexErrors": 0,
+      "duplicateIds": [],
+      "clippedText": [],
+      "svgClips": [
+        "Prozent langfristig (60+ Tage)"
+      ],
+      "smallLabels": [],
+      "images": [
+        {
+          "alt": "US-Karte: Anteile der Hypotheken mit Negative Equity nach Bundesstaat. Legende: 50 Prozent oder mehr, 25 bis 50, 10 bis 25, bis 10 Prozent sowie keine Angabe; CoreLogic Q1 2011.",
+          "ok": true
+        }
+      ],
+      "diagramErrors": [],
+      "expanded": {
+        "overflow": false,
+        "sections": 8,
+        "figures": 31,
+        "katexErrors": 0,
+        "duplicateIds": [],
+        "clippedText": [],
+        "svgClips": [
+          "Prozent langfristig (60+ Tage)"
+        ],
+        "smallLabels": [],
+        "images": [
+          {
+            "alt": "US-Karte: Anteile der Hypotheken mit Negative Equity nach Bundesstaat. Legende: 50 Prozent oder mehr, 25 bis 50, 10 bis 25, bis 10 Prozent sowie keine Angabe; CoreLogic Q1 2011.",
+            "ok": true
+          }
+        ],
+        "diagramErrors": []
+      },
+      "exerciseCount": 0,
+      "figureCaptions": [
+        "Bilanzstruktur der Quellabbildung · Folie 4, Pape (2023), S. 244",
+        "Mezzanine-Kapital versus Eigen- und Fremdkapital · Folie 5, Pape (2023), S. 237",
+        "Risiko-Rendite-Profil der Finanzierungsinstrumente",
+        "Private und Public Mezzanine · Folie 7, Pape (2023), S. 239",
+        "Mezzanine-Instrumente im Überblick · Folie 8, Pape (2023), S. 242",
+        "Wert einer Wandelanleihe",
+        "Arten von Leasingverträgen · Folie 17, Pape (2023), S. 226",
+        "Operate versus Finance Leasing · Folien 18–19",
+        "Factoring-Struktur · Folie 24, Pape (2023), S. 229",
+        "Funktionen und Arten · Folie 26",
+        "Voraussetzungen, Kosten und Nutzen · Folie 27",
+        "Bilanzen vor Verkauf, nach Verkauf und nach Tilgung · Folie 28",
+        "Passivseite derselben drei Bilanzen · Folie 28",
+        "Begriffsstruktur der Quellabbildung · Folie 30",
+        "ABS nach Wertpapierarten und Assetklassen · Folien 31–32",
+        "Struktur einer ABS-Transaktion · Folie 33",
+        "Pooling, Priorisierung und Weiterverbriefung · Folie 34, Berk/DeMarzo (2021)",
+        "Tranchen einer ABS-Transaktion · Folie 35, Pape (2023), S. 215",
+        "Private credit fundraising by strategy type",
+        "Investor base in US private credit",
+        "Private credit over time: Regionen",
+        "Private credit: Anteil an den gesamten Deals nach Branche",
+        "A · BDCs have a lower cost of equity",
+        "B · …but a higher cost of debt than banks",
+        "C · The cost of capital has converged",
+        "S&P/Case-Shiller Composite 20 Home Price Index",
+        "Studie der Deka-Bank · Folie 46",
+        "MBS-Emissionen und US-Leitzins 1990–2007",
+        "Ausfallquoten von Subprime-Mortgages",
+        "Folie 51 · Percentage of Mortgages with Negative Equity · CoreLogic, Q1 2011. Die Karte bleibt als Original erhalten; alle gedruckten Bundesstaatenwerte und die Legende sind im Vergrößern-Link zugänglich.",
+        "ABX.Home Equity Index Serie 07-1: RMBS-Ratingtranchen"
+      ]
+    }
+  ]
+}

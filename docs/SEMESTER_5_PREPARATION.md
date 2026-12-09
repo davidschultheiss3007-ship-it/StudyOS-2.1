@@ -1,7 +1,10 @@
 # Semester 5: Vorbereitung Data Science
 
-Stand: 2026-11-02. Alle acht Topics der vorliegenden Skripte (Kapitel 1–4, Folien 1–229) sind gebaut und registriert.
-Für die Kapitel 5–8 (Normalverteilung, Hypothesentests, Lineare Regression, Hausarbeit) liegen noch keine Skripte vor.
+Aktualisiert: 2026-12-08. Die neun Topics aus Kapitel 1–5 (Folien 1–274) sind gebaut und registriert.
+Kapitel 5 „Die Normalverteilung“ liegt als `5_Data_Science_WS26_Kapitel_5.pdf` vor und wird im Topic
+`ds-normalverteilung` behandelt. Inventar und Quellenabgleich: `docs/DS_KAPITEL_5_BUILD_NOTES.md`.
+Die folgenden Angaben dokumentieren zusätzlich den ursprünglichen Vorbereitungsstand vom 2026-11-02;
+damalige Hinweise auf fehlende Kapitel-5-Unterlagen sind damit überholt.
 
 ## Bewertung
 
@@ -30,8 +33,9 @@ Dozent: Prof. Dr. Christian Schmitt. Kurzbezeichnung für die App: **Data Scienc
 | `2_Data Science_Grundlagen quantitativer Datenanalyse` | 45 | 22–66 | V26-10-07 |
 | `3_Data Science_Einführung R` | 35 | 67–101 | V26-10-07 |
 | `4_Data Science_Explorative Datenanalyse` | 128 | 102–229 | V26-10-25 |
+| `5_Data_Science_WS26_Kapitel_5` (nur PDF) | 45 | 230–274 | V26-10-25 |
 
-Gesamt: 229 PDF-Seiten mit fortlaufenden Foliennummern. Die Seiten-/Folienzuordnung ist geprüft;
+Gesamt: 274 PDF-Seiten mit fortlaufenden Foliennummern. Die Seiten-/Folienzuordnung ist geprüft;
 eine vollständige fachliche Rekonstruktion aller Abbildungen und Formeln steht noch aus.
 
 ### Prüfungsform zuerst berücksichtigen
@@ -66,6 +70,7 @@ die Topic-ID ohne numerischen Dateipräfix, entsprechend dem bestehenden Pilot-P
 | `06-ds-eda-numerische-daten` | 4.3: Verteilungen, Lage, Streuung, Standardisierung, Boxplots und Gruppen | 140–194 | EDA: 39–93 |
 | `07-ds-eda-zusammenhaenge` | 4.4: Streudiagramme, Kovarianz/Korrelation, Anscombe, Finanzdaten und Renditen | 195–225 | EDA: 94–124 |
 | `08-ds-eda-zusammenfassung` | 4.5: Grafikregeln, Diagrammwahl und Kennzahlen-/R-Befehlsübersicht | 226–229 | EDA: 125–128 |
+| `09-ds-normalverteilung` | 5: Normalverteilung, Wahrscheinlichkeiten, Quantile, Standardisierung, Momente, Normalitätsprüfung und Transformationen | 230–274 | Kapitel 5: 1–45 |
 
 Die Spannen dienen der vollständigen Quellenabdeckung; bei der Ausarbeitung jede Section genauer
 zuordnen und Deckblätter, Agenden, Übungs-/Lösungspaare sowie Literatur gesondert erfassen.
