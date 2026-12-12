@@ -1,5 +1,19 @@
 # Wirtschaftsrecht · Abschlussprüfung
 
+## Ergänzung 11.12.2026 · Vorlesung 9
+
+**PASS:** neun Vorlesungen / 489 PDF-Seiten / 108 Stationen, elf Topics einschließlich Nachschlagewerk und Gesamtansicht. Die Gesamtansicht enthält zehn kanonische Inhalte. Quiz: 97 Fragen; beide Trainingsklausuren: zehn Aufgaben, 100 Punkte und 150 Minuten als Trainingsvorgabe.
+
+Erneut ausgeführt: `npm run check:wirtschaftsrecht`, `python tools/check-wr-source-coverage.py`, `npm run lint` (0 Fehler / 4 Bestandswarnungen), `npm run build` inklusive Assetcheck (keine PDFs in dist). Die 346 Normeinträge bleiben textgleich. `git diff --check` ohne Whitespace-Fehler.
+
+VL-9-Browserprüfung 1440px hell / 390px dunkel: je acht Sections, sechs Diagramme, 17 Tabellen; keine Fehler, Seitenoverflows, Textclips, doppelten IDs oder Diagrammtexte unter 12px. Alle acht Inhaltsziele funktionieren. Normkarten, Tabellen und Vergleiche bildlich gegen die Quelle gesichtet, breite Inhalte intern erreichbar. Vollständiger Trainingsweg erneut in beiden Ansichten: 97/97 Fragen mit hinterlegtem Antwortschlüssel durchlaufen und gespeichert (Funktionstest, keine fachliche Prüfung), beide Klausuren samt Lösungen geöffnet, Fortschritt reversibel. Rohbelege: `tmp/wirtschaftsrecht/qa-9/` und `flow/report.json`.
+
+Inventar: `WR_INVENTORY_9.md`; ausführlicher Abschluss: `WR_VL9_BUILD_REPORT.md`. Offene Textquellen: viele Vereins-/AG-Normen sowie SE-VO/SEAG/SEBG; im Topic und Nachschlagewerk gekennzeichnet. Keine vollständige externe Rechtsstandsaktualisierung und keine VL 10 gebaut; die drei gezielt geprüften Normhinweise sind nachfolgend benannt.
+
+Review-Nacharbeit: 13 lesbare A/B-Lösungen und Fragen, getrennter SE-Vergleich, fünf korrekte Tabellen-Captions, Stichpunktlisten sowie drei gezielte Rechtsstandshinweise. Alle sechs Schemata passen auf Desktop (659–874 px bei 1004 px verfügbar); mobil interner Scrollbereich mit sichtbarem Hinweis. Stationen 3/6/9 in Quiz und beiden Klausuren abgedeckt. Prüfsystem kontrolliert alle Inventarseiten 1–58 und die getrennten Lösungen. Details und begründete Zurückstellungen im Baubericht.
+
+## Historischer Prüfstand · Vorlesungen 1–8
+
 Stand: 01.12.2026. Ergebnis: **PASS** für Integration, Quellenabdeckung,
 Assessments und Browserprüfung. Die nachfolgenden Prüfungen wurden tatsächlich
 ausgeführt; Einschränkungen sind unten benannt.

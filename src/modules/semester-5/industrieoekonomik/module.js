@@ -5,13 +5,14 @@ import { meta as partFour } from './topics/04-ioek-teil-4.js';
 import { meta as partFive } from './topics/05-ioek-teil-5.js';
 import { meta as partSix } from './topics/06-ioek-teil-6.js';
 import { meta as partSeven } from './topics/07-ioek-teil-7.js';
+import { meta as partEight } from './topics/08-ioek-teil-8.js';
 
 export const module = {
   id: 'industrieoekonomik',
   semesterId: 'semester-5',
   title: 'Industrieökonomik',
   shortTitle: 'Industrieökonomik',
-  description: 'Von den Grundlagen über Konkurrenz und Monopol bis zu Oligopol, Spieltheorie und Produktdifferenzierung. Alle sieben vorliegenden Vorlesungsteile mit zugehöriger Vertiefung sind als Topics verfügbar.',
+  description: 'Von den Grundlagen über Konkurrenz und Monopol bis zu Oligopol, Spieltheorie und Produktdifferenzierung. Acht Vorlesungsteile einschließlich Bertrand-Preiskampf und seiner Auswege; Vertiefungen liegen für Teil 1–7 vor.',
   status: 'in-progress',
   examDate: null,
   accent: 'var(--color-module-pink)',
@@ -23,6 +24,7 @@ export const module = {
     { title: 'Vorlesung · Teil 5', detail: 'Originalskript · Folien 109–127 · PDF' },
     { title: 'Vorlesung · Teil 6', detail: 'Originalskript · Folien 128–167 · PDF' },
     { title: 'Vorlesung · Teil 7', detail: 'Originalskript · Folien 168–200 · PDF' },
+    { title: 'Vorlesung · Teil 8', detail: 'Originalskript · Kapitel 12d–12e · Folien 200–223 · 24 PDF-Seiten' },
     { title: 'Vertiefung und Wiederholung · Teil 1', detail: 'Originalmaterial · PDF' },
     { title: 'Vertiefung und Wiederholung · Teil 2', detail: 'Originalmaterial · PDF' },
     { title: 'Vertiefung und Wiederholung · Teil 3', detail: 'Originalmaterial · PDF' },
@@ -31,7 +33,7 @@ export const module = {
     { title: 'Vertiefung und Wiederholung · Teil 6', detail: 'Originalmaterial · PDF' },
     { title: 'Vertiefung und Wiederholung · Teil 7', detail: 'Originalmaterial · PDF' },
   ],
-  topics: [partOne, partTwo, partThree, partFour, partFive, partSix, partSeven].map(meta => ({
+  topics: [partOne, partTwo, partThree, partFour, partFive, partSix, partSeven, partEight].map(meta => ({
     ...meta, status: 'available', hasContent: true,
   })),
 };

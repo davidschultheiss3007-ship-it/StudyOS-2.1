@@ -13,10 +13,11 @@ PDFs sind die Primärquelle; vorhandenes Markdown dient ausschließlich der Gege
 | `ioek-teil-5` | Industrieökonomik WS 26-27 Teil 5.pdf | 19 Seiten; Folien 109–127 | Teil 5: 1 Seite, 7 Aufgaben |
 | `ioek-teil-6` | Industrieökonomik WS 26-27 Teil 6.pdf | 40 Seiten; Folien 128–167 | Teil 6: 1 Seite, 4 Aufgaben |
 | `ioek-teil-7` | Industrieökonomik WS 26-27 Teil 7.pdf | 33 Seiten; Folien 168–200 | Teil 7: 1 Seite, 4 Aufgaben |
+| `ioek-teil-8` | Industrieökonomik WS 26-27 Teil 8.pdf | 24 Seiten; Folien 200–223 (Nummer 200 erneut vergeben) | Nicht vorhanden |
 
-Alle 14 PDFs liegen unter `sources/semester-5/Industrieökonomik/`, die Vertiefungen im Unterordner `Übungsvertiefung/`. Das Modul verlinkt die Originaldateien über relative Vite-Assetimporte.
+Alle 15 PDFs liegen unter `sources/semester-5/Industrieökonomik/`, die Vertiefungen im Unterordner `Übungsvertiefung/`. Seit der PDF-Entfernung aus der veröffentlichten App am 07.12.2026 bleiben die Originale ausschließlich lokal; die Modulquellen sind statische Angaben ohne Download-Import. Frühere Linktests unten dokumentieren den damaligen Stand.
 
-Die sieben Dateien decken Einführung, Propädeutik, Konkurrenz, Monopol, Preisdiskriminierung, monopolistische Konkurrenz, Cournot, Spieltheorie, Produktdifferenzierung, Stackelberg und den Einstieg in den Preiskampf ab. Aus der Gesamtgliederung werden keine weiteren fehlenden Kapitel erfunden. Gedruckte Folien 26 und 30 fehlen in Teil 1.
+Die acht Vorlesungsteile decken Einführung, Propädeutik, Konkurrenz, Monopol, Preisdiskriminierung, monopolistische Konkurrenz, Cournot, Spieltheorie, Produktdifferenzierung, Stackelberg sowie den Preiskampf und seine Auswege ab. Teil 8 führt Kapitel 12d–12e bis Folie 223 fort; die doppelte Foliennummer 200 bezeichnet unterschiedliche Inhalte am Anschluss an Teil 7. Teil 9 ff. und Vertiefungen ab Teil 8 liegen nicht vor. Aus der Gesamtgliederung werden keine fehlenden Kapitel erfunden. Gedruckte Folien 26 und 30 fehlen in Teil 1.
 
 ## Abbildungstreue und Quellenprüfung
 
@@ -29,6 +30,7 @@ Vollständige seitenbezogene Inventare, die Begründung jedes Originalausschnitt
 - [Teil 5](IOEK_TEIL_5_BUILD_NOTES.md)
 - [Teil 6](IOEK_TEIL_6_BUILD_NOTES.md)
 - [Teil 7](IOEK_TEIL_7_BUILD_NOTES.md)
+- [Teil 8](IOEK_TEIL_8_BUILD_NOTES.md) · [Abschlussbericht](IOEK_TEIL_8_BUILD_REPORT.md)
 
 Jeder Teil wurde einem eigenen PDF-Topic-Builder zugewiesen; die Integration und übergreifende Prüfung liegen beim Orchestrator. Die Builder führen nach dem Bau einen Quellenabgleich und eine lokale Qualitätsprüfung anhand der bestehenden spezialisierten Rollenregeln durch. Separat erstellte Wissenschecks werden ausschließlich in `questions.js` registriert. Ohne belegte Prüfungsform wird keine Klausurdauer oder offizielle Probeklausur vorgegeben.
 
@@ -64,3 +66,9 @@ Verbleibende Quellgrenzen: fehlende Folien 26/30 und fehlende Vertiefungslösung
 - Nachweise: `output/playwright/ioek-4-7/verification.json`, `final-check.json`, `recheck.json`, `text-check.json` und die zugehörigen PNGs. `recheck.json` ersetzt die vor den letzten Teil-4-Korrekturen erhobenen SVG-Befunde aus `final-check.json`.
 
 Quellgrenzen bleiben sichtbar: keine Musterlösungen in den Vertiefungsblättern; Rundungs-/Formel-/Beschriftungsfehler der Vorlesung. Das Kapitel 11 von Teil 7 ist für WS 25/26 ausgeschlossen, das Skript trägt WS 26/27: die aktuelle Prüfungsrelevanz ist nicht belegt. Der Inhalt bleibt vollständig erhalten; neue Quizfragen setzen diese Relevanz nicht voraus. Breite Diagramme und Tabellen scrollen innerhalb ihrer Container.
+
+## Erweiterung Teil 8 · 11.12.2026
+
+24 vollständig gesichtete PDF-Seiten als achtes Topic mit acht Sections, neun aus PDF-Vektoren rekonstruierten schematischen Diagrammen und vier neuen Wissenschecks integriert. Gesamtstand: acht Topics, 61 Sections, 32 Quizfragen. Kapitel 12d–12e schließt unmittelbar an Teil 7 an; keine Vertiefung Teil 8 vorhanden. Die doppelte Nummer 200, Reservationspreis-/Randbedingungen, Begriffsauffälligkeiten und γ-Grenzfälle sind sichtbar erläutert. Keine neuen Komponenten, Originalcrops oder PDF-Downloads.
+
+Die vier Rollenregeln wurden beim ersten Bau durch denselben Worker nacheinander angewendet; der anschließende [unabhängige Claude-Review](IOEK_TEIL_8_CLAUDE_REVIEW.md) wurde vollständig für H1/H2, M1–M7 und N1–N8 nachbearbeitet. Gedruckte Fehler auf Folien 201/215 sind erhalten und sichtbar erklärt; Bezugslinien und Zuordnungen ergänzt, natürliche Formeltitel und vier ausgewogene Quizfragen. Strukturprüfung, Lint, Build einschließlich PDF-Ausschluss und isolierter Produktionsbrowser bei 1440 px hell / 390 px dunkel bestanden, Quiz 32/32. Alle neun Diagramme erneut neben der Quelle geprüft; 560 px Mindestbreite mit internem Scrollen, Beschriftungen ab 13 px. Inventar und Detailprüfung: [Build-Notes](IOEK_TEIL_8_BUILD_NOTES.md); vollständiger QA-Abschluss, Nachweise und Grenzen: [Bericht](IOEK_TEIL_8_BUILD_REPORT.md).

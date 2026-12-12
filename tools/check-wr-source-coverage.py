@@ -42,7 +42,7 @@ def main():
     lecture_sources = [] if '--reference-only' in sys.argv else sorted(SOURCE.glob('Vorlesung*.pdf'))
     for number, pdf in enumerate(lecture_sources, 1):
         doc = pymupdf.open(pdf)
-        topic_file = next(ROOT.glob(f'{number:02}-*.mdx'))
+        topic_file = ROOT / '10-wr-verein-ag-und-se.mdx' if number == 9 else next(ROOT.glob(f'{number:02}-*.mdx'))
         body = topic_file.read_text(encoding='utf-8')
         meta = meta_for(topic_file.with_suffix('.js'))
         source_text = '\n'.join(page.get_text() for page in doc)

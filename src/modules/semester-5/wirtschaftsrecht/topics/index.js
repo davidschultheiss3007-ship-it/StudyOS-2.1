@@ -16,6 +16,8 @@ import { meta as partnerships } from './07-wr-personengesellschaften.js';
 import Partnerships from './07-wr-personengesellschaften.mdx';
 import { meta as gmbh } from './08-wr-gmbh.js';
 import Gmbh from './08-wr-gmbh.mdx';
+import { meta as corporations } from './10-wr-verein-ag-und-se.js';
+import Corporations from './10-wr-verein-ag-und-se.mdx';
 import { meta as reference } from './09-wr-gesetzestexte-und-definitionen.js';
 import Reference from './09-wr-gesetzestexte-und-definitionen.mdx';
 
@@ -29,5 +31,6 @@ export const topics = [
   { ...transactions, Content: Transactions },
   { ...partnerships, Content: Partnerships },
   { ...gmbh, Content: Gmbh },
+  { ...corporations, Content: Corporations },
   { ...reference, Content: Reference },
 ];

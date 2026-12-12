@@ -357,3 +357,8 @@ Quellvorbehalte (S. 9) vollständig erhalten: Ausgangsstand 2021, spätere Ergä
 | Seite 354 | Text / Norm und Definitionen | Statische Card mit vollständigem Text, Definitionen, Verweisen, Zweck und Vorlesungsbezug |
 | Seite 355 | Text / Norm und Definitionen | Statische Card mit vollständigem Text, Definitionen, Verweisen, Zweck und Vorlesungsbezug |
 | Seite 356 | Text / Norm und Definitionen | Statische Card mit vollständigem Text, Definitionen, Verweisen, Zweck und Vorlesungsbezug |
+
+
+## Ergänzung 11.12.2026 · Vorlesung 9
+
+Der unverändert wiedergegebene Quellenbestand endet bei VL 8. Ein zusätzlicher Warnhinweis verlinkt auf `wr-verein-ag-und-se`. Für VL 9 vorhandene Auszüge: § 31 BGB (S. 14), §§ 93, 241, 243 AktG (S. 313–315). Wesentliche Vereins-/AG-Normen sowie sämtliche SE-VO-/SEAG-/SEBG-Texte fehlen; keine Normtexte ergänzt. Die 346 Quellnormeinträge bleiben textgleich. Details der Textlücken in `WR_SOURCE_MAP.md`.

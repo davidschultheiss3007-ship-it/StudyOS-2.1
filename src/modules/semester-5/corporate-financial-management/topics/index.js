@@ -22,6 +22,10 @@ import { meta as topic11 } from './12-cfm-ratings.js';
 import Contenttopic11 from './12-cfm-ratings.mdx';
 import { meta as topic12 } from './13-cfm-sonderformen-fremdfinanzierung.js';
 import Contenttopic12 from './13-cfm-sonderformen-fremdfinanzierung.mdx';
+import { meta as topic13 } from './14-cfm-kapitalstrukturpolitik.js';
+import Contenttopic13 from './14-cfm-kapitalstrukturpolitik.mdx';
+import { meta as topic14 } from './15-cfm-ausschuettungspolitik.js';
+import Contenttopic14 from './15-cfm-ausschuettungspolitik.mdx';
 
 export const topics = [
   { ...topic1, Content: Contenttopic1 },
@@ -36,4 +40,6 @@ export const topics = [
   { ...topic10, Content: Contenttopic10 },
   { ...topic11, Content: Contenttopic11 },
   { ...topic12, Content: Contenttopic12 },
+  { ...topic13, Content: Contenttopic13 },
+  { ...topic14, Content: Contenttopic14 },
 ];

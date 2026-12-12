@@ -1,5 +1,7 @@
 # CorpFM · Wissenschecks und Trainingsklausuren
 
+Ergänzung 2026-12-11: Kapitel 5 wurde nach Quellenabgleich und Qualitätsprüfung ergänzt: zwölf Single-Choice-Fragen (`cfm-k5-q01` bis `cfm-k5-q12`, je sechs pro neuem Topic) und ein 45-Minuten-/45-Punkte-Training mit sechs Aufgaben (24 + 21 Punkte). Quellen sind ausschließlich die 51 Folien der neuen Kapitel-5-PDF. Rechenfälle verwenden gedruckte Originalzahlen, keine Rasterwerte. Lösungen unterscheiden den WACC-Quellfehler von der richtigen EK-Rendite. Bestand: 86 Fragen, vier Trainings, 30 Aufgaben; alte Fragen/Aufgaben bleiben erhalten. Prüfung und Nachweise: `CFM_KAPITEL_5_BUILD_REPORT.md`. Nur Kapitel 6 fehlt weiterhin; die folgenden Abschnitte dokumentieren den historischen Stand 2026-12-09.
+
 Stand: 2026-12-09. Exam-Phase nach Fidelity Audit und Quality Review der zwölf Topics; Freigabe für Gruppe B (08/09/10) vom Workflow-Verantwortlichen vor Veröffentlichung übernommen. Quellenbasis ausschließlich die lokal bereitgestellten und in `CFM_SOURCE_MAP.md` zugeordneten Skripte. Keine externe fachliche Ergänzung.
 
 ## Umsetzung

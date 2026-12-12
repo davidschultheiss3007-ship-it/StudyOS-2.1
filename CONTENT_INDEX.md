@@ -13,9 +13,9 @@
 
 | Modul | Topic-Verzeichnis | Fragen | Prüfungen | Status |
 | --- | --- | --- | --- | --- |
-| Analyse von Finanzdaten & Data Science | `src/modules/semester-5/data-science/topics/` | `questions.js` | `exams.js` (leer; Hausarbeit und Präsentation) | Kapitel 1–4 vollständig (8 Topics); Kapitel 5–8 ohne Quellen |
-| Corporate Financial Management | `src/modules/semester-5/corporate-financial-management/topics/` | `questions.js` (18 Fragen) | `exams.js` (45-Punkte-Training) | Alle drei vorliegenden Skripte: Einführung, 2.1 Finanzberichte, 2.2/2.3 Shareholder Value und Kapitalkosten |
-| Industrieökonomik | `src/modules/semester-5/industrieoekonomik/topics/` | `questions.js` (28 Fragen) | `exams.js` (leer; Prüfungsform nicht belegt) | Alle sieben vorliegenden Vorlesungsteile einschließlich Vertiefung; Quellen und Abbildungsinventare unter `docs/IOEK_SOURCE_MAP.md` |
+| Analyse von Finanzdaten & Data Science | `src/modules/semester-5/data-science/topics/` | `questions.js` (67 Lernchecks) | `exams.js` (leer; Hausarbeit und Präsentation) | Kapitel 1–7 (11 Topics); Kapitel 8 ohne Quelle; Quellen/Inventar: `docs/DS_KAPITEL_6_7_SOURCE_MAP.md` |
+| Corporate Financial Management | `src/modules/semester-5/corporate-financial-management/topics/` | `questions.js` (86 Fragen) | `exams.js` (4 Trainings) | 14 Topics bis Kapitel 5 Finanzierungspolitik; Kapitel 6 Risikomanagement ohne Quelle, Status in-progress; siehe `docs/CFM_KAPITEL_5_BUILD_REPORT.md` |
+| Industrieökonomik | `src/modules/semester-5/industrieoekonomik/topics/` | `questions.js` (32 Fragen) | `exams.js` (leer; Prüfungsform nicht belegt) | Acht Vorlesungsteile bis Folie 223; Vertiefungen Teil 1–7, ab Teil 8 nicht vorhanden; Quellen und Abbildungsinventare unter `docs/IOEK_SOURCE_MAP.md` |
 
 Multidimensional Leadership ist unter `src/modules/semester-5/multidimensional-leadership/topics/`
 registriert: vier Topics aus beiden vorliegenden PDFs (78 Seiten), siehe

@@ -1108,5 +1108,185 @@ export const questions = [
     ],
     "correctAnswer": 3,
     "explanation": "Der Avalkredit ist Kreditleihe: Die Bank muss bei Nichterfüllung der abgesicherten Verpflichtung einstehen. Beim Kontokorrentkredit handelt es sich dagegen um Geldleihe."
+  },
+  {
+    "id": "cfm-k5-q01",
+    "topicId": "cfm-kapitalstrukturpolitik",
+    "source": "Corporate Financial Management · Kapitel 5 · Folien 5, 15",
+    "type": "single",
+    "question": "Unter welcher Voraussetzung ist die Kapitalstruktur nach Modigliani–Miller irrelevant?",
+    "options": [
+      "Bei ausgeschöpftem Steuervorteil des Fremdkapitals",
+      "Bei ausgeglichenen Steuer- und Insolvenzkosten",
+      "Im vollkommenen Markt unter den MM-Annahmen",
+      "Bei Innenfinanzierung vor Außenfinanzierung"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Ohne Steuern, Transaktions-/Emissionskosten, Cashflow-Effekte und neue Finanzierungsinformationen bleibt der Unternehmenswert unabhängig von der Aufteilung der Ansprüche."
+  },
+  {
+    "id": "cfm-k5-q02",
+    "topicId": "cfm-kapitalstrukturpolitik",
+    "source": "Corporate Financial Management · Kapitel 5 · Folien 6–9",
+    "type": "single",
+    "question": "Welchen Kapitalwert hat das Quellenprojekt mit 800 EUR Investition, erwarteten 1.150 EUR in einem Jahr und 15 % Kapitalkosten?",
+    "options": [
+      "200 EUR",
+      "350 EUR",
+      "150 EUR",
+      "1.000 EUR"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Barwert = 1.150/1,15 = 1.000 EUR; Kapitalwert = 1.000 − 800 = 200 EUR. Barwert und Kapitalwert sind zu unterscheiden."
+  },
+  {
+    "id": "cfm-k5-q03",
+    "topicId": "cfm-kapitalstrukturpolitik",
+    "source": "Corporate Financial Management · Kapitel 5 · Folien 13–15",
+    "type": "single",
+    "question": "Wie verändern sich im Quellenbeispiel bei 50 % Fremdkapital Eigenkapitalkosten und WACC?",
+    "options": [
+      "EK-Kosten 15 %, WACC 15 %",
+      "EK-Kosten 15 %, WACC 25 %",
+      "EK-Kosten 25 %, WACC 25 %",
+      "EK-Kosten 25 %, WACC 15 %"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Die höhere EK-Risikoübernahme erfordert 25 % statt 15 %. WACC = 0,5 × 5 % + 0,5 × 25 % = 15 %. Die gegenteilige Wortwahl zu Eigenkapitalkosten auf Folie 13 ist ein Quellenfehler."
+  },
+  {
+    "id": "cfm-k5-q04",
+    "topicId": "cfm-kapitalstrukturpolitik",
+    "source": "Corporate Financial Management · Kapitel 5 · Folien 16–17",
+    "type": "single",
+    "question": "Warum bleibt im JSA-Beispiel bei einer fairen Emission der Kurs bei 16 USD?",
+    "options": [
+      "Der Mittelzufluss gleicht nur die steigenden FK-Kosten aus",
+      "Vermögenswert und Aktienzahl steigen im gleichen Verhältnis",
+      "Der Unternehmer verzichtet auf die Einnahmen der Emission",
+      "Der Kurs bleibt wegen unveränderter Aktienzahl konstant"
+    ],
+    "correctAnswer": 1,
+    "explanation": "1 Mrd. USD Zufluss erhöht den Wert von 8 auf 9 Mrd. USD; 62,5 Mio. neue Aktien erhöhen die Zahl von 500 auf 562,5 Mio. Aktien. 9.000/562,5 = 16 USD; die Pläne waren bereits bekannt."
+  },
+  {
+    "id": "cfm-k5-q05",
+    "topicId": "cfm-kapitalstrukturpolitik",
+    "source": "Corporate Financial Management · Kapitel 5 · Folien 22–26",
+    "type": "single",
+    "question": "Was bewirken höhere erwartete Notlagekosten im Trade-Off-Schaubild bei sonst gleicher Ausgangslage?",
+    "options": [
+      "Das optimale Verschuldungsniveau bleibt unverändert",
+      "Das optimale Verschuldungsniveau liegt niedriger",
+      "Das optimale Verschuldungsniveau steigt weiter an",
+      "Das Optimum liegt beim maximalen Steuervorteil"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Der Wert wird um den Barwert der Notlagekosten gemindert. Bei höheren Kosten wird das Maximum bereits bei einem geringeren D* erreicht."
+  },
+  {
+    "id": "cfm-k5-q06",
+    "topicId": "cfm-kapitalstrukturpolitik",
+    "source": "Corporate Financial Management · Kapitel 5 · Folien 28–35",
+    "type": "single",
+    "question": "Welche Reihenfolge entspricht der Pecking-Order-Theorie?",
+    "options": [
+      "Fremdkapital, Innenfinanzierung, Eigenkapital",
+      "Innenfinanzierung, Eigenkapital, Fremdkapital",
+      "Eigenkapital, Innenfinanzierung, Fremdkapital",
+      "Innenfinanzierung, Fremdkapital, Eigenkapital"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Informationsvorsprünge und nachteilige Emissionssignale führen zur Bevorzugung interner Mittel. Externes Eigenkapital ist das letzte Mittel; die Theorie postuliert keine optimale Kapitalstruktur."
+  },
+  {
+    "id": "cfm-k5-q07",
+    "topicId": "cfm-ausschuettungspolitik",
+    "source": "Corporate Financial Management · Kapitel 5 · Folien 38–39",
+    "type": "single",
+    "question": "Welche Verwendung freier Cashflows zählt laut Skript zur Thesaurierung?",
+    "options": [
+      "Barreserven für Sicherheit oder Übernahmen erhöhen",
+      "Einen Teil des Gewinns als Dividende auszahlen",
+      "Eigene Aktien über die Börse zurückkaufen",
+      "Eigene Aktien zum Festpreis zurückkaufen"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Thesaurierung umfasst neue Projekte, Barreserven und gegebenenfalls vorzeitige Fremdkapitaltilgung; Dividenden und Aktienrückkäufe sind Ausschüttungen."
+  },
+  {
+    "id": "cfm-k5-q08",
+    "topicId": "cfm-ausschuettungspolitik",
+    "source": "Corporate Financial Management · Kapitel 5 · Folie 42",
+    "type": "single",
+    "question": "Was kennzeichnet ein Tender Offer nach dem Skript?",
+    "options": [
+      "Börsenkäufe zum jeweils aktuellen Marktpreis",
+      "Neuemission von Aktien zu einem festen Preis",
+      "Kurzes Rückkaufangebot zu festgelegtem Preis",
+      "Regelmäßige Dividendenzahlung bei stabilem Kurs"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Das Skript nennt meist 2–3 Wochen und typischerweise einen Aufschlag von 10–20 %; diese Angaben sind Quellenbeispiele, keine universelle Regel."
+  },
+  {
+    "id": "cfm-k5-q09",
+    "topicId": "cfm-ausschuettungspolitik",
+    "source": "Corporate Financial Management · Kapitel 5 · Folien 43–45",
+    "type": "single",
+    "question": "Wie erzeugt ein Anleger im MM-Modell bei Liquiditätsbedarf eine Homemade Dividend?",
+    "options": [
+      "Das Unternehmen kündigt eine höhere Dividende an",
+      "Der Anleger kauft zusätzliche Unternehmensaktien",
+      "Das Unternehmen nimmt einen weiteren Kredit auf",
+      "Der Anleger verkauft einen Teil seiner Aktien"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Im vollkommenen Markt sind Kursgewinn und Dividende gleichwertig. Bei Kapitalbedarf kann der Anleger Aktien verkaufen, bei überschüssiger Liquidität Aktien kaufen."
+  },
+  {
+    "id": "cfm-k5-q10",
+    "topicId": "cfm-ausschuettungspolitik",
+    "source": "Corporate Financial Management · Kapitel 5 · Folie 44",
+    "type": "single",
+    "question": "Welche Begründung liefert die Bird-in-Hand-Theorie?",
+    "options": [
+      "Anleger bevorzugen die steuerlich günstigere Ertragsform",
+      "Anleger bevorzugen sichere Dividenden vor unsicheren Kursgewinnen",
+      "Anleger lesen Dividendenänderungen als Managementsignal",
+      "Anleger sind zwischen Dividenden und Kursgewinnen indifferent"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Die Quelle begründet die Präferenz mit Unsicherheit künftiger Kursgewinne. Bei stärkerer Thesaurierung verlangen Anleger daher nach dieser Theorie mehr Rendite."
+  },
+  {
+    "id": "cfm-k5-q11",
+    "topicId": "cfm-ausschuettungspolitik",
+    "source": "Corporate Financial Management · Kapitel 5 · Folien 46–47",
+    "type": "single",
+    "question": "Was bedeutet der steuerliche Klienteleffekt der Ausschüttungspolitik?",
+    "options": [
+      "Die Politik wird am Kapitalbedarf künftiger Investitionen ausgerichtet",
+      "Die Politik wird an vertragliche Ausschüttungsgrenzen angepasst",
+      "Die Politik wird an Steuerpräferenzen von Anlegergruppen angepasst",
+      "Die Politik wird an eine möglichst gleichmäßige Dividende angepasst"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Dividenden und Kursgewinne sowie Anlegergruppen können unterschiedlich besteuert werden. Daraus ergeben sich verschiedene Präferenzen und eine entsprechende Ausrichtung der Ausschüttungspolitik."
+  },
+  {
+    "id": "cfm-k5-q12",
+    "topicId": "cfm-ausschuettungspolitik",
+    "source": "Corporate Financial Management · Kapitel 5 · Folien 49–51",
+    "type": "single",
+    "question": "Warum kommt es laut Skript zu Dividend Smoothing?",
+    "options": [
+      "Manager vermeiden spätere Kürzungen und erhöhen Dividenden vorsichtig",
+      "Manager gleichen die Dividende jeweils vollständig an den Gewinn an",
+      "Manager glätten Rückkäufe wegen ihrer quasi-verpflichtenden Wirkung",
+      "Manager reagieren auf Erhöhungen stärker als auf Dividendenkürzungen"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Die Quelle verknüpft starke negative Reaktionen auf Kürzungen und schwach positive Reaktionen auf Erhöhungen mit Prospect Theory. Dividenden werden daher geglättet, anders als bloße Rückkaufrechte."
   }
 ];

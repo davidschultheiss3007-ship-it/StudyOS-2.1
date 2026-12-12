@@ -7,13 +7,15 @@ import { meta as edaNumerisch } from './topics/06-ds-eda-numerische-daten.js';
 import { meta as edaZusammenhang } from './topics/07-ds-eda-zusammenhaenge.js';
 import { meta as edaZusammenfassung } from './topics/08-ds-eda-zusammenfassung.js';
 import { meta as normalverteilung } from './topics/09-ds-normalverteilung.js';
+import { meta as hypothesentests } from './topics/10-ds-hypothesentests.js';
+import { meta as regression } from './topics/11-ds-lineare-regression.js';
 
 export const module = {
   id: 'data-science',
   semesterId: 'semester-5',
   title: 'Analyse von Finanzdaten & Data Science',
   shortTitle: 'Data Science',
-  description: 'Quantitative Datenanalyse mit R: Methoden verstehen, Ergebnisse interpretieren und Finanzdaten wissenschaftlich untersuchen. Kapitel 1–5 sind verfügbar, einschließlich Normalverteilung und Normalitätsprüfung; weitere Kapitel folgen mit den Quellen.',
+  description: 'Quantitative Datenanalyse mit R: Methoden verstehen, Ergebnisse interpretieren und Finanzdaten wissenschaftlich untersuchen. Kapitel 1–7 sind verfügbar, einschließlich Hypothesentests, linearer Regression, Residualdiagnostik und Modellauswahl. Kapitel 8 zur Hausarbeit folgt mit der Quelle.',
   status: 'in-progress',
   examDate: null,
   accent: 'var(--color-module-orange)',
@@ -27,6 +29,8 @@ export const module = {
     { title: 'Einführung in R', detail: 'Originalskript · Folien 67–101 · PDF' },
     { title: 'Explorative Datenanalyse', detail: 'Originalskript · Folien 102–229 · PDF' },
     { title: 'Die Normalverteilung', detail: 'Originalskript · Folien 230–274 · PDF · V26-10-25' },
+    { title: 'Hypothesentests', detail: 'Originalskript · Folien 275–289 · PDF · V26-12-10' },
+    { title: 'Lineare Regression', detail: 'Originalskript · Folien 290–387 · PDF · V26-12-10' },
   ],
   topics: [
     { ...introduction, status: 'available', hasContent: true },
@@ -38,5 +42,7 @@ export const module = {
     { ...edaZusammenhang, status: 'available', hasContent: true },
     { ...edaZusammenfassung, status: 'available', hasContent: true },
     { ...normalverteilung, status: 'available', hasContent: true },
+    { ...hypothesentests, status: 'available', hasContent: true },
+    { ...regression, status: 'available', hasContent: true },
   ],
 };

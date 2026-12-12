@@ -482,5 +482,130 @@ export const exams = [
         ]
       }
     ]
+  },
+  {
+    "id": "cfm-finanzierungspolitik-training",
+    "title": "Training · Kapitalstruktur- und Ausschüttungspolitik",
+    "label": "Kapitel 5 · Finanzierungspolitik",
+    "description": "Quellenbasiertes Kapiteltraining mit Originalrechenfällen. 45 Minuten und 45 Punkte sind didaktische Vorgaben, keine Angaben zur offiziellen Klausur. Kapitel 6 ist nicht enthalten.",
+    "durationMinutes": 45,
+    "totalPoints": 45,
+    "isDemo": false,
+    "topics": [
+      "Kapitalstrukturpolitik",
+      "Ausschüttungspolitik"
+    ],
+    "instructions": [
+      "Bearbeite die Aufgaben schriftlich; begründe Antworten und zeige Rechenwege.",
+      "Unterscheide MM-Annahmen, Theorieaussagen und historische Quellenstände.",
+      "Keine Rechenaufgabe verlangt exakte Werte aus rekonstruierten Rasterdiagrammen."
+    ],
+    "sections": [
+      {
+        "id": "cfm-k5-a",
+        "title": "A · Kapitalstruktur",
+        "points": 24,
+        "tasks": [
+          {
+            "id": "cfm-k5-a1",
+            "type": "calculation",
+            "title": "MM-Projekt und Risiko",
+            "points": 10,
+            "task": "Originalprojekt: Anfangsinvestition 800 EUR; in einem Jahr Cashflows von 1.400 oder 900 EUR mit je 50 % Wahrscheinlichkeit. Risikoloser Zins 5 %, Risikoaufschlag des unverschuldeten Projekts 10 %. Berechne Barwert und Kapitalwert. Bei 500 EUR Kredit zum risikolosen Zins: Ermittle EK-Wert, EK-Zahlungen, Zustandsrenditen, erwartete EK-Rendite und WACC unter MM-Annahmen.",
+            "solution": "Erwarteter Cashflow 1.150 EUR, Barwert 1.150/1,15 = 1.000 EUR, Kapitalwert 200 EUR. Kreditrückzahlung 525 EUR, EK-Wert 1.000 − 500 = 500 EUR. EK-Zahlungen 875 bzw. 375 EUR; Renditen 75 % bzw. −25 %, Erwartungswert 25 %. WACC = 0,5 × 5 % + 0,5 × 25 % = 15 %. Der Quellenfehler auf Folie 13 betrifft die Bezeichnung: EK-Kosten sind gestiegen, Gesamtkapitalkosten unverändert.",
+            "gradingHints": [
+              "Erwarteter CF, Barwert und Kapitalwert: 3 P.",
+              "Kreditrückzahlung, EK-Wert und beide EK-Zahlungen: 3 P.",
+              "Beide Renditen und Erwartungswert: 3 P.",
+              "WACC mit korrekter Einordnung: 1 P."
+            ],
+            "sourceRef": "Corporate Financial Management · Kapitel 5 · Folien 6–15"
+          },
+          {
+            "id": "cfm-k5-a2",
+            "type": "calculation",
+            "title": "JSA: faire Emission",
+            "points": 6,
+            "task": "Jet Sky Airlines hat kein FK, 500 Mio. Aktien zu 16 USD und benötigt 1 Mrd. USD für die bereits angekündigte Expansion. Berechne Marktwert vor Emission, neue Aktienzahl, Marktwert nach Emission und Kurs danach unter den Quellenannahmen. Erkläre den Bezug zur Verwässerung.",
+            "solution": "Vorher 8 Mrd. USD. 1.000 Mio./16 = 62,5 Mio. neue Aktien; danach 562,5 Mio. Aktien. Marktwert 9 Mrd. USD; Kurs 9.000/562,5 = 16 USD. Die bereits veröffentlichten Pläne sind eingepreist. Der zusätzliche Vermögenswert gleicht die höhere Aktienzahl aus; die faire Emission allein erzeugt weder Gewinn noch Verlust.",
+            "gradingHints": [
+              "Marktwert vorher: 1 P.",
+              "Neue und gesamte Aktienzahl: 2 P.",
+              "Marktwert nachher und Kurs: 2 P.",
+              "Faire Emission, Mittelzufluss und bekannte Pläne erklärt: 1 P."
+            ],
+            "sourceRef": "Corporate Financial Management · Kapitel 5 · Folien 16–17"
+          },
+          {
+            "id": "cfm-k5-a3",
+            "type": "open",
+            "title": "Trade-Off und Pecking Order",
+            "points": 8,
+            "task": "Erläutere die Trade-Off-Wertgleichung mit allen Bestandteilen und erkläre, warum hohe Notlagekosten das optimale D* senken. Nenne die Pecking-Order-Reihenfolge und ihren Informationsmechanismus. Grenze beide Theorien bei Profitabilität und Unternehmensalter ab.",
+            "solution": "V_L = V_U + BW(S) − BW(I): unverschuldeter Wert plus Barwert der Steuerersparnis minus Barwert erwarteter Notlagekosten. Bei hohen Kosten wird die zusätzliche Steuerersparnis früher durch zusätzliche erwartete Kosten aufgehoben; D* ist niedriger. Pecking Order: Innenfinanzierung, Fremdkapital, zuletzt Eigenkapital. Ein Managementvorsprung und das mögliche Signal einer Überbewertung belasten neue Aktienemissionen. Laut Quelle positiver Zusammenhang von Profitabilität/Alter und Verschuldung bei Trade-Off, negativer bei Pecking Order; Letztere hat keine optimale Zielstruktur.",
+            "gradingHints": [
+              "Wertgleichung mit Bestandteilen: 2 P.",
+              "Kosten und früheres Optimum erklärt: 2 P.",
+              "Reihenfolge und Informationsmechanismus: 2 P.",
+              "Beide Determinanten und fehlende Pecking-Order-Zielstruktur: 2 P."
+            ],
+            "sourceRef": "Corporate Financial Management · Kapitel 5 · Folien 22–36"
+          }
+        ]
+      },
+      {
+        "id": "cfm-k5-b",
+        "title": "B · Ausschüttung",
+        "points": 21,
+        "tasks": [
+          {
+            "id": "cfm-k5-b1",
+            "type": "open",
+            "title": "Cashflowverwendung und Rückkäufe",
+            "points": 7,
+            "task": "Nenne drei thesaurierende und zwei ausschüttende Verwendungen freier Cashflows. Unterscheide Börsenrückkauf und Tender Offer anhand des Skripts; nenne einen Grund für und einen gegen Gewinnausschüttung.",
+            "solution": "Thesaurierung: neue Projekte bei Wachstumspotenzial, Barreserven für Sicherheit/Übernahmen, gegebenenfalls vorzeitige FK-Tilgung. Ausschüttung: Dividende oder Rückkauf. Börsenrückkauf zum jeweiligen Marktpreis; Tender Offer zum vorab festgelegten Preis in kurzem Zeitraum, laut Quelle meist 2–3 Wochen und 10–20 % Aufschlag. Pro etwa Finanzkraftsignal/Disziplinierung; contra etwa CAPEX-/Kapitaldienstbedarf, Covenants oder geringerer Eigenkapitalpuffer.",
+            "gradingHints": [
+              "Drei thesaurierende Verwendungen: zusammen 2 P.",
+              "Zwei ausschüttende Verwendungen: 1 P.",
+              "Rückkaufverfahren einschließlich Quelle zu Preis/Zeitraum: 2 P.",
+              "Je ein schlüssiges Pro- und Contraargument: je 1 P."
+            ],
+            "sourceRef": "Corporate Financial Management · Kapitel 5 · Folien 38–42"
+          },
+          {
+            "id": "cfm-k5-b2",
+            "type": "open",
+            "title": "Ausschüttungstheorien und Klientele",
+            "points": 7,
+            "task": "Erkläre MM samt Homemade Dividends, Bird-in-Hand und Dividend Signalling. Warum kann dieselbe Ausschüttung positiv und negativ eingeordnet werden? Erkläre zusätzlich den steuerlichen Klienteleffekt.",
+            "solution": "MM: Im vollkommenen Markt sind Dividenden irrelevant, Dividende und Rückkauf perfekte Substitute; Liquiditätsbedarf lässt sich durch Aktienverkauf, Überschuss durch Aktienkauf anpassen. Bird-in-Hand: Präferenz risikoscheuer Anleger für die sicherere Dividende gegenüber unsicheren künftigen Kapitalgewinnen. Signalling: Ausschüttungsänderungen übermitteln Managementinformationen. Positiv kann Finanzkraft, negativ fehlendes Wachstumspotenzial signalisiert werden. Unterschiedliche Besteuerung von Ausschüttungen, Kursgewinnen und Anlegergruppen schafft steuerliche Präferenzen, auf die die Politik ausgerichtet wird.",
+            "gradingHints": [
+              "MM mit Annahme und Homemade Dividends: 2 P.",
+              "Bird-in-Hand: 1 P.",
+              "Dividend Signalling: 1 P.",
+              "Positives und negatives Signal: 2 P.",
+              "Steuerlicher Klienteleffekt: 1 P."
+            ],
+            "sourceRef": "Corporate Financial Management · Kapitel 5 · Folien 43–47"
+          },
+          {
+            "id": "cfm-k5-b3",
+            "type": "case-study",
+            "title": "Dividend Smoothing und GM",
+            "points": 7,
+            "task": "Vergleiche die Bindungs- und Signalwirkung von Dividenden und Rückkäufen. Erkläre die asymmetrische Kursreaktion auf Kürzungen und Erhöhungen und die Konsequenz für Manager. Beschreibe den GM-Verlauf der Folie 51, ohne nicht gedruckte exakte Jahreswerte zu behaupten.",
+            "solution": "Dividenden haben de facto quasi-verpflichtenden Charakter, Rückkäufe sind ein Recht. Dividendenkontinuität und Glättung stärken daher das Dividendensignal. Kürzungen wirken nach Quelle besonders schmerzvoll und stark negativ; Erhöhungen bringen vergleichsweise geringen Nutzen und leicht positive Reaktionen (Bezug zur Prospect Theory). Manager vermeiden Kürzungen und erhöhen erst bei geringer Wahrscheinlichkeit späterer Senkungen: Dividend Smoothing. GM zeigt stark schwankende Gewinne bei relativ stabiler Dividende 1985–2008; um Splits bereinigt, Gewinne ohne außerordentliche Posten. Tiefe Gewinne sind im Quelldiagramm bei −5 abgeschnitten und erlauben keine Bestimmung ihrer tatsächlichen Untergrenze.",
+            "gradingHints": [
+              "Bindungsunterschied und Signalstärke: 2 P.",
+              "Asymmetrische Reaktionen und Prospect-Theory-Bezug: 2 P.",
+              "Managerverhalten und Glättung: 1 P.",
+              "GM-Befund und Daten-/Darstellungsgrenzen: 2 P."
+            ],
+            "sourceRef": "Corporate Financial Management · Kapitel 5 · Folien 48–51"
+          }
+        ]
+      }
+    ]
   }
 ];

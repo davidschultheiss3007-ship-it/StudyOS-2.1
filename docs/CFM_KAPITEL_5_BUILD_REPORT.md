@@ -1,0 +1,47 @@
+# CFM · Kapitel 5 · Abschlussbericht
+
+Stand: 2026-12-11. Quelle: `2612015_ CorpFM - Vorlesung - Kapital 5.pdf`, 51 Folien, V26-12-07. Gebaut und registriert: `14-cfm-kapitalstrukturpolitik` (Folien 1–36, acht Sections) und `15-cfm-ausschuettungspolitik` (Folien 37–51, sechs Sections). Vier Quellenfragen mit Lösungen, vollständige Tabellen, Formeln und Abbildungen; zusätzlich zwölf Single-Choice-Fragen und ein Kapiteltraining mit sechs Aufgaben/45 Punkten. Trainingsdauer und Punkte sind didaktische Vorgaben.
+
+Die Rollen PDF Builder → Fidelity Auditor → Quality Upgrader → Exam Builder wurden beim Erstbau selbst nacheinander angewendet. Anschließend erfolgte der unabhängige Claude-Review `CFM_KAPITEL_5_CLAUDE_REVIEW.md` (PASS mit Auflagen). Die beiden erheblichen Abbildungsfehler des Erstbaus und die Text-/Prüfauflagen wurden im Korrekturdurchgang behoben. Inventar, Preserve-Map und überprüfbare Rekonstruktionsdetails: `CFM_KAPITEL_5_BUILD_NOTES.md`.
+
+**Nachreview-Nacharbeit:** Auch C-M1 und C-N1 aus `NACHREVIEW_SEMESTER5_CLAUDE.md` sind umgesetzt: Auf Folie 25 stehen die beiden Labels jetzt unter ihrer jeweiligen Kurve und tragen deren semantischen Farbton. Beide Browserprüfer haben verständliche Pflichtargument-Fehler und optionale Ausgabeordner. Die vorherige Platzierung in freien Flächen war trotz fehlender Überschneidung semantisch missverständlich; diese Zuordnung ist korrigiert. Aktuelle Nachweise: `output/playwright/cfm-nachreview/report-14.json`, `assessment-report.json` und Screenshots. Keine Punkte dieses Nachreview-Auftrags bleiben offen.
+
+## Geänderte Dateien
+
+- Modul: vier neue Dateien `topics/14-cfm-kapitalstrukturpolitik.{js,mdx}`, `topics/15-cfm-ausschuettungspolitik.{js,mdx}`; `topics/index.js`, `module.js`, `questions.js`, `exams.js` unter `src/modules/semester-5/corporate-financial-management/`.
+- Dokumentation: `docs/CFM_SOURCE_MAP.md`, `docs/CFM_EXAM_BUILD.md`, dieser Bericht und `docs/CFM_KAPITEL_5_BUILD_NOTES.md`; gezielte CFM-Zeile in `CONTENT_INDEX.md`, angehängter Eintrag in `TASK_LOG.md`.
+- Freigegebene Prüfkorrekturen: `tools/check-cfm-module.mjs` erwartet 14 Topics/14 Quellen, `tools/check-cfm-browser.mjs` 14 Quellen. Im Reviewdurchgang wurden ansonsten nur die beiden Kapitel-5-MDXs, zwölf neue Fragen, CFM-Baudokumentation und der CFM-Task-Log-Eintrag geändert.
+- Im letzten Nachreviewdurchgang ausschließlich: `topics/14-cfm-kapitalstrukturpolitik.mdx`, `tools/check-cfm-browser.mjs`, `tools/check-cfm-assessment.mjs`, CFM-Baudokumentation und CFM-Vermerk in `TASK_LOG.md`. Keine Komponenten oder anderen Module geändert.
+- Aktuelle QA-Nachweise: `output/playwright/cfm-workflow/report-14-15.json`, `report-14.json`, `assessment-report.json` und Screenshots. Der Bericht `report-14.json` prüft die abschließende reine Labelverschiebung von Folie 25. Frühere Nachweise: `output/playwright/cfm-kap5/`. Arbeitsskripte, Quellrenderings, Raster-Overlay und eingefrorener Produktionsbuild unter ignoriertem `tmp/cfm-kap5/`.
+
+## Qualitätssicherung
+
+- `npm run lint`: 0 Fehler, vier bestehende Warnungen in zentralen Komponenten.
+- Nach C-M1/C-N1 erneut: Modulcheck PASS (14 Topics/101 Sections/86 Fragen/4 Trainings/30 Aufgaben), Lint 0 Fehler/4 Bestandswarnungen, `npm run build` einschließlich PDF-/25-MiB-Assetcheck PASS. Produktionsbrowser Topic 14 bei 1440 px hell/390 px dunkel plus 360-px-Overflowcheck; außerdem vollständiger Assessment-Lauf in eigenem Ausgabeordner. Fehlende Pflichtargumente beider Prüfer gezielt getestet: Exit 2, Usage, kein TypeError. Numerische D*- und Rasterextrema-Regressionskontrollen weiterhin PASS.
+- `npm run build`: erfolgreich einschließlich PDF-/25-MiB-Assetcheck. Nach abschließender Labelverschiebung zusätzlich `npx vite build --outDir tmp/cfm-kap5/review-site-final --emptyOutDir` erfolgreich. Keine PDFs, alle Dateien unter 25 MiB; bestehende Chunk-/Plugin-Timing-Hinweise.
+- `node tools/check-cfm-module.mjs`: PASS ohne temporäre Anpassungen, 14 Topics, 101 Sections, 14 Quellen, 86 Fragen, vier Trainings, 30 Aufgaben; eindeutige IDs/Anker, MDX-Kompilierung, Antwortschlüssel und Punktesummen korrekt. Historisch schlugen beide Originalprüfer wegen ihrer Altzahlen fehl; dieser Fehler ist jetzt im Repo korrigiert.
+- `node tools/check-cfm-browser.mjs <playwright/index.mjs> http://127.0.0.1:4196 '14,15'`: PASS für beide Topics bei 1440 px hell und 390 px dunkel, zusätzlich 360 px ohne Seitenoverflow. Keine Konsolen-, Mermaid-, KaTeX- oder Importfehler, keine abgeschnittenen Texte/SVG-Beschriftungen und keine Diagrammtexte unter 12 px. Breite Quelleninhalte intern scrollbar mit sichtbarem Hinweis; acht Formeln in mobilen Rechenschritten. Nach letzter Labelverschiebung derselbe Originalprüfer für Präfix 14 erneut auf Port 4286.
+- Die pauschale Abnahme der Erstfassung war für Folien 25/51 unzutreffend, wie der unabhängige Review zeigte. Beide Abbildungen wurden nach der Korrektur neu gegen die vergrößerten Folien geprüft, inklusive Hell/Dunkel und internem Scrollbereich; zusätzliche numerische Geometrie- und Rasterextrema-Kontrollen dokumentiert. Die übrigen unveränderten Quellabbildungen behalten die vorangegangene Sichtprüfung.
+- Inhaltsnavigation, vier Quellenlösungen, reversible Erledigung einschließlich Reload-Persistenz sowie Drucksichtbarkeit aller Sections/Lösungen: PASS.
+- Assessment-Browser: alle vier Trainings in beiden Modi mit sämtlichen Lösungen/Bewertungshinweisen; alle 86 Quizfragen mit korrektem Ergebnis und Speicherung durchlaufen. 0 externe Inhaltsanfragen, 0 Fehler.
+- Git-HEAD-Datenvergleich: alle 74 bisherigen Fragen und drei bisherigen Trainings inhaltlich unverändert. Diff-Scope und Whitespace geprüft; keine Komponenten, Dependencies, fremden Module oder Quellen-PDFs verändert.
+
+Die aktuelle Review-Abnahme nutzt ausschließlich eingefrorene Produktionsbuilds. `tmp/cfm-kap5/check-review.py` bestätigt außerdem die beiden exakt getroffenen D*-Maxima, sämtliche Bézier-Kontrollpunkte auf/unter der Steuergeraden, die im Review beanstandeten GM-Vorzeichen/Extrema und unveränderte 74 Bestandsfragen.
+
+## Umsetzung der Reviewauflagen
+
+- **Folie 25:** Maxima und D*-Linien zusammengeführt; Wertkurven bleiben auf/unter der Steuergeraden. BW-Pfeil markiert nun den senkrechten Kurvenabstand, Beschriftungen überlagern keine Kurven oder D*-Linien; Ticks und Achsenbruch ergänzt.
+- **Folie 25 nach Nachreview:** Hohe Kosten: orange, dreizeilig bei (345, 300), unter dem orangen Bogen zwischen den D*-Linien. Geringe Kosten: blau, vierzeilig bei (560, 235), rechts von D* gering unter dem blauen Ast. Die y-Abweichung vom ungerenderten Vorschlag (200 → 235) vermeidet eine Berührung mit dem fallenden Ast; vollständiger Quellwortlaut erhalten.
+- **C-N1 / Prüferaufrufe:** `node tools/check-cfm-browser.mjs <playwright/index.mjs> <baseURL> 14 output/playwright/cfm-nachreview` und `node tools/check-cfm-assessment.mjs <playwright/index.mjs> <baseURL> output/playwright/cfm-nachreview`. Der bisherige Defaultpfad bleibt aus Kompatibilitätsgründen erhalten; der neue Nachweis wird separat geschrieben.
+- **Folie 51:** Spaltenmediane durch 68 rasterbasierte Knickpunkte ersetzt. Beispiele: Anfang 2006 +0,883 Dollar; Spitze 2007 +1,385; kurzes Tief 2007 −0,069; Ende 2007 −2,684. Abgeschnittene Segmente enden bei −5, letzte schmale Spitze 2008 erhalten. Dividende nun blau und als Stufenlinie, Gewinn rot und als Zickzacklinie benannt.
+- **Text/Mobil:** 2022e samt Schätzungshinweis; fehlender Eigenkapitalbegriff/Risikobegründung; Insolvenzkostenfolge korrekt zugeordnet; Originaldiskussionsfrage, CapitalQ-Quellschreibweise, Pecking-Order-Einordnung, Wiederholungsverweise und Singular-Folienangaben. Lange Formeln mehrzeilig; sichtbare Scrollhinweise.
+- **Quiz:** Zwölf neue Fragen mit plausibleren Verwechslungen und gleichmäßig verteilten, nicht periodischen Antwortpositionen überarbeitet. Vorhandene 74 Fragen und drei Trainings bleiben unverändert.
+- **Begründet nicht ergänzt:** Die in N6 vorgeschlagene externe Rechtskorrektur überschreitet die PDF-Quellenbasis und war vom Review nicht als aktuelles Recht geprüft; stattdessen wird ausdrücklich erklärt, dass die Folie keine getrennte Fristaussage belegt. Serienweises Stricheln ist nur ein optionaler M2-Vorschlag und von der vorhandenen DataChart-API nicht unterstützt; die lokale Lösung nutzt verschiedene Tokens plus benannte natürliche Kurvenformen. Keine zentrale API-/Komponentenänderung außerhalb CorpFM.
+
+## Quellenfehler, Ableitungen und offene Grenzen
+
+- Folie 13 verwechselt unveränderte WACC (15 %) mit Eigenkapitalkosten, die laut eigener Tabelle von 15 % auf 25 % steigen. Sichtbar als Fehler benannt.
+- Folie 40 enthält Summenzeilen, die um 2 bzw. 1 Mio. EUR von ihren sichtbaren Segmentzeilen abweichen; Originalwerte und Differenz erhalten.
+- Steuer-/Rückkaufrecht und historische Studien bleiben ausdrücklich Skriptstand. Die verkürzte gemeinsame Fünfjahresangabe zu Zins-/EBITDA-Vortrag wird nicht als aktuelles differenziertes Recht ausgegeben.
+- Bundesbank-Balken und GM-Linien sind kalibrierte Rasterrekonstruktionen, als solche markiert; keine erfundenen gedruckten Werte. GM-Verluste unter −5 werden nicht extrapoliert. Symbolische Theorieabbildungen bleiben symbolisch; ungleichmäßige Tickabstände auf Folie 43 erhalten.
+- Keine offenen COMPONENT-GAPs oder Test-Zählerkorrekturen. Kapitel 6 Risikomanagement liegt nicht vor; Modulstatus bleibt `in-progress`. Physische Geräte, Screenreader und paginierter Druck wurden nicht geprüft. Keine Commits, Pushes oder Deployments.

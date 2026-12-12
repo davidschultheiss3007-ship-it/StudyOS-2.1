@@ -1,0 +1,220 @@
+[
+  {
+    "width": 1440,
+    "scrollWidth": 1434,
+    "theme": "light",
+    "sections": [
+      "ioek-8-nachfrage",
+      "ioek-8-preisreaktionen",
+      "ioek-8-preisprozess",
+      "ioek-8-bestpreis",
+      "ioek-8-differenzierung",
+      "ioek-8-pd-grafiken",
+      "ioek-8-gleichgewicht",
+      "ioek-8-quersubvention"
+    ],
+    "katexErrors": [],
+    "figures": [
+      {
+        "title": "Folie 206 · Preisreaktion von Unternehmen 1",
+        "minFont": 15,
+        "clipped": []
+      },
+      {
+        "title": "Folie 207 · Preisreaktionen beider Unternehmen",
+        "minFont": 15,
+        "clipped": []
+      },
+      {
+        "title": "Folie 208 · Die drei Reaktionsbereiche hervorgehoben",
+        "minFont": 15,
+        "clipped": []
+      },
+      {
+        "title": "Folie 209 · Bertrand im Angebots-Nachfrage-Diagramm",
+        "minFont": 14,
+        "clipped": []
+      },
+      {
+        "title": "Folie 217 · Horizontale Produktdifferenzierung",
+        "minFont": 14,
+        "clipped": []
+      },
+      {
+        "title": "Folie 218 · Preisreaktionen ohne die alten Kurven",
+        "minFont": 14,
+        "clipped": []
+      },
+      {
+        "title": "Folie 219 · Vertikale Differenzierung: a steigt",
+        "minFont": 14,
+        "clipped": []
+      },
+      {
+        "title": "Folie 220 · a steigt und γ sinkt",
+        "minFont": 14,
+        "clipped": []
+      },
+      {
+        "title": "Folie 223 · Quersubventionierter Preis unter Grenzkosten",
+        "minFont": 15,
+        "clipped": []
+      }
+    ],
+    "pdfLinks": 0,
+    "console": {
+      "entries": [
+        {
+          "level": "debug",
+          "text": "[vite] connecting..."
+        },
+        {
+          "level": "debug",
+          "text": "[vite] connected."
+        },
+        {
+          "level": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+        },
+        {
+          "level": "debug",
+          "text": "[vite] connecting..."
+        },
+        {
+          "level": "debug",
+          "text": "[vite] connected."
+        },
+        {
+          "level": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+        },
+        {
+          "level": "debug",
+          "text": "[vite] hot updated: /src/styles/globals.css"
+        },
+        {
+          "level": "debug",
+          "text": "[vite] hot updated: /src/modules/semester-5/industrieoekonomik/topics/08-ioek-teil-8.mdx"
+        },
+        {
+          "level": "debug",
+          "text": "[vite] hot updated: /src/styles/globals.css"
+        },
+        {
+          "level": "debug",
+          "text": "[vite] hot updated: /src/modules/semester-5/industrieoekonomik/topics/08-ioek-teil-8.mdx"
+        }
+      ],
+      "truncated": false
+    }
+  },
+  {
+    "width": 390,
+    "scrollWidth": 385,
+    "theme": "dark",
+    "sections": [
+      "ioek-8-nachfrage",
+      "ioek-8-preisreaktionen",
+      "ioek-8-preisprozess",
+      "ioek-8-bestpreis",
+      "ioek-8-differenzierung",
+      "ioek-8-pd-grafiken",
+      "ioek-8-gleichgewicht",
+      "ioek-8-quersubvention"
+    ],
+    "katexErrors": [],
+    "figures": [
+      {
+        "title": "Folie 206 · Preisreaktion von Unternehmen 1",
+        "minFont": 15,
+        "clipped": []
+      },
+      {
+        "title": "Folie 207 · Preisreaktionen beider Unternehmen",
+        "minFont": 15,
+        "clipped": []
+      },
+      {
+        "title": "Folie 208 · Die drei Reaktionsbereiche hervorgehoben",
+        "minFont": 15,
+        "clipped": []
+      },
+      {
+        "title": "Folie 209 · Bertrand im Angebots-Nachfrage-Diagramm",
+        "minFont": 14,
+        "clipped": []
+      },
+      {
+        "title": "Folie 217 · Horizontale Produktdifferenzierung",
+        "minFont": 14,
+        "clipped": []
+      },
+      {
+        "title": "Folie 218 · Preisreaktionen ohne die alten Kurven",
+        "minFont": 14,
+        "clipped": []
+      },
+      {
+        "title": "Folie 219 · Vertikale Differenzierung: a steigt",
+        "minFont": 14,
+        "clipped": []
+      },
+      {
+        "title": "Folie 220 · a steigt und γ sinkt",
+        "minFont": 14,
+        "clipped": []
+      },
+      {
+        "title": "Folie 223 · Quersubventionierter Preis unter Grenzkosten",
+        "minFont": 15,
+        "clipped": []
+      }
+    ],
+    "pdfLinks": 0,
+    "console": {
+      "entries": [
+        {
+          "level": "debug",
+          "text": "[vite] connecting..."
+        },
+        {
+          "level": "debug",
+          "text": "[vite] connected."
+        },
+        {
+          "level": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+        },
+        {
+          "level": "debug",
+          "text": "[vite] connecting..."
+        },
+        {
+          "level": "debug",
+          "text": "[vite] connected."
+        },
+        {
+          "level": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+        },
+        {
+          "level": "debug",
+          "text": "[vite] hot updated: /src/styles/globals.css"
+        },
+        {
+          "level": "debug",
+          "text": "[vite] hot updated: /src/modules/semester-5/industrieoekonomik/topics/08-ioek-teil-8.mdx"
+        },
+        {
+          "level": "debug",
+          "text": "[vite] hot updated: /src/styles/globals.css"
+        },
+        {
+          "level": "debug",
+          "text": "[vite] hot updated: /src/modules/semester-5/industrieoekonomik/topics/08-ioek-teil-8.mdx"
+        }
+      ],
+      "truncated": false
+    }
+  }
+]

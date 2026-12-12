@@ -724,4 +724,214 @@ export const questions = [
     correctAnswers: [0, 1],
     explanation: 'Vermeide 3D, und setze Farben nur ein, wenn sie den Vergleich unterstützen. Eine bewusst gewählte Achsenskalierung und Boxplots für den Gruppenvergleich fördern dagegen den visuellen Vergleich.',
   },
+  {
+    "id": "ds-test-q01",
+    "topicId": "ds-hypothesentests",
+    "source": "Analyse von Finanzdaten & Data Science · Folien 277–279",
+    "type": "single",
+    "question": "Ein Test verwirft H0 nicht. Welche Formulierung ist korrekt?",
+    "options": [
+      "H0 ist bewiesen.",
+      "H0 wird nicht verworfen; die Belege reichen nicht zur Ablehnung.",
+      "H1 ist widerlegt.",
+      "H0 wird mit Sicherheit angenommen."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Die Gerichtsanalogie trennt fehlende Belege gegen H0 von einem Beweis ihrer Wahrheit."
+  },
+  {
+    "id": "ds-test-q02",
+    "topicId": "ds-hypothesentests",
+    "source": "Analyse von Finanzdaten & Data Science · Folien 282–283",
+    "type": "single",
+    "question": "p = 0,03 und das vorher festgelegte α = 0,05. Wie lautet die Entscheidung?",
+    "options": [
+      "H0 nicht verwerfen.",
+      "H0 ist mit 97 % Wahrscheinlichkeit falsch.",
+      "H0 verwerfen, da p kleiner als α ist.",
+      "Erst nach Kenntnis von p ein neues α wählen."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Entscheidungsregel der Quelle: p kleiner α führt zur Ablehnung von H0; der p-Wert ist keine Wahrscheinlichkeit der Hypothese."
+  },
+  {
+    "id": "ds-test-q03",
+    "topicId": "ds-hypothesentests",
+    "source": "Analyse von Finanzdaten & Data Science · Folien 284",
+    "type": "single",
+    "question": "Was ist ein Fehler erster Art?",
+    "options": [
+      "H0 verwerfen, obwohl sie gilt.",
+      "H0 nicht verwerfen, obwohl H1 gilt.",
+      "Einen Mittelwert berechnen.",
+      "Ein Konfidenzintervall angeben."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Der α-Fehler ist die Ablehnung einer tatsächlich geltenden Nullhypothese. Der andere Fehlentscheid ist der β-Fehler."
+  },
+  {
+    "id": "ds-test-q04",
+    "topicId": "ds-hypothesentests",
+    "source": "Analyse von Finanzdaten & Data Science · Folien 285–286",
+    "type": "single",
+    "question": "Der Welch-Test hat p = 0,4359. Was folgt bei α = 0,05?",
+    "options": [
+      "Die Mittelwerte sind exakt gleich.",
+      "H0 wird verworfen.",
+      "Die Standardabweichungen sind gleich.",
+      "Kein statistisch signifikanter Unterschied der Mittelwerte auf diesem Niveau."
+    ],
+    "correctAnswer": 3,
+    "explanation": "H0 wird nicht verworfen. Eine exakte Gleichheit der Mittelwerte ist damit nicht bewiesen."
+  },
+  {
+    "id": "ds-test-q05",
+    "topicId": "ds-hypothesentests",
+    "source": "Analyse von Finanzdaten & Data Science · Folien 287",
+    "type": "single",
+    "question": "Welche Interpretation passt zum Apple-Test mit p = 0,0006678?",
+    "options": [
+      "Der Mittelwert unterscheidet sich auf dem 5 %-Niveau signifikant von null.",
+      "H0 hat eine Wahrscheinlichkeit von 0,0006678.",
+      "Es gibt 3774 beobachtete Renditen.",
+      "Das 95%-Intervall enthält null."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Der p-Wert ist kleiner als 0,05 und das gedruckte Intervall [0,0004765784;0,0017700808] enthält null nicht.3774 sind die Freiheitsgrade."
+  },
+  {
+    "id": "ds-reg-q01",
+    "topicId": "ds-lineare-regression",
+    "source": "Analyse von Finanzdaten & Data Science · Folien 295–296",
+    "type": "single",
+    "question": "Was minimiert OLS?",
+    "options": [
+      "Die Anzahl der Beobachtungen.",
+      "Die Summe der quadrierten vertikalen Residuen.",
+      "Die Summe der X-Werte.",
+      "Den Achsenabschnitt."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Die Quelle definiert OLS durch die minimale Summe quadrierter Abstände der beobachteten Y-Werte von den geschätzten Y-Werten."
+  },
+  {
+    "id": "ds-reg-q02",
+    "topicId": "ds-lineare-regression",
+    "source": "Analyse von Finanzdaten & Data Science · Folien 310–313",
+    "type": "single",
+    "question": "Was bedeutet R² = 0,4566 im Modell tip ~ total_bill?",
+    "options": [
+      "Das Modell ist mit 45,66 % Wahrscheinlichkeit wahr.",
+      "45,66 % der Beobachtungen sind fehlerfrei.",
+      "Rund 45,66 % der Variation der Trinkgeldhöhe werden erklärt.",
+      "Die Modellform ist bewiesen."
+    ],
+    "correctAnswer": 2,
+    "explanation": "R² bezieht sich auf die Variation der abhängigen Variable tip. Die Anscombe-Beispiele zeigen, dass der Wert die Modellform nicht bestätigt."
+  },
+  {
+    "id": "ds-reg-q03",
+    "topicId": "ds-lineare-regression",
+    "source": "Analyse von Finanzdaten & Data Science · Folien 300–301",
+    "type": "single",
+    "question": "Vier Marktsegmente werden mit Intercept und DAX als Referenz kodiert. Wie viele Dummyvariablen sind erforderlich?",
+    "options": [
+      "Vier",
+      "Zwei",
+      "Eine",
+      "Drei"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Bei vier Kategorien werden drei Dummies gebildet. DAX hat in allen drei Spalten den Wert null."
+  },
+  {
+    "id": "ds-reg-q04",
+    "topicId": "ds-lineare-regression",
+    "source": "Analyse von Finanzdaten & Data Science · Folien 329–330",
+    "type": "single",
+    "question": "Der Residuenmittelwert liegt etwa bei null, die Streuung wächst mit fitted. Welche Annahme ist fragwürdig?",
+    "options": [
+      "Konstante Varianz der Residuen.",
+      "Vorhandensein eines Intercepts.",
+      "Existenz der Zielvariable.",
+      "Alphanumerische Faktorordnung."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Die Quelle zeigt einen Trichter und bezeichnet die ungleiche Varianz als Heteroskedastizität. Ein konstanter Mittelwert gewährleistet keine konstante Varianz."
+  },
+  {
+    "id": "ds-reg-q05",
+    "topicId": "ds-lineare-regression",
+    "source": "Analyse von Finanzdaten & Data Science · Folien 334–336",
+    "type": "single",
+    "question": "Warum wird Apple-Beta zusätzlich gegen eins getestet?",
+    "options": [
+      "Weil summary standardmäßig gegen eins testet.",
+      "Weil der Standardtest gegen null eine andere Frage beantwortet.",
+      "Weil Beta immer genau eins sein muss.",
+      "Weil p-Werte nur für Intercepts gelten."
+    ],
+    "correctAnswer": 1,
+    "explanation": "summary testet den Koeffizienten gegen null. Für H0: β=1 wird (β̂−1)/se verwendet; der gedruckte zweiseitige p-Wert ist 0,1049602."
+  },
+  {
+    "id": "ds-reg-q06",
+    "topicId": "ds-lineare-regression",
+    "source": "Analyse von Finanzdaten & Data Science · Folien 348–351",
+    "type": "single",
+    "question": "Im Modell tip ~ total_bill + smoker ist smokerYes = −0,148924. Worauf bezieht sich der Vergleich?",
+    "options": [
+      "Auf alle Rechnungen unabhängig von total_bill.",
+      "Auf einen Unterschied der Rechnungshöhen.",
+      "Auf Raucher gegenüber Nichtrauchern bei gleicher Rechnungshöhe.",
+      "Auf die Wahrscheinlichkeit des Rauchens."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Der multiple Koeffizient ist ceteris paribus zu interpretieren. Unter Kontrolle der Rechnungshöhe ist der geschätzte Raucherunterschied negativ und bei p=0,272 nicht signifikant."
+  },
+  {
+    "id": "ds-reg-q07",
+    "topicId": "ds-lineare-regression",
+    "source": "Analyse von Finanzdaten & Data Science · Folien 373–375",
+    "type": "single",
+    "question": "Welcher R-Term nimmt den quadratischen Einfluss von Zeit ausdrücklich als Berechnung ins Modell auf?",
+    "options": [
+      "Zeit | Zeit",
+      "I(Zeit^2)",
+      "Zeit == 2",
+      "factor(Zeit)"
+    ],
+    "correctAnswer": 1,
+    "explanation": "I(...) steht für as Is. Die Quelle verwendet Ersparnis ~ Zeit + I(Zeit^2)."
+  },
+  {
+    "id": "ds-reg-q08",
+    "topicId": "ds-lineare-regression",
+    "source": "Analyse von Finanzdaten & Data Science · Folien 377",
+    "type": "single",
+    "question": "Was prüft der globale F-Test?",
+    "options": [
+      "Dass jeder Koeffizient einzeln signifikant ist.",
+      "Dass der Intercept null ist.",
+      "Dass die Residuen normalverteilt sind.",
+      "Ob alle Steigungskoeffizienten gemeinsam null sind."
+    ],
+    "correctAnswer": 3,
+    "explanation": "H0 lautet β1=…=βK=0. Die Alternative ist mindestens ein von null verschiedener Koeffizient."
+  },
+  {
+    "id": "ds-reg-q09",
+    "topicId": "ds-lineare-regression",
+    "source": "Analyse von Finanzdaten & Data Science · Folien 380–385",
+    "type": "single",
+    "question": "Welches Modell bevorzugt die AIC-Rückwärtswahl im tips-Beispiel am Ende?",
+    "options": [
+      "tip ~ total_bill + size",
+      "tip ~ day + time",
+      "tip ~ smoker",
+      "tip ~ sex + day + time"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Entfernt werden day, time, sex und smoker. Das gefundene Endmodell enthält total_bill und size mit AIC 9,528."
+  },
 ];

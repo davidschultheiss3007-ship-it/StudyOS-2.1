@@ -407,6 +407,8 @@ Use the `ds-` topic-ID prefix to keep progress IDs distinct across modules.
 | 07 | `ds-eda-zusammenhaenge` | same source, slides 195–225 | Built |
 | 08 | `ds-eda-zusammenfassung` | same source, slides 226–229 | Built |
 | 09 | `ds-normalverteilung` | `5_Data_Science_WS26_Kapitel_5.pdf`, slides 230–274 | Built |
+| 10 | `ds-hypothesentests` | `Data_Science_WS26_Kapitel_6.pdf`, slides 275–289 | Built |
+| 11 | `ds-lineare-regression` | `Data_Science_WS26_Kapitel_7.pdf`, slides 290–387 | Built |
 
 Read `docs/SEMESTER_5_PREPARATION.md` for the verified source inventory and proposed remaining
 topic mapping. PDFs are authoritative for broken OCR, figures and exact numbers. The module

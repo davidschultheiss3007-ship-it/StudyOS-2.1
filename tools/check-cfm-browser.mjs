@@ -1,12 +1,16 @@
-// node tools/check-cfm-browser.mjs <playwright/index.mjs> [baseURL] [prefixes, e.g. 01,02]
+// node tools/check-cfm-browser.mjs <playwright/index.mjs> [baseURL] [prefixes, e.g. 01,02] [outputDirectory]
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+if (!process.argv[2]) {
+  console.error('Usage: node tools/check-cfm-browser.mjs <playwright/index.mjs> [baseURL] [prefixes] [outputDirectory]');
+  process.exit(2);
+}
 const { chromium } = await import(pathToFileURL(path.resolve(process.argv[2])));
 const baseURL = process.argv[3] ?? 'http://127.0.0.1:4190';
 const selected = process.argv[4]?.split(',');
 const root = 'src/modules/semester-5/corporate-financial-management';
-const output = 'output/playwright/cfm-workflow';
+const output = process.argv[5] ?? 'output/playwright/cfm-workflow';
 fs.mkdirSync(output, { recursive: true });
 const files = fs.readdirSync(`${root}/topics`).filter(f => /^\d\d-.*\.js$/.test(f) && (!selected || selected.includes(f.slice(0, 2)))).sort();
 const entries = await Promise.all(files.map(async file => ({ file, meta: (await import(pathToFileURL(path.resolve(root, 'topics', file)))).meta })));
@@ -57,7 +61,7 @@ try {
     await page.locator('a[href="/module/corporate-financial-management"]').click();
     await page.waitForURL('**/module/corporate-financial-management');
     await page.locator('a[href^="/topic/corporate-financial-management/"]').first().waitFor();
-    ensure(await page.locator('main aside li').count()===13,'Expected 13 bibliographic references');
+    ensure(await page.locator('main aside li').count()===14,'Expected 14 bibliographic references');
     ensure(await page.locator('a[href$=".pdf"]').count()===0,'PDF must not be published');
     for (const {file,meta} of entries) {
       console.log(`Checking ${mode.name} ${file}`);

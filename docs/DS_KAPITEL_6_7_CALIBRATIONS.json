@@ -1,0 +1,1114 @@
+[
+  {
+    "slide": 322,
+    "rect": [
+      88,
+      15,
+      854,
+      471
+    ],
+    "x": [
+      440,
+      0,
+      634,
+      2
+    ],
+    "y": [
+      451,
+      0,
+      53,
+      40
+    ],
+    "method": "histogram top edges",
+    "binPixelWidth": 28.0
+  },
+  {
+    "slide": 357,
+    "rect": [
+      106,
+      16,
+      690,
+      469
+    ],
+    "x": [
+      200,
+      1980,
+      617,
+      2010
+    ],
+    "y": [
+      250,
+      0,
+      81,
+      20
+    ],
+    "method": "line",
+    "colour": "black",
+    "samples": 542
+  },
+  {
+    "slide": 357,
+    "rect": [
+      798,
+      16,
+      1396,
+      469
+    ],
+    "x": [
+      894,
+      1980,
+      1321,
+      2010
+    ],
+    "y": [
+      262,
+      0,
+      53,
+      6
+    ],
+    "method": "line",
+    "colour": "black",
+    "samples": 558
+  },
+  {
+    "slide": 357,
+    "rect": [
+      1505,
+      16,
+      2103,
+      469
+    ],
+    "x": [
+      1600,
+      1980,
+      2028,
+      2010
+    ],
+    "y": [
+      262,
+      0,
+      53,
+      6
+    ],
+    "method": "line",
+    "colour": "black",
+    "samples": 560
+  },
+  {
+    "slide": 357,
+    "rect": [
+      91,
+      578,
+      690,
+      1031
+    ],
+    "x": [
+      187,
+      1980,
+      615,
+      2010
+    ],
+    "y": [
+      781,
+      0,
+      1004,
+      -4
+    ],
+    "method": "line",
+    "colour": "black",
+    "samples": 550
+  },
+  {
+    "slide": 357,
+    "rect": [
+      812,
+      578,
+      1396,
+      1031
+    ],
+    "x": [
+      906,
+      1980,
+      1323,
+      2010
+    ],
+    "y": [
+      762,
+      0,
+      1001,
+      -20
+    ],
+    "method": "line",
+    "colour": "black",
+    "samples": 548
+  },
+  {
+    "slide": 357,
+    "rect": [
+      1526,
+      578,
+      2103,
+      1031
+    ],
+    "x": [
+      1619,
+      1980,
+      2037,
+      2010
+    ],
+    "y": [
+      807,
+      0,
+      1030,
+      -5
+    ],
+    "method": "line",
+    "colour": "black",
+    "samples": 528
+  },
+  {
+    "slide": 284,
+    "x": [
+      103,
+      -4,
+      310,
+      0,
+      414,
+      2,
+      621,
+      6
+    ],
+    "boundaryPixel": 395,
+    "method": "digitised H1 outline; equal-shape H0 translated by printed centre difference"
+  },
+  {
+    "slide": 330,
+    "method": "orange annotation endpoints from PDF vectors",
+    "imageBBox": [
+      356.6536865234375,
+      116.912109375,
+      684.2906494140625,
+      326.2984924316406
+    ],
+    "x": [
+      86,
+      1,
+      786,
+      6
+    ],
+    "y": [
+      255,
+      0,
+      16,
+      4
+    ],
+    "referenceLines": [
+      {
+        "segment": [
+          {
+            "x": 1.41706,
+            "y": 0.34429
+          },
+          {
+            "x": 5.39608,
+            "y": 3.76382
+          }
+        ],
+        "dashed": false,
+        "color": "var(--color-warning)"
+      },
+      {
+        "segment": [
+          {
+            "x": 1.41706,
+            "y": -1.14978
+          },
+          {
+            "x": 5.28854,
+            "y": -3.54359
+          }
+        ],
+        "dashed": false,
+        "color": "var(--color-warning)"
+      }
+    ]
+  },
+  {
+    "slide": 372,
+    "method": "orange annotation endpoints from PDF vectors",
+    "imageBBox": [
+      65.16409301757812,
+      349.37884521484375,
+      345.7851867675781,
+      492.988525390625
+    ],
+    "x": [
+      423,
+      1.5,
+      1194,
+      2.5
+    ],
+    "y": [
+      342,
+      0,
+      56,
+      0.2
+    ],
+    "referenceLines": [
+      {
+        "segment": [
+          {
+            "x": 1.40609,
+            "y": 0.23916
+          },
+          {
+            "x": 2.73238,
+            "y": 0.03485
+          }
+        ],
+        "dashed": false,
+        "color": "var(--color-warning)"
+      },
+      {
+        "segment": [
+          {
+            "x": 1.40609,
+            "y": -0.23432
+          },
+          {
+            "x": 2.73238,
+            "y": -0.0673
+          }
+        ],
+        "dashed": false,
+        "color": "var(--color-warning)"
+      }
+    ]
+  },
+  {
+    "slide": 324,
+    "method": "normal curve from PDF cubic Bézier coordinates; calibrated through image bbox",
+    "x": [
+      440,
+      0,
+      634,
+      2
+    ],
+    "y": [
+      451,
+      0,
+      53,
+      40
+    ]
+  },
+  {
+    "kind": "tips-data-validation",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/tips.csv",
+    "n": 244,
+    "coefficients": [
+      0.9202696135546726,
+      0.10502451738435345
+    ],
+    "smokerMeans": {
+      "No": 2.9918543046357615,
+      "Yes": 3.008709677419355
+    },
+    "sourceSlides": [
+      310,
+      338
+    ]
+  },
+  {
+    "slide": 360,
+    "rect": [
+      106,
+      16,
+      1241,
+      820
+    ],
+    "x": [
+      632,
+      0,
+      938,
+      4
+    ],
+    "y": [
+      429,
+      0,
+      130,
+      20
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": [
+      0.4023,
+      -0.8674
+    ],
+    "points": 309
+  },
+  {
+    "slide": 361,
+    "rect": [
+      106,
+      15,
+      1366,
+      909
+    ],
+    "x": [
+      690,
+      0,
+      1029,
+      4
+    ],
+    "y": [
+      474.5,
+      0,
+      142,
+      20
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": [
+      0.4061,
+      -0.7904
+    ],
+    "points": 333
+  },
+  {
+    "slide": 289,
+    "panel": "S&P500: price",
+    "rect": [
+      63,
+      33,
+      1191,
+      312
+    ],
+    "x": [
+      319,
+      2010,
+      1004,
+      2020
+    ],
+    "y": [
+      280,
+      1000,
+      94,
+      4000
+    ],
+    "method": "every column, dark-pixel min/max without averaging",
+    "min": 677.4193548,
+    "max": 4790.3225806
+  },
+  {
+    "slide": 289,
+    "panel": "S&P500: return",
+    "rect": [
+      63,
+      346,
+      1191,
+      625
+    ],
+    "x": [
+      319,
+      2010,
+      1004,
+      2020
+    ],
+    "y": [
+      476,
+      0,
+      369,
+      0.1
+    ],
+    "method": "every column, dark-pixel min/max without averaging",
+    "min": -0.1280374,
+    "max": 0.1102804
+  },
+  {
+    "slide": 295,
+    "rect": [
+      78,
+      78,
+      631,
+      574
+    ],
+    "x": [
+      78,
+      0,
+      631,
+      1
+    ],
+    "y": [
+      574,
+      0,
+      78,
+      1
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 31
+  },
+  {
+    "slide": 295,
+    "rect": [
+      78,
+      78,
+      631,
+      574
+    ],
+    "x": [
+      78,
+      0,
+      631,
+      1
+    ],
+    "y": [
+      574,
+      0,
+      78,
+      1
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 31
+  },
+  {
+    "slide": 295,
+    "rect": [
+      78,
+      78,
+      631,
+      574
+    ],
+    "x": [
+      78,
+      0,
+      631,
+      1
+    ],
+    "y": [
+      574,
+      0,
+      78,
+      1
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 31
+  },
+  {
+    "slide": 368,
+    "rect": [
+      88,
+      15,
+      707,
+      695
+    ],
+    "x": [
+      94,
+      0,
+      549,
+      20
+    ],
+    "y": [
+      677,
+      0,
+      224,
+      40
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 56
+  },
+  {
+    "slide": 370,
+    "rect": [
+      88,
+      15,
+      1430,
+      695
+    ],
+    "x": [
+      287,
+      0,
+      1272,
+      40
+    ],
+    "y": [
+      469,
+      0,
+      109,
+      10
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 100
+  },
+  {
+    "slide": 371,
+    "rect": [
+      95,
+      15,
+      707,
+      655
+    ],
+    "x": [
+      100,
+      0,
+      551,
+      20
+    ],
+    "y": [
+      629,
+      1,
+      122,
+      2.5
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 68
+  },
+  {
+    "slide": 372,
+    "rect": [
+      103,
+      15,
+      1430,
+      655
+    ],
+    "x": [
+      423,
+      1.5,
+      1194,
+      2.5
+    ],
+    "y": [
+      342,
+      0,
+      56,
+      0.2
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 100
+  },
+  {
+    "slide": 374,
+    "rect": [
+      83,
+      15,
+      814,
+      490
+    ],
+    "x": [
+      216,
+      10,
+      753,
+      50
+    ],
+    "y": [
+      266,
+      0,
+      20,
+      4
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 91
+  },
+  {
+    "slide": 375,
+    "rect": [
+      83,
+      15,
+      814,
+      490
+    ],
+    "x": [
+      87,
+      0,
+      710,
+      50
+    ],
+    "y": [
+      254,
+      0,
+      35,
+      3
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 89
+  },
+  {
+    "slide": 368,
+    "rect": [
+      88,
+      15,
+      707,
+      695
+    ],
+    "x": [
+      94,
+      0,
+      549,
+      20
+    ],
+    "y": [
+      677,
+      0,
+      224,
+      40
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 56
+  },
+  {
+    "slide": 368,
+    "rect": [
+      88,
+      15,
+      707,
+      695
+    ],
+    "x": [
+      94,
+      0,
+      549,
+      20
+    ],
+    "y": [
+      677,
+      0,
+      224,
+      40
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 56
+  },
+  {
+    "slide": 318,
+    "rect": [
+      94,
+      79,
+      697,
+      619
+    ],
+    "x": [
+      116,
+      -3,
+      674,
+      3
+    ],
+    "y": [
+      98,
+      2,
+      590,
+      -2
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 47
+  },
+  {
+    "slide": 318,
+    "rect": [
+      822,
+      79,
+      1425,
+      619
+    ],
+    "x": [
+      845,
+      -3,
+      1403,
+      3
+    ],
+    "y": [
+      94,
+      2,
+      577,
+      -1
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 36
+  },
+  {
+    "slide": 318,
+    "rect": [
+      84,
+      806,
+      697,
+      1346
+    ],
+    "x": [
+      107,
+      -3,
+      674,
+      3
+    ],
+    "y": [
+      832,
+      3,
+      1237,
+      0
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 33
+  },
+  {
+    "slide": 318,
+    "rect": [
+      846,
+      806,
+      1425,
+      1346
+    ],
+    "x": [
+      865,
+      -3,
+      1403,
+      3
+    ],
+    "y": [
+      822,
+      1.5,
+      1346,
+      -1.5
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 37
+  },
+  {
+    "slide": 326,
+    "rect": [
+      63,
+      22,
+      217,
+      90
+    ],
+    "x": [
+      93,
+      -1,
+      191,
+      1
+    ],
+    "y": [
+      29,
+      1,
+      80,
+      -1
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 45
+  },
+  {
+    "slide": 326,
+    "rect": [
+      266,
+      22,
+      428,
+      90
+    ],
+    "x": [
+      268,
+      -0.1,
+      390,
+      0.05
+    ],
+    "y": [
+      29,
+      2,
+      85,
+      -1
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 28
+  },
+  {
+    "slide": 326,
+    "rect": [
+      48,
+      136,
+      217,
+      204
+    ],
+    "x": [
+      69,
+      -1,
+      191,
+      1
+    ],
+    "y": [
+      187,
+      0,
+      161,
+      1
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 27
+  },
+  {
+    "slide": 326,
+    "rect": [
+      274,
+      136,
+      428,
+      204
+    ],
+    "x": [
+      306,
+      -1,
+      395,
+      1
+    ],
+    "y": [
+      146,
+      0.2,
+      199,
+      -0.2
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 39
+  },
+  {
+    "slide": 365,
+    "rect": [
+      24,
+      85,
+      593,
+      595
+    ],
+    "x": [
+      24,
+      0,
+      593,
+      1
+    ],
+    "y": [
+      595,
+      0,
+      85,
+      1
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 30
+  },
+  {
+    "slide": 365,
+    "rect": [
+      693,
+      85,
+      1262,
+      595
+    ],
+    "x": [
+      693,
+      0,
+      1262,
+      1
+    ],
+    "y": [
+      595,
+      0,
+      85,
+      1
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 30
+  },
+  {
+    "slide": 366,
+    "rect": [
+      20,
+      91,
+      752,
+      755
+    ],
+    "x": [
+      20,
+      0,
+      752,
+      1
+    ],
+    "y": [
+      755,
+      0,
+      91,
+      1
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 30
+  },
+  {
+    "slide": 366,
+    "rect": [
+      857,
+      91,
+      1590,
+      755
+    ],
+    "x": [
+      857,
+      0,
+      1590,
+      1
+    ],
+    "y": [
+      755,
+      0,
+      91,
+      1
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 30
+  },
+  {
+    "slide": 367,
+    "rect": [
+      43,
+      16,
+      219,
+      188
+    ],
+    "x": [
+      43,
+      0,
+      219,
+      1
+    ],
+    "y": [
+      188,
+      0,
+      16,
+      1
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 53
+  },
+  {
+    "slide": 367,
+    "rect": [
+      258,
+      16,
+      434,
+      188
+    ],
+    "x": [
+      258,
+      0,
+      434,
+      1
+    ],
+    "y": [
+      188,
+      0,
+      16,
+      1
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 61
+  },
+  {
+    "slide": 367,
+    "rect": [
+      473,
+      16,
+      649,
+      188
+    ],
+    "x": [
+      473,
+      0,
+      649,
+      1
+    ],
+    "y": [
+      188,
+      0,
+      16,
+      1
+    ],
+    "method": "8-connected raster groups; centroid per isolated group; distance maxima only within merged groups",
+    "regressionMask": null,
+    "points": 37
+  },
+  {
+    "slide": 370,
+    "method": "100 distinct residual marks inverted through printed fit yhat=-7.60101+2.00273*time; downstream root/polynomial reconstructions",
+    "count": 100,
+    "timeRange": [
+      0.994323,
+      25.752568
+    ],
+    "savingsRange": [
+      1.018397,
+      55.750151
+    ]
+  },
+  {
+    "slide": 365,
+    "panel": "Linearer Zusammenhang",
+    "method": "blue line endpoints measured from source raster",
+    "rect": [
+      24,
+      85,
+      593,
+      595
+    ],
+    "endpoints": [
+      {
+        "x": 0.043936731107205626,
+        "y": 0.08725490196078431
+      },
+      {
+        "x": 0.9560632688927944,
+        "y": 0.8892156862745098
+      }
+    ]
+  },
+  {
+    "slide": 365,
+    "panel": "Nicht-linearer Zusammenhang",
+    "method": "blue line endpoints measured from source raster",
+    "rect": [
+      693,
+      85,
+      1262,
+      595
+    ],
+    "endpoints": [
+      {
+        "x": 0.043936731107205626,
+        "y": 0.11176470588235295
+      },
+      {
+        "x": 0.9560632688927944,
+        "y": 0.696078431372549
+      }
+    ]
+  },
+  {
+    "slide": 302,
+    "method": "Nachreview: beide Segmente am vorhandenen Datenpunkt; fitted-Hoehe aus der gezeichneten Geraden interpoliert",
+    "observation": {
+      "x": 0.703436,
+      "y": 0.822581
+    },
+    "fitted": 0.6619995217391303,
+    "mean": 0.535
+  }
+]

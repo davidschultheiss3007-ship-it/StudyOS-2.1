@@ -1259,5 +1259,200 @@ export const questions = [
     "correctAnswer": 3,
     "explanation": "Auflösung, Liquidation und Löschung sind getrennte Stufen. §§ 72, 73 GmbHG schützen die Gläubiger; verbotene vorzeitige Verteilung kann die Liquidatoren haftbar machen.",
     "source": "Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 8 · Folien 50–57"
+  },
+  {
+    "id": "wr9-q01",
+    "topicId": "wr-verein-ag-und-se",
+    "type": "single",
+    "question": "Was trägt im Quellenfall die Eintragung der Digitalwerkstatt als Idealverein?",
+    "options": [
+      "Jeder entgeltliche Verkauf schließt einen Idealverein aus.",
+      "Die Gemeinnützigkeit ersetzt sowohl die Satzung als auch die Wahl eines Vorstands.",
+      "Der Laptopverkauf ist dem ideellen Jugendbildungszweck untergeordnet.",
+      "Drei Gründer genügen für die Eintragung."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Das Nebenzweckprivileg erlaubt untergeordnete wirtschaftliche Tätigkeit; für die Eintragung sind sieben Mitglieder erforderlich.",
+    "source": "Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 9 · Folien 6–9"
+  },
+  {
+    "id": "wr9-q02",
+    "topicId": "wr-verein-ag-und-se",
+    "type": "single",
+    "question": "Lea bestellt über der eingetragenen Satzungsgrenze des Vereins. Was gilt?",
+    "options": [
+      "Die eingetragene Beschränkung wirkt nach außen; ohne Genehmigung bleibt der Verein ungebunden.",
+      "Der Verein bleibt stets gebunden, weil Satzungsgrenzen nur im Innenverhältnis wirken.",
+      "Jede Satzungsgrenze ist nur intern wirksam.",
+      "Lea haftet allein deshalb nach § 31 BGB."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Anders als bei der AG kann die Satzung die Vertretungsmacht des Vereinsvorstands mit Außenwirkung begrenzen (§§ 26, 68, 70 BGB).",
+    "source": "Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 9 · Folien 10–13"
+  },
+  {
+    "id": "wr9-q03",
+    "topicId": "wr-verein-ag-und-se",
+    "type": "single",
+    "question": "Welche Aussage entspricht der Satzungsstrenge der AG?",
+    "options": [
+      "Der Investor darf den Vorstand unmittelbar bestellen, wenn die Satzung ihm dieses Recht einräumt.",
+      "Die Hauptversammlung darf dem Vorstand immer Weisungen erteilen.",
+      "Ein notarieller Gesellschaftsvertrag ist entbehrlich.",
+      "Abweichungen vom AktG sind nur bei ausdrücklicher gesetzlicher Zulassung möglich."
+    ],
+    "correctAnswer": 3,
+    "explanation": "§ 23 Abs. 5 AktG begrenzt Abweichungen; die geforderten Weisungs- und Bestellungsrechte sind im Fall unzulässig.",
+    "source": "Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 9 · Folien 18–21"
+  },
+  {
+    "id": "wr9-q04",
+    "topicId": "wr-verein-ag-und-se",
+    "type": "single",
+    "question": "Bernd überträgt vinkulierte Namensaktien ohne die verweigerte Zustimmung. Wer gilt gegenüber der AG als Aktionär?",
+    "options": [
+      "Stets der Käufer nach Zahlung.",
+      "Bernd als im Aktienregister Eingetragener.",
+      "Jeder Inhaber des Kaufvertrags.",
+      "Vorübergehend niemand."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Ohne Zustimmung erfolgt kein Übergang (§ 68 Abs. 2 AktG); gegenüber der Gesellschaft zählt die Eintragung (§ 67 Abs. 2 AktG).",
+    "source": "Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 9 · Folien 22–25"
+  },
+  {
+    "id": "wr9-q05",
+    "topicId": "wr-verein-ag-und-se",
+    "type": "single",
+    "question": "Der AG-Vorstand kauft trotz Zustimmungsvorbehalts ohne Zustimmung. Welche Trennung ist richtig?",
+    "options": [
+      "Außen stets nichtig, innen pflichtgemäß.",
+      "Außen wirksam, innen pflichtwidrig.",
+      "Der Aufsichtsrat wird automatisch Käufer.",
+      "Die Hauptversammlung vertritt beim Kauf."
+    ],
+    "correctAnswer": 1,
+    "explanation": "§ 82 AktG lässt die Außenvertretung unbeschränkbar; der Zustimmungsvorbehalt bindet intern (§ 111 Abs. 4 AktG).",
+    "source": "Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 9 · Folien 30–33"
+  },
+  {
+    "id": "wr9-q06",
+    "topicId": "wr-verein-ag-und-se",
+    "type": "single",
+    "question": "Schützt die Business Judgment Rule den Kauf ohne Prüfung der Bücher und ohne Wertgutachten im Quellenfall?",
+    "options": [
+      "Ja, jede unternehmerische Entscheidung ist geschützt.",
+      "Ja, sobald der Vorstand auf Zeitdruck verweist.",
+      "Ja, Entlastung beseitigt jeden Ersatzanspruch.",
+      "Nein, es fehlt eine angemessene Informationsgrundlage."
+    ],
+    "correctAnswer": 3,
+    "explanation": "§ 93 Abs. 1 Satz 2 AktG schützt nur informierte Entscheidungen; Entlastung ist kein Verzicht (§ 120 Abs. 2 Satz 2 AktG).",
+    "source": "Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 9 · Folien 34–37"
+  },
+  {
+    "id": "wr9-q07",
+    "topicId": "wr-verein-ag-und-se",
+    "type": "single",
+    "question": "Welche Voraussetzung gehört nach dem Skript zur Anfechtung durch Tim Hofer?",
+    "options": [
+      "Erscheinen und Widerspruch zur Niederschrift sowie Klage binnen eines Monats.",
+      "Ein Widerspruch außerhalb der Hauptversammlung genügt; die Klage kann zu beliebiger Zeit folgen.",
+      "Die eigene Entlastung mit beschließen.",
+      "Ein Vorstandsposten bei der AG."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Die Quelle kombiniert §§ 243, 245 und 246 AktG: Rechtsverstoß, Anfechtungsbefugnis und Monatsfrist.",
+    "source": "Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 9 · Folien 42–45"
+  },
+  {
+    "id": "wr9-q08",
+    "topicId": "wr-verein-ag-und-se",
+    "type": "single",
+    "question": "Wer entscheidet nach dem Skript über die Verwendung des Bilanzgewinns?",
+    "options": [
+      "Allein der Vorstand.",
+      "Jeder Aktionär über den Jahresüberschuss.",
+      "Die Hauptversammlung nach § 174 AktG.",
+      "Der Investor unabhängig von einem Beschluss."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Vorstand und Aufsichtsrat stellen im Fall 500.000 Euro in Rücklagen ein; die Hauptversammlung verfügt nur über den verbleibenden Bilanzgewinn.",
+    "source": "Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 9 · Folien 46–49"
+  },
+  {
+    "id": "wr9-q09",
+    "topicId": "wr-verein-ag-und-se",
+    "type": "single",
+    "question": "Welcher SE-Gründungsweg ist im Quellenfall offen?",
+    "options": [
+      "Privatgründung durch Anna und Dr. Hofmann.",
+      "Umwandlung trotz erst 14 Monaten ausländischer Tochtergesellschaft.",
+      "Gründung ohne Mehrstaatenbezug.",
+      "Verschmelzung der deutschen und der österreichischen AG."
+    ],
+    "correctAnswer": 3,
+    "explanation": "Art. 2 SE-VO: die Verschmelzung zweier AG aus verschiedenen Mitgliedstaaten steht offen; Privatpersonen scheiden aus, die Umwandlung scheitert an der Zweijahresfrist.",
+    "source": "Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 9 · Folien 50–53"
+  },
+  {
+    "id": "wr9-q10",
+    "topicId": "wr-verein-ag-und-se",
+    "type": "single",
+    "question": "Wie beurteilt die Quelle die monistische SE und die Arbeitnehmerbeteiligung?",
+    "options": [
+      "Das monistische System ist wählbar; Beteiligung wird verhandelt, kein automatisches Drittel.",
+      "Die SE braucht zwingend einen Aufsichtsrat; das monistische System ist ausgeschlossen.",
+      "Die geschäftsführenden Direktoren sind weisungsfrei; der Verwaltungsrat kann sie nicht binden.",
+      "Die Eintragung ist vor dem Beteiligungsverfahren möglich; Verhandlungen folgen danach."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Art. 38 SE-VO erlaubt die Systemwahl; §§ 21, 35 SEBG regeln Verhandlung und Auffangregelung. Ohne Verfahren keine Eintragung (Art. 12 Abs. 2 SE-VO).",
+    "source": "Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 9 · Folien 54–57"
+  },
+  {
+    "id": "wr9-q11",
+    "topicId": "wr-verein-ag-und-se",
+    "type": "single",
+    "question": "16 von 20 Anwesenden stimmen bei insgesamt 30 Vereinsmitgliedern für einen neuen Vereinszweck. Die Einladung nennt nur „Satzungsänderung“. Was gilt im Quellenfall?",
+    "options": [
+      "Wirksam, weil 80 Prozent der Anwesenden mehr als drei Viertel der Stimmen sind.",
+      "Unwirksam: Alle Mitglieder müssten zustimmen; auch der Beschlussgegenstand war nicht bestimmt angekündigt.",
+      "Wirksam, weil eine Zweckänderung keine Satzungsänderung ist und daher formlos beschlossen wird.",
+      "Unwirksam nur wegen fehlender notarieller Beurkundung; alle sonstigen Anforderungen sind erfüllt."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Die Zweckänderung verlangt Zustimmung aller 30 Mitglieder (§ 33 Abs. 1 Satz 2 BGB). Zudem genügt die unbestimmte Ankündigung nicht (§ 32 Abs. 1 Satz 2 BGB). Der Formunterschied zur Folie ist im Topic gesondert markiert.",
+    "source": "Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 9 · Folien 14–17"
+  },
+  {
+    "id": "wr9-q12",
+    "topicId": "wr-verein-ag-und-se",
+    "type": "single",
+    "question": "Der Aufsichtsrat widerruft Annas Vorstandsbestellung wegen strategischer Differenzen. Welche Folge nennt die Quelle?",
+    "options": [
+      "Der Widerruf ist wie bei der GmbH jederzeit ohne besonderen Grund zulässig.",
+      "Der Widerruf ist sofort wirkungslos; Anna kann deshalb ohne Klage im Amt bleiben.",
+      "Der Widerruf wird allein durch eine Weisung des Aufsichtsratsvorsitzenden rechtmäßig.",
+      "Es fehlt ein wichtiger Grund; der Widerruf wirkt dennoch bis zur rechtskräftigen Feststellung des Gegenteils."
+    ],
+    "correctAnswer": 3,
+    "explanation": "Strategische Differenzen genügen nach der Quelle nicht als wichtiger Grund (§ 84 Abs. 4 AktG). Der Widerruf bleibt bis zur rechtskräftigen Feststellung wirksam; Anna muss klagen.",
+    "source": "Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 9 · Folien 26–29"
+  },
+  {
+    "id": "wr9-q13",
+    "topicId": "wr-verein-ag-und-se",
+    "type": "single",
+    "question": "Die AG lädt ohne entsprechende Satzungsregel per E-Mail 14 Tage vor der Hauptversammlung ein. Tim Hofer fehlt. Wie ordnet die Quelle die Fehler ein?",
+    "options": [
+      "Die Formverletzung begründet nur Anfechtbarkeit; die zu kurze Frist macht Beschlüsse nichtig, unabhängig von Tim.",
+      "Beide Fehler bleiben folgenlos, weil E-Mail und eine Frist von zwei Wochen stets ausreichen.",
+      "Die Formverletzung macht Beschlüsse nichtig; die zu kurze Frist begründet Anfechtbarkeit, eine Vollversammlung heilt hier nicht.",
+      "Beide Fehler sind automatisch geheilt, wenn nur die Mehrheit der Aktionäre anwesend ist."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Folie 40 unterscheidet Form (§ 121 Abs. 4; § 241 Nr. 1 AktG) und Frist (mindestens 30 Tage, § 123 Abs. 1 AktG). Eine Heilung nach § 121 Abs. 6 scheidet im Fall wegen Tims Abwesenheit aus.",
+    "source": "Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 9 · Folien 38–41"
   }
 ];

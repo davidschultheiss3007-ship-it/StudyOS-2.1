@@ -418,5 +418,65 @@ export const questions = [
     "correctAnswer": 2,
     "explanation": "Folie 200 beschreibt bei substituierbaren Gütern vollständige Nachfragewechsel nach kleinen Preissenkungen und anschließende Gegenunterbietungen. Hinreichend wahrnehmbare Differenzierung kann die vollständige Substituierbarkeit aufheben und so laut Quelle ruinösen Wettbewerb vermeiden helfen.",
     "source": "Industrieökonomik · Teil 7 · Folie 200"
+  },
+  {
+    "id": "ioek-8-q1",
+    "topicId": "ioek-teil-8",
+    "type": "single",
+    "question": "Was beschreibt das Bertrand-Paradoxon im symmetrischen Modell der Quelle?",
+    "options": [
+      "Zwei Anbieter halten durch Mengenabsprache den Monopolpreis und den Monopolgewinn.",
+      "Trotz Oligopol führt der Preiskampf zu Preis gleich Grenzkosten und null Überschussgewinn.",
+      "Der günstigere Anbieter setzt dauerhaft den Monopolpreis, weil der Rivale seine Kunden nicht zurückgewinnen kann.",
+      "Gleiche Preise bedeuten den vollständigen Absatz für genau einen Anbieter."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Die Folien 202–203 nennen bei identischen Grenzkosten p1 = p2 = GK und verschwindenden Überschussgewinn. Dies entspricht dem Konkurrenzresultat trotz zweier oligopolistischer Anbieter; positive Fixkosten sind damit nicht allgemein gedeckt.",
+    "source": "Industrieökonomik · Teil 8 · Folien 202–203"
+  },
+  {
+    "id": "ioek-8-q2",
+    "topicId": "ioek-teil-8",
+    "type": "single",
+    "question": "Warum kann eine Best-Preis-Garantie laut Skript den Unterbietungsanreiz abschwächen?",
+    "options": [
+      "Weil Kunden bei niedrigen Konkurrenzpreisen vertraglich auf den Erstattungsanspruch verzichten.",
+      "Weil beide Anbieter ihre Preise ausdrücklich absprechen und damit die sonst nötige Rückzahlung vermeiden.",
+      "Weil die Garantie aus allen Produkten unabhängige Monopolgüter macht.",
+      "Weil der Konkurrent die Differenz erstattet und am Ende beide weniger verdienen."
+    ],
+    "correctAnswer": 3,
+    "explanation": "Im Beispiel unterbietet Unternehmen 1 um 2 Euro, während Unternehmen 2 seinen Kunden die Differenz auszahlt. Beide teilen sich danach erneut den Markt bei geringeren Gewinnen; laut Quelle kann so ohne Absprache ein kartellähnliches Ergebnis entstehen.",
+    "source": "Industrieökonomik · Teil 8 · Folien 210–211"
+  },
+  {
+    "id": "ioek-8-q3",
+    "topicId": "ioek-teil-8",
+    "type": "single",
+    "question": "Welche Aussage folgt aus p1 = ((1 − γ)a + GK)/2 + γp2/2 bei stärkerer horizontaler Produktdifferenzierung?",
+    "options": [
+      "Kleineres Gamma senkt über Gamma/2 den Einfluss des Konkurrenzpreises.",
+      "Größeres Gamma schwächt den Preiseinfluss des Rivalen, weil die Produkte stärker differenziert sind.",
+      "Gamma null beseitigt die Preisabhängigkeit nur bei unterschiedlich hohen Grenzkosten beider Unternehmen.",
+      "Ein kleineres Gamma verändert nur die Absatzmenge und lässt die Steigung jeder Preisreaktion unverändert."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Folie 216 interpretiert kleineres Gamma als stärkere Differenzierung und geringere Wirkung des Konkurrenzpreises. Für Gamma null verschwinden in den Modellgleichungen die Kreuzterme; die Bezeichnung komplette Komplemente auf Folie 221 ist deshalb als Quellauffälligkeit benannt.",
+    "source": "Industrieökonomik · Teil 8 · Folien 213, 216, 221"
+  },
+  {
+    "id": "ioek-8-q4",
+    "topicId": "ioek-teil-8",
+    "type": "single",
+    "question": "Wie ermöglicht Quersubventionierung im Quellbeispiel einen Preis unterhalb der Grenzkosten?",
+    "options": [
+      "Die Gewinne der anderen Linie machen die Grenzkosten der verbilligten Linie rechnerisch negativ.",
+      "Der niedrige Preis erhöht den Absatz so stark, dass die verbilligte Produktlinie ihre eigenen Grenzkosten deckt.",
+      "Gewinne einer anderen Produktlinie decken die Verluste der Linie mit dem Preis unter Grenzkosten.",
+      "Beide Produktlinien müssen einzeln Überschüsse erwirtschaften, damit ein Verkauf unter Grenzkosten möglich ist."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Die Folien 222–223 beschreiben eine gewinnträchtige Produktlinie 1, deren Gewinne Verluste der Produktlinie 2 ausgleichen. Der niedrige Preis beseitigt die Verluste dieser Linie nicht; sie werden innerhalb des Unternehmens finanziert.",
+    "source": "Industrieökonomik · Teil 8 · Folien 222–223"
   }
 ];

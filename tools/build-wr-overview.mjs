@@ -1,11 +1,11 @@
-// Regenerate the unified view from the nine canonical topics, without copies.
+// Regenerate the unified view from the ten canonical topics, without copies.
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const directory = 'src/modules/semester-5/wirtschaftsrecht/topics';
-const files = fs.readdirSync(directory).filter(file => /^0[1-9]-.*\.js$/.test(file)).sort();
-if (files.length !== 9) throw new Error('All eight lectures and the reference must exist first.');
+const files = fs.readdirSync(directory).filter(file => /^(?:0[1-9]|10)-.*\.js$/.test(file)).sort((a, b) => Number(a.includes('gesetzestexte')) - Number(b.includes('gesetzestexte')) || a.localeCompare(b));
+if (files.length !== 10) throw new Error('All nine lectures and the reference must exist first.');
 const entries = await Promise.all(files.map(async (file, i) => ({
   file,
   number: i + 1,
@@ -14,16 +14,16 @@ const entries = await Promise.all(files.map(async (file, i) => ({
 const meta = {
   id: 'wr-gesamtansicht',
   title: 'Gesamtansicht · Wirtschaftsrecht',
-  source: 'Wirtschaftsrecht 2 · WS 2026/2027 · alle acht Vorlesungen (431 PDF-Seiten) und Gesetzessammlung (356 PDF-Seiten)',
+  source: 'Wirtschaftsrecht 2 · WS 2026/2027 · alle neun Vorlesungen (489 PDF-Seiten) und Gesetzessammlung (356 PDF-Seiten)',
   estimatedMinutes: entries.reduce((sum, entry) => sum + entry.meta.estimatedMinutes, 0),
   sections: entries.map(({ number, meta: item }) => ({
     id: `wr-gesamt-kapitel-${number}`,
     title: item.title,
     pages: item.source,
   })),
-  keyTakeaways: entries.slice(0, 8).map(entry => entry.meta.keyTakeaways[0]),
-  examFocus: entries.slice(0, 8).map(entry => entry.meta.examFocus[0]),
-  pitfalls: entries.slice(0, 8).map(entry => entry.meta.pitfalls[0]),
+  keyTakeaways: entries.slice(0, 9).map(entry => entry.meta.keyTakeaways[0]),
+  examFocus: entries.slice(0, 9).map(entry => entry.meta.examFocus[0]),
+  pitfalls: entries.slice(0, 9).map(entry => entry.meta.pitfalls[0]),
 };
 const body = entries.map(({ file, number }) => `import Kapitel${number} from './${file.replace(/\.js$/, '.mdx')}';
 import { meta as kapitel${number} } from './${file}';`).join('\n') + `

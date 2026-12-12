@@ -1,0 +1,384 @@
+[
+  {
+    "modul": "business-english",
+    "modulTitel": "Business English",
+    "semester": "semester-4",
+    "status": "fehlt",
+    "fehlend": "Alle Vorlesungs- und Skript-PDFs des Moduls Business English (genaue Kapitel-/Skriptnamen im Repo nicht belegt, da keinerlei Erstquelle vorhanden ist)",
+    "beleg": "src/modules/semester-4/business-english/module.js:8,11 (status: 'planned', topics: []); CONTENT_INDEX.md:10 (Status: 'geplant'); docs/TOPIC_BUILD_SPEC.md:388 ('### Business English — *no source material; placeholder only*'); sources/semester-4/business-english/ enthält ausschließlich .gitkeep.",
+    "vorhandeneQuellenOrdner": "sources/semester-4/business-english/",
+    "zielOrdner": "sources/semester-4/business-english/",
+    "suchbegriffeFuerMoodle": [
+      "Business English",
+      "English",
+      "Skript",
+      "Slides",
+      "Handout",
+      "HDBW"
+    ]
+  },
+  {
+    "modul": "human-resources",
+    "modulTitel": "Human Resources",
+    "semester": "semester-4",
+    "status": "unsicher",
+    "fehlend": "unsicher: Eigenes Skript/Kapitel zu 'Personalfreisetzung' (ggf. HR11)",
+    "beleg": "unsicher: sources/semester-4/human-resources/Markitdown/skript-01-einfuehrung.md:130-145 ('Überblick – Themenfelder': nennt u. a. 'Personalfreisetzung') sowie sources/semester-4/human-resources/skript-02-personalpolitik.pdf S. 18 (identische Themenfelder-Liste). In skript-01 bis skript-10 existiert kein eigenes Kapitel zur Personalfreisetzung (nur Fluktuationsquote in HR9 S. 5 und Kündigungsschutz des Datenschutzbeauftragten in HR8 S. 41). Da die HR-Skripte keine durchnummerierte Gesamtagenda enthalten, ist unklar, ob in Moodle ein separates Skript (z. B. HR11) vorliegt oder das Thema entfallen ist.",
+    "vorhandeneQuellenOrdner": "sources/semester-4/human-resources/",
+    "zielOrdner": "sources/semester-4/human-resources/",
+    "suchbegriffeFuerMoodle": [
+      "Human Resources",
+      "Personalfreisetzung",
+      "Kündigung",
+      "HR11",
+      "HR 11"
+    ]
+  },
+  {
+    "modul": "data-science",
+    "modulTitel": "Analyse von Finanzdaten & Data Science",
+    "semester": "semester-5",
+    "status": "fehlt",
+    "fehlend": "Kapitel 6: Hypothesentests (Abweichung auf Einstieg Folie 8: dort '6. Lineare Regression')",
+    "beleg": "sources/semester-5/Data Science/5_Data_Science_WS26_Kapitel_5.pdf S. 2 (Folie 231, Agenda: '6. Hypothesentests'); konsistent mit 1_Data Science_Einstieg.md:114 (Folie 11) sowie Folie 23 (Kap. 2), Folie 68 (Kap. 3) und Folie 103 (Kap. 4). Abweichende Agenda in 1_Data Science_Einstieg.md:79 (Folie 8: '6. Lineare Regression'); dokumentiert in docs/SEMESTER_5_PREPARATION.md:81-85 und src/modules/semester-5/data-science/module.js:16 ('Kapitel 1–5 sind verfügbar ... weitere Kapitel folgen mit den Quellen'). Im Ordner liegen nur Kapitel 1–5 vor.",
+    "vorhandeneQuellenOrdner": "sources/semester-5/Data Science/",
+    "zielOrdner": "sources/semester-5/Data Science/",
+    "suchbegriffeFuerMoodle": [
+      "Data Science",
+      "Analyse von Finanzdaten",
+      "Kapitel 6",
+      "6_Data",
+      "Hypothesentests",
+      "Lineare Regression",
+      "Schmitt"
+    ]
+  },
+  {
+    "modul": "data-science",
+    "modulTitel": "Analyse von Finanzdaten & Data Science",
+    "semester": "semester-5",
+    "status": "fehlt",
+    "fehlend": "Kapitel 7: Lineare Regression (Abweichung auf Einstieg Folie 8: dort '7. Regressionsdiagnostik')",
+    "beleg": "sources/semester-5/Data Science/5_Data_Science_WS26_Kapitel_5.pdf S. 2 (Folie 231, Agenda: '7. Lineare Regression'); konsistent mit 1_Data Science_Einstieg.md:115 (Folie 11) sowie den Agenden in Kapitel 2–4. Abweichende Agenda in 1_Data Science_Einstieg.md:80 (Folie 8: '7. Regressionsdiagnostik'); dokumentiert in docs/SEMESTER_5_PREPARATION.md:81-85 und CONTENT_INDEX.md:16. Im Ordner liegen nur Kapitel 1–5 vor.",
+    "vorhandeneQuellenOrdner": "sources/semester-5/Data Science/",
+    "zielOrdner": "sources/semester-5/Data Science/",
+    "suchbegriffeFuerMoodle": [
+      "Data Science",
+      "Analyse von Finanzdaten",
+      "Kapitel 7",
+      "7_Data",
+      "Lineare Regression",
+      "Regressionsdiagnostik",
+      "Schmitt"
+    ]
+  },
+  {
+    "modul": "data-science",
+    "modulTitel": "Analyse von Finanzdaten & Data Science",
+    "semester": "semester-5",
+    "status": "fehlt",
+    "fehlend": "Kapitel 8: Die Hausarbeit",
+    "beleg": "sources/semester-5/Data Science/5_Data_Science_WS26_Kapitel_5.pdf S. 2 (Folie 231, Agenda: '8. Die Hausarbeit') sowie 1_Data Science_Einstieg.md:81,116 (Folien 8 und 11) und docs/SEMESTER_5_PREPARATION.md:84-85 ('Eigene Quellen für ... Hausarbeit liegen im untersuchten Semester-5-Ordner noch nicht vor'). Im Ordner liegen nur Kapitel 1–5 vor.",
+    "vorhandeneQuellenOrdner": "sources/semester-5/Data Science/",
+    "zielOrdner": "sources/semester-5/Data Science/",
+    "suchbegriffeFuerMoodle": [
+      "Data Science",
+      "Analyse von Finanzdaten",
+      "Kapitel 8",
+      "8_Data",
+      "Die Hausarbeit",
+      "Hausarbeit",
+      "Schmitt"
+    ]
+  },
+  {
+    "modul": "corporate-financial-management",
+    "modulTitel": "Corporate Financial Management",
+    "semester": "semester-5",
+    "status": "fehlt",
+    "fehlend": "Kapitel 5: Finanzierungspolitik (Kapitalstruktur- und Dividendenpolitik)",
+    "beleg": "sources/semester-5/Corporate Financial Management/MD/1.CorpFM - Vorlesung 1.md:39,64,95 (Folie 4 Modulziel: 'die Kapitalstruktur- und Dividendenpolitik beurteilen'; Folien 6 und 9 Agenda: '5. Finanzierungspolitik'); wiederholt in 8-CorpFM S. 2 und 10-CorpFM S. 2 & 9; bestätigt in docs/CFM_SOURCE_MAP.md:27 ('Die Gesamtagenda kündigt zusätzlich Finanzierungspolitik und Risikomanagement an; dafür liegen weiterhin keine eigenen PDFs vor'), docs/CFM_WORKFLOW.md:51 und src/modules/semester-5/corporate-financial-management/module.js:19.",
+    "vorhandeneQuellenOrdner": "sources/semester-5/Corporate Financial Management/",
+    "zielOrdner": "sources/semester-5/Corporate Financial Management/",
+    "suchbegriffeFuerMoodle": [
+      "CorpFM",
+      "Corporate Financial Management",
+      "Kapitel 5",
+      "Finanzierungspolitik",
+      "Kapitalstruktur",
+      "Dividendenpolitik",
+      "Franzen"
+    ]
+  },
+  {
+    "modul": "corporate-financial-management",
+    "modulTitel": "Corporate Financial Management",
+    "semester": "semester-5",
+    "status": "fehlt",
+    "fehlend": "Kapitel 6: Risikomanagement",
+    "beleg": "sources/semester-5/Corporate Financial Management/MD/1.CorpFM - Vorlesung 1.md:40,65,96 (Folie 4 Modulziel: 'das Risikomanagement von Unternehmen beurteilen'; Folien 6 und 9 Agenda: '6. Risikomanagement'); bestätigt in docs/CFM_SOURCE_MAP.md:27, docs/CFM_WORKFLOW.md:51 und src/modules/semester-5/corporate-financial-management/module.js:19.",
+    "vorhandeneQuellenOrdner": "sources/semester-5/Corporate Financial Management/",
+    "zielOrdner": "sources/semester-5/Corporate Financial Management/",
+    "suchbegriffeFuerMoodle": [
+      "CorpFM",
+      "Corporate Financial Management",
+      "Kapitel 6",
+      "Risikomanagement",
+      "Franzen"
+    ]
+  },
+  {
+    "modul": "corporate-financial-management",
+    "modulTitel": "Corporate Financial Management",
+    "semester": "semester-5",
+    "status": "unsicher",
+    "fehlend": "unsicher: Formelsammlung Corporate Financial Management",
+    "beleg": "unsicher: sources/semester-5/Corporate Financial Management/MD/1.CorpFM - Vorlesung 1.md:56 (Folie 5, Spielregeln Klausur: 'Formelsammlung vorhanden') sowie src/modules/semester-5/corporate-financial-management/module.js:24. Keine Formelsammlung-PDF im Quellenordner vorhanden; unklar, ob sie vorab als PDF in Moodle bereitgestellt oder nur in der Klausur ausgeteilt wird.",
+    "vorhandeneQuellenOrdner": "sources/semester-5/Corporate Financial Management/",
+    "zielOrdner": "sources/semester-5/Corporate Financial Management/",
+    "suchbegriffeFuerMoodle": [
+      "CorpFM",
+      "Corporate Financial Management",
+      "Formelsammlung",
+      "Franzen"
+    ]
+  },
+  {
+    "modul": "corporate-financial-management",
+    "modulTitel": "Corporate Financial Management",
+    "semester": "semester-5",
+    "status": "unsicher",
+    "fehlend": "unsicher: Weitere Übungs-PDFs zu Kapitel 3, 4, 5 oder 6",
+    "beleg": "unsicher: Für Kapitel 2.1 und 2.2 existieren separate Übungs-PDFs (3-CorpFM - Vorlesung - Kapitel 2.1-Übung.pdf, 5-CorpFM - Vorlesung - Kapital 2.2-Übung.pdf). Für die vorhandenen Kapitel 3–4.5 sowie die fehlenden Kapitel 5–6 liegen keine separaten Übungs-PDFs im Quellenordner; ob weitere Übungs-PDFs in Moodle existieren, ist in den Skripten nicht belegt.",
+    "vorhandeneQuellenOrdner": "sources/semester-5/Corporate Financial Management/",
+    "zielOrdner": "sources/semester-5/Corporate Financial Management/",
+    "suchbegriffeFuerMoodle": [
+      "CorpFM",
+      "Übung",
+      "Kapitel 3",
+      "Kapitel 4",
+      "Kapitel 5",
+      "Kapitel 6"
+    ]
+  },
+  {
+    "modul": "industrieoekonomik",
+    "modulTitel": "Industrieökonomik",
+    "semester": "semester-5",
+    "status": "fehlt",
+    "fehlend": "Vorlesung Teil 8 ff. – Fortsetzung Kapitel 12: Oligopol und Preiskampf (12.d Formale Darstellung / Bertrand-Paradoxon, 12.e Auswege aus dem Bertrand-Paradoxon)",
+    "beleg": "sources/semester-5/Industrieökonomik/MD/Industrieökonomik WS 26-27 Teil 1.md:83-112 (Folie 4, Gesamtinhaltsverzeichnis: '12. Oligopol und Preiskampf' umfasst a–e bis Quersubventionierung). Laut docs/IOEK_TEIL_7_BUILD_NOTES.md:24 endet 'Industrieökonomik WS 26-27 Teil 7.pdf' auf Folie 200 bereits nach 12.c (Annahmen, Beispiele, Mechanismus); 12.d und 12.e fehlen.",
+    "vorhandeneQuellenOrdner": "sources/semester-5/Industrieökonomik/",
+    "zielOrdner": "sources/semester-5/Industrieökonomik/",
+    "suchbegriffeFuerMoodle": [
+      "Industrieökonomik",
+      "WS 26-27",
+      "Teil 8",
+      "Preiskampf",
+      "Bertrand",
+      "Schlick"
+    ]
+  },
+  {
+    "modul": "industrieoekonomik",
+    "modulTitel": "Industrieökonomik",
+    "semester": "semester-5",
+    "status": "fehlt",
+    "fehlend": "Vorlesung Teil 8 ff. – Abschnitt II 'Praktische Fragen der Industrieökonomik': Kapitel 13 (Produktwettbewerb und Marktzutritt), Kapitel 14 (Zweiseitige Märkte), Kapitel 15 (Forschung und Entwicklung)",
+    "beleg": "sources/semester-5/Industrieökonomik/MD/Industrieökonomik WS 26-27 Teil 1.md:83-135 (Folien 4–5, Gesamtinhaltsverzeichnis: 'II. Praktische Fragen der Industrieökonomik' mit 13. Produktwettbewerb und Marktzutritt, 14. Zweiseitige Märkte, 15. Forschung und Entwicklung). Vorhanden sind nur Teil 1–7 (Folien 1–200, bis Kap. 12c); die genaue Aufteilung auf Teil 8, 9, ... ist nicht bekannt.",
+    "vorhandeneQuellenOrdner": "sources/semester-5/Industrieökonomik/",
+    "zielOrdner": "sources/semester-5/Industrieökonomik/",
+    "suchbegriffeFuerMoodle": [
+      "Industrieökonomik",
+      "WS 26-27",
+      "Teil 8",
+      "Teil 9",
+      "Teil 10",
+      "Produktwettbewerb",
+      "Marktzutritt",
+      "Zweiseitige Märkte",
+      "Forschung und Entwicklung",
+      "Schlick"
+    ]
+  },
+  {
+    "modul": "industrieoekonomik",
+    "modulTitel": "Industrieökonomik",
+    "semester": "semester-5",
+    "status": "fehlt",
+    "fehlend": "Vorlesung Teil 8 ff. – Abschnitt III 'Wettbewerbsbeschränkungen und -politik': Kapitel 16 (Wettbewerbsbeschränkungen), Kapitel 17 (Wettbewerbspolitik)",
+    "beleg": "sources/semester-5/Industrieökonomik/MD/Industrieökonomik WS 26-27 Teil 1.md:117-135 (Folie 5, Gesamtinhaltsverzeichnis: 'III. Wettbewerbsbeschränkungen und -politik' mit 16. Wettbewerbsbeschränkungen und 17. Wettbewerbspolitik). Vorhanden sind nur Teil 1–7 (Folien 1–200, bis Kap. 12c).",
+    "vorhandeneQuellenOrdner": "sources/semester-5/Industrieökonomik/",
+    "zielOrdner": "sources/semester-5/Industrieökonomik/",
+    "suchbegriffeFuerMoodle": [
+      "Industrieökonomik",
+      "WS 26-27",
+      "Teil 10",
+      "Teil 11",
+      "Teil 12",
+      "Wettbewerbsbeschränkungen",
+      "Wettbewerbspolitik",
+      "Kartellamt",
+      "Schlick"
+    ]
+  },
+  {
+    "modul": "industrieoekonomik",
+    "modulTitel": "Industrieökonomik",
+    "semester": "semester-5",
+    "status": "fehlt",
+    "fehlend": "IÖK Vertiefung und Wiederholung Teil 8 ff. (zugehörige Übungsvertiefungs-PDFs zu den fehlenden Vorlesungsteilen ab Teil 8)",
+    "beleg": "Zu jedem der 7 vorhandenen Vorlesungsteile (Teil 1–7) liegt ein korrespondierendes Vertiefungsblatt unter sources/semester-5/Industrieökonomik/Übungsvertiefung/IÖK Vertiefung und Wiederholung Teil 1–7.pdf vor (docs/IOEK_SOURCE_MAP.md:7-17). Für die fehlenden Vorlesungsteile ab Teil 8 (Kapitel 12d–17) fehlen die entsprechenden Vertiefungsblätter.",
+    "vorhandeneQuellenOrdner": "sources/semester-5/Industrieökonomik/Übungsvertiefung/",
+    "zielOrdner": "sources/semester-5/Industrieökonomik/Übungsvertiefung/",
+    "suchbegriffeFuerMoodle": [
+      "IÖK",
+      "Vertiefung und Wiederholung",
+      "Teil 8",
+      "Teil 9",
+      "Teil 10",
+      "Übungsvertiefung",
+      "Industrieökonomik"
+    ]
+  },
+  {
+    "modul": "industrieoekonomik",
+    "modulTitel": "Industrieökonomik",
+    "semester": "semester-5",
+    "status": "unsicher",
+    "fehlend": "unsicher: Musterlösungen zu 'IÖK Vertiefung und Wiederholung Teil 1–7' (sowie fehlende gedruckte Folien 26 und 30 in Teil 1)",
+    "beleg": "unsicher: docs/IOEK_SOURCE_MAP.md:19,35,53,66 ('Die Vertiefungsblätter enthalten keine Musterlösungen'; 'Gedruckte Folien 26 und 30 fehlen in Teil 1'). Unklar, ob Musterlösungen als eigene PDFs in Moodle existieren oder nur in der Vorlesung besprochen werden; fehlende Folien 26/30 sind vermutlich ausgeblendete Folien im Export und kein separates PDF.",
+    "vorhandeneQuellenOrdner": "sources/semester-5/Industrieökonomik/",
+    "zielOrdner": "sources/semester-5/Industrieökonomik/Übungsvertiefung/",
+    "suchbegriffeFuerMoodle": [
+      "IÖK",
+      "Vertiefung",
+      "Lösung",
+      "Musterlösung",
+      "Industrieökonomik"
+    ]
+  },
+  {
+    "modul": "multidimensional-leadership",
+    "modulTitel": "Multidimensional Leadership",
+    "semester": "semester-5",
+    "status": "fehlt",
+    "fehlend": "Controlling Skript 2 (SK2 · Fortsetzung zu SK1 Grundlagen Controlling)",
+    "beleg": "sources/semester-5/Multidimensional Leadership/SK1-Grundlagen-Controlling-Leadership-HDBW-München-WS2026-2027.pdf S. 46 (gedruckte S. 45): 'Ende Skript 1 (Fortsetzung in Skript 2)'; dokumentiert in CONTENT_INDEX.md:23 ('Das angekündigte Controlling-Skript 2 liegt noch nicht vor'), docs/ML_SOURCE_MAP.md:22-23 und docs/ML_QA.md:5-6,83.",
+    "vorhandeneQuellenOrdner": "sources/semester-5/Multidimensional Leadership/",
+    "zielOrdner": "sources/semester-5/Multidimensional Leadership/",
+    "suchbegriffeFuerMoodle": [
+      "SK2",
+      "Skript 2",
+      "Controlling",
+      "Leadership",
+      "Multidimensional Leadership",
+      "Armbruster"
+    ]
+  },
+  {
+    "modul": "multidimensional-leadership",
+    "modulTitel": "Multidimensional Leadership",
+    "semester": "semester-5",
+    "status": "unsicher",
+    "fehlend": "unsicher: Fragebogen zum Selbstcheck ('Wer bin ich?') zum Workshop Führungspersönlichkeit",
+    "beleg": "unsicher: sources/semester-5/Multidimensional Leadership/SK-Führungspersönlichkeit-HDBW-M-WS-2026-2027.pdf S. 28 ('WER BIN ICH? Fragebogen zum Selbstcheck'), dokumentiert in docs/ML_SOURCE_MAP.md:26-27 ('enthält aber keine Fragen oder Auswertung dafür') und docs/ML_QA.md:83. Unklar, ob der Fragebogen als separates PDF in Moodle vorliegt oder analog im Workshop ausgeteilt wird.",
+    "vorhandeneQuellenOrdner": "sources/semester-5/Multidimensional Leadership/",
+    "zielOrdner": "sources/semester-5/Multidimensional Leadership/",
+    "suchbegriffeFuerMoodle": [
+      "Selbstcheck",
+      "Fragebogen",
+      "Wer bin ich",
+      "Führungspersönlichkeit",
+      "Leadership",
+      "Armbruster"
+    ]
+  },
+  {
+    "modul": "multidimensional-leadership",
+    "modulTitel": "Multidimensional Leadership",
+    "semester": "semester-5",
+    "status": "unsicher",
+    "fehlend": "unsicher: Weitere Leadership-Skripte / Begleittexte (z. B. zu Cluster 2 'Motivation & Kommunikation', Cluster 4 'Leadership & Zukunft') sowie Themenkatalog/Themenvergabe für die mündliche Prüfung",
+    "beleg": "unsicher: sources/semester-5/Multidimensional Leadership/Prüfungsleistung-Leadership-HDBW-München-WS2026-2027.pdf S. 2,5 nennt vier Themen-Cluster ('Cluster 1: Führung & Persönlichkeit', 'Cluster 2: Motivation & Kommunikation', 'Cluster 3: Controlling & Verantwortung', 'Cluster 4: Leadership & Zukunft') sowie 'Konkrete Themen & Vergabe folgen'. Zudem weisen die vorhandenen Begleitartikel-Dateinamen '1.2_Fuehrung_FAZ_10_2021 DE.pdf' und '2.2c_Elon Musk DE.pdf' auf eine nummerierte Materialsammlung hin. Explizite fehlende Skripttitel (außer SK2) sind jedoch nicht belegt.",
+    "vorhandeneQuellenOrdner": "sources/semester-5/Multidimensional Leadership/",
+    "zielOrdner": "sources/semester-5/Multidimensional Leadership/",
+    "suchbegriffeFuerMoodle": [
+      "Multidimensional Leadership",
+      "Motivation",
+      "Kommunikation",
+      "Leadership",
+      "Themenvergabe",
+      "SK",
+      "Armbruster"
+    ]
+  },
+  {
+    "modul": "qualitaetsmanagement",
+    "modulTitel": "Qualitätsmanagement",
+    "semester": "semester-5",
+    "status": "unsicher",
+    "fehlend": "unsicher: Keine fehlenden Kapitel-PDFs; unklar, ob eine vollständigere/neuere Fassung von 'Vorlesung gesamt.pdf' ohne die 53 fehlenden Foliennummern bzw. mit Stand WS 26/27 existiert",
+    "beleg": "unsicher: Alle 8 Kapitel der Vorlesungsstruktur (Folie 2–3) und alle 7 Prozessmanagement-Arbeitsblätter liegen vor (status: 'done'). Laut docs/QM_SOURCE_MAP.md:3,42 fehlen in 'Vorlesung gesamt.pdf' (V 2.0, Okt 2025, 327 Seiten) jedoch 53 gedruckte Foliennummern zwischen 1 und 380 (18, 55, 97–99, 102, 105, 136, 139, 141, 178–186, 195, 199, 201, 206, 210, 215, 219–223, 229–231, 279, 289–290, 316–327, 331–334, 375). Unklar, ob es sich um bewusst ausgeblendete Folien handelt oder in Moodle eine vollständigere/aktuellere WS-26/27-Fassung existiert.",
+    "vorhandeneQuellenOrdner": "sources/semester-5/Qualitätsmanagement/",
+    "zielOrdner": "sources/semester-5/Qualitätsmanagement/",
+    "suchbegriffeFuerMoodle": [
+      "Qualitätsmanagement",
+      "Vorlesung gesamt",
+      "WS 26/27",
+      "Kleinschwärzer"
+    ]
+  },
+  {
+    "modul": "wirtschaftsrecht",
+    "modulTitel": "Wirtschaftsrecht",
+    "semester": "semester-5",
+    "status": "fehlt",
+    "fehlend": "Vorlesung Nr. 10: Rechnungslegung und Besteuerung der Gesellschaften",
+    "beleg": "sources/semester-5/Wirtschaftsrecht/Vorlesung_Nr_9_Folien_Verein_AG_und_SE_HDBW.pdf S. 58: 'Ausblick · Rechnungslegung und Besteuerung der Gesellschaften (Vorlesung 10)' (Jahresabschluss, GoB §§ 238, 239, 243 HGB; Bewertung/Offenlegung §§ 242, 246, 252, 264, 267, 325 HGB; Körperschaftsteuer, Gewerbesteuer, Abgeltungsteuer, Teileinkünfteverfahren; Umsatzsteuer §§ 1, 2, 15 UStG). Hinweis: Vorlesung Nr. 9 liegt bereits lokal im Ordner vor (noch nicht als Topic gebaut), Vorlesung Nr. 10 fehlt als PDF.",
+    "vorhandeneQuellenOrdner": "sources/semester-5/Wirtschaftsrecht/",
+    "zielOrdner": "sources/semester-5/Wirtschaftsrecht/",
+    "suchbegriffeFuerMoodle": [
+      "Wirtschaftsrecht",
+      "Vorlesung_Nr_10",
+      "Vorlesung 10",
+      "Rechnungslegung",
+      "Besteuerung",
+      "Köster"
+    ]
+  },
+  {
+    "modul": "wirtschaftsrecht",
+    "modulTitel": "Wirtschaftsrecht",
+    "semester": "semester-5",
+    "status": "unsicher",
+    "fehlend": "unsicher: Mögliche weitere Vorlesungen nach Nr. 10 (z. B. Vorlesung Nr. 11 ff.)",
+    "beleg": "unsicher: Weder Vorlesung Nr. 1 noch Vorlesung Nr. 9 enthalten eine Gesamtsemester-Agenda mit fixer Vorlesungsanzahl; jede Vorlesung gibt am Ende nur den Ausblick auf die unmittelbar folgende Vorlesung (VL 8 S. 58 -> VL 9; VL 9 S. 58 -> VL 10). Ob nach Vorlesung Nr. 10 weitere Vorlesungen folgen, ist erst aus VL 10 S. 58 bzw. Moodle ersichtlich.",
+    "vorhandeneQuellenOrdner": "sources/semester-5/Wirtschaftsrecht/",
+    "zielOrdner": "sources/semester-5/Wirtschaftsrecht/",
+    "suchbegriffeFuerMoodle": [
+      "Wirtschaftsrecht",
+      "Vorlesung_Nr_11",
+      "Vorlesung 11",
+      "Vorlesung_Nr_12",
+      "Köster"
+    ]
+  },
+  {
+    "modul": "wirtschaftsrecht",
+    "modulTitel": "Wirtschaftsrecht",
+    "semester": "semester-5",
+    "status": "unsicher",
+    "fehlend": "unsicher: Aktualisierte Fassung 'Wirtschaftsrecht_2_Relevante_Gesetzestexte_Definitionen.pdf' (ergänzt für Vorlesung 9 und 10 ff.)",
+    "beleg": "unsicher: sources/semester-5/Wirtschaftsrecht/Wirtschaftsrecht_2_Relevante_Gesetzestexte_Definitionen.pdf S. 9 dokumentiert zuletzt Ergänzungen 'für Vorlesung 8'; das Inhaltsverzeichnis (S. 1–8) enthält noch keine Normen zu SE-VO, SEAG, SEBG (VL 9) sowie § 264 HGB, KStG, GewStG, UStG (VL 10). Unklar, ob eine aktualisierte PDF-Version der Gesetzessammlung in Moodle vorliegt.",
+    "vorhandeneQuellenOrdner": "sources/semester-5/Wirtschaftsrecht/",
+    "zielOrdner": "sources/semester-5/Wirtschaftsrecht/",
+    "suchbegriffeFuerMoodle": [
+      "Wirtschaftsrecht",
+      "Gesetzestexte",
+      "Definitionen",
+      "Wirtschaftsrecht_2",
+      "Köster"
+    ]
+  }
+]

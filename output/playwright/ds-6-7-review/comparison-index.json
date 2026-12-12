@@ -1,0 +1,368 @@
+[
+  {
+    "slide": 284,
+    "title": "Fehler 1. Art (α), Fehler 2. Art (β) und Power",
+    "figure": 2,
+    "prefix": "10"
+  },
+  {
+    "slide": 289,
+    "title": "S&P500: price",
+    "figure": 6,
+    "prefix": "10"
+  },
+  {
+    "slide": 289,
+    "title": "S&P500: return",
+    "figure": 7,
+    "prefix": "10"
+  },
+  {
+    "slide": 295,
+    "title": "Punktwolke vor der Anpassung",
+    "figure": 0,
+    "prefix": "11"
+  },
+  {
+    "slide": 295,
+    "title": "Punktwolke mit OLS-Gerade",
+    "figure": 1,
+    "prefix": "11"
+  },
+  {
+    "slide": 297,
+    "title": "Trinkgeld und Rechnungshöhe",
+    "figure": 2,
+    "prefix": "11"
+  },
+  {
+    "slide": 302,
+    "title": "Gesamte, erklärte und nicht erklärte Abweichung",
+    "figure": 6,
+    "prefix": "11"
+  },
+  {
+    "slide": 297,
+    "title": "Trinkgeld: Regressionsgerade",
+    "figure": 13,
+    "prefix": "11"
+  },
+  {
+    "slide": 309,
+    "title": "Residuen: vertikale Abstände zur Geraden",
+    "figure": 14,
+    "prefix": "11"
+  },
+  {
+    "slide": 313,
+    "title": "Anscombe 1",
+    "figure": 15,
+    "prefix": "11"
+  },
+  {
+    "slide": 313,
+    "title": "Anscombe 2",
+    "figure": 16,
+    "prefix": "11"
+  },
+  {
+    "slide": 313,
+    "title": "Anscombe 3",
+    "figure": 17,
+    "prefix": "11"
+  },
+  {
+    "slide": 313,
+    "title": "Anscombe 4",
+    "figure": 18,
+    "prefix": "11"
+  },
+  {
+    "slide": 314,
+    "title": "Steigung: Δx = 1 und Δy = βk",
+    "figure": 19,
+    "prefix": "11"
+  },
+  {
+    "slide": 318,
+    "title": "Abbildung A",
+    "figure": 24,
+    "prefix": "11"
+  },
+  {
+    "slide": 318,
+    "title": "Abbildung B",
+    "figure": 25,
+    "prefix": "11"
+  },
+  {
+    "slide": 318,
+    "title": "Abbildung C",
+    "figure": 26,
+    "prefix": "11"
+  },
+  {
+    "slide": 318,
+    "title": "Abbildung D",
+    "figure": 27,
+    "prefix": "11"
+  },
+  {
+    "slide": 320,
+    "title": "Ein extremer Punkt verändert die Gerade",
+    "figure": 28,
+    "prefix": "11"
+  },
+  {
+    "slide": 321,
+    "title": "Anscombe 3: mit und ohne einflussreichen Punkt",
+    "figure": 29,
+    "prefix": "11"
+  },
+  {
+    "slide": 322,
+    "title": "Histogramm der Residuen",
+    "figure": 30,
+    "prefix": "11"
+  },
+  {
+    "slide": 323,
+    "title": "Q-Q-Plot der Residuen",
+    "figure": 31,
+    "prefix": "11"
+  },
+  {
+    "slide": 324,
+    "title": "Histogramm mit Normalreferenz · Folie 324",
+    "figure": 32,
+    "prefix": "11"
+  },
+  {
+    "slide": 326,
+    "title": "Residualplot A",
+    "figure": 33,
+    "prefix": "11"
+  },
+  {
+    "slide": 326,
+    "title": "Residualplot B",
+    "figure": 34,
+    "prefix": "11"
+  },
+  {
+    "slide": 326,
+    "title": "Residualplot C",
+    "figure": 35,
+    "prefix": "11"
+  },
+  {
+    "slide": 326,
+    "title": "Residualplot D",
+    "figure": 36,
+    "prefix": "11"
+  },
+  {
+    "slide": 328,
+    "title": "Residuen gegen angepasste Werte",
+    "figure": 37,
+    "prefix": "11"
+  },
+  {
+    "slide": 330,
+    "title": "Trichtermarkierung der Lösung",
+    "figure": 38,
+    "prefix": "11"
+  },
+  {
+    "slide": 331,
+    "title": "Rechnungshöhe und Gruppengröße",
+    "figure": 39,
+    "prefix": "11"
+  },
+  {
+    "slide": 331,
+    "title": "Rechnungshöhe und Gruppengröße (Jitter)",
+    "figure": 40,
+    "prefix": "11"
+  },
+  {
+    "slide": 332,
+    "title": "Rechnungshöhe: Regression auf Gruppengröße",
+    "figure": 41,
+    "prefix": "11"
+  },
+  {
+    "slide": 338,
+    "title": "Trinkgeld und Raucherstatus (Jitter)",
+    "figure": 45,
+    "prefix": "11"
+  },
+  {
+    "slide": 343,
+    "title": "Trinkgeld und Wochentag",
+    "figure": 49,
+    "prefix": "11"
+  },
+  {
+    "slide": 349,
+    "title": "Trinkgeld: Rechnungshöhe und Raucherstatus",
+    "figure": 51,
+    "prefix": "11"
+  },
+  {
+    "slide": 357,
+    "title": "Gold",
+    "figure": 53,
+    "prefix": "11"
+  },
+  {
+    "slide": 357,
+    "title": "FX",
+    "figure": 54,
+    "prefix": "11"
+  },
+  {
+    "slide": 357,
+    "title": "FX.lag",
+    "figure": 55,
+    "prefix": "11"
+  },
+  {
+    "slide": 357,
+    "title": "Infl",
+    "figure": 56,
+    "prefix": "11"
+  },
+  {
+    "slide": 357,
+    "title": "MSCI",
+    "figure": 57,
+    "prefix": "11"
+  },
+  {
+    "slide": 357,
+    "title": "T.Bill",
+    "figure": 58,
+    "prefix": "11"
+  },
+  {
+    "slide": 359,
+    "title": "Korrelationsmatrix: Vorzeichen und Betrag",
+    "figure": 60,
+    "prefix": "11"
+  },
+  {
+    "slide": 360,
+    "title": "Goldrendite und FX",
+    "figure": 61,
+    "prefix": "11"
+  },
+  {
+    "slide": 361,
+    "title": "Goldrendite und FX.lag",
+    "figure": 62,
+    "prefix": "11"
+  },
+  {
+    "slide": 365,
+    "title": "Linearer Zusammenhang",
+    "figure": 63,
+    "prefix": "11"
+  },
+  {
+    "slide": 365,
+    "title": "Nicht-linearer Zusammenhang",
+    "figure": 64,
+    "prefix": "11"
+  },
+  {
+    "slide": 366,
+    "title": "Residuen: linearer Zusammenhang",
+    "figure": 65,
+    "prefix": "11"
+  },
+  {
+    "slide": 366,
+    "title": "Residuen: nicht-linearer Zusammenhang",
+    "figure": 66,
+    "prefix": "11"
+  },
+  {
+    "slide": 367,
+    "title": "Abflachender Verlauf",
+    "figure": 67,
+    "prefix": "11"
+  },
+  {
+    "slide": 367,
+    "title": "Beschleunigter Verlauf",
+    "figure": 68,
+    "prefix": "11"
+  },
+  {
+    "slide": 367,
+    "title": "Fallender Verlauf",
+    "figure": 69,
+    "prefix": "11"
+  },
+  {
+    "slide": 368,
+    "title": "Sparplan: Ersparnis über Zeit",
+    "figure": 72,
+    "prefix": "11"
+  },
+  {
+    "slide": 368,
+    "title": "Sparplan: Histogramm der Ersparnis",
+    "figure": 73,
+    "prefix": "11"
+  },
+  {
+    "slide": 370,
+    "title": "Lineares Modell: Residualplot",
+    "figure": 74,
+    "prefix": "11"
+  },
+  {
+    "slide": 371,
+    "title": "Zweifache Quadratwurzeltransformation",
+    "figure": 76,
+    "prefix": "11"
+  },
+  {
+    "slide": 371,
+    "title": "Histogramm der transformierten Ersparnis",
+    "figure": 77,
+    "prefix": "11"
+  },
+  {
+    "slide": 372,
+    "title": "Transformiertes Modell: Residualplot",
+    "figure": 78,
+    "prefix": "11"
+  },
+  {
+    "slide": 374,
+    "title": "Polynom 2. Grades: Residuen",
+    "figure": 81,
+    "prefix": "11"
+  },
+  {
+    "slide": 374,
+    "title": "Polynom 2. Grades: Modellkurve",
+    "figure": 82,
+    "prefix": "11"
+  },
+  {
+    "slide": 375,
+    "title": "Polynom 4. Grades: Residuen",
+    "figure": 83,
+    "prefix": "11"
+  },
+  {
+    "slide": 375,
+    "title": "Polynom 4. Grades: Modellkurve",
+    "figure": 84,
+    "prefix": "11"
+  }
+]

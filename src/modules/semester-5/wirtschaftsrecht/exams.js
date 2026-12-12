@@ -1,13 +1,13 @@
-// Eigene Trainingsaufgaben auf Grundlage der acht bereitgestellten Vorlesungs-PDFs.
-// Dauer und Punkte sind Trainingsvorgaben, kein behauptetes offizielles Prüfungsformat.
+// Eigene Trainingsaufgaben auf Grundlage der neun Vorlesungs-PDFs.
+// Dauer und Punkte sind Trainingsvorgaben, kein offizielles Prüfungsformat.
 export const exams = [
   {
     "id": "wr-probeklausur-a",
     "title": "Trainingsklausur A · Wirtschaftsrecht 2",
-    "label": "Alle acht Vorlesungen",
-    "description": "Quellenbasierte Fallprüfung über alle acht Vorlesungen mit ausformulierten Musterlösungen. Aufgabenfassung, 120 Minuten und 80 Punkte sind eigene Trainingsvorgaben; ein offizielles Klausurformat ist damit nicht belegt.",
-    "durationMinutes": 120,
-    "totalPoints": 80,
+    "label": "Alle neun Vorlesungen",
+    "description": "Quellenbasierte Fallprüfung über alle neun Vorlesungen mit ausformulierten Musterlösungen. Aufgabenfassung, 150 Minuten und 100 Punkte sind eigene Trainingsvorgaben; ein offizielles Klausurformat ist damit nicht belegt.",
+    "durationMinutes": 150,
+    "totalPoints": 100,
     "isDemo": false,
     "topics": [
       "Kaufleute",
@@ -17,13 +17,15 @@ export const exams = [
       "Handelsvertreter",
       "Handelsgeschäfte und Handelskauf",
       "Personengesellschaften",
-      "GmbH"
+      "GmbH",
+      "Verein, AG und SE"
     ],
     "instructions": [
-      "Bearbeite alle acht Aufgaben mit Sachverhaltsbezug und nenne die maßgeblichen Normen.",
+      "Bearbeite alle zehn Aufgaben mit Sachverhaltsbezug und nenne die maßgeblichen Normen.",
       "Löse jeden Fall getrennt; die Varianten aus den Vorlesungen bilden keine durchgehende gemeinsame Sachverhaltskette.",
       "Zeit, Punkte und Bewertungshinweise sind frei gesetzte Trainingsvorgaben, keine Angaben zu einer offiziellen Prüfung.",
       "Nutze zum Training die bereitgestellten Gesetzestexte; eine reale Hilfsmittelzulassung wird damit nicht behauptet.",
+      "Für die Aufgaben 9 und 10 zu Verein, AG und SE enthält die Gesetzessammlung nur einzelne Normen; arbeite dort mit den Normschemata aus Vorlesung 9. Die im Topic markierten Abweichungen zum heutigen Recht bleiben ausdrücklich gekennzeichnet.",
       "Rechtsaussagen beziehen sich auf die Vorlesungsunterlagen WS 2026/2027. Quellenstreitstände und dort genannte Unsicherheiten kenntlich lassen."
     ],
     "sections": [
@@ -169,16 +171,54 @@ export const exams = [
             "sourceRef": "Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 8 · Folien 14–17"
           }
         ]
+      },
+      {
+        "id": "wr-a-teil-3",
+        "title": "Teil 3 · Verein, AG und SE",
+        "points": 20,
+        "tasks": [
+          {
+            "id": "wr-a-aufgabe-09",
+            "topicId": "wr-verein-ag-und-se",
+            "type": "open",
+            "title": "Der Kauf ohne Zustimmung",
+            "points": 10,
+            "task": "Anna und Sophie Lang kaufen für die Weber Cloud AG ein Unternehmen für 3 Millionen Euro ohne die für Erwerbe über 1 Million Euro erforderliche Aufsichtsratszustimmung. Bücher und Wertgutachten prüfen sie nicht. Es entsteht ein Schaden von 2 Millionen Euro. Prüfe Außenwirksamkeit, interne Pflichtverletzung, Business Judgment Rule und Haftung. Darf der Aufsichtsrat wegen erteilter Entlastung auf die Verfolgung verzichten?",
+            "solution": "Der Erwerb ist nach außen wirksam, weil die Vertretungsmacht unbeschränkbar ist (§ 82 Abs. 1 AktG). Innen wurde der Zustimmungsvorbehalt verletzt (§§ 82 Abs. 2, 111 Abs. 4 AktG). Der Rechtsverstoß ist keine Ermessensentscheidung; ohne Prüfung fehlt zudem angemessene Information für § 93 Abs. 1 Satz 2 AktG. Beide haften der AG gesamtschuldnerisch für den Schaden von 2 Millionen Euro und müssen ihre Sorgfalt beweisen (§ 93 Abs. 2 AktG). Der Aufsichtsrat muss aussichtsreiche Ansprüche grundsätzlich verfolgen (ARAG/Garmenbeck); sonst droht eigene Haftung (§ 116 AktG). Entlastung ist kein Verzicht (§ 120 Abs. 2 Satz 2 AktG). Ein Verzicht setzt unter anderem drei Jahre und Zustimmung der Hauptversammlung voraus (§ 93 Abs. 4 AktG).",
+            "gradingHints": [
+              "Außenwirksamkeit und interne Pflichtverletzung: 3 P.",
+              "Informationsgrundlage und BJR: 2 P.",
+              "Schaden, Gesamtschuld und Beweislast: 2 P.",
+              "Verfolgungspflicht und Entlastung versus Verzicht: 3 P."
+            ],
+            "sourceRef": "Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 9 · Folien 30–37"
+          },
+          {
+            "id": "wr-a-aufgabe-10",
+            "topicId": "wr-verein-ag-und-se",
+            "type": "open",
+            "title": "Beschlüsse, Vorstand und Hauptversammlung",
+            "points": 10,
+            "task": "A: Im Verein mit 30 Mitgliedern stimmen 16 von 20 Anwesenden für eine Zweckänderung. Die Einladung nennt nur „Satzungsänderung“. Ist der Beschluss wirksam? B: Anna schließt für die AG allein einen Lizenzvertrag. Die Satzung schweigt zur Vertretung. Später widerruft der Aufsichtsrat ihre Bestellung allein wegen strategischer Differenzen. Prüfe Vertrag und Widerruf. C: Der Vorstand will das Plattformgeschäft mit 80 Prozent von Umsatz und Vermögen ausgliedern. Er hält die Hauptversammlung für unzuständig. Zu einer Versammlung lädt er ohne Satzungsregel per E-Mail 14 Tage vorher; Tim Hofer fehlt. Prüfe Zuständigkeit und Einberufungsmängel nach der Quelle.",
+            "solution": "A: Der Beschluss ist unwirksam. Die pauschale Ankündigung bezeichnet den Gegenstand nicht bestimmt genug (§ 32 Abs. 1 Satz 2 BGB). Für die Zweckänderung müssen alle 30 Mitglieder zustimmen (§ 33 Abs. 1 Satz 2 BGB); 16 von 20 reichen trotz 80 Prozent nicht. B: Bei schweigender Satzung gilt Gesamtvertretung (§ 78 Abs. 2 Satz 1 AktG); Annas Vertrag ist zunächst schwebend unwirksam und kann durch Sophie Lang genehmigt werden. Strategische Differenzen sind im Quellenfall kein wichtiger Grund für den Widerruf (§ 84 Abs. 4 AktG). Er wirkt dennoch bis zur rechtskräftigen Feststellung des Gegenteils; Anna muss klagen. C: Bei dem tiefen Eingriff in Aktionärsrechte verlangt die Quelle einen Hauptversammlungsbeschluss mit Dreiviertelmehrheit (Holzmüller/Gelatine); die Außenvertretung bleibt nach § 82 Abs. 1 AktG unberührt. E-Mail ohne Satzungsregel verfehlt die Form (§ 121 Abs. 4 AktG), Beschlüsse sind nichtig (§ 241 Nr. 1 AktG). 14 statt mindestens 30 Tagen verfehlen die Frist (§ 123 Abs. 1 AktG): Anfechtbarkeit. Keine Heilung durch Vollversammlung, weil Tim fehlt (§ 121 Abs. 6 AktG).",
+            "gradingHints": [
+              "A: unbestimmte Ankündigung und Zustimmung aller 30 Mitglieder: 3 P.",
+              "B: Gesamtvertretung/Genehmigung sowie fehlender wichtiger Grund/Wirkung bis zur Feststellung: 3 P.",
+              "C: ungeschriebene Zuständigkeit und Mehrheit, Form/Nichtigkeit, Frist/Anfechtbarkeit und keine Heilung: 4 P."
+            ],
+            "sourceRef": "Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 9 · Stationen 3, 6 und 9 · Folien 14–17, 26–29, 38–41"
+          }
+        ]
       }
     ]
   },
   {
     "id": "wr-probeklausur-b",
     "title": "Trainingsklausur B · Wirtschaftsrecht 2",
-    "label": "Alle acht Vorlesungen",
-    "description": "Quellenbasierte Fallprüfung über alle acht Vorlesungen mit ausformulierten Musterlösungen. Aufgabenfassung, 120 Minuten und 80 Punkte sind eigene Trainingsvorgaben; ein offizielles Klausurformat ist damit nicht belegt.",
-    "durationMinutes": 120,
-    "totalPoints": 80,
+    "label": "Alle neun Vorlesungen",
+    "description": "Quellenbasierte Fallprüfung über alle neun Vorlesungen mit ausformulierten Musterlösungen. Aufgabenfassung, 150 Minuten und 100 Punkte sind eigene Trainingsvorgaben; ein offizielles Klausurformat ist damit nicht belegt.",
+    "durationMinutes": 150,
+    "totalPoints": 100,
     "isDemo": false,
     "topics": [
       "Kaufleute",
@@ -188,13 +228,15 @@ export const exams = [
       "Handelsvertreter",
       "Handelsgeschäfte und Handelskauf",
       "Personengesellschaften",
-      "GmbH"
+      "GmbH",
+      "Verein, AG und SE"
     ],
     "instructions": [
-      "Bearbeite alle acht Aufgaben mit Sachverhaltsbezug und nenne die maßgeblichen Normen.",
+      "Bearbeite alle zehn Aufgaben mit Sachverhaltsbezug und nenne die maßgeblichen Normen.",
       "Löse jeden Fall getrennt; die Varianten aus den Vorlesungen bilden keine durchgehende gemeinsame Sachverhaltskette.",
       "Zeit, Punkte und Bewertungshinweise sind frei gesetzte Trainingsvorgaben, keine Angaben zu einer offiziellen Prüfung.",
       "Nutze zum Training die bereitgestellten Gesetzestexte; eine reale Hilfsmittelzulassung wird damit nicht behauptet.",
+      "Für die Aufgaben 9 und 10 zu Verein, AG und SE enthält die Gesetzessammlung nur einzelne Normen; arbeite dort mit den Normschemata aus Vorlesung 9. Die im Topic markierten Abweichungen zum heutigen Recht bleiben ausdrücklich gekennzeichnet.",
       "Rechtsaussagen beziehen sich auf die Vorlesungsunterlagen WS 2026/2027. Quellenstreitstände und dort genannte Unsicherheiten kenntlich lassen."
     ],
     "sections": [
@@ -337,6 +379,44 @@ export const exams = [
               "Versammlung bei halbem Kapitalverlust und keine Ersatz-Liquidation: 2 P."
             ],
             "sourceRef": "Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 8 · Folien 46–49, 54–57"
+          }
+        ]
+      },
+      {
+        "id": "wr-b-teil-3",
+        "title": "Teil 3 · Verein, AG und SE",
+        "points": 20,
+        "tasks": [
+          {
+            "id": "wr-b-aufgabe-09",
+            "topicId": "wr-verein-ag-und-se",
+            "type": "open",
+            "title": "Gesellschaft für Europa",
+            "points": 10,
+            "task": "Weber Cloud AG und Alpencode AG (Wien) wollen eine SE gründen. Vergleiche Privatgründung durch Anna und Dr. Hofmann, Umwandlung bei einer ausländischen Tochter seit 14 Monaten und Verschmelzung beider AG. Prüfe Sitz München bei Hauptverwaltung Wien sowie das monistische System und die Behauptung, Arbeitnehmer hätten automatisch ein Drittel der Sitze.",
+            "solution": "Natürliche Personen können keine SE gründen (Art. 2 SE-VO). Die Umwandlung setzt eine Tochter in einem anderen Mitgliedstaat seit zwei Jahren voraus; 14 Monate genügen nicht. Die Verschmelzung der beiden AG aus verschiedenen Mitgliedstaaten ist offen. Sitz und Hauptverwaltung müssen im selben Mitgliedstaat liegen (Art. 7 SE-VO); München/Wien scheidet aus. Art. 38 SE-VO erlaubt das monistische System mit Verwaltungsrat und weisungsgebundenen geschäftsführenden Direktoren. Arbeitnehmerbeteiligung wird verhandelt (§ 21 SEBG); kein automatisches Drittel, im Quellenfall nach Auffangregelung null Sitze (§ 35 SEBG). Ohne Beteiligungsverfahren keine Eintragung (Art. 12 Abs. 2 SE-VO).",
+            "gradingHints": [
+              "Gründungswege und Zweijahresfrist: 4 P.",
+              "Sitz und Hauptverwaltung: 2 P.",
+              "Monistisches System: 2 P.",
+              "Verhandlung, Auffangregelung und Eintragung: 2 P."
+            ],
+            "sourceRef": "Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 9 · Folien 50–57"
+          },
+          {
+            "id": "wr-b-aufgabe-10",
+            "topicId": "wr-verein-ag-und-se",
+            "type": "open",
+            "title": "Ausschluss, Weisung und Vollversammlung",
+            "points": 10,
+            "task": "A: Im Verein beschließt die Mitgliederversammlung unter „Verschiedenes“ Bernds Ausschluss mit 15 zu 5 Stimmen. Bernd wurde nicht eingeladen und nicht angehört. Laut Satzung entscheidet der Vorstand nach Anhörung über den Ausschluss. Prüfe den Ausschluss. B: Dr. Brandt als Aufsichtsratsvorsitzender weist Anna an, das Italien-Projekt zu stoppen. Anna und Sophie Lang bilden den Vorstand; die Satzung regelt die Vertretung nicht. Anna unterschreibt allein den Lizenzvertrag mit der CodeBase GmbH. Muss sie der Weisung folgen, und wie kann der Vertrag wirksam werden? C: Variante zur Einberufung aus Station 9: Die AG lädt ohne entsprechende Satzungsregel per E-Mail 14 Tage vor der Versammlung ein. Diesmal erscheinen sämtliche Aktionäre einschließlich Tim Hofer; keiner widerspricht der Beschlussfassung. Prüfe zunächst die Form- und Fristfehler und anschließend, ob die Vollversammlung diese Einberufungsmängel heilt.",
+            "solution": "A: Der Ausschluss ist unwirksam. Nach der Satzung ist der Vorstand zuständig, nicht die Mitgliederversammlung. Die Behandlung unter „Verschiedenes“ und die fehlende Einladung Bernds genügen nicht; außerdem fehlt das rechtliche Gehör durch Anhörung. Die Mehrheit von 15 zu 5 beseitigt diese Mängel nicht. B: Die Weisung bindet Anna nicht: Der Vorstand leitet unter eigener Verantwortung (§ 76 Abs. 1 AktG), der Aufsichtsrat führt nicht die Geschäfte (§ 111 Abs. 4 Satz 1 AktG). Bei schweigender Satzung vertreten die Vorstandsmitglieder gemeinschaftlich (§ 78 Abs. 2 Satz 1 AktG). Der allein geschlossene Vertrag ist zunächst schwebend unwirksam; Genehmigung durch Sophie Lang ist nach der Quellenlösung möglich. C: E-Mail ohne Satzungsregel verfehlt die Form (§ 121 Abs. 4 AktG); die Quelle ordnet dies § 241 Nr. 1 AktG zu. 14 statt mindestens 30 Tagen verfehlen die Frist (§ 123 Abs. 1 AktG); die Quelle nennt Anfechtbarkeit. Anders als im Originalfall fehlt hier niemand: Sämtliche Aktionäre sind erschienen und widersprechen der Beschlussfassung nicht. Damit greift die auf Folie 40 genannte Heilung durch Vollversammlung (§ 121 Abs. 6 AktG). Diese Aussage betrifft die Einberufungsmängel, nicht die Heilung beliebiger inhaltlicher Beschlussfehler.",
+            "gradingHints": [
+              "A: Zuständigkeit nach Satzung, Ankündigung/Ladung und fehlende Anhörung: 3 P.",
+              "B: eigenverantwortliche Leitung/keine bindende Weisung sowie Gesamtvertretung und Genehmigung: 3 P.",
+              "C: Form und Frist mit unterschiedlichen Fehlerfolgen: 2 P.; Vollversammlung ohne Widerspruch und Abgrenzung zum Originalfall: 2 P."
+            ],
+            "sourceRef": "Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 9 · Stationen 3, 6 und 9 · Folien 14–17, 26–29, 38–41"
           }
         ]
       }

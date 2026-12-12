@@ -12,6 +12,8 @@ import { meta as partSix } from './06-ioek-teil-6.js';
 import PartSixContent from './06-ioek-teil-6.mdx';
 import { meta as partSeven } from './07-ioek-teil-7.js';
 import PartSevenContent from './07-ioek-teil-7.mdx';
+import { meta as partEight } from './08-ioek-teil-8.js';
+import PartEightContent from './08-ioek-teil-8.mdx';
 
 export const topics = [
   { ...partOne, Content: PartOneContent },
@@ -21,4 +23,5 @@ export const topics = [
   { ...partFive, Content: PartFiveContent },
   { ...partSix, Content: PartSixContent },
   { ...partSeven, Content: PartSevenContent },
+  { ...partEight, Content: PartEightContent },
 ];

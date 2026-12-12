@@ -1,0 +1,217 @@
+<section id="cfm-ks-grundlagen">
+
+## Ziel und Annahmen der Kapitalstrukturpolitik
+
+<Callout type="info" title="Breite Quellabbildungen">Tabellen und Quellschemata lassen sich bei Bedarf innerhalb ihres Rahmens seitlich scrollen. Die Rechenformeln sind für schmale Ansichten in Schritte aufgeteilt.</Callout>
+
+<DefinitionBox term="Optimale Kapitalstruktur">Ziel ist die Maximierung des Unternehmenswertes: Enterprise Value = Wert des Gesamtkapitals. Kapitalstrukturpolitik entscheidet über die Aufteilung in Eigen- und Fremdkapital.</DefinitionBox>
+<Card title="Leitfragen und Einordnung">
+
+- Gibt es eine optimale Kapitalstruktur, und wie wird sie bestimmt?
+- Welche Faktoren beeinflussen sie? Lassen sich Muster erklären?
+- Kapitel 5.1 behandelt Kapitalstrukturpolitik; Kapitel 5.2 Ausschüttungspolitik. Die Gesamtagenda nennt danach Kapitel 6 Risikomanagement, zu dem kein Skript vorliegt.
+
+</Card>
+<CompareCard items={[
+{title:'Modigliani–Miller',points:['Irrelevanz-Theorem im vollkommenen Kapitalmarkt.']},
+{title:'Trade-Off-Theorie',points:['Neoklassische Abwägung von Steuervorteilen und Insolvenzkosten.']},
+{title:'Pecking-Order-Theorie',points:['Neoinstitutionalistische Finanzierungshierarchie.']}
+]} />
+<SourceNote>Folie 5 ist als Wiederholung aus Investition und Finanzierung gekennzeichnet.</SourceNote>
+<Card title="Vollkommener Markt: sämtliche Quellenannahmen" tone="accent" exam>
+
+- Keine Steuern, Transaktions- oder Emissionskosten.
+- Investoren und Unternehmen können dieselben Wertpapiere zum Barwert ihrer Cashflows handeln.
+- Finanzierungsentscheidungen beeinflussen die durch Investitionen erzeugten Cashflows nicht.
+- Finanzierungsentscheidungen liefern keine neuen Informationen über die Investitionen.
+
+</Card>
+<Callout type="merksatz">Der Gesamtwert entspricht dem Marktwert der von den Vermögensgegenständen erzeugten gesamten Cashflows. Unter diesen Annahmen ist der Marktwert unabhängig von der Kapitalstruktur.</Callout>
+
+<SourceNote>Corporate Financial Management · Kapitel 5 · Folien 1–5 · V26-12-07</SourceNote>
+</section>
+
+<section id="cfm-ks-mm-projekt">
+
+## MM-Projekt: Wert, Finanzierung, Risiko und Rendite
+
+<DataTable caption="Tabelle 14.1 · Zahlungen eines Projekts (Folie 6; EUR)" columns={[{"key": "c0", "label": "Zeitpunkt 0"}, {"key": "c1", "label": "Zeitpunkt 1: starke Wirtschaft"}, {"key": "c2", "label": "Zeitpunkt 1: schwache Wirtschaft"}]} rows={[{"c0": "−800", "c1": "1.400", "c2": "900"}]} />
+<Card title="Ausgangslage">
+
+- Anfangsinvestition heute: 800 EUR; beide Wirtschaftsszenarien sind gleich wahrscheinlich.
+- Die Konjunkturabhängigkeit erzeugt Marktrisiko. Risikoloser Zins: 5 %; geforderter Risikoaufschlag: 10 %; Projektkapitalkosten: 15 %.
+
+</Card>
+<Exercise title="Quellenfrage · Kapitalwert (Folie 7)" question="Wie hoch ist der Kapitalwert dieser Investitionsmöglichkeit?">
+<Formula title="Erwarteter Cashflow" expr={"\\begin{aligned}E(CF_1)&=\\tfrac12\\cdot1.400\\\\&+\\tfrac12\\cdot900\\\\&=1.150\\;\\mathrm{EUR}\\end{aligned}"} />
+<Formula title="Quellenlösung" expr={"\\begin{aligned}KW&=-800+\\frac{1.150}{1{,}15}\\\\&=-800+1.000\\\\&=200\\;\\mathrm{EUR}\\end{aligned}"} />
+</Exercise>
+<Exercise title="Quellenfrage · reine Eigenkapitalfinanzierung (Folie 8)" question="Wie viel zahlen Investoren für die Aktien, wenn ausschließlich Eigenkapital eingesetzt wird?">
+<Formula title="Marktwert des unverschuldeten Eigenkapitals" expr={"\\begin{aligned}BW&=\\frac{1.150}{1{,}15}\\\\&=1.000\\;\\mathrm{EUR}\\end{aligned}"} />
+Der Unternehmer nimmt 1.000 EUR auf, bezahlt 800 EUR Investitionskosten und behält den Kapitalwert von 200 EUR. Ohne Fremdkapital entsprechen die Eigenkapital-Cashflows den Projekt-Cashflows.
+</Exercise>
+<DefinitionBox term="Eigenkapital des unverschuldeten Unternehmens (Folie 9)">Eigenkapital eines Unternehmens ohne Fremdkapital. Seine Cashflows entsprechen den Projekt-Cashflows; damit entspricht auch sein Risiko dem Projektrisiko. Die erwartete Rendite von 15 % vergütet die Anteilseigner deshalb angemessen für das übernommene Risiko.</DefinitionBox>
+<Formula title="Unverschuldete Eigenkapitalrendite (Folie 9)" expr={"\\begin{aligned}E(r_U)&=\\tfrac12\\cdot40\\%\\\\&+\\tfrac12\\cdot(-10\\%)\\\\&=15\\%\\end{aligned}"} />
+<Exercise title="Quellenfrage · Fremd- und Eigenkapital (Folien 10–12)" question="Das Unternehmen nimmt 500 EUR Kredit zum risikolosen Zins auf. Wie viel Eigenkapital kann es zusätzlich aufnehmen?">
+<DataTable caption="Tabelle 14.3 · Werte und Zahlungen des verschuldeten Unternehmens (EUR)" columns={[{"key": "c0", "label": "Anspruch"}, {"key": "c1", "label": "Anfangswert t₀"}, {"key": "c2", "label": "Starke Wirtschaft t₁"}, {"key": "c3", "label": "Schwache Wirtschaft t₁"}]} rows={[{"c0": "Fremdkapital", "c1": "500", "c2": "525", "c3": "525"}, {"c0": "Eigenkapital", "c1": "E = ?; Lösung: 500", "c2": "875", "c3": "375"}, {"c0": "Unternehmen", "c1": "1.000", "c2": "1.400", "c3": "900"}]} />
+<Formula title="Quellenlösung und vorrangige Kredittilgung" expr={"\\begin{aligned}D_1&=500\\cdot1{,}05\\\\&=525\\\\E&=1.000-500\\\\&=500\\end{aligned}"} />
+Nach dem Gesetz des einheitlichen Preises haben identische gesamte Cashflows denselben Barwert: Fremd- und Eigenkapitalzahlungen summieren sich weiterhin zu den Projektzahlungen. Das Eigenkapital wird wegen geringerer eigener Cashflows für 500 statt 1.000 EUR verkauft. Zusammen werden trotzdem 1.000 EUR beschafft; die Finanzierung ist unter den MM-Annahmen indifferent.
+</Exercise>
+<DataTable caption="Tabelle 14.4 · Eigenkapitalrenditen mit und ohne Verschuldung (Folien 13–14)" columns={[{"key": "c0", "label": "Kapital"}, {"key": "c1", "label": "Anfangswert EUR"}, {"key": "c2", "label": "Zahlung stark EUR"}, {"key": "c3", "label": "Zahlung schwach EUR"}, {"key": "c4", "label": "Rendite stark"}, {"key": "c5", "label": "Rendite schwach"}, {"key": "c6", "label": "Erwartete Rendite"}]} rows={[{"c0": "Fremdkapital", "c1": "500", "c2": "525", "c3": "525", "c4": "5 %", "c5": "5 %", "c6": "5 %"}, {"c0": "Eigenkapital verschuldet", "c1": "500", "c2": "875", "c3": "375", "c4": "75 %", "c5": "−25 %", "c6": "25 %"}, {"c0": "Eigenkapital unverschuldet", "c1": "1.000", "c2": "1.400", "c3": "900", "c4": "40 %", "c5": "−10 %", "c6": "15 %"}]} />
+<Formula title="Gewichtete Gesamtkapitalkosten: unverändert" expr={"\\begin{aligned}WACC&=0{,}5\\cdot5\\%\\\\&+0{,}5\\cdot25\\%\\\\&=15\\%\\end{aligned}"} />
+<Callout type="warn" title="Quellfehler Folie 13">Die Folie schreibt „durchschnittliche Eigenkapitalkosten sind unverändert“. Ihre eigene Tabelle zeigt eine Erhöhung von 15 % auf 25 %. Unverändert sind die gewichteten Gesamtkapitalkosten (WACC) von 15 %. Höhere Eigenkapitalrendite ist hier Entgelt für höheres Risiko.</Callout>
+<SourceNote>Beispiele nach Berk/DeMarzo (2021), S. 501 ff., wie im Skript angegeben.</SourceNote>
+
+<SourceNote>Corporate Financial Management · Kapitel 5 · Folien 6–14 · V26-12-07</SourceNote>
+</section>
+
+<section id="cfm-ks-mm-emission">
+
+## MM-Kostenlinien und die vermeintliche Verwässerung
+
+<Card title="MM-Kernaussagen" tone="accent">
+
+- Finanzierungsmaßnahmen steigern den Wert im vollkommenen Markt nicht.
+- Wird Eigenkapital durch billigeres Fremdkapital ersetzt, wird das verbleibende Eigenkapital sofort teurer. Die höhere Renditeforderung kompensiert die vermeintliche Kosteneinsparung vollständig.
+
+</Card>
+<SchematicFigure title="Folie 15 · Kapitalstruktur und Kosten" width={560} height={310} minWidth={560} elements={[{"kind": "line", "x1": 65, "y1": 250, "x2": 460, "y2": 250, "arrowEnd": true}, {"kind": "line", "x1": 65, "y1": 250, "x2": 65, "y2": 35, "arrowEnd": true}, {"kind": "line", "x1": 65, "y1": 140, "x2": 445, "y2": 60, "tone": "accent"}, {"kind": "line", "x1": 65, "y1": 140, "x2": 445, "y2": 140, "tone": "purple"}, {"kind": "line", "x1": 65, "y1": 195, "x2": 445, "y2": 195, "tone": "muted"}, {"kind": "text", "x": 35, "y": 25, "text": "Kosten in %"}, {"kind": "text", "x": 250, "y": 285, "text": "Verschuldungsgrad"}, {"kind": "text", "x": 460, "y": 64, "text": "rEK"}, {"kind": "text", "x": 460, "y": 144, "text": "WACC"}, {"kind": "text", "x": 460, "y": 199, "text": "i"}]} description="Symbolische Quellachsen ohne numerische Skala: rEK steigt, WACC und Fremdkapitalzins i bleiben konstant." source="Kapitel 5 · Folie 15" />
+<Exercise title="Quellenübung · Jet Sky Airlines (Folien 16–17)" question="Diskutieren Sie die These, dass die Emission von Aktien zur Verwässerung des Aktionärsbesitzes führt. Beispiel: JSA hat kein Fremdkapital, 500 Mio. Aktien zu 16 USD. Bereits angekündigte Expansionspläne erfordern Flugzeuge für 1 Mrd. USD, finanziert durch neue Aktien. Wie verändert sich der Aktienkurs?">
+<Formula title="Ausgangswert" expr={"\\begin{aligned}EK&=500\\;\\mathrm{Mio.}\\\\&\\cdot16\\;\\mathrm{USD}\\\\&=8\\;\\mathrm{Mrd.\\ USD}\\end{aligned}"} />
+Neuemission von 62,5 Mio. Aktien zu 16 USD. Im vollkommenen Markt sind die veröffentlichten Expansionspläne bereits im gegenwärtigen Kurs enthalten.
+<DataTable caption="JSA · Vermögensgegenstände und Aktien vor/nach Emission" columns={[{"key": "c0", "label": "Größe"}, {"key": "c1", "label": "Vor der Emission"}, {"key": "c2", "label": "Nach der Emission"}]} rows={[{"c0": "Liquide Mittel (Mio. USD)", "c1": "—", "c2": "1.000"}, {"c0": "Bestehende Vermögensgegenstände (Mio. USD)", "c1": "8.000", "c2": "8.000"}, {"c0": "Gesamtwert (Mio. USD)", "c1": "8.000", "c2": "9.000"}, {"c0": "Aktien im Umlauf (Mio.)", "c1": "500", "c2": "562,5"}, {"c0": "Wert je Aktie", "c1": "16 USD", "c2": "16 USD"}]} />
+Sowohl Vermögensmarktwert als auch Aktienzahl steigen. Die Verwässerungsbehauptung ignoriert den Zufluss liquider Mittel. Bei Verkauf zum fairen Preis entsteht aus der Transaktion selbst kein Gewinn oder Verlust. Quelle: Berk/DeMarzo (2021), S. 524.
+</Exercise>
+<Callout type="merksatz" title="Pizza-Intuition (Folie 18)">Merton Miller illustriert MM mit Yogi Berras Pizza: Acht statt vier Stücke machen die Pizza nicht größer. Entsprechend ändert eine andere Aufteilung der Ansprüche den Gesamtwert nicht.</Callout>
+
+<SourceNote>Corporate Financial Management · Kapitel 5 · Folien 15–18 · V26-12-07</SourceNote>
+</section>
+
+<section id="cfm-ks-steuern">
+
+## Steuervorteile, Grenzen und Branchenvergleich
+
+<Card title="Steuervorteil des Fremdkapitals" tone="accent">
+
+Zinsaufwand mindert den steuerpflichtigen Gewinn und damit die Ertragsteuer: ein Anreiz zur Fremdfinanzierung. Voraussetzung ist steuerpflichtiger Gewinn.
+
+</Card>
+<DataTable caption="Macy’s · Geschäftsjahr 2014 (Folie 19; USD laut Quelle)" columns={[{"key": "c0", "label": "Größe"}, {"key": "c1", "label": "Mit Verschuldung"}, {"key": "c2", "label": "Ohne Verschuldung"}]} rows={[{"c0": "EBIT", "c1": "2.800", "c2": "2.800"}, {"c0": "Zinsaufwand", "c1": "−400", "c2": "0"}, {"c0": "Ertrag vor Steuern", "c1": "2.400", "c2": "2.800"}, {"c0": "Steuern (35 %)", "c1": "−840", "c2": "−980"}, {"c0": "Ertrag nach Steuern", "c1": "1.560", "c2": "1.820"}]} />
+<SourceNote>Berk/DeMarzo (2021), S. 533. Die Zahlen sind ein historisches Lehrbeispiel.</SourceNote>
+<Card title="Beschränkungen laut Folie 20">
+
+- Zinsschranke: § 4h EStG in Verbindung mit § 8a KStG seit 2008; genannt wird das BMF-Schreiben vom 4. Juli 2008.
+- Nettozinsaufwendungen bis maximal 30 % des steuerlichen EBITDA als Betriebsausgabe absetzbar.
+- Die Folie nennt zusammenfassend „Zins- und EBITDA-Vortrag 5 Jahre“.
+- Die aus Steuerersparnissicht optimale Verschuldung ist durch Zinsschranke und Anlegerbesteuerung begrenzt; laut Quelle dort, wo die Zinsen der Einkommensgrenze entsprechen.
+
+</Card>
+<Callout type="warn" title="Historischer und verkürzter Rechtsstand">Die Angaben zu Zinsschranke und Vortragsfristen werden als Skriptinhalt wiedergegeben. Die gemeinsame Fünfjahresangabe unterscheidet Zinsvortrag und EBITDA-Vortrag nicht. Die Folie belegt damit keine getrennte Fristaussage für beide Vortragsarten. Daraus wird keine aktuelle steuerrechtliche Aussage abgeleitet.</Callout>
+<DefinitionBox term="Stabilitätskennzahlen nach Branchen (Folie 21)">Veränderung gegenüber dem Vorjahr in Prozentpunkten, deutsche Unternehmen 2023. Eigenmittelquote = Eigenmittel/Bilanzsumme; langfristiger Verschuldungsgrad = langfristige Verbindlichkeiten/Eigenmittel. Hochgerechnete Ergebnisse der Unternehmensabschlussstatistik.</DefinitionBox>
+<DataChart title={"Folie 21 · Eigenmittelquote"} data={[{"branche": "Energie- und Wasserversorgung", "wert": 2.99}, {"branche": "energieintensives Verarbeitendes Gewerbe", "wert": 2.88}, {"branche": "Information und Kommunikation", "wert": 2.73}, {"branche": "Maschinenbau", "wert": 1.4}, {"branche": "Verkehr und Lagerei", "wert": 1.06}, {"branche": "Einzelhandel", "wert": 1.03}, {"branche": "Baugewerbe", "wert": 0.51}, {"branche": "Unternehmensdienstleistungen", "wert": 0.5}, {"branche": "Großhandel", "wert": 0.42}, {"branche": "übriges Verarbeitendes Gewerbe", "wert": 0.35}, {"branche": "Fahrzeugbau", "wert": 0.14}, {"branche": "Kraftfahrzeughandel", "wert": -0.07}, {"branche": "Gastgewerbe", "wert": -0.5}]} series={[{"key": "wert", "name": "Veränderung in %-Punkten"}]} type={"bar"} layout={"vertical"} xKey={"branche"} height={560} minWidth={900} categoryWidth={305} xDomain={[-1, 3]} xTicks={[{"value": -1, "label": "−1"}, {"value": 0, "label": "0"}, {"value": 1, "label": "1"}, {"value": 2, "label": "2"}, {"value": 3, "label": "3"}]} xLabel={"Veränderung gegenüber Vorjahr in %-Punkten"} referenceLines={[{"x": 1.16, "label": "Insgesamt", "dashed": false, "labelPosition": "insideBottomLeft"}]} tooltip={false} />
+<DataChart title={"Folie 21 · Langfristiger Verschuldungsgrad"} data={[{"branche": "Gastgewerbe", "wert": -12.73}, {"branche": "Information und Kommunikation", "wert": -12.19}, {"branche": "Verkehr und Lagerei", "wert": -8.24}, {"branche": "Kraftfahrzeughandel", "wert": -6.78}, {"branche": "Unternehmensdienstleistungen", "wert": -5.81}, {"branche": "Einzelhandel", "wert": -4.84}, {"branche": "Maschinenbau", "wert": -3.43}, {"branche": "übriges Verarbeitendes Gewerbe", "wert": -3.22}, {"branche": "Baugewerbe", "wert": -2.95}, {"branche": "energieintensives Verarbeitendes Gewerbe", "wert": -1.32}, {"branche": "Fahrzeugbau", "wert": -0.89}, {"branche": "Großhandel", "wert": -0.51}, {"branche": "Energie- und Wasserversorgung", "wert": 0.24}]} series={[{"key": "wert", "name": "Veränderung in %-Punkten"}]} type={"bar"} layout={"vertical"} xKey={"branche"} height={560} minWidth={900} categoryWidth={305} xDomain={[-14, 2]} xTicks={[{"value": -14, "label": "−14"}, {"value": -12, "label": "−12"}, {"value": -10, "label": "−10"}, {"value": -8, "label": "−8"}, {"value": -6, "label": "−6"}, {"value": -4, "label": "−4"}, {"value": -2, "label": "−2"}, {"value": 0, "label": "0"}, {"value": 2, "label": "2"}]} xLabel={"Veränderung gegenüber Vorjahr in %-Punkten"} referenceLines={[{"x": -3.27, "label": "Insgesamt", "dashed": false, "labelPosition": "insideBottomLeft"}]} tooltip={false} />
+<SourceNote>Deutsche Bundesbank: Ertragslage und Finanzierungsverhältnisse deutscher Unternehmen 2023, Schaubild 3.8; Quellenlink der Folie: https://www.bundesbank.de/de/statistiken/unternehmen-und-private-haushalte/unternehmensabschluesse-776768. Beide Balkendiagramme aus dem eingebetteten Raster kalibriert rekonstruiert, keine gedruckten Einzelwerte; Ablesegenauigkeit etwa 0,1 bzw. 0,2 Prozentpunkte. Reihenfolge und Gesamtlinien entsprechen der Quelle.</SourceNote>
+
+<SourceNote>Corporate Financial Management · Kapitel 5 · Folien 19–21 · V26-12-07</SourceNote>
+</section>
+
+<section id="cfm-ks-trade-off">
+
+## Trade-Off-Theorie und optimale Verschuldung
+
+<DefinitionBox term="Trade-off">Steuerersparnisse durch Fremdkapital gegen Kosten finanzieller Notlage (costs of financial distress) abwägen. Im vollkommenen Markt ohne Insolvenzkosten verlagert ein Ausfall nur das Eigentum von Aktionären auf Fremdkapitalgeber; der für alle Investoren verfügbare Betrag ändert sich dadurch nicht.</DefinitionBox>
+<CompareCard items={[
+{title:'Direkte Insolvenzkosten',points:['Externe Beratung, Opportunitätskosten.']},
+{title:'Indirekte Insolvenzkosten',points:['Verlust von Mitarbeitern, Kunden und Lieferanten; Forderungsausfall, ggf. Panikverkäufe, Gläubigerkosten.']}
+]} />
+<Callout type="info">Insolvenzkosten insgesamt können Zahlungen an Fremdkapitalgeber mindern. Dafür verlangen diese eine höhere Rendite.</Callout>
+<Formula title="Unternehmenswert mit Verschuldung (Folie 23)" expr={"\\begin{aligned}V_L&=V_U+BW(S)\\\\&-BW(I)\\end{aligned}"} />
+<Card title="Wovon der Barwert der Insolvenzkosten abhängt">
+
+- Wahrscheinlichkeit finanzieller Notlage: steigt u.a. mit Verschuldungsgrad und Cashflow-Volatilität.
+- Höhe der Insolvenzkosten: gut verwertbares Sachkapital als wichtigster Vermögensbestandteil geht im Allgemeinen mit niedrigeren Kosten einher.
+- Bei geringer Verschuldung dominiert zunächst der zusätzliche Steuervorteil. Mit dem Verschuldungsniveau D steigt die Ausfallwahrscheinlichkeit und damit die Wertminderung.
+- Optimal ist D*, wo der Unternehmenswert maximal ist: Der zusätzliche Steuervorteil wird durch die zusätzlichen erwarteten Insolvenzkosten aufgehoben.
+
+</Card>
+<SchematicFigure title="Folie 25 · Optimale Verschuldung mit Steuern und Notlagekosten" width={760} height={460} minWidth={760} elements={[{"kind": "line", "x1": 75, "y1": 370, "x2": 715, "y2": 370, "arrowEnd": true}, {"kind": "path", "d": "M75 30 L75 335 M75 352 L75 370"}, {"kind": "path", "d": "M71 335 L79 341 L71 346 L79 352"}, {"kind": "line", "x1": 75, "y1": 319, "x2": 681, "y2": 35, "tone": "muted", "dashed": true}, {"kind": "path", "d": "M75 319 L524 109 C575 85 630 80 681 81", "tone": "purple"}, {"kind": "path", "d": "M75 319 L371 180.5 C415 160 455 146 495 146 C575 146 630 205 681 272", "tone": "accent"}, {"kind": "path", "d": "M75 319 L195 263 C240 242 290 229 337 229 C420 229 470 285 513 370", "tone": "warning"}, {"kind": "line", "x1": 337, "y1": 370, "x2": 337, "y2": 229, "dashed": true}, {"kind": "line", "x1": 495, "y1": 370, "x2": 495, "y2": 146, "dashed": true}, {"kind": "text", "x": 43, "y": 324, "text": "Vᵁ"}, {"kind": "text", "x": 75, "y": 393, "text": "0"}, {"kind": "text", "x": 337, "y": 398, "text": "D* hoch", "anchor": "middle"}, {"kind": "text", "x": 495, "y": 398, "text": "D* gering", "anchor": "middle"}, {"kind": "text", "x": 320, "y": 430, "text": "Wert des Fremdkapitals, D"}, {"kind": "text", "x": 22, "y": 310, "text": "Wert des verschuldeten Unternehmens, Vᴸ", "rotate": -90}, {"kind": "text", "x": 550, "y": 120, "text": "Vᴸ ohne Kosten einer\nfinanziellen Notlage"}, {"kind": "text", "x": 560, "y": 235, "text": "Vᴸ mit\ngeringen\nKosten einer\nfinanziellen Notlage", "tone": "accent"}, {"kind": "text", "x": 345, "y": 300, "text": "Vᴸ mit hohen\nKosten einer\nfinanziellen Notlage", "tone": "warning"}, {"kind": "text", "x": 310, "y": 18, "text": "Verlust des Steuervorteils:\nZinsen übersteigen EBIT"}, {"kind": "line", "x1": 550, "y1": 22, "x2": 665, "y2": 49}, {"kind": "line", "x1": 665, "y1": 49, "x2": 665, "y2": 81, "arrowEnd": true}, {"kind": "text", "x": 120, "y": 74, "text": "Verlust des BW:\nKosten finanzieller Notlage"}, {"kind": "line", "x1": 330, "y1": 80, "x2": 540, "y2": 101}, {"kind": "line", "x1": 540, "y1": 101, "x2": 540, "y2": 159, "arrowEnd": true}, {"kind": "text", "x": 185, "y": 230, "text": "τ*D"}, {"kind": "line", "x1": 225, "y1": 234, "x2": 248, "y2": 238, "arrowEnd": true}, {"kind": "line", "x1": 196, "y1": 370, "x2": 196, "y2": 364}, {"kind": "line", "x1": 317, "y1": 370, "x2": 317, "y2": 364}, {"kind": "line", "x1": 438, "y1": 370, "x2": 438, "y2": 364}, {"kind": "line", "x1": 559, "y1": 370, "x2": 559, "y2": 364}, {"kind": "line", "x1": 681, "y1": 370, "x2": 681, "y2": 364}]} description="Symbolischer Nachbau der Quellkurven: D* liegt jeweils exakt am Maximum; höhere Notlagekosten führen zu einem früheren Optimum. Sobald die Zinsen das EBIT übersteigen, bleibt Vᴸ unter der gestrichelten Geraden Vᵁ + τ*D. Keine numerischen Wert- oder Verschuldungsskalen." source="Kapitel 5 · Folie 25" />
+<Card title="Zwei Puzzles (Folie 26)" tone="neutral">
+
+- Insolvenzkosten erklären, warum Firmen den steuerlichen Verschuldungsvorteil nicht vollständig ausschöpfen.
+- Unterschiedliche Insolvenzkosten und Cashflow-Volatilitäten erklären Branchenunterschiede.
+
+</Card>
+<DataTable caption="Trade-Off: firmenspezifische Determinanten laut Folie 26" columns={[{"key": "c0", "label": "Determinante"}, {"key": "c1", "label": "Wirkung auf optimalen Verschuldungsgrad"}]} rows={[{"c0": "Unternehmensgröße", "c1": "+"}, {"c0": "Unternehmensalter", "c1": "+"}, {"c0": "Profitabilität", "c1": "+"}, {"c0": "Steuersatz", "c1": "+"}, {"c0": "Beleihungswert der Vermögensgegenstände", "c1": "+"}, {"c0": "Branchenzugehörigkeit", "c1": "+/−"}, {"c0": "Operatives Risiko", "c1": "−"}]} />
+<SourceNote>Berk/DeMarzo (2021), S. 579, wie auf Folie 25 angegeben.</SourceNote>
+
+<SourceNote>Corporate Financial Management · Kapitel 5 · Folien 22–26 · V26-12-07</SourceNote>
+</section>
+
+<section id="cfm-ks-information">
+
+## Agency, Hidden Information und Adverse Selection
+
+<SourceNote>Folien 27–31: Wiederholung aus Kapitel 2.4; das zugehörige Topic ist „Principal-Agent-Theorie“ (cfm-principal-agent-theorie).</SourceNote>
+
+<Diagram title="Folie 27 · Prinzipal und Agent" chart={"graph TB; I[\"Asymmetrische Informationen\"] --> P[\"Prinzipal (z.B. Shareholder)\"]; I --> A[\"Agent (z.B. Management)\"]; P -->|beauftragt| A; A -->|leistet| P; P -->|Nutzenmaximierung| P; A -->|Nutzenmaximierung| A;"} minWidth="content" />
+<Card title="Informationsvorsprung und Anreize" tone="neutral">
+
+- Der Agent verfügt gegenüber dem Prinzipal über einen Informationsvorsprung. Der Prinzipal delegiert Aufgaben, die er nicht selbst erledigt.
+- Handlungen des Agenten verändern seinen eigenen Nutzen und den des Prinzipals.
+- Ein Anreizarrangement soll den Agenten dazu bewegen, im Interesse des Prinzipals zu handeln.
+
+</Card>
+<DefinitionBox term="Hidden Information: vor Vertragsabschluss">
+Informationsasymmetrie zwischen Management (Agent) und Investor. Der Agent gibt Informationen vor Vertragsabschluss nicht preis. Investoren kennen Geschäftsaussichten, Unternehmenswert (Aktiva), Werthaltigkeit verpfändeter Sicherheiten und sonstige rentabilitätsrelevante Umstände nicht vollständig. Sie fürchten überbewertete Forderungen: **Adverse Selection**.
+</DefinitionBox>
+<SourceNote>Folie 29: George A. Akerlof (1970), The Market for “Lemons”: Quality Uncertainty and the Market Mechanism, The Quarterly Journal of Economics 84(3), S. 488–500, DOI 10.2307/1879431; Hinweis der Folie: Wirtschaftsnobelpreis 2001.</SourceNote>
+<Diagram title="Folie 30 · Lemons-Mechanismus" chart={"graph TD; A[\"Gute Peaches und schlechte Lemons\"] --> B[\"Käufer können Qualität nicht zuverlässig unterscheiden\"]; B --> C[\"Käufer zögern, fairen Peaches-Preis zu zahlen\"]; C --> D[\"Peaches-Verkäufer ziehen sich zurück\"]; D --> E[\"Lemons bleiben: Marktversagen\"]; E --> F[\"Corporate Finance: gute Unternehmen erhalten keinen fairen Kapitalmarktzugang\"];"} minWidth="content" />
+<Card title="Beispiele und Lösungen (Folie 31)">
+
+- Beispiele: negative Aktienkursreaktion; Finanzierungshierarchie aus interner Finanzierung, Fremdfinanzierung und Eigenkapitalfinanzierung.
+- **Screening:** Dritter oder Prinzipal überprüft die Qualität.
+- **Self Selection:** Prinzipal bietet Alternativen; die Auswahl des Agenten ermöglicht eine Qualitätsklassifizierung.
+- **Signalling:** Agent versucht durch bestimmte Aktionen, die Qualität des Gutes zu signalisieren.
+
+</Card>
+
+<SourceNote>Corporate Financial Management · Kapitel 5 · Folien 27–31 · V26-12-07</SourceNote>
+</section>
+
+<section id="cfm-ks-pecking-order">
+
+## Pecking Order: Annahmen, Signale und Hierarchie
+
+<DefinitionBox term="Pecking-Order-Theorie">Hackordnungsmodell nach Donaldson (1961), 1984 modifiziert durch Stewart Clay Myers und Nicolas Majluf. Finanzierung wird nach geringstem Aufwand bzw. geringstem Widerstand priorisiert; es existiert keine optimale Kapitalstruktur.</DefinitionBox>
+<Card title="Alle zentralen Annahmen (Folie 32)" exam>
+
+- Management handelt im Interesse der Altaktionäre.
+- Altaktionäre nehmen an weiteren Eigen- und Fremdkapitalemissionen nicht teil.
+- Management verfügt über einen Informationsvorsprung gegenüber Anlegern.
+- Keine optimale Kapitalstruktur.
+
+</Card>
+<Diagram title="Finanzierungsreihenfolge (Folien 31–34)" chart={"graph TD; A[\"1 · Innenfinanzierung\"] -->|\"Kapazitätsgrenze / externe Finanzierung nötig\"| B[\"2 · Fremdkapital\"]; B -->|\"Kapazitätsgrenze\"| C[\"3 · Eigenkapital als letztes Mittel\"];"} minWidth="content" />
+<Card title="Warum diese Reihenfolge?" tone="neutral">
+
+- Neue Aktien können als Signal einer Überbewertung gelesen werden; ihre Ankündigung lässt laut Theorie den Aktienpreis sinken.
+- Interne Mittel senden kein nachteiliges Signal. Muss extern finanziert werden, wird zunächst Fremdkapital aufgenommen.
+- Regeln: Innen- vor Außenfinanzierung; Fremd- vor Eigenkapitalfinanzierung.
+- Eine Kapitalform wird genutzt, bis mangelnde Verfügbarkeit oder stark steigende Beschaffungskosten eine Kapazitätsgrenze setzen.
+
+</Card>
+<SchematicFigure title="Folie 34 · Finanzierungskosten und Kapazitätsgrenzen" width={680} height={320} minWidth={680} elements={[{"kind": "line", "x1": 65, "y1": 255, "x2": 620, "y2": 255, "arrowEnd": true}, {"kind": "line", "x1": 65, "y1": 255, "x2": 65, "y2": 35, "arrowEnd": true}, {"kind": "line", "x1": 65, "y1": 210, "x2": 240, "y2": 210, "tone": "ink"}, {"kind": "line", "x1": 240, "y1": 210, "x2": 240, "y2": 145, "tone": "muted", "dashed": true}, {"kind": "line", "x1": 240, "y1": 145, "x2": 415, "y2": 145, "tone": "accent"}, {"kind": "line", "x1": 415, "y1": 145, "x2": 415, "y2": 65, "tone": "muted", "dashed": true}, {"kind": "line", "x1": 415, "y1": 65, "x2": 585, "y2": 65, "tone": "purple"}, {"kind": "text", "x": 22, "y": 20, "text": "Kapitalkosten / Informationskosten"}, {"kind": "text", "x": 95, "y": 235, "text": "Innenfinanzierung"}, {"kind": "text", "x": 260, "y": 175, "text": "Finanzierung durch\nFremdkapital"}, {"kind": "text", "x": 435, "y": 95, "text": "Finanzierung durch\nEigenkapital"}, {"kind": "text", "x": 430, "y": 290, "text": "Kapitalvolumen"}]} description="Symbolisches Stufenschema ohne numerische Skala. Jeder Wechsel der Finanzierungsquelle liegt an einer Kapazitätsgrenze." source="Kapitel 5 · Folie 34" />
+<SourceNote>Amendt, M. (2013): Steigerung des Enterprise Value durch Kapitalstrukturoptimierung im Rahmen von Unternehmensübernahmen, S. 13, wie im Skript angegeben.</SourceNote>
+
+<SourceNote>Corporate Financial Management · Kapitel 5 · Folien 32–34 · V26-12-07</SourceNote>
+</section>
+
+<section id="cfm-ks-vergleich">
+
+## Theorien vergleichen und einordnen
+
+<DataTable caption="Pecking Order als Gegenentwurf (Folie 35)" columns={[{"key": "c0", "label": "Aspekt"}, {"key": "c1", "label": "Trade-Off-Theorie"}, {"key": "c2", "label": "Pecking-Order-Theorie laut Skript"}]} rows={[{"c0": "Optimale Struktur", "c1": "Abwägung Steuerersparnis / Notlagekosten", "c2": "Keine optimale Kapitalstruktur"}, {"c0": "Steuersatz und Unternehmensgröße", "c1": "Positiver Einfluss auf Verschuldungsgrad", "c2": "Kein Einfluss"}, {"c0": "Profitabilität und Unternehmensalter", "c1": "Positiver Zusammenhang", "c2": "Negativer Zusammenhang mit Verschuldung"}]} />
+<Callout type="merksatz" title="Quintessenz (Folie 36)">In vollkommenen Kapitalmärkten ändert die Wertpapierart das Eigenkapitalrisiko, aber weder Unternehmenswert noch beschaffbaren Gesamtbetrag. Die optimale Kapitalstruktur hängt von Marktunvollkommenheiten ab: Steuern (laut Folie am signifikantesten), Insolvenzkosten, Agency-Kosten und asymmetrische Information einschließlich Adverse Selection und Pecking Order.</Callout>
+
+<SourceNote>Corporate Financial Management · Kapitel 5 · Folien 35–36 · V26-12-07</SourceNote>
+</section>

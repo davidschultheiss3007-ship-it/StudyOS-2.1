@@ -1,13 +1,17 @@
-// node tools/check-cfm-assessment.mjs <playwright/index.mjs> [baseURL]
+// node tools/check-cfm-assessment.mjs <playwright/index.mjs> [baseURL] [outputDirectory]
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { questions } from '../src/modules/semester-5/corporate-financial-management/questions.js';
 import { exams } from '../src/modules/semester-5/corporate-financial-management/exams.js';
+if (!process.argv[2]) {
+  console.error('Usage: node tools/check-cfm-assessment.mjs <playwright/index.mjs> [baseURL] [outputDirectory]');
+  process.exit(2);
+}
 const { chromium } = await import(pathToFileURL(path.resolve(process.argv[2])));
 const baseURL = process.argv[3] ?? 'http://127.0.0.1:4190';
-const output = 'output/playwright/cfm-workflow';
+const output = process.argv[4] ?? 'output/playwright/cfm-workflow';
 fs.mkdirSync(output, { recursive: true });
 const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHANNEL ?? 'chrome' });
 const errors = [], external = new Set(), results = [];

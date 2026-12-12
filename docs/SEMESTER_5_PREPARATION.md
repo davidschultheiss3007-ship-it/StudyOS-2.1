@@ -1,5 +1,11 @@
 # Semester 5: Vorbereitung Data Science
 
+Aktualisierung 2026-12-11: Kapitel 6 (Hypothesentests, Folien 275–289) und Kapitel 7
+(Lineare Regression, Folien 290–387), beide V26-12-10, sind als Topics 10/11 integriert.
+Damit liegen Kapitel 1–7 in elf Topics vor; Kapitel 8 (Hausarbeit) weiterhin ohne Quelle.
+Neue Quellenkarte/Abbildungsinventar: `DS_KAPITEL_6_7_SOURCE_MAP.md`; Abschlussbericht:
+`DS_KAPITEL_6_7_BUILD_REPORT.md`. Die folgenden datierten Abschnitte dokumentieren den früheren Stand.
+
 Aktualisiert: 2026-12-08. Die neun Topics aus Kapitel 1–5 (Folien 1–274) sind gebaut und registriert.
 Kapitel 5 „Die Normalverteilung“ liegt als `5_Data_Science_WS26_Kapitel_5.pdf` vor und wird im Topic
 `ds-normalverteilung` behandelt. Inventar und Quellenabgleich: `docs/DS_KAPITEL_5_BUILD_NOTES.md`.

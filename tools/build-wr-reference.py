@@ -57,6 +57,7 @@ def main():
     for group_id, title, first, last in GROUPS:
         content.extend([f'<section id="wr-ref-{group_id}">', '', f'## {title}', ''])
         if first == 9:
+            content.extend(['<Callout type="warn" title="Vorlesung 9 · Quellenlücke">Diese Sammlung reicht nur bis zum Stand von Vorlesung 8. Für Vorlesung 9 sind SE-VO, SEAG, SEBG und weitere fehlende Normtexte nicht ergänzt. Für VL 9 vorhanden sind insbesondere § 31 BGB (S. 14) und §§ 93, 241, 243 AktG (S. 313–315). Viele Vereins- und AG-Normen fehlen ebenfalls. Diese Auszüge ersetzen keine vollständige Textgrundlage. <a href="/topic/wirtschaftsrecht/wr-verein-ag-und-se">Vorlesung 9 · Verein, AG und SE</a></Callout>\n\n', ''])
             content.extend(['<Callout type="warn" title="Quellenstand und Prüfvorbehalt">',
                 'Dieses Nachschlagewerk gibt die bereitgestellte Sammlung wieder. Die Quelle nennt als Ausgangsstand 2021 und enthält spätere Ergänzungen, sinngemäße Wiedergaben und Auszüge. Sie verlangt selbst einen Abgleich mit der amtlichen Fassung. Die Wiedergabe ist daher kein Nachweis des aktuellen Gesetzeswortlauts.',
                 '</Callout>', ''])

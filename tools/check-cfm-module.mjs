@@ -13,7 +13,7 @@ const load = file => import(pathToFileURL(path.resolve(file)));
 const files = fs.readdirSync(`${root}/topics`).filter(f => /^\d\d-.*\.js$/.test(f)).sort();
 const ids = new Set(), anchors = new Set();
 let sections = 0, exercises = 0, figures = 0;
-assert.equal(files.length, 12, 'Twelve topics; duplicate PDF 6 is mapped to existing topic 03');
+assert.equal(files.length, 14, 'Fourteen topics; duplicate PDF 6 stays mapped to topic 03');
 for (const file of files) {
   const { meta } = await load(`${root}/topics/${file}`);
   const body = read(`${root}/topics/${file.replace(/\.js$/, '.mdx')}`);
@@ -41,7 +41,7 @@ for (const file of files) {
 const { module } = await load(`${root}/module.js`);
 assert.equal(module.topics.length, ids.size);
 assert(module.topics.every(t => ids.has(t.id) && t.hasContent && t.status === 'available'));
-assert.equal(module.sources.length, 13, 'All source files are bibliographically mapped');
+assert.equal(module.sources.length, 14, 'All source files are bibliographically mapped');
 assert(module.sources.every(s => s.title && s.detail && !s.href));
 const { questions } = await load(`${root}/questions.js`);
 const questionIds = new Set();

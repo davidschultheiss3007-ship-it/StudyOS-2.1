@@ -8,8 +8,8 @@ import { pathToFileURL } from 'node:url';
 const base = 'src/modules/semester-5/wirtschaftsrecht';
 const read = file => fs.readFileSync(file, 'utf8');
 const load = file => import(pathToFileURL(path.resolve(file)));
-const files = fs.readdirSync(`${base}/topics`).filter(file => /^0[0-9]-.*\.js$/.test(file)).sort();
-assert.equal(files.length, 10, 'Eight lectures, reference and overall view');
+const files = fs.readdirSync(`${base}/topics`).filter(file => /^\d{2}-.*\.js$/.test(file)).sort((a, b) => Number(a.includes('gesetzestexte')) - Number(b.includes('gesetzestexte')) || a.localeCompare(b));
+assert.equal(files.length, 11, 'Nine lectures, reference and overall view');
 const entries = [];
 let figureCount = 0;
 for (const file of files) {
@@ -27,8 +27,22 @@ for (const file of files) {
   figureCount += (body.match(/<(?:DataTable|Diagram|CompareCard|Timeline|SchematicFigure)\b/g) ?? []).length;
   entries.push({ file, meta, body });
 }
-const lectureIds = entries.slice(1, 9).map(entry => entry.meta.id);
-assert.equal(new Set(entries.map(entry => entry.meta.id)).size, 10, 'Unique topic IDs');
+const lectureIds = entries.slice(1, 10).map(entry => entry.meta.id);
+const lecture9 = entries.find(entry => entry.meta.id === 'wr-verein-ag-und-se');
+assert(lecture9, 'Lecture 9 is registered');
+assert.equal(lecture9.meta.sections.length, 8, 'Lecture 9: eight source-based sections');
+assert.equal((lecture9.body.match(/<Exercise\b/g) ?? []).length, 13, 'Lecture 9: all thirteen source cases');
+assert(lecture9.body.includes('SE-VO, SEAG und SEBG'), 'Lecture 9: missing law texts explicitly marked');
+const inventory9 = read('docs/WR_INVENTORY_9.md');
+for (let page = 1; page <= 58; page++) {
+  assert(inventory9.includes(`| ${page} |`), `Lecture 9: inventory includes source page ${page}`);
+}
+const exercises9 = [...lecture9.body.matchAll(/<Exercise\b[\s\S]*?<\/Exercise>/g)].map(match => match[0]);
+for (const [index, exercise] of exercises9.entries()) {
+  assert(exercise.includes('"A: ') && exercise.includes('"B: '), `Lecture 9, case ${index + 1}: readable A/B solutions`);
+  assert(exercise.includes('question={<><p>'), `Lecture 9, case ${index + 1}: separate question paragraphs`);
+}
+assert.equal(new Set(entries.map(entry => entry.meta.id)).size, 11, 'Unique topic IDs');
 const overview = entries[0];
 for (const entry of entries.slice(1)) {
   assert(overview.body.includes(`./${entry.file.replace(/\.js$/, '.mdx')}`), `Unified view includes full ${entry.meta.id}`);
@@ -45,7 +59,7 @@ for (const { file } of entries) {
 const sourcePaths = [...moduleSource.matchAll(/from ['"]([^'"]+\.pdf)\?url['"]/g)].map(match => match[1]);
 assert.equal(sourcePaths.length, 0, 'Source PDFs stay outside the app bundle');
 const { module: moduleData } = await load(`${base}/module.js`);
-assert.equal(moduleData.sources.length, 9, 'Nine bibliographic source references');
+assert.equal(moduleData.sources.length, 10, 'Ten bibliographic source references');
 assert(moduleData.sources.every(source => source.title && source.detail && !source.href));
 assert(read('src/data/moduleRegistry.js').includes(`../modules/semester-5/wirtschaftsrecht/index.js`));
 assert(read('src/data/semesters.js').includes("'wirtschaftsrecht'"));
@@ -53,6 +67,13 @@ assert(/\{\s*module,\s*topics,\s*questions,\s*exams\s*\}/.test(read(`${base}/ind
 
 const { questions } = await load(`${base}/questions.js`);
 const { exams } = await load(`${base}/exams.js`);
+for (const id of ['wr9-q11', 'wr9-q12', 'wr9-q13']) {
+  assert(questions.some(question => question.id === id), `Lecture 9: missing station coverage ${id}`);
+}
+for (const exam of exams) {
+  assert(exam.sections.flatMap(section => section.tasks).some(task => task.sourceRef.includes('Stationen 3, 6 und 9')), `${exam.id}: stations 3, 6 and 9 covered`);
+  assert(exam.instructions.some(instruction => instruction.includes('Normschemata aus Vorlesung 9')), `${exam.id}: source limitation before tasks`);
+}
 assert.equal(new Set(questions.map(q => q.id)).size, questions.length, 'Unique question IDs');
 const counts = Object.fromEntries(lectureIds.map(id => [id, 0]));
 const answerPositions = new Set();
@@ -83,9 +104,9 @@ for (const exam of exams) {
     }
   }
   assert.equal(new Set(taskIds).size, taskIds.length, `${exam.id}: unique task IDs`);
-  assert.deepEqual([...covered].sort(), [...lectureIds].sort(), `${exam.id}: all eight lectures covered`);
+  assert.deepEqual([...covered].sort(), [...lectureIds].sort(), `${exam.id}: all nine lectures covered`);
 }
-console.log(JSON.stringify({ result: 'PASS', topics: 10, lectures: 8, sourceDownloads: 0,
-  overallChapters: 9, paletteFigures: figureCount, questions: questions.length,
+console.log(JSON.stringify({ result: 'PASS', topics: 11, lectures: 9, sourceDownloads: 0,
+  overallChapters: 10, paletteFigures: figureCount, questions: questions.length,
   questionsPerLecture: counts, practiceExams: exams.length,
   limits: 'Structural coverage; source-fidelity and visual quality additionally use the PDF check and documented browser audit.' }, null, 2));

@@ -1,0 +1,65 @@
+{
+  "toc": {
+    "active": "Ausweg 3: QuersubventionierungFolien 222–223",
+    "closed": true
+  },
+  "completion": {
+    "stored": true,
+    "button": " Erledigt"
+  },
+  "module": {
+    "topicLink": true,
+    "part8Source": true,
+    "pdfLinks": 0
+  },
+  "quiz": {
+    "score": 32,
+    "total": 32,
+    "timestamp": 1796997474058
+  },
+  "console": {
+    "entries": [
+      {
+        "level": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "level": "info",
+        "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "level": "info",
+        "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+      },
+      {
+        "level": "debug",
+        "text": "[vite] hot updated: /src/styles/globals.css"
+      },
+      {
+        "level": "debug",
+        "text": "[vite] hot updated: /src/modules/semester-5/industrieoekonomik/topics/08-ioek-teil-8.mdx"
+      },
+      {
+        "level": "debug",
+        "text": "[vite] hot updated: /src/styles/globals.css"
+      },
+      {
+        "level": "debug",
+        "text": "[vite] hot updated: /src/modules/semester-5/industrieoekonomik/topics/08-ioek-teil-8.mdx"
+      }
+    ],
+    "truncated": false
+  }
+}

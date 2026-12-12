@@ -14,8 +14,10 @@ import Kapitel7 from './07-wr-personengesellschaften.mdx';
 import { meta as kapitel7 } from './07-wr-personengesellschaften.js';
 import Kapitel8 from './08-wr-gmbh.mdx';
 import { meta as kapitel8 } from './08-wr-gmbh.js';
-import Kapitel9 from './09-wr-gesetzestexte-und-definitionen.mdx';
-import { meta as kapitel9 } from './09-wr-gesetzestexte-und-definitionen.js';
+import Kapitel9 from './10-wr-verein-ag-und-se.mdx';
+import { meta as kapitel9 } from './10-wr-verein-ag-und-se.js';
+import Kapitel10 from './09-wr-gesetzestexte-und-definitionen.mdx';
+import { meta as kapitel10 } from './09-wr-gesetzestexte-und-definitionen.js';
 import { proseComponents } from '@/components/learning/visuals/prose.jsx';
 
 export const List = proseComponents.ul;
@@ -151,7 +153,7 @@ export const Item = proseComponents.li;
 
 <section id="wr-gesamt-kapitel-9">
 
-<ChapterDivider number={9} title={"Nachschlagewerk · Gesetzestexte und Definitionen"} source={"Wirtschaftsrecht 2 · Relevante Gesetzestexte · WS 2026/2027 · Seiten 9–356 (Inhaltsverzeichnis: Seiten 1–8)"} />
+<ChapterDivider number={9} title={"Vorlesung 9 · Verein, AG und SE"} source={"Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 9 · Folien 1–58"} />
 
 <Kapitel9 />
 
@@ -162,5 +164,21 @@ export const Item = proseComponents.li;
 </Card>
 
 <ExamFocusBox examFocus={kapitel9.examFocus} pitfalls={kapitel9.pitfalls} />
+
+</section>
+
+<section id="wr-gesamt-kapitel-10">
+
+<ChapterDivider number={10} title={"Nachschlagewerk · Gesetzestexte und Definitionen"} source={"Wirtschaftsrecht 2 · Relevante Gesetzestexte · WS 2026/2027 · Seiten 9–356 (Inhaltsverzeichnis: Seiten 1–8)"} />
+
+<Kapitel10 />
+
+### Lernanker und Prüfungsschwerpunkte
+
+<Card title="Kernaussagen" tone="accent">
+<List>{kapitel10.keyTakeaways.map((text, index) => <Item key={index}>{text}</Item>)}</List>
+</Card>
+
+<ExamFocusBox examFocus={kapitel10.examFocus} pitfalls={kapitel10.pitfalls} />
 
 </section>

@@ -16,6 +16,10 @@ import { meta as edaZusammenfassung } from './08-ds-eda-zusammenfassung.js';
 import EdaZusammenfassungContent from './08-ds-eda-zusammenfassung.mdx';
 import { meta as normalverteilung } from './09-ds-normalverteilung.js';
 import NormalverteilungContent from './09-ds-normalverteilung.mdx';
+import { meta as hypothesentests } from './10-ds-hypothesentests.js';
+import HypothesentestsContent from './10-ds-hypothesentests.mdx';
+import { meta as regression } from './11-ds-lineare-regression.js';
+import RegressionContent from './11-ds-lineare-regression.mdx';
 
 export const topics = [
   { ...einfuehrung, Content: EinfuehrungContent },
@@ -27,4 +31,6 @@ export const topics = [
   { ...edaZusammenhang, Content: EdaZusammenhangContent },
   { ...edaZusammenfassung, Content: EdaZusammenfassungContent },
   { ...normalverteilung, Content: NormalverteilungContent },
+  { ...hypothesentests, Content: HypothesentestsContent },
+  { ...regression, Content: RegressionContent },
 ];

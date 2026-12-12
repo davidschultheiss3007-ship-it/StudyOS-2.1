@@ -10,13 +10,15 @@ import { meta as topic9 } from './topics/10-cfm-fremdkapital-grundlagen.js';
 import { meta as topic10 } from './topics/11-cfm-langfristige-fremdfinanzierung.js';
 import { meta as topic11 } from './topics/12-cfm-ratings.js';
 import { meta as topic12 } from './topics/13-cfm-sonderformen-fremdfinanzierung.js';
+import { meta as topic13 } from './topics/14-cfm-kapitalstrukturpolitik.js';
+import { meta as topic14 } from './topics/15-cfm-ausschuettungspolitik.js';
 
 export const module = {
   id: "corporate-financial-management",
   semesterId: "semester-5",
   title: "Corporate Financial Management",
   shortTitle: "Corporate FM",
-  description: "Finanzberichte, Unternehmensbewertung und Kapitalkosten, Agency-Theorie, Eigenkapital und IPO sowie Fremdkapital, Ratings und Sonderformen. Die vorliegenden Quellen bis Kapitel 4.5 sind aufbereitet; Quellen zu Finanzierungspolitik und Risikomanagement stehen noch aus.",
+  description: "Finanzberichte, Unternehmensbewertung und Kapitalkosten, Agency-Theorie, Eigenkapital und IPO, Fremdkapital, Ratings und Sonderformen sowie Kapitalstruktur- und Ausschüttungspolitik. Die vorliegenden Quellen bis Kapitel 5 sind aufbereitet; die Quelle zu Kapitel 6 Risikomanagement steht noch aus.",
   status: "in-progress",
   examDate: null,
   accent: "var(--color-module-green)",
@@ -76,9 +78,13 @@ export const module = {
     {
       "title": "13 · Sonderformen der Fremdfinanzierung",
       "detail": "Originalskript · 56 Folien · V26-11-24"
+    },
+    {
+      "title": "14 · Finanzierungspolitik: Kapitalstruktur und Ausschüttung",
+      "detail": "Originalskript · 51 Folien · V26-12-07 · Moodle-Datei 2612015"
     }
   ],
-  topics: [topic1, topic2, topic3, topic4, topic5, topic6, topic7, topic8, topic9, topic10, topic11, topic12].map(meta => ({
+  topics: [topic1, topic2, topic3, topic4, topic5, topic6, topic7, topic8, topic9, topic10, topic11, topic12, topic13, topic14].map(meta => ({
     ...meta, status: 'available', hasContent: true,
   })),
 };

@@ -1,0 +1,566 @@
+{
+  "results": [
+    {
+      "url": "http://127.0.0.1:4188/topic/industrieoekonomik/ioek-teil-8",
+      "width": 1440,
+      "theme": "light",
+      "devResources": [],
+      "assets": [
+        "http://127.0.0.1:4188/assets/index-Co1NwdVF.js",
+        "http://127.0.0.1:4188/assets/chunk-QTnfLwEv.js",
+        "http://127.0.0.1:4188/assets/jsx-runtime-BWRPWl8p.js",
+        "http://127.0.0.1:4188/assets/index-BrUQ2UHI.css",
+        "http://127.0.0.1:4188/assets/geist-latin-wght-normal-BgDaEnEv.woff2"
+      ],
+      "overflow": false,
+      "katexErrors": [],
+      "sections": [
+        "ioek-8-nachfrage",
+        "ioek-8-preisreaktionen",
+        "ioek-8-preisprozess",
+        "ioek-8-bestpreis",
+        "ioek-8-differenzierung",
+        "ioek-8-pd-grafiken",
+        "ioek-8-gleichgewicht",
+        "ioek-8-quersubvention"
+      ],
+      "textClips": [],
+      "leftFormulaClips": [],
+      "titleTransforms": [
+        {
+          "text": "Kapitel 12 · Oligopol und Preiskampf",
+          "transform": "none"
+        },
+        {
+          "text": "d. Formale Darstellung",
+          "transform": "none"
+        },
+        {
+          "text": "e. Auswege aus dem Bertrand-Paradoxon",
+          "transform": "none"
+        },
+        {
+          "text": "Nachfrage aus der Preis-Absatz-Funktion · Folie 200",
+          "transform": "none"
+        },
+        {
+          "text": "Gedruckte Nachfragefälle für Unternehmen 1 · Folie 201",
+          "transform": "none"
+        },
+        {
+          "text": "Symmetrisches Ergebnis · Folie 202",
+          "transform": "none"
+        },
+        {
+          "text": "sachlogisch",
+          "transform": "none"
+        },
+        {
+          "text": "Symmetrieannahme",
+          "transform": "none"
+        },
+        {
+          "text": "Gedruckte Reaktionsfunktion · Folie 205",
+          "transform": "none"
+        },
+        {
+          "text": "①",
+          "transform": "none"
+        },
+        {
+          "text": "②",
+          "transform": "none"
+        },
+        {
+          "text": "③",
+          "transform": "none"
+        },
+        {
+          "text": "①",
+          "transform": "none"
+        },
+        {
+          "text": "②",
+          "transform": "none"
+        },
+        {
+          "text": "③",
+          "transform": "none"
+        },
+        {
+          "text": "①",
+          "transform": "none"
+        },
+        {
+          "text": "②",
+          "transform": "none"
+        },
+        {
+          "text": "③",
+          "transform": "none"
+        },
+        {
+          "text": "① / Fläche 1:",
+          "transform": "none"
+        },
+        {
+          "text": "② / Fläche 2:",
+          "transform": "none"
+        },
+        {
+          "text": "③ / Flächen 3 und 4:",
+          "transform": "none"
+        },
+        {
+          "text": "Symmetrische Annahmen · Folie 213",
+          "transform": "none"
+        },
+        {
+          "text": "Kleineres γ bedeutet stärkere horizontale Differenzierung.",
+          "transform": "none"
+        },
+        {
+          "text": "PAF und Umstellung · (6.1.a)/(6.1.b), Folie 214",
+          "transform": "none"
+        },
+        {
+          "text": "Preis",
+          "transform": "none"
+        },
+        {
+          "text": "beiden Preisen",
+          "transform": "none"
+        },
+        {
+          "text": "Gedruckte Einsetzzeile · Folie 215",
+          "transform": "none"
+        },
+        {
+          "text": "Zweite Menge in erste einsetzen · Klammerung korrigiert",
+          "transform": "none"
+        },
+        {
+          "text": "Nachfrage nach Unternehmen 1",
+          "transform": "none"
+        },
+        {
+          "text": "Identische Grenzkosten, keine Fixkosten · (6.2), Folie 215",
+          "transform": "none"
+        },
+        {
+          "text": "Gewinnansatz · Folie 216",
+          "transform": "none"
+        },
+        {
+          "text": "Nachfrage einsetzen · (6.3)",
+          "transform": "none"
+        },
+        {
+          "text": "Ausmultiplikation wie in der Quelle, mehrzeilig gesetzt",
+          "transform": "none"
+        },
+        {
+          "text": "Nach p₁ ableiten und nullsetzen · (6.4)",
+          "transform": "none"
+        },
+        {
+          "text": "Preisreaktionen · (6.5)",
+          "transform": "none"
+        },
+        {
+          "text": "Wirkung der Differenzierung · Folie 216",
+          "transform": "none"
+        },
+        {
+          "text": "Beschriftungen der beiden Preisreaktionen und Achsenabschnitte · Folien 217–218",
+          "transform": "none"
+        },
+        {
+          "text": "Vertikale Veränderung Δa · Folie 219",
+          "transform": "none"
+        },
+        {
+          "text": "Kombinierte Veränderung Δa und Δγ · Folie 220",
+          "transform": "none"
+        },
+        {
+          "text": "keine vertikale Produktdifferenzierung",
+          "transform": "none"
+        },
+        {
+          "text": "Einsetzen · (6.6), Folie 221",
+          "transform": "none"
+        },
+        {
+          "text": "Gleichgewichtspreise · Quellform",
+          "transform": "none"
+        },
+        {
+          "text": "Algebraisch gleichwertig gekürzt · aus der Quellform abgeleitet",
+          "transform": "none"
+        },
+        {
+          "text": "①",
+          "transform": "none"
+        },
+        {
+          "text": "②",
+          "transform": "none"
+        }
+      ],
+      "figures": [
+        {
+          "title": "Folie 206 · Preisreaktion von Unternehmen 1",
+          "width": 560,
+          "clips": [],
+          "small": [],
+          "overlaps": []
+        },
+        {
+          "title": "Folie 207 · Preisreaktionen beider Unternehmen",
+          "width": 560,
+          "clips": [],
+          "small": [],
+          "overlaps": []
+        },
+        {
+          "title": "Folie 208 · Die drei Reaktionsbereiche hervorgehoben",
+          "width": 560,
+          "clips": [],
+          "small": [],
+          "overlaps": []
+        },
+        {
+          "title": "Folie 209 · Bertrand im Angebots-Nachfrage-Diagramm",
+          "width": 560,
+          "clips": [],
+          "small": [],
+          "overlaps": []
+        },
+        {
+          "title": "Folie 217 · Horizontale Produktdifferenzierung",
+          "width": 560,
+          "clips": [],
+          "small": [],
+          "overlaps": []
+        },
+        {
+          "title": "Folie 218 · Preisreaktionen ohne die alten Kurven",
+          "width": 560,
+          "clips": [],
+          "small": [],
+          "overlaps": []
+        },
+        {
+          "title": "Folie 219 · Vertikale Differenzierung: a steigt",
+          "width": 560,
+          "clips": [],
+          "small": [],
+          "overlaps": []
+        },
+        {
+          "title": "Folie 220 · a steigt und γ sinkt",
+          "width": 560,
+          "clips": [],
+          "small": [],
+          "overlaps": []
+        },
+        {
+          "title": "Folie 223 · Quersubventionierter Preis unter Grenzkosten",
+          "width": 560,
+          "clips": [],
+          "small": [],
+          "overlaps": []
+        }
+      ],
+      "pdfLinks": 0,
+      "consoleErrors": []
+    },
+    {
+      "quiz": {
+        "score": 32,
+        "total": 32,
+        "timestamp": 1797013823742
+      },
+      "toc": true,
+      "completionReload": true
+    },
+    {
+      "url": "http://127.0.0.1:4188/topic/industrieoekonomik/ioek-teil-8",
+      "width": 390,
+      "theme": "dark",
+      "devResources": [],
+      "assets": [
+        "http://127.0.0.1:4188/assets/index-Co1NwdVF.js",
+        "http://127.0.0.1:4188/assets/chunk-QTnfLwEv.js",
+        "http://127.0.0.1:4188/assets/jsx-runtime-BWRPWl8p.js",
+        "http://127.0.0.1:4188/assets/index-BrUQ2UHI.css",
+        "http://127.0.0.1:4188/assets/geist-latin-wght-normal-BgDaEnEv.woff2"
+      ],
+      "overflow": false,
+      "katexErrors": [],
+      "sections": [
+        "ioek-8-nachfrage",
+        "ioek-8-preisreaktionen",
+        "ioek-8-preisprozess",
+        "ioek-8-bestpreis",
+        "ioek-8-differenzierung",
+        "ioek-8-pd-grafiken",
+        "ioek-8-gleichgewicht",
+        "ioek-8-quersubvention"
+      ],
+      "textClips": [],
+      "leftFormulaClips": [],
+      "titleTransforms": [
+        {
+          "text": "Kapitel 12 · Oligopol und Preiskampf",
+          "transform": "none"
+        },
+        {
+          "text": "d. Formale Darstellung",
+          "transform": "none"
+        },
+        {
+          "text": "e. Auswege aus dem Bertrand-Paradoxon",
+          "transform": "none"
+        },
+        {
+          "text": "Nachfrage aus der Preis-Absatz-Funktion · Folie 200",
+          "transform": "none"
+        },
+        {
+          "text": "Gedruckte Nachfragefälle für Unternehmen 1 · Folie 201",
+          "transform": "none"
+        },
+        {
+          "text": "Symmetrisches Ergebnis · Folie 202",
+          "transform": "none"
+        },
+        {
+          "text": "sachlogisch",
+          "transform": "none"
+        },
+        {
+          "text": "Symmetrieannahme",
+          "transform": "none"
+        },
+        {
+          "text": "Gedruckte Reaktionsfunktion · Folie 205",
+          "transform": "none"
+        },
+        {
+          "text": "①",
+          "transform": "none"
+        },
+        {
+          "text": "②",
+          "transform": "none"
+        },
+        {
+          "text": "③",
+          "transform": "none"
+        },
+        {
+          "text": "①",
+          "transform": "none"
+        },
+        {
+          "text": "②",
+          "transform": "none"
+        },
+        {
+          "text": "③",
+          "transform": "none"
+        },
+        {
+          "text": "①",
+          "transform": "none"
+        },
+        {
+          "text": "②",
+          "transform": "none"
+        },
+        {
+          "text": "③",
+          "transform": "none"
+        },
+        {
+          "text": "① / Fläche 1:",
+          "transform": "none"
+        },
+        {
+          "text": "② / Fläche 2:",
+          "transform": "none"
+        },
+        {
+          "text": "③ / Flächen 3 und 4:",
+          "transform": "none"
+        },
+        {
+          "text": "Symmetrische Annahmen · Folie 213",
+          "transform": "none"
+        },
+        {
+          "text": "Kleineres γ bedeutet stärkere horizontale Differenzierung.",
+          "transform": "none"
+        },
+        {
+          "text": "PAF und Umstellung · (6.1.a)/(6.1.b), Folie 214",
+          "transform": "none"
+        },
+        {
+          "text": "Preis",
+          "transform": "none"
+        },
+        {
+          "text": "beiden Preisen",
+          "transform": "none"
+        },
+        {
+          "text": "Gedruckte Einsetzzeile · Folie 215",
+          "transform": "none"
+        },
+        {
+          "text": "Zweite Menge in erste einsetzen · Klammerung korrigiert",
+          "transform": "none"
+        },
+        {
+          "text": "Nachfrage nach Unternehmen 1",
+          "transform": "none"
+        },
+        {
+          "text": "Identische Grenzkosten, keine Fixkosten · (6.2), Folie 215",
+          "transform": "none"
+        },
+        {
+          "text": "Gewinnansatz · Folie 216",
+          "transform": "none"
+        },
+        {
+          "text": "Nachfrage einsetzen · (6.3)",
+          "transform": "none"
+        },
+        {
+          "text": "Ausmultiplikation wie in der Quelle, mehrzeilig gesetzt",
+          "transform": "none"
+        },
+        {
+          "text": "Nach p₁ ableiten und nullsetzen · (6.4)",
+          "transform": "none"
+        },
+        {
+          "text": "Preisreaktionen · (6.5)",
+          "transform": "none"
+        },
+        {
+          "text": "Wirkung der Differenzierung · Folie 216",
+          "transform": "none"
+        },
+        {
+          "text": "Beschriftungen der beiden Preisreaktionen und Achsenabschnitte · Folien 217–218",
+          "transform": "none"
+        },
+        {
+          "text": "Vertikale Veränderung Δa · Folie 219",
+          "transform": "none"
+        },
+        {
+          "text": "Kombinierte Veränderung Δa und Δγ · Folie 220",
+          "transform": "none"
+        },
+        {
+          "text": "keine vertikale Produktdifferenzierung",
+          "transform": "none"
+        },
+        {
+          "text": "Einsetzen · (6.6), Folie 221",
+          "transform": "none"
+        },
+        {
+          "text": "Gleichgewichtspreise · Quellform",
+          "transform": "none"
+        },
+        {
+          "text": "Algebraisch gleichwertig gekürzt · aus der Quellform abgeleitet",
+          "transform": "none"
+        },
+        {
+          "text": "①",
+          "transform": "none"
+        },
+        {
+          "text": "②",
+          "transform": "none"
+        }
+      ],
+      "figures": [
+        {
+          "title": "Folie 206 · Preisreaktion von Unternehmen 1",
+          "width": 560,
+          "clips": [],
+          "small": [],
+          "overlaps": []
+        },
+        {
+          "title": "Folie 207 · Preisreaktionen beider Unternehmen",
+          "width": 560,
+          "clips": [],
+          "small": [],
+          "overlaps": []
+        },
+        {
+          "title": "Folie 208 · Die drei Reaktionsbereiche hervorgehoben",
+          "width": 560,
+          "clips": [],
+          "small": [],
+          "overlaps": []
+        },
+        {
+          "title": "Folie 209 · Bertrand im Angebots-Nachfrage-Diagramm",
+          "width": 560,
+          "clips": [],
+          "small": [],
+          "overlaps": []
+        },
+        {
+          "title": "Folie 217 · Horizontale Produktdifferenzierung",
+          "width": 560,
+          "clips": [],
+          "small": [],
+          "overlaps": []
+        },
+        {
+          "title": "Folie 218 · Preisreaktionen ohne die alten Kurven",
+          "width": 560,
+          "clips": [],
+          "small": [],
+          "overlaps": []
+        },
+        {
+          "title": "Folie 219 · Vertikale Differenzierung: a steigt",
+          "width": 560,
+          "clips": [],
+          "small": [],
+          "overlaps": []
+        },
+        {
+          "title": "Folie 220 · a steigt und γ sinkt",
+          "width": 560,
+          "clips": [],
+          "small": [],
+          "overlaps": []
+        },
+        {
+          "title": "Folie 223 · Quersubventionierter Preis unter Grenzkosten",
+          "width": 560,
+          "clips": [],
+          "small": [],
+          "overlaps": []
+        }
+      ],
+      "pdfLinks": 0,
+      "consoleErrors": []
+    }
+  ],
+  "errors": []
+}

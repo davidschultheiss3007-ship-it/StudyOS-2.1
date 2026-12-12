@@ -24,6 +24,13 @@
       "clipped": []
     },
     {
+      "mode": "desktop",
+      "exam": "cfm-finanzierungspolitik-training",
+      "tasks": 6,
+      "overflow": false,
+      "clipped": []
+    },
+    {
       "mode": "mobile",
       "exam": "cfm-grundlagen-training",
       "tasks": 7,
@@ -46,10 +53,17 @@
     },
     {
       "mode": "mobile",
+      "exam": "cfm-finanzierungspolitik-training",
+      "tasks": 6,
+      "overflow": false,
+      "clipped": []
+    },
+    {
+      "mode": "mobile",
       "quiz": {
-        "score": 74,
-        "total": 74,
-        "timestamp": 1796834123197
+        "score": 86,
+        "total": 86,
+        "timestamp": 1797013759153
       }
     }
   ]

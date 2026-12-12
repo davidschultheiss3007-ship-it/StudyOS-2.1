@@ -28,10 +28,10 @@ try {
     await page.waitForURL('**/module/wirtschaftsrecht');
     await page.getByRole('heading', { name: 'Wirtschaftsrecht', exact: true }).waitFor();
     const topics = await page.locator('a[href^="/topic/wirtschaftsrecht/"]').count();
-    assert(topics >= 10, 'All topics reachable from module');
+    assert(topics >= 11, 'All topics reachable from module');
     const sources = await page.locator('a[href*=".pdf"]').evaluateAll(links => links.map(link => link.href));
     assert.equal(sources.length, 0, 'No PDF downloads');
-    assert.equal(await page.locator('main aside li').count(), 9, 'Nine bibliographic source references');
+    assert.equal(await page.locator('main aside li').count(), 10, 'Ten bibliographic source references');
     const clippedLinks = await page.locator('main a[href^="/topic/wirtschaftsrecht/"], main aside li').evaluateAll(links =>
       links.filter(link => link.getBoundingClientRect().right > innerWidth + 1 || link.getBoundingClientRect().left < -1)
         .map(link => link.textContent));

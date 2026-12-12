@@ -1,0 +1,345 @@
+<section id="ioek-8-nachfrage">
+
+## Nachfrage und Bertrand-Paradoxon
+
+Teil 8 setzt **Kapitel 12 · Oligopol und Preiskampf** aus Teil 7 fort: **d. Formale Darstellung** und **e. Auswege aus dem Bertrand-Paradoxon**. Die Anbieter entscheiden über Preise; bei substituierbaren Gütern wechseln die Nachfrager zum günstigeren Unternehmen.
+
+<Callout type="info" title="Anschluss und Quellenumfang">Teil 7 endet mit einer Folie 200; Teil 8 beginnt mit einer anderen Folie 200. Hier sind sämtliche 24 PDF-Seiten bis Folie 223 enthalten. Eine Übungsvertiefung Teil 8 liegt nicht vor.</Callout>
+
+<p><strong>Nachfrage aus der Preis-Absatz-Funktion · Folie 200</strong></p>
+
+<Formula expr="x_1=\frac{a-p}{b}-x_2" legend={[{sym:'a',desc:'Reservationspreis / Achsenabschnitt der PAF'},{sym:'b',desc:'Steigungsparameter der PAF'}]} />
+
+<p><strong>Gedruckte Nachfragefälle für Unternehmen 1 · Folie 201</strong></p>
+
+<Formula expr="x_1=\begin{cases}0,&p_1>p_2\;\text{und für}\;p_1>a\\[6pt]\dfrac{a-p}{2b},&p_1=p_2\\[6pt]\dfrac{a-p}{b},&p_1<p_2\end{cases}" />
+
+<Columns count={3}>
+<Card title="Unternehmen 1 ist teurer">
+
+- Es bekommt keine Nachfrage, ebenso bei einem Preis oberhalb des Reservationspreises.
+- Unternehmen 2 erhält die gesamte zulässige Nachfrage.
+
+<Formula expr="x_1=0,\quad x_2=\frac{a-p}{b}" />
+</Card>
+<Card title="Gleiche Preise">
+
+- Nachfrager teilen sich hälftig auf beide Unternehmen auf.
+
+<Formula expr="x_1=x_2=\frac{a-p}{2b}" />
+</Card>
+<Card title="Unternehmen 1 ist billiger">
+
+- Unternehmen 2 bekommt nichts; Unternehmen 1 bedient die gesamte Nachfrage.
+- Bei vertauschten Unternehmen gilt die analoge Aussage.
+
+<Formula expr="x_2=0,\quad x_1=\frac{a-p}{b}" />
+</Card>
+</Columns>
+
+<Callout type="warn" title="Reservationspreis in der Quellschreibweise">Das gedruckte „und“ im Nullzweig ist ein Quellenfehler und als „oder“ zu lesen: Jede der beiden Bedingungen genügt. So steht es auch im Erklärkasten derselben Folie. Die Quelle schreibt in den positiven Nachfragezweigen nur „p“; gemeint ist der tatsächlich verlangte Preis des jeweiligen Anbieters, bei Preisgleichheit der gemeinsame Preis. Der Reservationspreis begrenzt diese Nachfrage. Folie 201 nennt ihn ausdrücklich nur im Nullzweig; die anderen Zweige sind für zulässige Preise zu lesen. Sind beide Anbieter zu teuer, entsteht dadurch keine positive Nachfrage für den jeweils anderen.</Callout>
+
+<Card title="Monopolist bedeutet nicht beliebige Preissetzung · Fußnote Folie 201">Der allein bediente Markt macht das günstigere Unternehmen zum einzigen Anbieter für diese Nachfrage. Ein Monopolist im mikroökonomischen Sinn sieht sich weiterhin einer fallenden Preis-Absatz-Beziehung gegenüber: höhere Mengen gehen mit niedrigeren Preisen einher. Er kann den Preis nicht einfach ohne Rücksicht auf Nachfrage festlegen.</Card>
+
+### Wo endet die Unterbietung?
+
+Unterhalb der Grenzkosten erzeugt der Verkauf Verluste, die das Unternehmen laut Skript über kurz oder lang aus dem Markt drängen. Bei gleichen Grenzkosten ergibt sich als Untergrenze:
+
+<p><strong>Symmetrisches Ergebnis · Folie 202</strong></p>
+
+<Formula expr="GK_1=GK_2=GK,\qquad p_1=p_2=GK,\qquad \pi_1=\pi_2=0" />
+
+<DefinitionBox term="Bertrand-Paradoxon" source="Folie 203">Obwohl zwei Unternehmen eine **oligopolistische Marktstruktur** bilden, liefert ihr Preiskampf das Ergebnis der vollkommenen Konkurrenz: **Preis gleich Grenzkosten und Überschussgewinn null**.</DefinitionBox>
+
+<Callout type="pitfall">Die Null bezieht sich hier auf den Überschussgewinn im verwendeten Modell ohne zusätzlich zu deckende Fixkosten. Aus Preis gleich GK folgt bei positiven Fixkosten nicht allgemein ein Gesamtgewinn von null. Folie 203 schreibt im Titel „Betrand“, im Erklärungstext korrekt „Bertrand“.</Callout>
+
+<SourceNote>Industrieökonomik · Teil 8 · Folien 200–203</SourceNote>
+</section>
+
+<section id="ioek-8-preisreaktionen">
+
+## Preisreaktionen bei homogenen Gütern
+
+Die Reaktionsfunktion beschreibt den Preis von Unternehmen 1 als Antwort auf den Preis von Unternehmen 2. Die Quelle begründet sie **sachlogisch** aus den Nachfragefällen; gleiche Grenzkosten und die **Symmetrieannahme** gelten für beide Unternehmen.
+
+<Columns count={3}>
+<Card title="1 · Minimalpreis = Grenzkosten">Das Unternehmen muss mindestens die Grenzkosten verdienen, unabhängig vom Preis des Konkurrenten.</Card>
+<Card title="2 · Maximalpreis = Monopolpreis">Verlangt Unternehmen 2 mehr als den Monopolpreis, setzt Unternehmen 1 seinen gewinnmaximalen Monopolpreis.</Card>
+<Card title="3 · Dazwischen">Zwischen Grenzkosten und Monopolpreis unterbietet Unternehmen 1 den Konkurrenten um eine Kleinigkeit ε.</Card>
+</Columns>
+
+<p><strong>Gedruckte Reaktionsfunktion · Folie 205</strong></p>
+
+<Formula expr="RF_1(p_2)=\begin{cases}p_M,&p_2>p_M\\[6pt]p_2-\varepsilon,&GK\leq p_2\leq p_M\\[6pt]GK,&p_2<GK\end{cases}" legend={[{sym:'p_M',desc:'Monopolpreis; die Quelle schreibt den Index M tiefgestellt'},{sym:'\\varepsilon',desc:'Kleine Preisunterbietung'}]} />
+
+<Callout type="warn" title="Randfehler der gedruckten Fallunterscheidung">Für p₂ = GK liefert der mittlere Zweig GK − ε und unterschreitet damit die unmittelbar zuvor erklärte Untergrenze. Die Quellformel bleibt sichtbar; am Konkurrenzgleichgewicht gilt das auf Folie 202 genannte Ergebnis p₁ = p₂ = GK. Die gezeichneten Diagonalen sind schematisch und bilden ε nicht mit einer numerischen Skala ab.</Callout>
+
+### Ein Unternehmen, beide Unternehmen und die drei Reaktionsbereiche
+
+<SchematicFigure title="Folie 206 · Preisreaktion von Unternehmen 1" width={560} height={470} minWidth={560}
+  description="RF₁: Unternehmen 1. p₂ horizontal, p₁ vertikal. Unterer Grenzkostenabschnitt, diagonale minimale Unterbietung, oberer Monopolpreisabschnitt und 45°-Markierung."
+  source="Folie 206 · Symbolische Quellgeometrie aus PDF-Vektoren rekonstruiert; Koordinaten sind Layoutwerte, keine ökonomischen Messwerte."
+  elements={[{"kind": "line", "x1": 90, "y1": 370, "x2": 430, "y2": 370, "tone": "ink", "arrowEnd": true}, {"kind": "line", "x1": 90, "y1": 370, "x2": 90, "y2": 30, "tone": "ink", "arrowEnd": true}, {"kind": "text", "x": 80, "y": 20, "text": "p₁", "tone": "ink", "fontSize": 15}, {"kind": "text", "x": 445, "y": 390, "text": "p₂", "tone": "ink", "fontSize": 15}, {"kind": "line", "x1": 84, "y1": 302.413, "x2": 96, "y2": 302.413, "tone": "ink"}, {"kind": "text", "x": 78, "y": 307.413, "text": "GK₁=GK₂", "tone": "ink", "fontSize": 15, "anchor": "end"}, {"kind": "line", "x1": 84, "y1": 102.867, "x2": 96, "y2": 102.867, "tone": "ink"}, {"kind": "text", "x": 78, "y": 107.867, "text": "pₘ", "tone": "ink", "fontSize": 15, "anchor": "end"}, {"kind": "polyline", "points": [[88.725, 302.566], [159.003, 302.566]], "tone": "muted", "strokeWidth": 1, "dashed": true}, {"kind": "polyline", "points": [[90.493, 102.187], [356.084, 102.187]], "tone": "muted", "strokeWidth": 1, "dashed": true}, {"kind": "polyline", "points": [[89.626, 299.846], [158.629, 299.846], [356.084, 102.187], [420.837, 102.544]], "tone": "accent", "strokeWidth": 2.8}, {"kind": "polyline", "points": [[167.911, 302.005], [250.14, 302.005]], "tone": "muted", "strokeWidth": 1, "dashed": true}, {"kind": "path", "d": "M 200.619 257.822 C 217.619 264.01 230.658 280.721 234.925 301.75", "tone": "muted", "strokeWidth": 1}, {"kind": "text", "x": 191.592, "y": 293.913, "text": "45°", "tone": "muted", "fontSize": 15}, {"kind": "text", "x": 445, "y": 102, "text": "①", "tone": "accent", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 447, "y1": 106, "x2": 409, "y2": 102, "tone": "accent", "arrowEnd": true}, {"kind": "text", "x": 290, "y": 252, "text": "②", "tone": "accent", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 287, "y1": 245, "x2": 268, "y2": 190, "tone": "accent", "arrowEnd": true}, {"kind": "text", "x": 93, "y": 271, "text": "③", "tone": "accent", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 101, "y1": 278, "x2": 126, "y2": 300, "tone": "accent", "arrowEnd": true}, {"kind": "text", "x": 204, "y": 194, "text": "RF₁", "tone": "accent", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 226, "y1": 198, "x2": 239, "y2": 222, "tone": "accent", "arrowEnd": true}, {"kind": "text", "x": 245, "y": 335, "text": "Symmetrische", "tone": "muted", "fontSize": 14}, {"kind": "text", "x": 245, "y": 354, "text": "Reaktion", "tone": "muted", "fontSize": 14}, {"kind": "line", "x1": 262, "y1": 322, "x2": 232, "y2": 300, "tone": "muted", "arrowEnd": true, "strokeWidth": 1}]} />
+
+**①** Monopolpreis, wenn der Konkurrenzpreis darüber liegt.
+
+**②** Unterbietung um ε zwischen Grenzkosten und Monopolpreis.
+
+**③** Grenzkostenpreis, wenn der Konkurrenzpreis unter den Grenzkosten liegt.
+
+<SchematicFigure title="Folie 207 · Preisreaktionen beider Unternehmen" width={560} height={470} minWidth={560}
+  description="RF₁: Unternehmen 1; RF₂: Unternehmen 2. Zusätzlich die gegenläufig gelesene Reaktion von Unternehmen 2; gleiche Grenzkosten und gleiche Monopolpreise, geringe ε-Unterbietung schematisch."
+  source="Folie 207 · Symbolische Quellgeometrie aus PDF-Vektoren rekonstruiert; Koordinaten sind Layoutwerte, keine ökonomischen Messwerte."
+  elements={[{"kind": "line", "x1": 90, "y1": 370, "x2": 430, "y2": 370, "tone": "ink", "arrowEnd": true}, {"kind": "line", "x1": 90, "y1": 370, "x2": 90, "y2": 30, "tone": "ink", "arrowEnd": true}, {"kind": "text", "x": 80, "y": 20, "text": "p₁", "tone": "ink", "fontSize": 15}, {"kind": "text", "x": 445, "y": 390, "text": "p₂", "tone": "ink", "fontSize": 15}, {"kind": "line", "x1": 84, "y1": 302.413, "x2": 96, "y2": 302.413, "tone": "ink"}, {"kind": "text", "x": 78, "y": 307.413, "text": "GK₁=GK₂", "tone": "ink", "fontSize": 15, "anchor": "end"}, {"kind": "line", "x1": 84, "y1": 102.867, "x2": 96, "y2": 102.867, "tone": "ink"}, {"kind": "text", "x": 78, "y": 107.867, "text": "pₘ", "tone": "ink", "fontSize": 15, "anchor": "end"}, {"kind": "line", "x1": 159.003, "y1": 370, "x2": 159.003, "y2": 376, "tone": "ink"}, {"kind": "text", "x": 159.003, "y": 399, "text": "GK₂ = GK₁", "tone": "ink", "fontSize": 15, "anchor": "middle"}, {"kind": "line", "x1": 355.574, "y1": 370, "x2": 355.574, "y2": 376, "tone": "ink"}, {"kind": "text", "x": 355.574, "y": 399, "text": "pₘ", "tone": "ink", "fontSize": 15, "anchor": "middle"}, {"kind": "polyline", "points": [[355.574, 369.937], [356.611, 102.544]], "tone": "muted", "strokeWidth": 1, "dashed": true}, {"kind": "polyline", "points": [[159.496, 369.94], [159.003, 305.813], [159.496, 303.637], [358.413, 101.252], [359.314, 96.339], [359.314, 52.224]], "tone": "positive", "strokeWidth": 2.8}, {"kind": "polyline", "points": [[88.725, 302.566], [159.003, 302.566]], "tone": "muted", "strokeWidth": 1, "dashed": true}, {"kind": "polyline", "points": [[90.493, 102.187], [356.084, 102.187]], "tone": "muted", "strokeWidth": 1, "dashed": true}, {"kind": "polyline", "points": [[89.626, 299.846], [158.629, 299.846], [356.084, 102.187], [420.837, 102.544]], "tone": "accent", "strokeWidth": 2.8}, {"kind": "polyline", "points": [[167.911, 302.005], [250.14, 302.005]], "tone": "muted", "strokeWidth": 1, "dashed": true}, {"kind": "path", "d": "M 200.619 257.822 C 217.619 264.01 230.658 280.721 234.925 301.75", "tone": "muted", "strokeWidth": 1}, {"kind": "text", "x": 191.592, "y": 293.913, "text": "45°", "tone": "muted", "fontSize": 15}, {"kind": "text", "x": 445, "y": 102, "text": "①", "tone": "accent", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 447, "y1": 106, "x2": 409, "y2": 102, "tone": "accent", "arrowEnd": true}, {"kind": "text", "x": 290, "y": 252, "text": "②", "tone": "accent", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 287, "y1": 245, "x2": 268, "y2": 190, "tone": "accent", "arrowEnd": true}, {"kind": "text", "x": 93, "y": 271, "text": "③", "tone": "accent", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 101, "y1": 278, "x2": 126, "y2": 300, "tone": "accent", "arrowEnd": true}, {"kind": "text", "x": 204, "y": 194, "text": "RF₁", "tone": "accent", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 226, "y1": 198, "x2": 239, "y2": 222, "tone": "accent", "arrowEnd": true}, {"kind": "text", "x": 377, "y": 61, "text": "RF₂", "tone": "positive", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 374, "y1": 66, "x2": 359, "y2": 83, "tone": "positive", "arrowEnd": true}, {"kind": "text", "x": 245, "y": 335, "text": "Symmetrische", "tone": "muted", "fontSize": 14}, {"kind": "text", "x": 245, "y": 354, "text": "Reaktion", "tone": "muted", "fontSize": 14}, {"kind": "line", "x1": 262, "y1": 322, "x2": 232, "y2": 300, "tone": "muted", "arrowEnd": true, "strokeWidth": 1}]} />
+
+**①** Monopolpreis, wenn der Konkurrenzpreis darüber liegt.
+
+**②** Unterbietung um ε zwischen Grenzkosten und Monopolpreis.
+
+**③** Grenzkostenpreis, wenn der Konkurrenzpreis unter den Grenzkosten liegt.
+
+<SchematicFigure title="Folie 208 · Die drei Reaktionsbereiche hervorgehoben" width={560} height={470} minWidth={560}
+  description="RF₁: Unternehmen 1; RF₂: Unternehmen 2. Die drei oval markierten Bereiche entsprechen den drei erläuterten Preisfällen. Dieselbe Reaktionsgeometrie wie zuvor."
+  source="Folie 208 · Symbolische Quellgeometrie aus PDF-Vektoren rekonstruiert; Koordinaten sind Layoutwerte, keine ökonomischen Messwerte."
+  elements={[{"kind": "line", "x1": 90, "y1": 370, "x2": 430, "y2": 370, "tone": "ink", "arrowEnd": true}, {"kind": "line", "x1": 90, "y1": 370, "x2": 90, "y2": 30, "tone": "ink", "arrowEnd": true}, {"kind": "text", "x": 80, "y": 20, "text": "p₁", "tone": "ink", "fontSize": 15}, {"kind": "text", "x": 445, "y": 390, "text": "p₂", "tone": "ink", "fontSize": 15}, {"kind": "line", "x1": 84, "y1": 302.413, "x2": 96, "y2": 302.413, "tone": "ink"}, {"kind": "text", "x": 78, "y": 307.413, "text": "GK₁=GK₂", "tone": "ink", "fontSize": 15, "anchor": "end"}, {"kind": "line", "x1": 84, "y1": 102.867, "x2": 96, "y2": 102.867, "tone": "ink"}, {"kind": "text", "x": 78, "y": 107.867, "text": "pₘ", "tone": "ink", "fontSize": 15, "anchor": "end"}, {"kind": "line", "x1": 159.003, "y1": 370, "x2": 159.003, "y2": 376, "tone": "ink"}, {"kind": "text", "x": 159.003, "y": 399, "text": "GK₂ = GK₁", "tone": "ink", "fontSize": 15, "anchor": "middle"}, {"kind": "line", "x1": 355.574, "y1": 370, "x2": 355.574, "y2": 376, "tone": "ink"}, {"kind": "text", "x": 355.574, "y": 399, "text": "pₘ", "tone": "ink", "fontSize": 15, "anchor": "middle"}, {"kind": "polyline", "points": [[355.574, 369.937], [356.611, 102.544]], "tone": "muted", "strokeWidth": 1, "dashed": true}, {"kind": "polyline", "points": [[159.496, 369.94], [159.003, 305.813], [159.496, 303.637], [358.413, 101.252], [359.314, 96.339], [359.314, 52.224]], "tone": "positive", "strokeWidth": 2.8}, {"kind": "polyline", "points": [[88.725, 302.566], [159.003, 302.566]], "tone": "muted", "strokeWidth": 1, "dashed": true}, {"kind": "polyline", "points": [[90.493, 102.187], [356.084, 102.187]], "tone": "muted", "strokeWidth": 1, "dashed": true}, {"kind": "polyline", "points": [[89.626, 299.846], [158.629, 299.846], [356.084, 102.187], [420.837, 102.544]], "tone": "accent", "strokeWidth": 2.8}, {"kind": "polyline", "points": [[167.911, 302.005], [250.14, 302.005]], "tone": "muted", "strokeWidth": 1, "dashed": true}, {"kind": "path", "d": "M 362.204 100.317 C 362.204 90.525 377.113 82.586 395.507 82.586 M 395.507 82.586 C 413.884 82.586 428.793 90.525 428.793 100.317 M 428.793 100.317 C 428.793 110.109 413.884 118.048 395.507 118.048 M 395.507 118.048 C 377.113 118.048 362.204 110.109 362.204 100.317", "tone": "purple", "strokeWidth": 1.5}, {"kind": "path", "d": "M 87.331 297.568 C 87.331 287.776 102.24 279.837 120.634 279.837 M 120.634 279.837 C 139.028 279.837 153.937 287.776 153.937 297.568 M 153.937 297.568 C 153.937 307.36 139.028 315.299 120.634 315.299 M 120.634 315.299 C 102.24 315.299 87.331 307.36 87.331 297.568", "tone": "purple", "strokeWidth": 1.5}, {"kind": "path", "d": "M 160.363 303.671 C 153.206 296.82 194.04 242.386 251.585 182.087 M 251.585 182.087 C 309.13 121.788 361.592 78.438 368.766 85.289 M 368.766 85.289 C 375.923 92.123 335.089 146.557 277.544 206.856 M 277.544 206.856 C 219.999 267.172 167.537 310.505 160.363 303.671", "tone": "purple", "strokeWidth": 1.5}, {"kind": "text", "x": 445, "y": 102, "text": "①", "tone": "accent", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 447, "y1": 106, "x2": 409, "y2": 102, "tone": "accent", "arrowEnd": true}, {"kind": "text", "x": 290, "y": 252, "text": "②", "tone": "accent", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 287, "y1": 245, "x2": 268, "y2": 190, "tone": "accent", "arrowEnd": true}, {"kind": "text", "x": 93, "y": 271, "text": "③", "tone": "accent", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 101, "y1": 278, "x2": 126, "y2": 300, "tone": "accent", "arrowEnd": true}, {"kind": "text", "x": 204, "y": 194, "text": "RF₁", "tone": "accent", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 226, "y1": 198, "x2": 239, "y2": 222, "tone": "accent", "arrowEnd": true}, {"kind": "text", "x": 377, "y": 61, "text": "RF₂", "tone": "positive", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 374, "y1": 66, "x2": 359, "y2": 83, "tone": "positive", "arrowEnd": true}]} />
+
+**①** Monopolpreis, wenn der Konkurrenzpreis darüber liegt.
+
+**②** Unterbietung um ε zwischen Grenzkosten und Monopolpreis.
+
+**③** Grenzkostenpreis, wenn der Konkurrenzpreis unter den Grenzkosten liegt.
+
+<DataTable caption="Die Erläuterungen aus Folie 208" columns={[{key:'preis',label:'Preis von Unternehmen 2'},{key:'reaktion',label:'Reaktion von Unternehmen 1'}]} rows={[
+{preis:'Unterhalb seiner Grenzkosten',reaktion:'Preis in Höhe der identischen Grenzkosten; unterer horizontaler Abschnitt.'},
+{preis:'Zwischen Grenzkosten und Monopolpreis',reaktion:'Unterbietung um ε; diagonal verlaufender Abschnitt.'},
+{preis:'Oberhalb des Monopolpreises',reaktion:'Monopolpreis; oberer horizontaler Abschnitt.'},
+]} />
+
+<SourceNote>Industrieökonomik · Teil 8 · Folien 204–208</SourceNote>
+</section>
+
+<section id="ioek-8-preisprozess">
+
+## Preiskampf im Angebots-Nachfrage-Diagramm
+
+<SchematicFigure title="Folie 209 · Bertrand im Angebots-Nachfrage-Diagramm" width={560} height={470} minWidth={560}
+  description="Fallende Nachfrage, konstante Grenzkosten, Monopolpreis und -menge, vier überlagerte Gewinnflächen und Endpunkt x*. Die Nachfrage und das Prozessende sind aus den PDF-Vektoren erhalten."
+  source="Folie 209 · Symbolische Quellgeometrie aus PDF-Vektoren rekonstruiert; Koordinaten sind Layoutwerte, keine ökonomischen Messwerte."
+  elements={[{"kind": "line", "x1": 90, "y1": 370, "x2": 430, "y2": 370, "tone": "ink", "arrowEnd": true}, {"kind": "line", "x1": 90, "y1": 370, "x2": 90, "y2": 30, "tone": "ink", "arrowEnd": true}, {"kind": "text", "x": 80, "y": 20, "text": "p₁", "tone": "ink", "fontSize": 15}, {"kind": "text", "x": 445, "y": 390, "text": "x", "tone": "ink", "fontSize": 15}, {"kind": "polygon", "points": [[89.93, 155.822], [197.724, 155.822], [197.724, 238.748], [89.93, 238.748]], "tone": "accent", "fill": "accent", "opacity": 0.2, "strokeWidth": 0.5}, {"kind": "polygon", "points": [[89.672, 176.188], [220.368, 177.463], [220.368, 238.034], [90.309, 238.663]], "tone": "orange", "fill": "orange", "opacity": 0.2, "strokeWidth": 0.5}, {"kind": "polygon", "points": [[89.672, 192.134], [239.493, 193.409], [239.493, 237.388], [90.309, 238.034]], "tone": "positive", "fill": "positive", "opacity": 0.2, "strokeWidth": 0.5}, {"kind": "polygon", "points": [[89.034, 210.613], [258.618, 209.984], [257.972, 238.034], [89.672, 239.938]], "tone": "warning", "fill": "warning", "opacity": 0.2, "strokeWidth": 0.5}, {"kind": "polyline", "points": [[91.695, 59.721], [369.866, 311.542]], "tone": "accent", "strokeWidth": 2.8}, {"kind": "polyline", "points": [[89.93, 238.748], [390.062, 238.748]], "tone": "ink", "strokeWidth": 2.8}, {"kind": "polyline", "points": [[89.93, 155.822], [197.724, 155.822], [197.69, 368.446]], "tone": "muted", "strokeWidth": 1, "dashed": true}, {"kind": "polyline", "points": [[89.93, 176.834], [218.464, 176.834], [218.464, 369.893]], "tone": "muted", "strokeWidth": 1, "dashed": true}, {"kind": "polyline", "points": [[288.249, 369.893], [288.249, 240.278]], "tone": "muted", "strokeWidth": 1, "dashed": true}, {"kind": "text", "x": 197.69, "y": 399, "text": "xₘ", "tone": "ink", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 288.249, "y": 399, "text": "x*", "tone": "ink", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 78, "y": 160.822, "text": "pₘ", "tone": "ink", "fontSize": 14, "anchor": "end"}, {"kind": "text", "x": 78, "y": 181.834, "text": "p₂−ε", "tone": "ink", "fontSize": 14, "anchor": "end"}, {"kind": "text", "x": 78, "y": 243.748, "text": "GK", "tone": "ink", "fontSize": 14, "anchor": "end"}, {"kind": "text", "x": 355, "y": 340, "text": "Nachfragefunktion", "tone": "accent", "fontSize": 15}, {"kind": "text", "x": 284, "y": 346, "text": "Grenzerlös", "tone": "muted", "fontSize": 14}, {"kind": "text", "x": 320, "y": 92, "text": "Ende des Prozesses", "tone": "ink", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 288.25, "y1": 100, "x2": 288.25, "y2": 238.75, "tone": "ink", "arrowEnd": true, "strokeWidth": 2.8}, {"kind": "polyline", "points": [[197.724, 155.822], [461, 155.822]], "tone": "accent", "dashed": true, "arrowEnd": true, "strokeWidth": 1}, {"kind": "polyline", "points": [[218.464, 176.834], [461, 176.834]], "tone": "orange", "dashed": true, "arrowEnd": true, "strokeWidth": 1}, {"kind": "polyline", "points": [[239.493, 193.409], [449.375, 194.412], [449.375, 230.554], [461, 230.554]], "tone": "positive", "dashed": true, "arrowEnd": true, "strokeWidth": 1}, {"kind": "text", "x": 476, "y": 160, "text": "①", "tone": "accent", "fontSize": 15, "weight": 600}, {"kind": "text", "x": 476, "y": 182, "text": "②", "tone": "orange", "fontSize": 15, "weight": 600}, {"kind": "text", "x": 476, "y": 236, "text": "③ / ④", "tone": "positive", "fontSize": 15, "weight": 600}, {"kind": "text", "x": 177, "y": 166, "text": "1", "tone": "accent", "fontSize": 13, "weight": 600}, {"kind": "text", "x": 207, "y": 187, "text": "2", "tone": "orange", "fontSize": 13, "weight": 600}, {"kind": "text", "x": 227, "y": 205, "text": "3", "tone": "positive", "fontSize": 13, "weight": 600}, {"kind": "text", "x": 245, "y": 229, "text": "4", "tone": "warning", "fontSize": 13, "weight": 600}]} />
+
+**① / Fläche 1:** Monopolpreis bei höherem Konkurrenzpreis; Gewinn = Produzentenrente von Unternehmen 1.
+
+**② / Fläche 2:** Unternehmen 2 senkt unter den Monopolpreis; Unternehmen 1 unterbietet um ε.
+
+**③ / Flächen 3 und 4:** weitere Unterbietungsschritte („dto.“); die Nummern verbinden Preisniveaus und Gewinnflächen auch ohne Farberkennung.
+
+<Timeline events={[
+{label:'1',title:'Konkurrent oberhalb des Monopolpreises',text:'Unternehmen 1 verlangt pₘ, setzt xₘ ab und erzielt den blauen Gewinnbereich; hier entspricht Gewinn der Produzentenrente.'},
+{label:'2',title:'Unternehmen 2 senkt seinen Preis unter pₘ',text:'Unternehmen 1 unterbietet es wiederum um ε. Die orange und die weiteren Flächen zeigen die Folge sinkender Preise und sich verändernder Gewinne.'},
+{label:'3',title:'Weitere Unterbietungen („dto.“)',text:'Der Prozess setzt sich in Richtung der Grenzkosten fort.'},
+{label:'4',title:'Ende bei GK und x*',text:'Am Schnitt von Nachfrage und Grenzkosten verschwindet die Gewinnspanne; das Bertrand-Ergebnis ist erreicht.'},
+]} />
+
+<Callout type="info">Die Quelle beschriftet „Grenzerlös“, zeigt jedoch keine eindeutig zugehörige zusätzliche Kurve. Der Nachbau erhält die Beschriftung und ergänzt keine unbelegte Kurve. Die farbigen Flächen sind schematische Gewinn-/Produzentenrentenbereiche, keine gedruckten Zahlenwerte.</Callout>
+
+<SourceNote>Industrieökonomik · Teil 8 · Folie 209</SourceNote>
+</section>
+
+<section id="ioek-8-bestpreis">
+
+## Ausweg 1: Best-Preis-Garantie
+
+<DefinitionBox term="Best-Preis-Garantie" source="Folie 210">Entdeckt ein Konsument nach seinem Kauf das gleiche Produkt bei einem anderen Unternehmen billiger, zahlt ihm das erste Unternehmen die Differenz aus.</DefinitionBox>
+
+<KpiGrid items={[{value:'0 €',label:'Unterstellte Kosten'},{value:'100 €',label:'Ausgangspreis je Stück'},{value:'10 Stück',label:'Absatz je Unternehmen'},{value:'1000 €',label:'Ausgangsgewinn je Unternehmen'}]} />
+
+<Timeline events={[
+{label:'1',title:'Unternehmen 1 unterbietet um 2 €',text:'Es erwartet alle Nachfrager und dadurch einen höheren Gewinn.'},
+{label:'2',title:'Unternehmen 2 zahlt 2 € zurück',text:'Es gleicht seinen Kunden die Differenz aus und senkt seinen effektiven Preis ebenfalls um 2 €.'},
+{label:'3',title:'Erneute Marktteilung',text:'Beide teilen sich wieder den Markt, verdienen aber weniger als zuvor.'},
+]} />
+
+<Callout type="merksatz" title="Unterbietungsanreiz entfällt">Laut Skript lohnt es sich bei Best-Preis-Garantie nicht, den Konkurrenten zu unterbieten. Für beide lohnt sich stattdessen der maximal mögliche Preis. **Ohne Absprache** sind die Ergebnisse laut Skript denen eines Kartells gleich; die Garantie **kann** den ruinösen Preiswettbewerb stoppen.</Callout>
+
+<SourceNote>Industrieökonomik · Teil 8 · Folien 210–211</SourceNote>
+</section>
+
+<section id="ioek-8-differenzierung">
+
+## Ausweg 2: Produkt­differenzierung und Herleitung
+
+<CompareCard items={[
+{tag:'Vertikal',accent:'accent',title:'Funktion und Qualität',points:['Funktionale Eigenschaften und Qualität unterscheiden sich zwischen Anbietern oder innerhalb des Angebots eines Unternehmens.','Quellbeispiel BMW: 3er, 5er, 7er.']},
+{tag:'Horizontal',accent:'purple',title:'Geschmack und Look and Feel',points:['Funktionale Eigenschaften und Qualität unterscheiden sich kaum.','Die Unterschiede sind eher Geschmackssache; diese Form wird im anschließenden Modell durch γ abgebildet.']},
+]} />
+
+<p><strong>Symmetrische Annahmen · Folie 213</strong></p>
+
+<Formula expr="0<\gamma<1,\quad a_1=a_2=a,\quad b_1=b_2=b" />
+
+Vertikale Differenzierung wird zunächst ausgeblendet. Beide Unternehmen haben dieselben Parameter a und b; das Skript spricht von gleich großen Märkten. **Kleineres γ bedeutet stärkere horizontale Differenzierung.**
+
+### Von Preis-Absatz-Funktionen zu Nachfragefunktionen
+
+<p><strong>PAF und Umstellung · (6.1.a)/(6.1.b), Folie 214</strong></p>
+
+<Formula expr="\begin{aligned}p_1&=a-bx_1-\gamma bx_2\\[6pt]x_1&=\frac1b(a-\gamma bx_2-p_1)\\[6pt]p_2&=a-bx_2-\gamma bx_1\\[6pt]x_2&=\frac1b(a-\gamma bx_1-p_2)\end{aligned}" />
+
+Bevor der gewinnmaximale **Preis** durch Ableiten bestimmt wird, setzt man die Mengenbeziehungen ineinander ein. So hängen die Mengen von **beiden Preisen** ab.
+
+<p><strong>Gedruckte Einsetzzeile · Folie 215</strong></p>
+
+<Formula expr="x_1=\frac1b\left(a-\gamma b\left(\frac1b(a-\gamma bx_1-p_2)-p_1\right)\right)" />
+
+<Callout type="warn" title="Klammerfehler auf Folie 215">In der gedruckten Einsetzzeile steht der Term <Formula inline expr="-p_1" /> innerhalb der mit <Formula inline expr="\gamma b" /> multiplizierten Klammer. Aus (6.1.a) folgt, dass er außerhalb stehen muss. Nur die folgende, ausdrücklich korrigierte Klammerung ergibt die auf der Folie anschließend korrekt gedruckte Nachfrage.</Callout>
+
+<p><strong>Zweite Menge in erste einsetzen · Klammerung korrigiert</strong></p>
+
+<Formula expr="x_1=\frac1b\left(a-\gamma b\frac1b(a-\gamma bx_1-p_2)-p_1\right)" />
+<p><strong>Nachfrage nach Unternehmen 1</strong></p>
+
+<Formula expr="\begin{aligned}x_1={}&\frac{1-\gamma}{1-\gamma^2}\frac ab\\[6pt]&+\frac{\gamma}{(1-\gamma^2)b}p_2\\[6pt]&-\frac1{(1-\gamma^2)b}p_1\end{aligned}" />
+
+<p><strong>Identische Grenzkosten, keine Fixkosten · (6.2), Folie 215</strong></p>
+
+<Formula expr="\begin{aligned}K_1&=GK_1x_1+FK_1=GK\,x_1\\[6pt]K_2&=GK_2x_2+FK_2=GK\,x_2\end{aligned}" />
+
+### Gewinnfunktion, Ableitung und Preisreaktionen
+
+<p><strong>Gewinnansatz · Folie 216</strong></p>
+
+<Formula expr="\pi_1=p_1x_1-GK\,x_1" />
+<p><strong>Nachfrage einsetzen · (6.3)</strong></p>
+
+<Formula expr="\begin{aligned}\pi_1={}&p_1\left[\frac{1-\gamma}{1-\gamma^2}\frac ab+\frac{\gamma p_2}{(1-\gamma^2)b}-\frac{p_1}{(1-\gamma^2)b}\right]\\[6pt]&-GK\left[\frac{1-\gamma}{1-\gamma^2}\frac ab+\frac{\gamma p_2}{(1-\gamma^2)b}-\frac{p_1}{(1-\gamma^2)b}\right]\end{aligned}" />
+<p><strong>Ausmultiplikation wie in der Quelle, mehrzeilig gesetzt</strong></p>
+
+<Formula expr="\begin{aligned}\pi_1={}&p_1\left[\frac{1-\gamma}{1-\gamma^2}\frac ab+\frac{\gamma p_2}{(1-\gamma^2)b}\right]\\[6pt]&-\frac{p_1^2}{(1-\gamma^2)b}\\[6pt]&-GK\left[\frac{1-\gamma}{1-\gamma^2}\frac ab+\frac{\gamma p_2}{(1-\gamma^2)b}\right]\\[6pt]&+\frac{GK\,p_1}{(1-\gamma^2)b}\end{aligned}" />
+<p><strong>Nach p₁ ableiten und nullsetzen · (6.4)</strong></p>
+
+<Formula expr="\begin{aligned}\frac{\partial\pi_1}{\partial p_1}={}&\frac{1-\gamma}{1-\gamma^2}\frac ab+\frac{\gamma p_2}{(1-\gamma^2)b}\\[6pt]&-\frac{2p_1}{(1-\gamma^2)b}+\frac{GK}{(1-\gamma^2)b}=0\end{aligned}" />
+<p><strong>Preisreaktionen · (6.5)</strong></p>
+
+<Formula expr="\begin{aligned}p_1&=\frac{(1-\gamma)a+GK}{2}+\frac\gamma2p_2\\[6pt]p_2&=\frac{(1-\gamma)a+GK}{2}+\frac\gamma2p_1\end{aligned}" />
+
+<p><strong>Wirkung der Differenzierung · Folie 216</strong></p>
+
+<Formula expr="p_1=\frac{(1-\gamma\downarrow)a+GK}{2}+\frac{\gamma\downarrow p_2}{2}\downarrow" />
+
+<Callout type="examfocus" title="Sachlogische Interpretation">Je unterschiedlicher die Produkte und damit je kleiner γ, desto kleiner ist die Wirkung einer Preisveränderung des einen Unternehmens auf den Preis des anderen. Der Faktor **γ/2** in der Reaktionsfunktion sinkt. Dies ist der Inhalt der Pfeilannotation auf Folie 216.</Callout>
+
+<SourceNote>Industrieökonomik · Teil 8 · Folien 212–216</SourceNote>
+</section>
+
+<section id="ioek-8-pd-grafiken">
+
+## Differenzierung: Preisreaktionen im Bild
+
+<SchematicFigure title="Folie 217 · Horizontale Produktdifferenzierung" width={560} height={470} minWidth={560}
+  description="RF₁: Unternehmen 1; RF₂: Unternehmen 2. Zwei differenzierte Preisreaktionen gegenüber den alten Bertrand-Reaktionen. Beide Achsenabschnitte A und die Quellwinkel γ/2 sind erhalten; die zweite Reaktion wird invers gelesen."
+  source="Folie 217 · Symbolische Quellgeometrie aus PDF-Vektoren rekonstruiert; Koordinaten sind Layoutwerte, keine ökonomischen Messwerte."
+  elements={[{"kind": "line", "x1": 90, "y1": 370, "x2": 430, "y2": 370, "tone": "ink", "arrowEnd": true}, {"kind": "line", "x1": 90, "y1": 370, "x2": 90, "y2": 30, "tone": "ink", "arrowEnd": true}, {"kind": "text", "x": 80, "y": 20, "text": "p₁", "tone": "ink", "fontSize": 15}, {"kind": "text", "x": 445, "y": 390, "text": "p₂", "tone": "ink", "fontSize": 15}, {"kind": "polyline", "points": [[93.349, 310.636], [162.352, 310.636], [361.762, 107.639], [427.535, 113.351]], "tone": "muted", "strokeWidth": 1.3, "dashed": true}, {"kind": "polyline", "points": [[163.219, 380.734], [163.219, 314.427], [362.119, 112.059], [363.02, 63.031]], "tone": "muted", "strokeWidth": 1.3, "dashed": true}, {"kind": "polyline", "points": [[90.935, 253.873], [402.392, 115.408]], "tone": "accent", "strokeWidth": 2.8}, {"kind": "polyline", "points": [[209.442, 368.276], [360.334, 84.672]], "tone": "positive", "strokeWidth": 2.8}, {"kind": "line", "x1": 90, "y1": 312.608, "x2": 159.003, "y2": 312.608, "tone": "muted", "dashed": true}, {"kind": "line", "x1": 159.003, "y1": 312.608, "x2": 159.003, "y2": 370, "tone": "muted", "dashed": true}, {"kind": "text", "x": 78, "y": 317.608, "text": "GK", "tone": "ink", "fontSize": 15, "anchor": "end"}, {"kind": "text", "x": 159.003, "y": 396, "text": "GK", "tone": "ink", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 72, "y": 258.873, "text": "A", "tone": "ink", "fontSize": 15, "anchor": "end"}, {"kind": "text", "x": 209.442, "y": 421, "text": "A", "tone": "ink", "fontSize": 15, "anchor": "middle"}, {"kind": "path", "d": "M 182.786 208.024 C 189.263 208.024 194.516 227.846 194.516 252.292", "tone": "accent", "strokeWidth": 1}, {"kind": "path", "d": "M 212.553 297.631 C 228.669 297.631 241.742 298.991 241.742 300.691", "tone": "accent", "strokeWidth": 1}, {"kind": "text", "x": 154, "y": 241.871, "text": "γ/2", "tone": "accent", "fontSize": 15}, {"kind": "text", "x": 176, "y": 326, "text": "γ/2", "tone": "positive", "fontSize": 15}, {"kind": "text", "x": 139, "y": 76, "text": "RF₁", "tone": "accent", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 160, "y1": 84, "x2": 246.663, "y2": 184.641, "tone": "accent", "arrowEnd": true}, {"kind": "text", "x": 443, "y": 254, "text": "RF₂", "tone": "positive", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 440, "y1": 245, "x2": 284.888, "y2": 226.474, "tone": "positive", "arrowEnd": true}, {"kind": "line", "x1": 77.879, "y1": 255.42, "x2": 195.978, "y2": 255.42, "tone": "accent", "strokeWidth": 1}, {"kind": "line", "x1": 207.249, "y1": 303.751, "x2": 207.249, "y2": 377.431, "tone": "positive", "strokeWidth": 1}, {"kind": "text", "x": 290, "y": 438, "text": "Gestrichelt: bisherige Reaktionen", "tone": "muted", "fontSize": 14, "anchor": "middle"}]} />
+
+<p><strong>Beschriftungen der beiden Preisreaktionen und Achsenabschnitte · Folien 217–218</strong></p>
+
+<Formula expr="\begin{aligned}p_1&=\frac{(1-\gamma)a+GK}{2}+\frac\gamma2p_2\\[6pt]p_2&=\frac{(1-\gamma)a+GK}{2}+\frac\gamma2p_1\\[6pt]p_2=0&\Longleftrightarrow p_1=\frac{(1-\gamma)a+GK}{2}\\[6pt]p_1=0&\Longleftrightarrow p_2=\frac{(1-\gamma)a+GK}{2}\end{aligned}" />
+
+<Columns count={3}>
+<Card title="Geringere Abhängigkeit">Die Kurven werden in ihrer jeweiligen Reaktionsrichtung flacher: Der Einfluss des anderen Preises sinkt mit γ.</Card>
+<Card title="Höherer Preis trotz Unterbietung">Wenn Unternehmen 2 unter GK anbietet, kann Unternehmen 1 bei Differenzierung einen höheren Preis verlangen als ohne Differenzierung.</Card>
+<Card title="Kein ruinöser Bertrand-Prozess">Die Folie hebt höhere minimale Preise als GK hervor und begründet dies damit, dass der reine Bertrand-Preiskampf ausbleibt.</Card>
+</Columns>
+
+<Callout type="warn" title="Schematische Quellaussagen einordnen">Folie 217 nennt dies „Asymmetrische Reaktion“, obwohl die Parameter für beide Unternehmen weiterhin gleich sind; gemeint ist hier die veränderte, geringere Preisabhängigkeit. Die Formulierung „minimale Preise höher als GK“ ist eine schematische Quellaussage und keine zusätzliche allgemeine Schranke für jeden beliebigen Konkurrenzpreis. Bei Achsen p₂ horizontal und p₁ vertikal ist die zweite Preisreaktion invers dargestellt: ihr grafischer Anstieg ist nicht unmittelbar γ/2. Die Originalbeschriftung der Winkel bleibt erhalten.</Callout>
+
+<SchematicFigure title="Folie 218 · Preisreaktionen ohne die alten Kurven" width={560} height={470} minWidth={560}
+  description="RF₁: Unternehmen 1; RF₂: Unternehmen 2. Gleiche differenzierte Reaktionsgeraden, Grenzkostenmarken, Achsenabschnitte und Winkel wie auf Folie 217."
+  source="Folie 218 · Symbolische Quellgeometrie aus PDF-Vektoren rekonstruiert; Koordinaten sind Layoutwerte, keine ökonomischen Messwerte."
+  elements={[{"kind": "line", "x1": 90, "y1": 370, "x2": 430, "y2": 370, "tone": "ink", "arrowEnd": true}, {"kind": "line", "x1": 90, "y1": 370, "x2": 90, "y2": 30, "tone": "ink", "arrowEnd": true}, {"kind": "text", "x": 80, "y": 20, "text": "p₁", "tone": "ink", "fontSize": 15}, {"kind": "text", "x": 445, "y": 390, "text": "p₂", "tone": "ink", "fontSize": 15}, {"kind": "polyline", "points": [[90.935, 253.873], [402.392, 115.408]], "tone": "accent", "strokeWidth": 2.8}, {"kind": "polyline", "points": [[209.442, 368.276], [360.334, 84.672]], "tone": "positive", "strokeWidth": 2.8}, {"kind": "line", "x1": 90, "y1": 302.561, "x2": 159.003, "y2": 302.561, "tone": "muted", "dashed": true}, {"kind": "line", "x1": 159.003, "y1": 302.561, "x2": 159.003, "y2": 370, "tone": "muted", "dashed": true}, {"kind": "text", "x": 78, "y": 307.561, "text": "GK", "tone": "ink", "fontSize": 15, "anchor": "end"}, {"kind": "text", "x": 159.003, "y": 396, "text": "GK", "tone": "ink", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 72, "y": 258.873, "text": "A", "tone": "ink", "fontSize": 15, "anchor": "end"}, {"kind": "text", "x": 209.442, "y": 421, "text": "A", "tone": "ink", "fontSize": 15, "anchor": "middle"}, {"kind": "path", "d": "M 182.786 208.024 C 189.263 208.024 194.516 227.846 194.516 252.292", "tone": "accent", "strokeWidth": 1}, {"kind": "path", "d": "M 212.553 297.631 C 228.669 297.631 241.742 298.991 241.742 300.691", "tone": "accent", "strokeWidth": 1}, {"kind": "text", "x": 154, "y": 241.871, "text": "γ/2", "tone": "accent", "fontSize": 15}, {"kind": "text", "x": 176, "y": 326, "text": "γ/2", "tone": "positive", "fontSize": 15}, {"kind": "text", "x": 139, "y": 76, "text": "RF₁", "tone": "accent", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 160, "y1": 84, "x2": 246.663, "y2": 184.641, "tone": "accent", "arrowEnd": true}, {"kind": "text", "x": 443, "y": 254, "text": "RF₂", "tone": "positive", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 440, "y1": 245, "x2": 284.888, "y2": 226.474, "tone": "positive", "arrowEnd": true}, {"kind": "line", "x1": 77.879, "y1": 255.42, "x2": 195.978, "y2": 255.42, "tone": "accent", "strokeWidth": 1}, {"kind": "line", "x1": 207.249, "y1": 303.751, "x2": 207.249, "y2": 377.431, "tone": "positive", "strokeWidth": 1}]} />
+
+### Vertikale und kombinierte Veränderung
+
+<SchematicFigure title="Folie 219 · Vertikale Differenzierung: a steigt" width={560} height={470} minWidth={560}
+  description="RF₁: Unternehmen 1; RF₂: Unternehmen 2. Parallel verschobene Preisreaktionen mit größerem Achsenabschnitt; vorherige Geraden gestrichelt."
+  source="Folie 219 · Symbolische Quellgeometrie aus PDF-Vektoren rekonstruiert; Koordinaten sind Layoutwerte, keine ökonomischen Messwerte."
+  elements={[{"kind": "line", "x1": 90, "y1": 370, "x2": 430, "y2": 370, "tone": "ink", "arrowEnd": true}, {"kind": "line", "x1": 90, "y1": 370, "x2": 90, "y2": 30, "tone": "ink", "arrowEnd": true}, {"kind": "text", "x": 80, "y": 20, "text": "p₁", "tone": "ink", "fontSize": 15}, {"kind": "text", "x": 445, "y": 390, "text": "p₂", "tone": "ink", "fontSize": 15}, {"kind": "polyline", "points": [[90.935, 253.881], [402.392, 115.416]], "tone": "muted", "strokeWidth": 1.3, "dashed": true}, {"kind": "polyline", "points": [[209.442, 368.278], [360.334, 84.663]], "tone": "muted", "strokeWidth": 1.3, "dashed": true}, {"kind": "polyline", "points": [[93.315, 220.901], [404.755, 82.436]], "tone": "accent", "strokeWidth": 2.8}, {"kind": "polyline", "points": [[255.886, 366.554], [406.761, 82.946]], "tone": "positive", "strokeWidth": 2.8}, {"kind": "line", "x1": 90, "y1": 302.553, "x2": 159.003, "y2": 302.553, "tone": "muted", "dashed": true}, {"kind": "line", "x1": 159.003, "y1": 302.553, "x2": 159.003, "y2": 370, "tone": "muted", "dashed": true}, {"kind": "text", "x": 78, "y": 307.553, "text": "GK", "tone": "ink", "fontSize": 15, "anchor": "end"}, {"kind": "text", "x": 159.003, "y": 396, "text": "GK", "tone": "ink", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 72, "y": 225.901, "text": "A", "tone": "ink", "fontSize": 15, "anchor": "end"}, {"kind": "text", "x": 255.886, "y": 421, "text": "A", "tone": "ink", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 139, "y": 76, "text": "RF₁", "tone": "accent", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 160, "y1": 84, "x2": 249.035, "y2": 151.668, "tone": "accent", "arrowEnd": true}, {"kind": "text", "x": 443, "y": 254, "text": "RF₂", "tone": "positive", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 440, "y1": 245, "x2": 331.324, "y2": 224.75, "tone": "positive", "arrowEnd": true}, {"kind": "line", "x1": 77.879, "y1": 255.411, "x2": 195.978, "y2": 255.411, "tone": "muted", "strokeWidth": 1}, {"kind": "line", "x1": 207.249, "y1": 303.742, "x2": 207.249, "y2": 377.432, "tone": "muted", "strokeWidth": 1}, {"kind": "path", "d": "M 182.786 208.015 C 189.263 208.015 194.516 227.838 194.516 252.284", "tone": "muted", "strokeWidth": 1}, {"kind": "path", "d": "M 212.553 297.622 C 228.669 297.622 241.742 299.0 241.742 300.683", "tone": "muted", "strokeWidth": 1}, {"kind": "text", "x": 154, "y": 239, "text": "γ/2", "tone": "muted", "fontSize": 14}, {"kind": "text", "x": 176, "y": 326, "text": "γ/2", "tone": "muted", "fontSize": 14}, {"kind": "text", "x": 290, "y": 438, "text": "Gestrichelt: bisherige Reaktionen", "tone": "muted", "fontSize": 14, "anchor": "middle"}]} />
+
+<p><strong>Vertikale Veränderung Δa · Folie 219</strong></p>
+
+<Formula expr="\begin{aligned}p_1&=\frac{(1-\gamma)a\uparrow+GK}{2}+\frac\gamma2p_2\\[6pt]p_2&=\frac{(1-\gamma)a\uparrow+GK}{2}+\frac\gamma2p_1\end{aligned}" />
+
+<Card title="a steigt, γ bleibt gegeben">Der Achsenabschnitt wird größer. Die Unternehmen können laut Quellgrafik einen höheren Minimalpreis nehmen; die neuen Reaktionsgeraden sind gegenüber den alten parallel verschoben. Die Basis ist γ positiv.</Card>
+
+<SchematicFigure title="Folie 220 · a steigt und γ sinkt" width={560} height={470} minWidth={560}
+  description="RF₁: Unternehmen 1; RF₂: Unternehmen 2. Zusätzlich zur Verschiebung ändern sich die Winkel der Preisreaktionen; größere Unabhängigkeit bei stärkerer Differenzierung."
+  source="Folie 220 · Symbolische Quellgeometrie aus PDF-Vektoren rekonstruiert; Koordinaten sind Layoutwerte, keine ökonomischen Messwerte."
+  elements={[{"kind": "line", "x1": 90, "y1": 370, "x2": 430, "y2": 370, "tone": "ink", "arrowEnd": true}, {"kind": "line", "x1": 90, "y1": 370, "x2": 90, "y2": 30, "tone": "ink", "arrowEnd": true}, {"kind": "text", "x": 80, "y": 20, "text": "p₁", "tone": "ink", "fontSize": 15}, {"kind": "text", "x": 445, "y": 390, "text": "p₂", "tone": "ink", "fontSize": 15}, {"kind": "polyline", "points": [[90.935, 253.881], [402.392, 115.416]], "tone": "muted", "strokeWidth": 1.3, "dashed": true}, {"kind": "polyline", "points": [[209.442, 368.278], [360.334, 84.663]], "tone": "muted", "strokeWidth": 1.3, "dashed": true}, {"kind": "polyline", "points": [[90.0, 189.638], [402.392, 104.417]], "tone": "accent", "strokeWidth": 2.8}, {"kind": "polyline", "points": [[277.799, 366.843], [346.292, 87.689]], "tone": "positive", "strokeWidth": 2.8}, {"kind": "line", "x1": 90, "y1": 302.553, "x2": 159.003, "y2": 302.553, "tone": "muted", "dashed": true}, {"kind": "line", "x1": 159.003, "y1": 302.553, "x2": 159.003, "y2": 370, "tone": "muted", "dashed": true}, {"kind": "text", "x": 78, "y": 307.553, "text": "GK", "tone": "ink", "fontSize": 15, "anchor": "end"}, {"kind": "text", "x": 159.003, "y": 396, "text": "GK", "tone": "ink", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 72, "y": 194.638, "text": "A", "tone": "ink", "fontSize": 15, "anchor": "end"}, {"kind": "text", "x": 277.799, "y": 421, "text": "A", "tone": "ink", "fontSize": 15, "anchor": "middle"}, {"kind": "text", "x": 139, "y": 76, "text": "RF₁", "tone": "accent", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 160, "y1": 84, "x2": 246.196, "y2": 147.028, "tone": "accent", "arrowEnd": true}, {"kind": "text", "x": 443, "y": 254, "text": "RF₂", "tone": "positive", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 440, "y1": 245, "x2": 312.045, "y2": 227.266, "tone": "positive", "arrowEnd": true}, {"kind": "line", "x1": 77.879, "y1": 255.411, "x2": 195.978, "y2": 255.411, "tone": "muted", "strokeWidth": 1}, {"kind": "line", "x1": 207.249, "y1": 303.742, "x2": 207.249, "y2": 377.432, "tone": "muted", "strokeWidth": 1}, {"kind": "path", "d": "M 182.786 208.015 C 189.263 208.015 194.516 227.838 194.516 252.284", "tone": "muted", "strokeWidth": 1}, {"kind": "path", "d": "M 212.553 297.622 C 228.669 297.622 241.742 299.0 241.742 300.683", "tone": "muted", "strokeWidth": 1}, {"kind": "text", "x": 154, "y": 239, "text": "γ/2", "tone": "muted", "fontSize": 14}, {"kind": "text", "x": 176, "y": 326, "text": "γ/2", "tone": "muted", "fontSize": 14}, {"kind": "text", "x": 290, "y": 438, "text": "Gestrichelt: bisherige Reaktionen", "tone": "muted", "fontSize": 14, "anchor": "middle"}]} />
+
+<p><strong>Kombinierte Veränderung Δa und Δγ · Folie 220</strong></p>
+
+<Formula expr="\begin{aligned}p_1&=\frac{(1-\gamma\downarrow)a\uparrow+GK}{2}+\frac{\gamma\downarrow}{2}p_2\\[6pt]p_2&=\frac{(1-\gamma\downarrow)a\uparrow+GK}{2}+\frac{\gamma\downarrow}{2}p_1\end{aligned}" />
+
+<Card title="a steigt und γ sinkt">Achsenabschnitt größer, Winkel in der jeweiligen Reaktionsrichtung flacher: Die Unternehmen werden noch unabhängiger und können laut Quelle einen höheren Minimalpreis nehmen. γ gegen null steht für immer größere Produktdifferenzierung. Folie 220 überschreibt dies mit „horizontaler PD“, verändert aber ausdrücklich **a und γ gleichzeitig**.</Card>
+
+<SourceNote>Industrieökonomik · Teil 8 · Folien 217–220</SourceNote>
+</section>
+
+<section id="ioek-8-gleichgewicht">
+
+## Gleichgewichts­preise und Grenzfälle
+
+Wieder gilt **keine vertikale Produktdifferenzierung**: a und b sind jeweils für beide Unternehmen gleich. Die Reaktionsfunktion von Unternehmen 2 wird in diejenige von Unternehmen 1 eingesetzt.
+
+<p><strong>Einsetzen · (6.6), Folie 221</strong></p>
+
+<Formula expr="\begin{aligned}p_1={}&\frac{(1-\gamma)a+GK}{2}\\[6pt]&+\frac\gamma2\left[\frac{(1-\gamma)a+GK}{2}+\frac{\gamma p_1}{2}\right]\end{aligned}" />
+
+<p><strong>Gleichgewichtspreise · Quellform</strong></p>
+
+<Formula expr="p_1^*=\frac{(2+\gamma)((1-\gamma)a+GK)}{4-\gamma^2}=p_2^*" />
+<p><strong>Algebraisch gleichwertig gekürzt · aus der Quellform abgeleitet</strong></p>
+
+<Formula expr="p_1^*=p_2^*=\frac{(1-\gamma)a+GK}{2-\gamma}" />
+
+<Columns count={2}>
+<Card title="γ gegen 1 · vollkommen substituierbar" exam>
+<Formula expr="p_1^*\longrightarrow\frac{3GK}{3}=GK=p_2^*" />
+Das Ergebnis entspricht der vollkommenen Konkurrenz bzw. dem Bertrand-Paradoxon.
+</Card>
+<Card title="γ = 0 · unabhängig" exam>
+<Formula expr="p_1^*=\frac{a+GK}{2}=p_2^*" />
+Beide Unternehmen setzen den Monopolpreis.
+</Card>
+</Columns>
+
+<Callout type="warn" title="Zwei Grenzfallhinweise zur Quelle">Folie 221 setzt γ = 1 ein; die zuvor hergeleitete Nachfrage enthält aber den Nenner 1 − γ². Das Ergebnis ist deshalb als **Grenzfall** der Gleichgewichtspreise zu lesen. Für γ = 0 schreibt die Folie „komplette Komplemente“. In ihren eigenen Preis-Absatz-Funktionen fallen bei γ = 0 jedoch die Kreuzmengenterme weg: Die Produkte sind unabhängig, wie zwei getrennte Monopolmärkte. Die Quellbezeichnung ist hier ausdrücklich als solche benannt.</Callout>
+
+<SourceNote>Industrieökonomik · Teil 8 · Folie 221</SourceNote>
+</section>
+
+<section id="ioek-8-quersubvention">
+
+## Ausweg 3: Quer­subventionierung
+
+<DefinitionBox term="Quersubventionierung" source="Folie 222">Gewinne einer Produktlinie werden verwendet, um Verluste einer anderen Produktlinie zu decken. Die erste hat eine hohe Gewinnmarge, die zweite eine niedrige bzw. im geschilderten Preiskampf eine negative.</DefinitionBox>
+
+<Columns count={2}>
+<Card title="Produktlinie 1 · finanziert" tone="positive">Sie wirft einen hohen Gewinn ab. Ein Teil davon steht für die andere Produktlinie zur Verfügung.</Card>
+<Card title="Produktlinie 2 · unter Grenzkosten" tone="warning">Auf einem „Bertrand-Markt“ wird sie unterhalb ihrer Grenzkosten angeboten. Die entstehenden Verluste können durch die Gewinne aus Produktlinie 1 ausgeglichen werden.</Card>
+</Columns>
+
+<SchematicFigure title="Folie 223 · Quersubventionierter Preis unter Grenzkosten" width={560} height={470} minWidth={560}
+  description="RF₁: Unternehmen 1; RF₂: Unternehmen 2. Preisreaktion von Unternehmen 1 mit abgesenktem unteren Preisabschnitt, unveränderte Reaktion von Unternehmen 2, Grenzkosten- und Monopolpreismarken, 45° und rote Subventionsspanne."
+  source="Folie 223 · Symbolische Quellgeometrie aus PDF-Vektoren rekonstruiert; Koordinaten sind Layoutwerte, keine ökonomischen Messwerte."
+  elements={[{"kind": "line", "x1": 90, "y1": 370, "x2": 430, "y2": 370, "tone": "ink", "arrowEnd": true}, {"kind": "line", "x1": 90, "y1": 370, "x2": 90, "y2": 30, "tone": "ink", "arrowEnd": true}, {"kind": "text", "x": 80, "y": 20, "text": "p₁", "tone": "ink", "fontSize": 15}, {"kind": "text", "x": 445, "y": 390, "text": "p₂", "tone": "ink", "fontSize": 15}, {"kind": "line", "x1": 84, "y1": 302.413, "x2": 96, "y2": 302.413, "tone": "ink"}, {"kind": "text", "x": 78, "y": 307.413, "text": "GK₁", "tone": "ink", "fontSize": 15, "anchor": "end"}, {"kind": "line", "x1": 84, "y1": 102.867, "x2": 96, "y2": 102.867, "tone": "ink"}, {"kind": "text", "x": 78, "y": 107.867, "text": "pₘ", "tone": "ink", "fontSize": 15, "anchor": "end"}, {"kind": "line", "x1": 159.003, "y1": 370, "x2": 159.003, "y2": 376, "tone": "ink"}, {"kind": "text", "x": 159.003, "y": 399, "text": "GK₂ = GK₁", "tone": "ink", "fontSize": 15, "anchor": "middle"}, {"kind": "line", "x1": 355.574, "y1": 370, "x2": 355.574, "y2": 376, "tone": "ink"}, {"kind": "text", "x": 355.574, "y": 399, "text": "pₘ", "tone": "ink", "fontSize": 15, "anchor": "middle"}, {"kind": "polyline", "points": [[355.574, 369.937], [356.611, 102.544]], "tone": "muted", "strokeWidth": 1, "dashed": true}, {"kind": "polyline", "points": [[159.496, 369.94], [159.003, 305.813], [159.496, 303.637], [358.413, 101.252], [359.314, 96.339], [359.314, 52.224]], "tone": "positive", "strokeWidth": 2.8}, {"kind": "polyline", "points": [[88.725, 302.566], [159.003, 302.566]], "tone": "muted", "strokeWidth": 1, "dashed": true}, {"kind": "polyline", "points": [[90.493, 102.187], [356.084, 102.187]], "tone": "muted", "strokeWidth": 1, "dashed": true}, {"kind": "polyline", "points": [[88.725, 326.944], [157.728, 326.944]], "tone": "accent", "strokeWidth": 2.8}, {"kind": "polyline", "points": [[136.189, 326.944], [358.039, 96.849], [358.974, 102.952], [423.812, 102.544]], "tone": "accent", "strokeWidth": 2.8}, {"kind": "polyline", "points": [[167.911, 302.005], [250.14, 302.005]], "tone": "muted", "strokeWidth": 1, "dashed": true}, {"kind": "path", "d": "M 200.619 257.822 C 217.619 264.01 230.658 280.721 234.925 301.75", "tone": "muted", "strokeWidth": 1}, {"kind": "text", "x": 191.592, "y": 293.913, "text": "45°", "tone": "muted", "fontSize": 15}, {"kind": "line", "x1": 111.046, "y1": 302.566, "x2": 111.046, "y2": 326.944, "tone": "negative", "arrowStart": true, "arrowEnd": true, "strokeWidth": 2.2}, {"kind": "text", "x": 445, "y": 102, "text": "①", "tone": "accent", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 447, "y1": 106, "x2": 409, "y2": 102, "tone": "accent", "arrowEnd": true}, {"kind": "text", "x": 290, "y": 252, "text": "②", "tone": "accent", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 287, "y1": 245, "x2": 268, "y2": 190, "tone": "accent", "arrowEnd": true}, {"kind": "text", "x": 204, "y": 194, "text": "RF₁", "tone": "accent", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 226, "y1": 198, "x2": 239, "y2": 222, "tone": "accent", "arrowEnd": true}, {"kind": "text", "x": 377, "y": 61, "text": "RF₂", "tone": "positive", "fontSize": 15, "weight": 600}, {"kind": "line", "x1": 374, "y1": 66, "x2": 359, "y2": 83, "tone": "positive", "arrowEnd": true}, {"kind": "text", "x": 245, "y": 335, "text": "Symmetrische", "tone": "muted", "fontSize": 14}, {"kind": "text", "x": 245, "y": 354, "text": "Reaktion", "tone": "muted", "fontSize": 14}, {"kind": "text", "x": 116, "y": 158, "text": "Subventionsbedarf", "tone": "negative", "fontSize": 14}, {"kind": "line", "x1": 132, "y1": 165, "x2": 111, "y2": 315, "tone": "negative", "arrowEnd": true}, {"kind": "text", "x": 14, "y": 439, "text": "Quersubventionierter Preis", "tone": "accent", "fontSize": 14}, {"kind": "line", "x1": 96, "y1": 425, "x2": 105, "y2": 322, "tone": "accent", "arrowEnd": true}, {"kind": "line", "x1": 262, "y1": 322, "x2": 232, "y2": 300, "tone": "muted", "arrowEnd": true, "strokeWidth": 1}]} />
+
+**①** Monopolpreis, wenn der Konkurrenzpreis darüber liegt.
+
+**②** Unterbietung um ε zwischen Grenzkosten und Monopolpreis.
+
+<Callout type="merksatz">Die rote Spanne markiert den zu subventionierenden Abstand im Quellschema. Sie ist kein gedruckter Geldbetrag. Die Diagonale von Unternehmen 1 reicht in der Quellgrafik bis unter GK; die daneben gedruckte Bedingung für die Unterbietung nennt dagegen nur Konkurrenzpreise ab GK. Dieser Quellenwiderspruch bleibt im Nachbau erhalten. An der Preisachse steht wie in der Quelle nur GK₁. Die defizitäre Produktlinie und das gesamte Unternehmen sind getrennt zu betrachten.</Callout>
+
+<Callout type="info" title="Ende der vorliegenden Quelle">Teil 8 endet auf Folie 223 bei dieser Darstellung. Eine Fortsetzung ab Teil 9 und eine Übungsvertiefung ab Teil 8 liegen nicht vor.</Callout>
+
+<SourceNote>Industrieökonomik · Teil 8 · Folien 222–223</SourceNote>
+</section>
