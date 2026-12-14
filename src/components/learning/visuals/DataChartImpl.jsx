@@ -2,11 +2,13 @@ import {
   ResponsiveContainer, LineChart, Line, BarChart, Bar, AreaChart, Area,
   ScatterChart, Scatter, XAxis, YAxis, ZAxis, CartesianGrid, Tooltip, Legend, ReferenceDot, ReferenceLine, ReferenceArea,
   ComposedChart, RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis, LabelList,
-  PieChart, Pie, Cell,
+  PieChart, Pie, Cell, Rectangle,
 } from 'recharts';
 
 // Recharts implementation. Loaded lazily via DataChart.jsx so recharts stays
 // out of the initial bundle. `series` = [{key,name,color}]; `data` = rows.
+// Optional per bar series: `labelKey` prints another row field as value label
+// (e.g. the printed amount of a range/waterfall bar), `markerKey` draws a marker tick.
 const GRID = 'var(--learning-grid-line)';
 const AXIS = 'var(--learning-axis-line)';
 const PALETTE = ['var(--color-module-blue)', 'var(--color-module-purple)', 'var(--color-module-teal)', 'var(--color-module-orange)', 'var(--color-module-pink)'];
@@ -14,6 +16,30 @@ const PALETTE = ['var(--color-module-blue)', 'var(--color-module-purple)', 'var(
 function IntervalDiamond({ x, y, width, height, fill, stroke }) {
   if (![x, y, width, height].every(Number.isFinite)) return null;
   return <polygon points={`${x},${y + height / 2} ${x + width / 2},${y} ${x + width},${y + height / 2} ${x + width / 2},${y + height}`} fill={fill} stroke={stroke} />;
+}
+
+// Opt-in bar marker (`series[].markerKey`): a tick across each bar at the row's
+// marker value (e.g. a printed median inside a range bar), with its value printed
+// next to it. Position is interpolated within the bar's own value span, so plain
+// and range ([low, high]) bars both work. Bars without a finite marker are unchanged.
+function markedBarShape(seriesKey, markerKey, horizontalBars) {
+  return function MarkedBar(props) {
+    const { x, y, width, height, payload } = props;
+    const marker = Number(payload?.[markerKey]);
+    const raw = payload?.[seriesKey];
+    const [low, high] = Array.isArray(raw) ? raw.map(Number) : [0, Number(raw)];
+    const bar = <Rectangle {...props} />;
+    if (![x, y, width, height, marker, low, high].every(Number.isFinite) || high === low) return bar;
+    const share = (marker - low) / (high - low);
+    const label = marker.toLocaleString('de-DE');
+    const ink = 'var(--color-text-primary)';
+    if (horizontalBars) {
+      const mx = x + share * width;
+      return <g>{bar}<line x1={mx} x2={mx} y1={y - 2} y2={y + height + 2} stroke={ink} strokeWidth={3} /><text x={mx} y={y - 5} textAnchor="middle" fill={ink} fontSize={12}>{label}</text></g>;
+    }
+    const my = y + height - share * height;
+    return <g>{bar}<line x1={x - 2} x2={x + width + 2} y1={my} y2={my} stroke={ink} strokeWidth={3} /><text x={x + width + 5} y={my} dominantBaseline="central" fill={ink} fontSize={12}>{label}</text></g>;
+  };
 }
 
 // Spread crowded pie labels in two columns while preserving the original slices.
@@ -190,8 +216,8 @@ export default function DataChartImpl({
         {series.map((s, i) => {
           const color = s.color ?? PALETTE[i % PALETTE.length];
           const seriesType = type === 'composed' ? s.type ?? 'line' : type;
-          const labels = (s.valueLabels ?? valueLabels) && <LabelList dataKey={s.key} position={s.labelPosition ?? (horizontalBars ? 'right' : 'top')} fill="var(--color-text-primary)" fontSize={12} formatter={value => typeof value === 'number' ? value.toLocaleString('de-DE') : value} />;
-          if (seriesType === 'bar') return <Bar key={s.key} yAxisId={s.yAxisId ?? 0} dataKey={s.key} name={s.name} fill={color} stackId={stacked ? 'stack' : undefined} radius={stacked ? 0 : horizontalBars ? [0, 4, 4, 0] : [4, 4, 0, 0]} isAnimationActive={animate}>{labels}</Bar>;
+          const labels = (s.valueLabels ?? valueLabels) && <LabelList dataKey={s.labelKey ?? s.key} position={s.labelPosition ?? (horizontalBars ? 'right' : 'top')} fill="var(--color-text-primary)" fontSize={12} formatter={value => typeof value === 'number' ? value.toLocaleString('de-DE') : value} />;
+          if (seriesType === 'bar') return <Bar key={s.key} yAxisId={s.yAxisId ?? 0} dataKey={s.key} name={s.name} fill={color} stackId={stacked ? 'stack' : undefined} radius={stacked ? 0 : horizontalBars ? [0, 4, 4, 0] : [4, 4, 0, 0]} isAnimationActive={animate} {...(s.markerKey ? { shape: markedBarShape(s.key, s.markerKey, horizontalBars) } : {})}>{labels}</Bar>;
           if (seriesType === 'area') return <Area key={s.key} yAxisId={s.yAxisId ?? 0} stackId={stacked ? 'stack' : undefined} type={curve} dataKey={s.key} name={s.name} stroke={color} fill={color} fillOpacity={0.18} strokeWidth={2} isAnimationActive={animate}>{labels}</Area>;
           return <Line key={s.key} yAxisId={s.yAxisId ?? 0} type={curve} dataKey={s.key} name={s.name} stroke={color} strokeWidth={2} dot={s.dot ?? false} isAnimationActive={animate}>{labels}</Line>;
         })}

@@ -72,12 +72,12 @@
       "overflow": false,
       "duplicateIds": [],
       "figureCount": 9,
-      "sections": 8,
+      "sections": 10,
       "smallLabels": [],
       "clippedText": [],
       "clippedSvgText": [],
       "diagramErrors": [],
-      "paletteCards": 37,
+      "paletteCards": 59,
       "tocLabels": [
         "Führung als VerantwortungFolien 1–10",
         "Scientific Management nach TaylorFolien 11–15",
@@ -86,7 +86,122 @@
         "Das Profil einer FührungskraftFolie 22",
         "Bedingungen des FührungserfolgsFolien 23–24",
         "Körpersprache und VerhaltenskomponentenFolien 25–26",
-        "Selbstreflexion und WeiterentwicklungFolien 27–30"
+        "Selbstreflexion und WeiterentwicklungFolien 27–30",
+        "Warum Führung neu gelernt werden mussFührung-Artikel · PDF-Seiten 1–2",
+        "Elon Musk: historischer journalistischer FührungsfallSPIEGEL-Auszug (09.10.2021) · PDF-Seiten 1–3"
+      ]
+    },
+    {
+      "mode": "desktop",
+      "topic": "ml-wertorientierung-dcf-eva-und-cva",
+      "overflow": false,
+      "duplicateIds": [],
+      "figureCount": 33,
+      "sections": 8,
+      "smallLabels": [],
+      "clippedText": [],
+      "clippedSvgText": [],
+      "diagramErrors": [],
+      "paletteCards": 86,
+      "tocLabels": [
+        "Wertorientierung konstruktiv-kritisch einordnenPDF-Seiten 1–4 · Titelei und S. 183–184",
+        "Kapitalkosten: WACC, CAPM und BetaPDF-Seiten 4–5 · S. 184–185",
+        "DCF: Zahlungsströme, Planung und RestwertPDF-Seiten 5–8 · S. 185–188",
+        "EVA: Spread und Economic RealityPDF-Seiten 8–9 · S. 188–189",
+        "CFROI, ökonomische Abschreibung und CVAPDF-Seiten 9–11 · S. 189–191",
+        "Lufthansa: CVA, EBITDAplus und KapitalbasisPDF-Seiten 11–12 · S. 191–192",
+        "Lufthansa: Risiko und geschäftsfeldbezogene KapitalkostenPDF-Seiten 13–14 · S. 193–194",
+        "Lufthansa: Kapitalwiedergewinnung und Mindest-EBITDAplusPDF-Seiten 14–15 · S. 194–195"
+      ]
+    },
+    {
+      "mode": "desktop",
+      "topic": "ml-berichtswesen-und-entscheidungsinformation",
+      "overflow": false,
+      "duplicateIds": [],
+      "figureCount": 36,
+      "sections": 8,
+      "smallLabels": [],
+      "clippedText": [],
+      "clippedSvgText": [],
+      "diagramErrors": [],
+      "paletteCards": 81,
+      "tocLabels": [
+        "Berichtswesen, Zweck und GestaltungsdimensionenPDF-Seiten 1–4 · Buch S. 237–238",
+        "Berichtstypen und BerichtsfrequenzPDF-Seiten 5–6 · Buch S. 239–240",
+        "Informationsstruktur, Kennzahlen und VergleichsbezugPDF-Seiten 6–7 · Buch S. 240–241",
+        "Berichtsform und Monatsbericht eines Chemie-UnternehmensPDF-Seiten 7–9 · Buch S. 241–243",
+        "Sieben Regeln der visuellen BerichtsgestaltungPDF-Seiten 9–12 · Buch S. 243–246",
+        "Wertbeitrag und Ergebnisentwicklung verständlich berichtenPDF-Seiten 13–14 · Buch S. 247–248",
+        "Termin, Verantwortung und Konzernreporting bei ContinentalPDF-Seiten 14–18 · Buch S. 248–252",
+        "Nutzung, Gestaltungsmatrix und ErgebnisberichtPDF-Seiten 18–21 · Buch S. 252–255"
+      ]
+    },
+    {
+      "mode": "desktop",
+      "topic": "ml-operative-planung-und-budgetierung",
+      "overflow": false,
+      "duplicateIds": [],
+      "figureCount": 33,
+      "sections": 8,
+      "smallLabels": [],
+      "clippedText": [],
+      "clippedSvgText": [],
+      "diagramErrors": [],
+      "paletteCards": 82,
+      "tocLabels": [
+        "Planungsstruktur und BudgetfunktionenPDF-Seiten 3–4 · Buch S. 302–303",
+        "Gegenstromverfahren und PlanungsfahrplanPDF-Seiten 5–7 · Buch S. 304–306",
+        "Master-Budget und X-presso: Absatz und ProduktionPDF-Seiten 8–10 · Buch S. 307–309",
+        "X-presso: Material und FertigungslöhnePDF-Seiten 10–11 · Buch S. 309–310",
+        "X-presso: Gemeinkosten, Bestände und ErfolgPDF-Seiten 12–13 · Buch S. 311–312",
+        "Better und Beyond Budgeting: Auswahl nach KontextPDF-Seiten 13–16, 21 · Buch S. 312–315, 320",
+        "Henkel: Planung erneuern und Ziele kaskadierenPDF-Seiten 17–21 · Buch S. 316–320",
+        "Controlleraufgaben und UnabhängigkeitPDF-Seiten 21–22 · Buch S. 320–321"
+      ]
+    },
+    {
+      "mode": "desktop",
+      "topic": "ml-operative-entscheidungsinstrumente",
+      "overflow": false,
+      "duplicateIds": [],
+      "figureCount": 24,
+      "sections": 7,
+      "smallLabels": [],
+      "clippedText": [],
+      "clippedSvgText": [],
+      "diagramErrors": [],
+      "paletteCards": 65,
+      "tocLabels": [
+        "Kostenvergleich: Welche Kosten sind relevant?PDF-Seiten 23–25 · Buch S. 322–324",
+        "Gestufte Deckungsbeiträge und ProgrammplanungPDF-Seiten 25–27 · Buch S. 324–326",
+        "Engpassplanung und Grenzen monetärer KalkülePDF-Seiten 27–29 · Buch S. 326–328",
+        "Nutzwertanalyse: Ziele und GewichtePDF-Seiten 29–30 · Buch S. 328–329",
+        "Bewertung, Nutzwertprofil und AlternativenauswahlPDF-Seiten 31–32 · Buch S. 330–331",
+        "Nutzschwellen und zwei Break-even-ModellePDF-Seiten 32–34 · Buch S. 331–333",
+        "Prämissen, Unsicherheit und SimulationPDF-Seiten 33–35 (bis vor 11.4.5) · Buch S. 332–334"
+      ]
+    },
+    {
+      "mode": "desktop",
+      "topic": "ml-budgetverfahren-forecasts-und-kontrollanalysen",
+      "overflow": false,
+      "duplicateIds": [],
+      "figureCount": 17,
+      "sections": 7,
+      "smallLabels": [],
+      "clippedText": [],
+      "clippedSvgText": [],
+      "diagramErrors": [],
+      "paletteCards": 53,
+      "tocLabels": [
+        "Zero-Base Budgeting: von Grund auf begründenPDF-Seiten 35–36 · Buch S. 334–335",
+        "Activity-based Budgeting: Aktivitäten und RessourcenPDF-Seiten 36–38 · Buch S. 335–337",
+        "Rolling Forecasts und jährliche BudgetsPDF-Seiten 38–40 · Buch S. 337–339",
+        "Plan-, Soll- und Ist-Kosten unterscheidenPDF-Seiten 40–41 · Buch S. 339–340",
+        "Preis, Verbrauch und ÜberschneidungenPDF-Seiten 41–42 · Buch S. 340–341",
+        "Stichproben: Kontrollnutzen und KontrollkostenPDF-Seiten 42–43 · Buch S. 341–342",
+        "Fazit, Literatur und QuellgrenzePDF-Seiten 43–46 · Buch S. 342–343, Leerseite und Kapitel-12-Auftakt"
       ]
     },
     {
@@ -160,12 +275,12 @@
       "overflow": false,
       "duplicateIds": [],
       "figureCount": 9,
-      "sections": 8,
+      "sections": 10,
       "smallLabels": [],
       "clippedText": [],
       "clippedSvgText": [],
       "diagramErrors": [],
-      "paletteCards": 37,
+      "paletteCards": 59,
       "tocLabels": [
         "Führung als VerantwortungFolien 1–10",
         "Scientific Management nach TaylorFolien 11–15",
@@ -174,7 +289,122 @@
         "Das Profil einer FührungskraftFolie 22",
         "Bedingungen des FührungserfolgsFolien 23–24",
         "Körpersprache und VerhaltenskomponentenFolien 25–26",
-        "Selbstreflexion und WeiterentwicklungFolien 27–30"
+        "Selbstreflexion und WeiterentwicklungFolien 27–30",
+        "Warum Führung neu gelernt werden mussFührung-Artikel · PDF-Seiten 1–2",
+        "Elon Musk: historischer journalistischer FührungsfallSPIEGEL-Auszug (09.10.2021) · PDF-Seiten 1–3"
+      ]
+    },
+    {
+      "mode": "mobile",
+      "topic": "ml-wertorientierung-dcf-eva-und-cva",
+      "overflow": false,
+      "duplicateIds": [],
+      "figureCount": 33,
+      "sections": 8,
+      "smallLabels": [],
+      "clippedText": [],
+      "clippedSvgText": [],
+      "diagramErrors": [],
+      "paletteCards": 86,
+      "tocLabels": [
+        "Wertorientierung konstruktiv-kritisch einordnenPDF-Seiten 1–4 · Titelei und S. 183–184",
+        "Kapitalkosten: WACC, CAPM und BetaPDF-Seiten 4–5 · S. 184–185",
+        "DCF: Zahlungsströme, Planung und RestwertPDF-Seiten 5–8 · S. 185–188",
+        "EVA: Spread und Economic RealityPDF-Seiten 8–9 · S. 188–189",
+        "CFROI, ökonomische Abschreibung und CVAPDF-Seiten 9–11 · S. 189–191",
+        "Lufthansa: CVA, EBITDAplus und KapitalbasisPDF-Seiten 11–12 · S. 191–192",
+        "Lufthansa: Risiko und geschäftsfeldbezogene KapitalkostenPDF-Seiten 13–14 · S. 193–194",
+        "Lufthansa: Kapitalwiedergewinnung und Mindest-EBITDAplusPDF-Seiten 14–15 · S. 194–195"
+      ]
+    },
+    {
+      "mode": "mobile",
+      "topic": "ml-berichtswesen-und-entscheidungsinformation",
+      "overflow": false,
+      "duplicateIds": [],
+      "figureCount": 36,
+      "sections": 8,
+      "smallLabels": [],
+      "clippedText": [],
+      "clippedSvgText": [],
+      "diagramErrors": [],
+      "paletteCards": 81,
+      "tocLabels": [
+        "Berichtswesen, Zweck und GestaltungsdimensionenPDF-Seiten 1–4 · Buch S. 237–238",
+        "Berichtstypen und BerichtsfrequenzPDF-Seiten 5–6 · Buch S. 239–240",
+        "Informationsstruktur, Kennzahlen und VergleichsbezugPDF-Seiten 6–7 · Buch S. 240–241",
+        "Berichtsform und Monatsbericht eines Chemie-UnternehmensPDF-Seiten 7–9 · Buch S. 241–243",
+        "Sieben Regeln der visuellen BerichtsgestaltungPDF-Seiten 9–12 · Buch S. 243–246",
+        "Wertbeitrag und Ergebnisentwicklung verständlich berichtenPDF-Seiten 13–14 · Buch S. 247–248",
+        "Termin, Verantwortung und Konzernreporting bei ContinentalPDF-Seiten 14–18 · Buch S. 248–252",
+        "Nutzung, Gestaltungsmatrix und ErgebnisberichtPDF-Seiten 18–21 · Buch S. 252–255"
+      ]
+    },
+    {
+      "mode": "mobile",
+      "topic": "ml-operative-planung-und-budgetierung",
+      "overflow": false,
+      "duplicateIds": [],
+      "figureCount": 33,
+      "sections": 8,
+      "smallLabels": [],
+      "clippedText": [],
+      "clippedSvgText": [],
+      "diagramErrors": [],
+      "paletteCards": 82,
+      "tocLabels": [
+        "Planungsstruktur und BudgetfunktionenPDF-Seiten 3–4 · Buch S. 302–303",
+        "Gegenstromverfahren und PlanungsfahrplanPDF-Seiten 5–7 · Buch S. 304–306",
+        "Master-Budget und X-presso: Absatz und ProduktionPDF-Seiten 8–10 · Buch S. 307–309",
+        "X-presso: Material und FertigungslöhnePDF-Seiten 10–11 · Buch S. 309–310",
+        "X-presso: Gemeinkosten, Bestände und ErfolgPDF-Seiten 12–13 · Buch S. 311–312",
+        "Better und Beyond Budgeting: Auswahl nach KontextPDF-Seiten 13–16, 21 · Buch S. 312–315, 320",
+        "Henkel: Planung erneuern und Ziele kaskadierenPDF-Seiten 17–21 · Buch S. 316–320",
+        "Controlleraufgaben und UnabhängigkeitPDF-Seiten 21–22 · Buch S. 320–321"
+      ]
+    },
+    {
+      "mode": "mobile",
+      "topic": "ml-operative-entscheidungsinstrumente",
+      "overflow": false,
+      "duplicateIds": [],
+      "figureCount": 24,
+      "sections": 7,
+      "smallLabels": [],
+      "clippedText": [],
+      "clippedSvgText": [],
+      "diagramErrors": [],
+      "paletteCards": 65,
+      "tocLabels": [
+        "Kostenvergleich: Welche Kosten sind relevant?PDF-Seiten 23–25 · Buch S. 322–324",
+        "Gestufte Deckungsbeiträge und ProgrammplanungPDF-Seiten 25–27 · Buch S. 324–326",
+        "Engpassplanung und Grenzen monetärer KalkülePDF-Seiten 27–29 · Buch S. 326–328",
+        "Nutzwertanalyse: Ziele und GewichtePDF-Seiten 29–30 · Buch S. 328–329",
+        "Bewertung, Nutzwertprofil und AlternativenauswahlPDF-Seiten 31–32 · Buch S. 330–331",
+        "Nutzschwellen und zwei Break-even-ModellePDF-Seiten 32–34 · Buch S. 331–333",
+        "Prämissen, Unsicherheit und SimulationPDF-Seiten 33–35 (bis vor 11.4.5) · Buch S. 332–334"
+      ]
+    },
+    {
+      "mode": "mobile",
+      "topic": "ml-budgetverfahren-forecasts-und-kontrollanalysen",
+      "overflow": false,
+      "duplicateIds": [],
+      "figureCount": 17,
+      "sections": 7,
+      "smallLabels": [],
+      "clippedText": [],
+      "clippedSvgText": [],
+      "diagramErrors": [],
+      "paletteCards": 53,
+      "tocLabels": [
+        "Zero-Base Budgeting: von Grund auf begründenPDF-Seiten 35–36 · Buch S. 334–335",
+        "Activity-based Budgeting: Aktivitäten und RessourcenPDF-Seiten 36–38 · Buch S. 335–337",
+        "Rolling Forecasts und jährliche BudgetsPDF-Seiten 38–40 · Buch S. 337–339",
+        "Plan-, Soll- und Ist-Kosten unterscheidenPDF-Seiten 40–41 · Buch S. 339–340",
+        "Preis, Verbrauch und ÜberschneidungenPDF-Seiten 41–42 · Buch S. 340–341",
+        "Stichproben: Kontrollnutzen und KontrollkostenPDF-Seiten 42–43 · Buch S. 341–342",
+        "Fazit, Literatur und QuellgrenzePDF-Seiten 43–46 · Buch S. 342–343, Leerseite und Kapitel-12-Auftakt"
       ]
     }
   ]

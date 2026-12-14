@@ -1,8 +1,8 @@
 export const meta = {
   id: 'ml-fuehrungspersoenlichkeit',
   title: 'Kapitel 4 · Führungspersönlichkeit',
-  source: 'Leadership: Führungspersönlichkeit · Führung Kompakt / Workshop · Folien 1–30 · WS 2026/27',
-  estimatedMinutes: 65,
+  source: 'Leadership: Führungspersönlichkeit · Führung Kompakt / Workshop · Folien 1–30 · WS 2026/27; Ergänzungen: Warum Führung neu gelernt werden muss · PDF-Seiten 1–2; Der Ausserirdische · SPIEGEL Nr. 41 (09.10.2021) · PDF-Seiten 1–3',
+  estimatedMinutes: 85,
   sections: [
     { id: 'ml-fp-verantwortung', title: 'Führung als Verantwortung', pages: 'Folien 1–10' },
     { id: 'ml-fp-taylor', title: 'Scientific Management nach Taylor', pages: 'Folien 11–15' },
@@ -12,6 +12,8 @@ export const meta = {
     { id: 'ml-fp-erfolg', title: 'Bedingungen des Führungserfolgs', pages: 'Folien 23–24' },
     { id: 'ml-fp-verhalten', title: 'Körpersprache und Verhaltenskomponenten', pages: 'Folien 25–26' },
     { id: 'ml-fp-reflexion', title: 'Selbstreflexion und Weiterentwicklung', pages: 'Folien 27–30' },
+    { id: 'ml-fp-fuehrung-neu-lernen', title: 'Warum Führung neu gelernt werden muss', pages: 'Führung-Artikel · PDF-Seiten 1–2' },
+    { id: 'ml-fp-musk-fall-2021', title: 'Elon Musk: historischer journalistischer Führungsfall', pages: 'SPIEGEL-Auszug (09.10.2021) · PDF-Seiten 1–3' },
   ],
   keyTakeaways: [
     'Die Pilot-Metapher verbindet Führungsverantwortung mit Entscheidungen, Training und Reflexion.',
@@ -22,6 +24,8 @@ export const meta = {
     'Entscheidungen werden entlang der Hierarchie konkreter und detaillierter, während der Entscheidungsspielraum enger wird.',
     'Das Modell des Führungserfolgs verknüpft Führungssituation, Person des Führenden, Führungsverhalten und Führungserfolg.',
     'Selbstreflexion soll blinde Flecken erkennen und gezielte Weiterentwicklung ermöglichen; der angekündigte Fragebogen liegt in der PDF nicht vor.',
+    'Der ergänzende Führung-Artikel fordert motivorientierte, situative Führung und soziale Anerkennung statt bloßer Berufung auf Hierarchie; dies ist eine journalistische Position.',
+    'Der SPIEGEL-Fall von 2021 kontrastiert Innovationsvisionen mit berichteten Arbeits-, Sicherheits- und Widerspruchskonflikten sowie Personenabhängigkeit.',
   ],
   examFocus: [
     'Die vier Grundprinzipien des Taylorismus einschließlich one-best-way und seiner Komplexitätsgrenze erklären.',
@@ -31,6 +35,8 @@ export const meta = {
     'Echte Führungsentscheidungen nach der Folie zu Gutenberg anhand der fünf Fallgruppen erkennen.',
     'Das Bedingungsmodell des Führungserfolgs mit seinen Einflussrichtungen und Erfolgsdimensionen beschreiben.',
     'Die drei Verhaltenskomponenten nach ihrer im Skript gezeigten Änderbarkeit ordnen und die sieben Reflexionsfaktoren nennen.',
+    'Transaktionale und transformationale Ansätze im Führung-Artikel unterscheiden und dessen Forderung nach situativer, sozial legitimierter Führung erläutern.',
+    'Im historischen Musk-Fall Vision, technische Einschätzung, berichtete Vorwürfe und journalistische Bewertung auseinanderhalten.',
   ],
   pitfalls: [
     'Taylors historisches Menschenbild als allgemeingültige Aussage über Menschen übernehmen.',
@@ -39,5 +45,7 @@ export const meta = {
     'Aus den Power-Posing-Fotos einen im Skript nicht belegten Wirkungsnachweis ableiten.',
     'Den pauschalen Haftungsleitsatz des Workshops als allgemeine juristische Haftungsregel lesen.',
     'Einen nicht enthaltenen Selbstcheck oder eine Auswertung als Teil der Quelle ausgeben.',
+    'Journalistische Führungspositionen als empirisch bewiesene Wirkungen oder berichtete Vorwürfe als gesicherte Tatsachen darstellen.',
+    'Die Angaben und Zukunftsversprechen des SPIEGEL-Artikels von 2021 als heutigen technischen oder rechtlichen Stand lesen.',
   ],
 };

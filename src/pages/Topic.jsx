@@ -61,7 +61,7 @@ export function Topic() {
           ]} />
 
           <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
-            <h1 className="text-2xl font-bold leading-tight tracking-[-0.02em] text-foreground">{topic.title}</h1>
+            <h1 className="min-w-0 text-2xl font-bold leading-tight tracking-[-0.02em] text-foreground [overflow-wrap:break-word] max-sm:hyphens-auto max-sm:[hyphenate-limit-chars:20_8_8]">{topic.title}</h1>
             <Button variant={done && hasContent ? 'success' : 'secondary'} onClick={toggleDone} disabled={!hasContent}>
               {done && hasContent ? (
                 <><Check className="size-4" strokeWidth={2.5} /> Erledigt</>

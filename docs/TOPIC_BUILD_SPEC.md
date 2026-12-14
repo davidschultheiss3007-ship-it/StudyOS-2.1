@@ -230,6 +230,9 @@ lazy-loaded inside `DataChart` / `Diagram` / `Scene3D` / `Surface3D`.
     `series[].pointShape="circle|square|diamond"` for weighted source plots; `pointRadius` overrides size.
     `intervalDiamonds={[{low,high,y,halfHeight?,color?}]}` draws a summary diamond whose horizontal
     endpoints use the actual numeric interval (e.g. a forest-plot confidence interval).
+  - Bars accept range values `[low, high]` (floating/waterfall bars). Opt-in `series[].labelKey` prints another
+    row field as value label (e.g. the printed amount of a range bar); `series[].markerKey` draws a tick with
+    its value across each bar at that row field (e.g. a printed median inside a range bar). Defaults unchanged.
 - `<BoxPlot groups={[{label,low,q1,median,q3,high,outliers?}]} domain={[min,max]} ticks={[…]} xLabel? title? source? decimal?="," />`
   (horizontal; `low`/`high` = whisker ends)
 - `<Exercise title? question="…" options={[…]} answer={index|[indices]}>Lösung / Erklärung</Exercise>`

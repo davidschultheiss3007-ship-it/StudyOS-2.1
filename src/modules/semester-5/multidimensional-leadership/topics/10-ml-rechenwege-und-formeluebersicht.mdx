@@ -1,0 +1,541 @@
+<section id="ml-rw-wertorientierung">
+
+## Wertorientierte Kennzahlen: EVA, DCF, WACC/CAPM, CFROI/CVA
+
+<Callout type="info" title="So ist dieser Index gebaut">
+Kapitel 10 ist eine **Schnellübersicht zum Nachschlagen** im Live-Case. Jede Formel ist **wörtlich aus dem verlinkten Quell-Topic** übernommen; „Wann einsetzen“ und „Entscheidungsregel“ fassen nur zusammen, was dort mit Quellenbeleg steht. Neue Fachinhalte, Zahlen oder Formeln kommen nicht hinzu. Der Link führt zum Quell-Topic, der Abschnittsanker steht jeweils dabei.
+</Callout>
+
+### EVA und MVA
+
+<Formula expr="EVA_t = NOPAT_t - WACC \cdot GK_t" title="EVA einer Periode" legend={[{sym:"NOPAT",desc:"net operating profit after tax"},{sym:"WACC",desc:"Kapitalkostensatz in der Quellenformel"},{sym:"GK",desc:"Kapitalbasis in der Quellenformel"}]} />
+<Formula expr="MVA = \sum_{t=1}^{\infty} \frac{EVA_t}{(1+k)^t}" title="Barwert zukünftiger EVA" />
+<Formula title="EVA als Residualeinkommen pro Periode" expr="\begin{aligned}EVA&=NOPAT-WACC\cdot IK\\&=NOPAT\cdot\frac{IK}{IK}-WACC\cdot IK\\&=\left(\frac{NOPAT}{IK}-WACC\right)\cdot IK\\&=\mathrm{Spread}\cdot IK\end{aligned}" legend={[{sym:'NOPAT',desc:'Operatives Ergebnis vor Zinssaldo und nach Steuern'},{sym:'IK',desc:'Investiertes Kapital, bewertet zum Economic Book Value'}]} />
+<Columns count={2}>
+<Card title="Wann einsetzen" compact>
+
+- Periodenerfolg **nach Abzug der Kapitalkosten** messen.
+- Performance unterschiedlicher Geschäftseinheiten und ihrer Manager vergleichen (Topic 02, S 29).
+- MVA: Barwert zukünftiger EVA als Wertgröße.
+
+</Card>
+<Card title="Entscheidungsregel" tone="accent" compact>
+
+- Positiver EVA: Renditeforderungen von Eigen- und Fremdkapitalgebern **übererfüllt** – Übergewinn, weiterhin auf Buchwertbasis.
+- Periodischen EVA kritisch lesen: Auch profitable Projekte können zeitweise negativen EVA haben; Alterung der Kapitalbasis erhöht EVA ohne operative Verbesserung.
+- Bei Totalrechnung gilt MVA = DCF-Wertbeitrag (Lizenz GmbH: jeweils **741 TEUR**).
+
+</Card>
+</Columns>
+
+Fundstellen: [Topic 02 · Wertorientierte Systeme, EVA und MVA](/topic/multidimensional-leadership/ml-kennzahlen-und-wertorientierung#ml-eva-system) (Anker `ml-eva-system`, Skript 1 S 23–25) · [Topic 02 · Lizenz GmbH](/topic/multidimensional-leadership/ml-kennzahlen-und-wertorientierung#ml-lizenz-gmbh) (`ml-lizenz-gmbh`, S 27–29) · [Topic 05 · EVA: Spread und Economic Reality](/topic/multidimensional-leadership/ml-wertorientierung-dcf-eva-und-cva#ml-eva-spread-und-reality) (`ml-eva-spread-und-reality`, Buch S. 188–189)
+
+### Kapitalkosten: WACC, CAPM und Beta
+
+<Formula title="Gesamtkapitalmethode: Weighted Average Cost of Capital" expr="WACC=\frac{EK}{EK+FK}\,r_{EK}+\frac{FK}{EK+FK}\,r_{FK}" legend={[{sym:'EK,FK',desc:'Eigen- und Fremdkapital als Gewichtungsbasis'},{sym:'r_{EK},r_{FK}',desc:'Eigen- und Fremdkapitalkostensatz'}]} />
+<Formula title="CAPM: erwartete Eigenkapitalrendite" expr="r^e_{\mathrm{Anlage}}=r_{\mathrm{risikolos}}+\beta\left(r^e_{\mathrm{Marktportfolio}}-r_{\mathrm{risikolos}}\right)" />
+<Formula title="Beta: Formelschreibweise der Textdefinition auf S. 185" expr="\beta_i=\frac{\operatorname{Cov}(r_i,r_M)}{\operatorname{Var}(r_M)}" legend={[{sym:'r_i',desc:'Rendite der spezifischen Vermögensanlage'},{sym:'r_M',desc:'Rendite des Marktportfolios'}]} />
+<Formula title="CAPM-Nachrechnung des gedruckten Beispiels" expr="3{,}2\%+1{,}1\cdot5{,}1\%=8{,}81\%\approx8{,}8\%" />
+<Columns count={2}>
+<Card title="Wann einsetzen" compact>
+
+- Mindestverzinsung bestimmen, die EVA, CVA, CVC und DCF als Kapitalkostensatz verwenden.
+- Eigenkapitalkosten über das **systematische Risiko Beta** ableiten.
+
+</Card>
+<Card title="Entscheidungsregel" tone="accent" compact>
+
+- Beta = Kovarianz mit dem Markt geteilt durch Marktvarianz, kein Verhältnis zweier Standardabweichungen.
+- Die WACC-Quellformel enthält **keinen Steuerschild**; nicht ungekennzeichnet ergänzen.
+- Unterschiedlich riskante Geschäftsfelder brauchen unterschiedliche Kapitalkosten (Lufthansa-Beta-Gruppen); CAPM-Annahmen sind empirisch umstritten.
+
+</Card>
+</Columns>
+
+Fundstellen: [Topic 05 · Kapitalkosten: WACC, CAPM und Beta](/topic/multidimensional-leadership/ml-wertorientierung-dcf-eva-und-cva#ml-wacc-und-capm) (`ml-wacc-und-capm`, Buch S. 184–185) · [Topic 05 · Lufthansa: Risiko und Kapitalkosten](/topic/multidimensional-leadership/ml-wertorientierung-dcf-eva-und-cva#ml-lufthansa-risiko-kapitalkosten) (`ml-lufthansa-risiko-kapitalkosten`, Buch S. 193–194)
+
+### Free-Cashflow und DCF mit Restwert
+
+<Formula title="Free-Cashflow aus der Quellrechnung" expr="FCF=J\ddot U+Z+A+\Delta PR-I_{WC}-I_{AV}" legend={[{sym:String.raw`J\ddot U`,desc:'Jahresüberschuss nach Steuern'},{sym:'Z,A',desc:'Zinsaufwand und Abschreibungen'},{sym:String.raw`\Delta PR`,desc:'Erhöhung der Pensionsrückstellungen'},{sym:'I_{WC},I_{AV}',desc:'Investitionen in Working Capital und Anlagevermögen'}]} />
+<Formula title="Formelschreibweise des Schemas: heutiger Gesamtkapitalwert" expr="V_0=\sum_{t=1}^{n}\frac{FCF_t}{(1+WACC)^t}+\frac{RW_n}{(1+WACC)^n}" legend={[{sym:'n',desc:'Ende der expliziten Planungsperiode'},{sym:'RW_n',desc:'Restwert am Ende des Jahres n; erst danach auf heute abzinsen'}]} />
+<Formula title="Ewige Rente ohne Wachstum · Formelschreibweise des Quelltexts" expr="RW_n=\frac{FCF_{\mathrm{nachhaltig}}}{WACC},\qquad EK_0=V_0-FK_0" />
+<Columns count={2}>
+<Card title="Wann einsetzen" compact>
+
+- Unternehmen oder Projekte bewerten, etwa bei Übernahmen (Entity-Ansatz: erst Gesamtkapitalwert, dann Fremdkapital abziehen).
+- Lizenz-GmbH-Muster: NOPAT + Abschreibung ± Investitionen = FCF, abzinsen, summieren.
+
+</Card>
+<Card title="Entscheidungsregel" tone="accent" compact>
+
+- Der DCF-Wertbeitrag (Shareholder Value) ist die Summe der mit dem Kapitalkostensatz abgezinsten FCF; Lizenz GmbH: **741 TEUR**.
+- Den Restwert **am Planungshorizont erneut abzinsen**; die Quelle nennt bei fünf Planjahren mehr als zwei Drittel des Werts aus der Restperiode.
+- Für laufende Steuerung nur bedingt geeignet: Prognosen, Plausibilität, Manipulationsgefahr.
+
+</Card>
+</Columns>
+
+Fundstellen: [Topic 05 · DCF: Zahlungsströme, Planung und Restwert](/topic/multidimensional-leadership/ml-wertorientierung-dcf-eva-und-cva#ml-dcf-planung-und-restwert) (`ml-dcf-planung-und-restwert`, Buch S. 185–188) · [Topic 02 · Lizenz GmbH](/topic/multidimensional-leadership/ml-kennzahlen-und-wertorientierung#ml-lizenz-gmbh) (`ml-lizenz-gmbh`, Skript 1 S 27–29)
+
+### CFROI, ökonomische Abschreibung und CVA
+
+<Formula title="Alternative CFROI-Berechnung der Quelle" expr="CFROI=\frac{BCF-\ddot A_{\mathrm{\ddot ok}}}{BIB}" legend={[{sym:'BCF',desc:'Brutto-Cashflow'},{sym:String.raw`\ddot A_{\mathrm{\ddot ok}}`,desc:'Ökonomische Abschreibung'},{sym:'BIB',desc:'Bruttoinvestitionsbasis'}]} />
+<Formula title="Gedruckte Formel der ökonomischen Abschreibung" expr="\ddot A_{\mathrm{\ddot ok}}=\frac{WACC}{(1+WACC)^t-1}\cdot AV_{\mathrm{abschreibbar,Vorperiode}}" legend={[{sym:'t',desc:'Wirtschaftliche Nutzungsdauer'}]} />
+<Formula title="Überleitung zur absoluten Übergewinngröße" expr="CVA=BIB\cdot(CFROI-WACC)" />
+<Columns count={2}>
+<Card title="Wann einsetzen" compact>
+
+- Cashflow-basierte Rendite (CFROI, relativ) und Übergewinn (CVA, absolut) eines Bereichs bestimmen.
+- Ökonomische Abschreibung: Rücklage für Ersatzinvestitionen mit Verzinsung, auf Basis der Anschaffungskosten (Beispiel 900 TEUR, 10 Jahre, 17 %: gedruckt 40 TEUR, Nachrechnung 40,19 TEUR).
+
+</Card>
+<Card title="Entscheidungsregel" tone="accent" compact>
+
+- Die höchste Rendite genügt nicht: Im Quellbeispiel bevorzugt CFROI A (15 % auf 10.000 €), die absolute Gewinngröße B (11 % auf 30.000 €).
+- Projekte unter dem bisherigen CFROI, aber **über dem WACC** leisten einen positiven Wertbeitrag und sollten nicht allein wegen der Durchschnittsrendite abgelehnt werden.
+
+</Card>
+</Columns>
+
+Fundstelle: [Topic 05 · CFROI, ökonomische Abschreibung und CVA](/topic/multidimensional-leadership/ml-wertorientierung-dcf-eva-und-cva#ml-cfroi-und-cva) (`ml-cfroi-und-cva`, Buch S. 189–191)
+
+### Lufthansa: Mindest-EBITDAplus und CVA
+
+<Formula title="Lufthansa-Rechenfolge in Kurzform" expr="\mathrm{EBITDAplus}=EBIT+A_{\mathrm{regul\ddot ar,IFRS}}+\Delta PR" />
+<Formula title="Steuerzuschlag und Mindest-EBITDAplus" expr="T=0{,}6\%=0{,}006,\qquad \mathrm{Mindest\!\operatorname{-}\!EBITDAplus}=KB_{\mathrm{verzinsend}}(WACC+T)+KW" />
+<Formula title="CVA nach Ermittlung des Mindestanspruchs" expr="CVA=\mathrm{EBITDAplus}_{\mathrm{erzielt}}-\mathrm{Mindest\!\operatorname{-}\!EBITDAplus}" />
+<Columns count={2}>
+<Card title="Wann einsetzen" compact>
+
+- Historisches Praxismuster: Cashflow-Größe und Kapitalbasis **kongruent** verbinden, Kapitalverzinsung und Kapitalwiedergewinnung als Mindestanspruch ansetzen.
+
+</Card>
+<Card title="Entscheidungsregel" tone="accent" compact>
+
+- CVA positiv, wenn das erzielte EBITDAplus den Mindestanspruch übersteigt.
+- Außerordentliche Abschreibungen bleiben ergebnismindernd; ein positiver periodischer CVA erfasst nur einen Teil der Unternehmenswertänderung.
+
+</Card>
+</Columns>
+
+Fundstellen: [Topic 05 · Lufthansa: CVA, EBITDAplus und Kapitalbasis](/topic/multidimensional-leadership/ml-wertorientierung-dcf-eva-und-cva#ml-lufthansa-cva-kapitalbasis) (`ml-lufthansa-cva-kapitalbasis`, Buch S. 191–192) · [Topic 05 · Kapitalwiedergewinnung und Mindest-EBITDAplus](/topic/multidimensional-leadership/ml-wertorientierung-dcf-eva-und-cva#ml-lufthansa-mindest-ebitdaplus) (`ml-lufthansa-mindest-ebitdaplus`, Buch S. 194–195)
+
+### Continental Value Contribution und ROCE
+
+<Formula title="Continental Value Contribution (CVC)" expr="CVC=(ROCE-WACC)\cdot\overline{\text{Operative Aktiva}}" legend={[{sym:"ROCE",desc:"Return on Capital Employed"},{sym:"WACC",desc:"Durchschnittlicher gewichteter Kapitalkostensatz des Konzerns"}]} />
+<Formula title="Veränderung und operative Kapitalrendite" expr="\Delta CVC=CVC_t-CVC_{t-1},\qquad ROCE=\frac{EBIT}{\overline{\text{Operative Aktiva}}}" />
+
+Einsatz laut Quelle: konzernweit auf allen Managementebenen, über den Werttreiberbaum konkretisiert und im Vergütungssystem verankert. Fundstelle: [Topic 06 · Konzernreporting bei Continental](/topic/multidimensional-leadership/ml-berichtswesen-und-entscheidungsinformation#ml-report-continental) (`ml-report-continental`, Buch S. 248–252)
+
+### Traditionelle Kennzahlen: Leitfragen statt Formeln
+
+<DataTable caption="Topic 02 · Kategorien und Aussagefragen der Quelle (Skript 1, S 19) – die Folie druckt Fragen, keine Formeln" columns={[{key:'k',label:'Kennzahl'},{key:'b',label:'Bezug'},{key:'f',label:'Aussagefrage der Quelle'}]} rows={[
+{k:'Jahresüberschuss',b:'Gesamtergebnis, absolut',f:'Wie hoch ist das für die Eigenkapitalgeber erwirtschaftete Ergebnis des Unternehmens?'},
+{k:'ROS',b:'Gesamtergebnis, relativ · Umsatzbezug',f:'Wie viel Erfolg hat das Unternehmen je Euro Umsatz erzielt?'},
+{k:'ROE',b:'Gesamtergebnis, relativ · EK-Bezug',f:'Wie erfolgreich hat das Unternehmen mit dem zur Verfügung gestellten Eigenkapital gearbeitet?'},
+{k:'ROA',b:'Gesamtergebnis, relativ · GK-Bezug',f:'Wie erfolgreich wurde mit dem insgesamt investierten Kapital gearbeitet?'},
+{k:'EBIT',b:'Operatives Ergebnis, absolut',f:'Wie hoch ist das Ergebnis aus der operativen Tätigkeit des Unternehmens?'},
+{k:'EBITDA',b:'Operatives Ergebnis, absolut',f:'Wie hoch ist das Ergebnis aus operativer Tätigkeit vor Investitionsaufwand?'},
+{k:'ROCE',b:'Operatives Ergebnis, relativ',f:'Wie erfolgreich wurde mit dem gebundenen bzw. operativ eingesetzten Kapital gearbeitet?'},
+]} />
+
+### Zieldimensionen: Kapital-Rentabilität und Kapital-Liquidität
+
+<Formula title="Formelschreibweise der Diagrammbeschriftungen aus Topic 03 (Skript 1, S 35)" expr="\frac{Gewinn}{Kapital}=\frac{Umsatz}{Kapital}\cdot\frac{Gewinn}{Umsatz},\qquad \frac{Liquidit\ddot at}{Kapital}=\frac{Liquidit\ddot at}{Einnahmen}\cdot\frac{Einnahmen}{Kapital}" legend={[{sym:'Umsatz/Kapital',desc:'Kapitalumsatz'},{sym:'Gewinn/Umsatz',desc:'Umsatzgewinn'},{sym:'Gewinn/Kapital',desc:'Kapital-Rentabilität (Erfolgsziel)'},{sym:'Liquidität/Kapital',desc:'Kapital-Liquidität (Liquiditätsziel)'}]} />
+
+Das Zieldimensionenschema verknüpft Kapitalumsatz und Umsatzgewinn multiplikativ zur Kapital-Rentabilität sowie Einnahmen-Liquidität und finanziellen Kapitalumschlag zur Kapital-Liquidität; die Formel schreibt nur diese gedruckten Bezüge aus. Einsatz: Welche Hebel (Umsatz, Kapitalbindung, Aufwand) treiben ein Erfolgs- oder Liquiditätsziel? Fundstelle: [Topic 03 · Sachziele, Erfolgsziele und Liquiditätsziele](/topic/multidimensional-leadership/ml-ziele-regelkreise-und-organisation#ml-zieldimensionen) (`ml-zieldimensionen`, Skript 1 S 35).
+
+<Callout type="pitfall" title="ROI und Residual Income heißen in den Quellen anders">
+Die Skripte und Weber/Schäffer-Auszüge dieses Moduls verwenden die Begriffe **„ROI“ und „Residual Income“ nicht**. Die Zerlegung der Kapitalrendite steht als **Kapital-Rentabilität = Kapitalumsatz × Umsatzgewinn** im Zieldimensionenschema (Topic 03). Den Residualgewinn-Gedanken behandeln die Quellen als **EVA** („Residualeinkommen pro Periode“, Topic 05) und **CVA** („Residualgewinn auf Cashflow-Basis“). Rentabilitäten sind laut Quelle immer auch **branchenabhängig** zu bewerten. Fundstelle: [Topic 02 · Traditionelle Kennzahlen](/topic/multidimensional-leadership/ml-kennzahlen-und-wertorientierung#ml-traditionelle-kennzahlen) (`ml-traditionelle-kennzahlen`, S 19–20).
+</Callout>
+
+<SourceNote>Querverweise auf Topic 02 (Skript 1 · S 19–29), Topic 03 (Skript 1 · S 35), Topic 05 (Weber/Schäffer 2016 · Buch S. 184–195) und Topic 06 (Buch S. 248–252); Formeln unverändert aus den jeweiligen Topics übernommen</SourceNote>
+</section>
+
+<section id="ml-rw-operative-entscheidungen">
+
+## Operative Entscheidungen: Kostenvergleich, Deckungsbeiträge, Engpass, Nutzwert, Break-even
+
+<DecisionTree nodes={[
+{label:'Kurzfristige Entscheidung mit gegebener Kapazität?',detail:'Sonst Investitionsrechnung (Topic 08, Kostenvergleich: Kapazität)',children:[
+{label:'Nur Kosten unterscheiden die Alternativen',detail:'Kostenvergleichsrechnung: kostenminimale Alternative wählen'},
+{label:'Kosten und Erlöse unterscheiden sich',detail:'Deckungsbeitragsrechnung: Alternative mit höchstem DB wählen',children:[
+{label:'Ein Kapazitätsengpass',detail:'Rangfolge nach DB je Engpasseinheit'},
+{label:'Mehrere Engpässe',detail:'Verfahren der linearen Programmierung (nur genannt)'},
+]},
+{label:'Nicht monetäre Ziele wesentlich',detail:'Nutzwertanalyse ergänzend, Kosten/Erlöse getrennt halten'},
+{label:'Unsicherer Absatz / kritische Menge',detail:'Nutzschwellen- bzw. Break-even-Analyse, Robustheit per Simulation'},
+]},
+]} />
+<Callout type="info">Der Entscheidungsbaum ordnet nur die Steckbriefe aus Topic 08 (Abb. 11-23 und 11-26 sowie Abschnitt 11.4.4) einander zu; er ist keine eigene Abbildung der Quelle.</Callout>
+
+### Kostenvergleich mit relevanten Kosten
+
+<Formula title="Relevante Eigenkosten und Fremdkosten" expr="K_E=51{,}25+2{,}50=53{,}75\;\text{Euro},\qquad K_F=99{,}60+5\cdot45+28{,}93=353{,}53\;\text{Euro}" />
+<Formula title="Verrechnungssätze gemäß Quelle, gerundet" expr="k_v=\frac{931\,200}{33\,000}=28{,}22\;\text{Euro/h},\qquad k_{voll}=\frac{1\,319\,700}{33\,000}=39{,}99\;\text{Euro/h}" />
+<Columns count={2}>
+<Card title="Wann einsetzen" compact>
+
+- Kurzfristige Alternativen, deren Unterschiede **ausschließlich als Kosten** wirken: Fertigungsverfahren, Eigen- oder Fremdbezug von Material und Dienstleistungen.
+- Voraussetzungen: keine langfristige Kapazitätsänderung, hinreichend sichere Informationen.
+
+</Card>
+<Card title="Entscheidungsregel" tone="accent" compact>
+
+- Nur Kosten ansetzen, die sich durch die Entscheidung **verändern oder verändern lassen**; kostenminimale Alternative wählen.
+- Bei Unterbeschäftigung kosten eigene Technikerstunden nichts zusätzlich: Eigenreparatur spart 299,78 €. Vollkosten kehren die Rangfolge um – **planungsvariabel heißt nicht kurzfristig veränderbar**.
+- Bei Engpässen Opportunitätskosten, bei Qualitätsrisiken zusätzlich eine Nutzwertanalyse.
+
+</Card>
+</Columns>
+
+Fundstelle: [Topic 08 · Kostenvergleich](/topic/multidimensional-leadership/ml-operative-entscheidungsinstrumente#ml-oe-kostenvergleich) (`ml-oe-kostenvergleich`, Buch S. 322–324)
+
+### Gestufte Deckungsbeiträge
+
+<Formula expr="DB=E_{relevant}-K_{relevant}" />
+<Formula title="Stufen pro Produkt" expr="DB_I=Nettoerl\ddot ose-absatzabh\ddot angige\ Kosten,\qquad DB_{II}=DB_I-Materialeinzelkosten-Fertigungseinzelkosten" />
+<Columns count={2}>
+<Card title="Wann einsetzen" compact>
+
+- Absatz- und Produktionsprogramm (Art, Menge, Preise), Vertriebspolitik (Werbemittel, belieferte Märkte).
+- Stufen: DB II je Produkt → DB III nach Fixkosten der Produktgruppe → DB IV nach Bereichs- und Unternehmensfixkosten.
+
+</Card>
+<Card title="Entscheidungsregel" tone="accent" compact>
+
+- Ohne Engpass erhöht eine Alternative mit positivem DB ceteris paribus den Erfolg, **wenn alle relevanten Erfolgswirkungen erfasst sind**.
+- Eine Produktgruppe muss gemeinsam ihre zurechenbaren Fixkosten decken; sonst kann der Verzicht mit Kapazitätsabbau günstiger sein.
+- Nachfrage- und Kaufverbunde beachten, bevor ein Produkt eingestellt wird.
+
+</Card>
+</Columns>
+
+Fundstelle: [Topic 08 · Gestufte Deckungsbeiträge](/topic/multidimensional-leadership/ml-operative-entscheidungsinstrumente#ml-oe-deckungsbeitraege) (`ml-oe-deckungsbeitraege`, Buch S. 324–326)
+
+### Engpass: spezifischer Deckungsbeitrag
+
+<Formula title="Spezifischer Deckungsbeitrag" expr="db_{Engpass}=\frac{Plan\text{-}DB_{II}\;insgesamt}{Kapazit\ddot atsbedarf}=\frac{St\ddot uck\text{-}DB_{II}}{Stunden\ je\ ME}" />
+<Formula title="Rechenweg der PD-Zuteilung (aus Quellwerten abgeleitet)" expr="750-48-93{,}50-288{,}80=319{,}70\;h;\qquad x_{PD}=\frac{319{,}70}{0{,}72}=444{,}027\ldots\;ME" />
+<Columns count={2}>
+<Card title="Wann einsetzen" compact>
+
+- Kapazitätsprüfung zeigt ein Defizit an genau einer Stelle (X-presso Stelle 3: 970,30 h Bedarf, 750 h Kapazität, −220,30 h).
+
+</Card>
+<Card title="Entscheidungsregel" tone="accent" compact>
+
+- Engpass in **fallender Reihenfolge des DB je Engpasseinheit** verplanen (PA → PB → PC → PD), nicht nach absolutem DB.
+- Das letzte Produkt erhält die Restkapazität (PD 444,03 statt 750 ME); bei mehreren Engpässen lineare Programmierung.
+
+</Card>
+</Columns>
+
+Fundstelle: [Topic 08 · Engpassplanung](/topic/multidimensional-leadership/ml-operative-entscheidungsinstrumente#ml-oe-engpass) (`ml-oe-engpass`, Buch S. 326–328)
+
+### Nutzwertanalyse
+
+<Formula title="Gesamtgewicht eines Unterziels · Nachrechnung aus Abb. 11-24" expr="g_{Dauerhaftigkeit}=0{,}40\cdot0{,}75=0{,}30;\qquad g_{Auftreten}=0{,}25\cdot0{,}60=0{,}15" />
+<Formula title="Aggregation · Schreibweise des beschriebenen Rechenwegs" expr="N_j=\sum_i g_i\,u_{ij}" legend={[{sym:'g_i',desc:'Gesamtgewicht des Teilziels i'},{sym:'u_{ij}',desc:'Zielerfüllungsgrad der Alternative j beim Teilziel i'}]} />
+<Columns count={2}>
+<Card title="Wann einsetzen" compact>
+
+- Mehrere Ziele und nicht exakt monetarisierbare Wirkungen, etwa Qualität, Kundenirritation, Koordinationsbedarf, personalwirtschaftliche Aspekte (Kriterien des Quellbeispiels).
+- Ablauf: Zielsystem → Gewichte → Zielerfüllung bewerten (z. B. Skala 1 bis 5) → aggregieren.
+
+</Card>
+<Card title="Entscheidungsregel" tone="accent" compact>
+
+- Unzulässige Alternativen über **Mindestzielerreichungsgrade** vorab ausschließen.
+- Höchster Gesamtpunktwert erst mit den **getrennt gehaltenen Kosten und Erlösen** abwägen (Quelle: Eigen 3,95, Fremd 3,55 gedruckt).
+- Gewichte sind Werturteile: offenlegen, abstimmen; Gefahr der Scheingenauigkeit.
+
+</Card>
+</Columns>
+
+Fundstellen: [Topic 08 · Ziele und Gewichte](/topic/multidimensional-leadership/ml-operative-entscheidungsinstrumente#ml-oe-zielsystem) (`ml-oe-zielsystem`, Buch S. 328–329) · [Topic 08 · Bewertung und Alternativenauswahl](/topic/multidimensional-leadership/ml-operative-entscheidungsinstrumente#ml-oe-nutzwert) (`ml-oe-nutzwert`, Buch S. 330–331)
+
+### Break-even und Nutzschwelle
+
+<Formula title="1 · Umsatz-Gesamtkostenmodell · vollständige Umformung" expr="U=K\quad\Longleftrightarrow\quad p\,x=F+v\,x\quad\Longleftrightarrow\quad x=\frac{F}{p-v}=\frac{4\,600\,000}{10\,000-800}=500\;\text{Stück}" />
+<Formula title="2 · Deckungsbeitragsmodell · vollständige Umformung" expr="p\,x=F+v\,x\quad\Longleftrightarrow\quad(p-v)x=F\quad\Longleftrightarrow\quad(10\,000-800)x=4\,600\,000\quad\Longleftrightarrow\quad x=500\;\text{Stück}" />
+<Columns count={2}>
+<Card title="Wann einsetzen" compact>
+
+- Kritische Werte finden, bei denen eine Entscheidung kippt oder eine Zielgröße eine Grenze erreicht: Absatzmenge, ab der Umsatz die Gesamtkosten bzw. der DB die Fixkosten deckt; Anlagenwahl unter unsicherem Absatz.
+
+</Card>
+<Card title="Entscheidungsregel" tone="accent" compact>
+
+- Links der Schwelle Verlust, rechts Gewinn.
+- Liegt die Absatzerwartung um die Schwelle (Quelle: Schwelle 500, Erwartung 450 bis 550), entscheidet die Schwelle allein nicht; Robustheit per **Simulation** prüfen.
+- Prämissen: lineare Kosten, sichere Daten, eine Periode.
+
+</Card>
+</Columns>
+
+Fundstellen: [Topic 08 · Nutzschwellen und Break-even](/topic/multidimensional-leadership/ml-operative-entscheidungsinstrumente#ml-oe-break-even) (`ml-oe-break-even`, Buch S. 331–333) · [Topic 08 · Prämissen und Simulation](/topic/multidimensional-leadership/ml-operative-entscheidungsinstrumente#ml-oe-simulation) (`ml-oe-simulation`, Buch S. 332–334)
+
+<SourceNote>Querverweise auf Topic 08 · Weber/Schäffer 2016 · 11.4.1–11.4.4 · Buch S. 322–334; Formeln unverändert aus Topic 08 übernommen</SourceNote>
+</section>
+
+<section id="ml-rw-planung-kontrolle">
+
+## Planung und Kontrolle: Master-Budget, Budgetverfahren, Forecast, Abweichungen
+
+### Master-Budget: Rechenfolge im X-presso-Beispiel
+
+<Timeline events={[
+{label:'1',title:'Absatzbudget',text:'Menge × Preis je FP: 3.200.000 Euro Erlöse'},
+{label:'2',title:'Produktionsbudget',text:'Absatz + gewünschter Endbestand − Anfangsbestand'},
+{label:'3',title:'Material- und Lohnbudget',text:'Verbrauch bewerten; Einkauf inklusive Rohstoffbestandsänderung; direkte Löhne'},
+{label:'4',title:'Gemeinkosten und Herstellkosten',text:'Gemeinkostensatz je direkter Arbeitsstunde; Herstellkosten je FP'},
+{label:'5',title:'Bestände und Absatzkosten',text:'Anfangsbestand + Herstellkosten − Endbestand an Endprodukten'},
+{label:'6',title:'Erfolgsbudget',text:'Erlöse − Absatzkosten − Betriebskosten = budgetierter Gewinn'},
+]} />
+<Formula title="Bestandsbrücke" expr={"\\text{Produktion}=\\text{Absatz}+\\text{Endbestand}-\\text{Anfangsbestand}"} />
+<Formula title="Beschaffung einschließlich Bestandsänderung" expr={"\\text{Einkauf}=\\text{Produktionsbedarf}+\\text{Rohstoffendbestand}-\\text{Rohstoffanfangsbestand}"} />
+<Formula title="Gemeinkostensatz pro direkter Arbeitsstunde" expr={"\\frac{600\\,000\\;\\text{Euro}}{25\\,000\\;\\text{h}}=24\\;\\text{Euro/h}"} />
+<Formula title="Überleitung Herstellung zu Absatz" expr={"525\\,000+2\\,485\\,000-574\\,500=2\\,435\\,500\\;\\text{Euro}"} />
+<Formula title="Budgetierter Gewinn" expr={"3\\,200\\,000-2\\,435\\,500-672\\,000=92\\,500\\;\\text{Euro}"} />
+<Columns count={2}>
+<Card title="Wann einsetzen" compact>
+
+- Periodenbezogene finanzielle Gesamtschau aller Bereiche; macht Abhängigkeiten der Teilpläne sichtbar.
+- Zentral und dezentral abstimmen im **Gegenstromverfahren**; Abweichungen und Kompromisse begründen.
+
+</Card>
+<Card title="Rechenregeln und Fallen" tone="accent" compact>
+
+- Absatz-, Produktions- und Beschaffungsmenge unterscheiden.
+- Für die Absatzkosten nur den Endbestand an **Endprodukten** (574.500 €) abziehen, nicht den Gesamtlagerbestand (704.500 €).
+- 24 €/h ist ein Stundensatz, kein Stückkostensatz.
+
+</Card>
+</Columns>
+
+Fundstellen: [Topic 07 · Master-Budget](/topic/multidimensional-leadership/ml-operative-planung-und-budgetierung#ml-op-masterbudget) (`ml-op-masterbudget`, Buch S. 307–309) · [Topic 07 · Material und Löhne](/topic/multidimensional-leadership/ml-operative-planung-und-budgetierung#ml-op-material-personal) (`ml-op-material-personal`, Buch S. 309–310) · [Topic 07 · Gemeinkosten, Bestände und Erfolg](/topic/multidimensional-leadership/ml-operative-planung-und-budgetierung#ml-op-kalkulation-erfolg) (`ml-op-kalkulation-erfolg`, Buch S. 311–312) · [Topic 07 · Gegenstromverfahren](/topic/multidimensional-leadership/ml-operative-planung-und-budgetierung#ml-op-gegenstrom) (`ml-op-gegenstrom`, Buch S. 304–306)
+
+### Budgetverfahren und Forecast: Entscheidungswege ohne Formel
+
+<CompareCard items={[
+{title:'Zero-Base Budgeting',accent:'accent',points:['Jedes Budget von Grund auf begründen; Beweislast beim Manager.','Leistungsniveaus festlegen, Entscheidungspakete nach Nutzen-Kosten-Verhältnis ordnen.','Budgetschnitt: realisieren, soweit Mittel verfügbar sind.']},
+{title:'Activity-based Budgeting',accent:'teal',points:['Von Zielen über Outputs und Aktivitäten zu Ressourcen planen.','Kontrolle im Quellbeispiel: Cost per Output × Usage = Activity Cost.','Unterstützende Aktivitäten sind nicht automatisch unwichtig.']},
+{title:'Rolling Forecast',accent:'positive',points:['Rollierender 12- oder 18-Monatsausblick mit wenigen zentralen Größen.','Prognose leisten, mit dem Budget verbinden, aber nicht mit Motivations-/Vergütungsfunktion vermengen.','Keine häufige vollständige Neubudgetierung.']},
+]} />
+<Formula title="Kontrollrechnung mit gedruckten Zahlen" expr="0{,}25\cdot20\,000=5\,000;\qquad\frac{350\,000}{20\,000}=17{,}50" />
+
+Fundstellen: [Topic 09 · Zero-Base Budgeting](/topic/multidimensional-leadership/ml-budgetverfahren-forecasts-und-kontrollanalysen#ml-bfk-zero-base) (`ml-bfk-zero-base`, Buch S. 334–335) · [Topic 09 · Activity-based Budgeting](/topic/multidimensional-leadership/ml-budgetverfahren-forecasts-und-kontrollanalysen#ml-bfk-activity) (`ml-bfk-activity`, Buch S. 335–337) · [Topic 09 · Rolling Forecasts](/topic/multidimensional-leadership/ml-budgetverfahren-forecasts-und-kontrollanalysen#ml-bfk-forecast) (`ml-bfk-forecast`, Buch S. 337–339)
+
+### Soll-Ist-Vergleich und Abweichungsanalyse
+
+<DataTable caption="Topic 09 · Größen der Kostenkontrolle (Buch S. 339–340)" columns={[{key:'a',label:'Größe'},{key:'b',label:'Bedeutung laut Quelle'}]} rows={[
+{a:'Plan-Kosten',b:'Ursprüngliche Kosten für die erwartete Plan-Beschäftigung; Basis der Kostenbudgetierung.'},
+{a:'Verrechnete Plan-Kosten',b:'Mit dem Planverrechnungssatz auf die tatsächlich erbrachten Leistungen verrechnete Kosten.'},
+{a:'Soll-Kosten',b:'Kosten der ursprünglich geplanten Kostenfunktion bei Ist-Beschäftigung.'},
+{a:'Ist-Kosten',b:'Tatsächlich entstandene Kosten der Periode.'},
+{a:'Beschäftigungsabweichung',b:'Differenz zwischen verrechneten Plan-Kosten und Soll-Kosten; korrigiert den Fixkostenproportionalisierungsfehler.'},
+{a:'Ist-Soll-Abweichung',b:'Abgesehen von Planungsfehlern auf Preise und Faktorverbräuche zurückzuführen.'},
+]} />
+<Formula title="Ausgangsgrößen" expr="K_i=m_i\,p_i,\qquad K_s=m_s\,p_s" legend={[{sym:'K_i,K_s',desc:'Ist-Kosten und Soll-Kosten'},{sym:'m_i,m_s',desc:'Ist- und Soll-Faktormenge'},{sym:'p_i,p_s',desc:'Ist- und Soll-Preis'}]} />
+<Formula title="Gemeinsamen Sollkosten-Term kürzen" expr="A=\underbrace{m_s dp}_{Preis}+\underbrace{dm\,p_s}_{Verbrauch}+\underbrace{dm\,dp}_{\ddot Uberschneidung}" />
+<Formula title="Zuordnung der Überschneidung · aus der beschriebenen Konvention zusammengefasst" expr="A_{Preis}=m_s dp+dm\,dp=m_i dp,\qquad A_{Verbrauch}=dm\,p_s" />
+<Columns count={2}>
+<Card title="Wann einsetzen" compact>
+
+- Ergebniskontrolle: Ursachen und Konsequenzen einer Abweichung beurteilen.
+- Rechenweg: erst Soll-Kosten bei Ist-Beschäftigung, dann Ist − Soll in Preis, Verbrauch und Überschneidung zerlegen.
+
+</Card>
+<Card title="Entscheidungsregel" tone="accent" compact>
+
+- Verantwortung folgt der **Beeinflussbarkeit** (Controllability-Prinzip): Preisabweichung meist nicht beim Kostenstellenleiter, Verbrauchsabweichung grundsätzlich dort – mit Ausnahmen.
+- Die Quelle liefert **keine Zahlen** für die Zerlegung; Rechenbeispiele dazu sind immer eigene Übungszahlen.
+
+</Card>
+</Columns>
+
+Fundstellen: [Topic 09 · Plan-, Soll- und Ist-Kosten](/topic/multidimensional-leadership/ml-budgetverfahren-forecasts-und-kontrollanalysen#ml-bfk-kostenkontrolle) (`ml-bfk-kostenkontrolle`, Buch S. 339–340) · [Topic 09 · Preis, Verbrauch und Überschneidungen](/topic/multidimensional-leadership/ml-budgetverfahren-forecasts-und-kontrollanalysen#ml-bfk-zerlegung) (`ml-bfk-zerlegung`, Buch S. 340–341) · [Topic 09 · Stichproben](/topic/multidimensional-leadership/ml-budgetverfahren-forecasts-und-kontrollanalysen#ml-bfk-stichprobe) (`ml-bfk-stichprobe`, Buch S. 341–342)
+
+<SourceNote>Querverweise auf Topic 07 (Weber/Schäffer 2016 · Buch S. 304–312) und Topic 09 (Buch S. 334–342); Formeln unverändert aus den jeweiligen Topics übernommen</SourceNote>
+</section>
+
+<section id="ml-rw-case-controlling">
+
+## Controlling im Führungs-Case
+
+### Rahmen der schriftlichen Prüfung
+
+<Timeline events={[
+{label:'30 Min',title:'Einlesen',text:'Papierfassung des Falls'},
+{label:'60 Min',title:'Bearbeitung',text:'Eine von drei Szenarien (A–C)'},
+{label:'Hilfsmittel',title:'Eigene Notizen, KI-Tools',text:'KI erlaubt, jedoch reflektiert einzusetzen'},
+{label:'Abgabe',title:'Handschriftlich vor Ort',text:'Zum Bearbeitungsschluss'},
+]} />
+<Callout type="examfocus" title="Empfehlung der Dozentur (Case-Teaser S. 2, §6)">
+
+- „KI dürfen Sie nutzen – aber immer offenlegen und kritisch bewerten.“
+- „Strukturieren Sie Ihre Antwort klar (Analyse → Entscheidung → Werte → Reflexion).“
+- „Denken Sie laut und mutig – nicht perfekt, sondern verantwortlich.“
+- „Schließen Sie Ihre Antwort mit einem persönlichen Satz: ‚Ich entscheide mich für … weil …‘“
+
+Bewertung: **50 Punkte – Analyse · Entscheidung · Werte · Controlling · KI-Reflexion** (Case-Teaser S. 2); die Gesamtprüfung S. 2 nennt Analyse, Werte, Controlling, **Argumentation**, KI-Reflexion.
+
+</Callout>
+<Card title="Case-Teaser: Worum es gehen wird" tone="purple" exam>
+
+„Ein mittelständisches Familienunternehmen steht 2025 vor einem Generations- und Transformationsprozess. Digitale Innovation, Nachhaltigkeit und wertebasierte Führung treffen auf ökonomischen Druck und kulturellen Wandel. Die Studierenden übernehmen die Rolle eines Leadership-Teams, das unter Unsicherheit entscheiden muss.“
+
+Zentraler Fokus: Führung · Ethik · Kommunikation · Controlling; KI als Werkzeug – Chancen & Grenzen; Verantwortung und Haltung im Entscheidungsprozess. Die ältere Prüfungsübersicht (Stand 16.10.2026) nennt als Themenbereich „Wertorientierte Unternehmensführung/Controlling“.
+
+</Card>
+
+### Welche Kennzahl beantwortet welche Case-Frage?
+
+<DataTable caption="Zuordnung als Transferhilfe: Die Case-Frage ist eine Lesehilfe, die Antwortspalte gibt nur wieder, was das genannte Topic belegt" columns={[{key:'q',label:'Case-Frage'},{key:'i',label:'Instrument / Kennzahl'},{key:'a',label:'Was die Quelle dazu sagt'},{key:'s',label:'Beleg'}]} rows={[
+{q:'Schafft eine Investition oder ein Projekt Wert über die Kapitalkosten hinaus?',i:'DCF-Wertbeitrag, EVA/MVA, CVA',a:'Positiver Wertbeitrag erst nach Abzug der Kapitalkosten; Restwert abzinsen; periodischen EVA kritisch lesen.',s:'Topic 02 ml-lizenz-gmbh; Topic 05 ml-dcf-planung-und-restwert, ml-cfroi-und-cva'},
+{q:'Welche Mindestrendite muss das Vorhaben verdienen?',i:'WACC, CAPM, Beta',a:'Gewichtete Eigen- und Fremdkapitalkosten; Risiko über Beta; geschäftsfeldbezogen unterschiedlich.',s:'Topic 05 ml-wacc-und-capm, ml-lufthansa-risiko-kapitalkosten'},
+{q:'Ist die höchste Rendite auch der größte Beitrag?',i:'CFROI vs. CVA',a:'Nein: Relative und absolute Größe können unterschiedlich entscheiden.',s:'Topic 05 ml-cfroi-und-cva'},
+{q:'Selbst machen oder fremd vergeben – kurzfristig?',i:'Kostenvergleich mit relevanten Kosten',a:'Nur durch die Entscheidung veränderbare Kosten; Qualität und Kunden ergänzend über Nutzwert.',s:'Topic 08 ml-oe-kostenvergleich'},
+{q:'Welche Produkte oder Produktgruppen tragen zur Fixkostendeckung bei?',i:'Gestufte Deckungsbeiträge DB I–IV',a:'Positiver DB erhöht c. p. den Erfolg; Gruppenfixkosten und Kaufverbunde beachten.',s:'Topic 08 ml-oe-deckungsbeitraege'},
+{q:'Was zuerst, wenn eine Kapazität knapp ist?',i:'DB je Engpasseinheit',a:'Rangfolge nach spezifischem DB, nicht nach absolutem DB.',s:'Topic 08 ml-oe-engpass'},
+{q:'Wie mehrere, teils nicht monetäre Ziele abwägen?',i:'Nutzwertanalyse',a:'Ziele gewichten, Zielerfüllung bewerten, aggregieren; Kosten/Erlöse getrennt halten; Gewichte sind Werturteile.',s:'Topic 08 ml-oe-zielsystem, ml-oe-nutzwert'},
+{q:'Ab welcher Menge trägt sich ein Vorhaben mit Fixkosten?',i:'Break-even, Simulation',a:'x = F / (p − v); Schwelle ist keine Absatzprognose; Robustheit simulieren.',s:'Topic 08 ml-oe-break-even, ml-oe-simulation'},
+{q:'Wie wird der Plan für das nächste Jahr verbindlich und abgestimmt?',i:'Master-Budget, Gegenstromverfahren',a:'Teilpläne bis zum Erfolgsbudget verknüpfen; zentral und dezentral abstimmen und begründen.',s:'Topic 07 ml-op-gegenstrom, ml-op-masterbudget'},
+{q:'Wie bleibt die Planung bei Unsicherheit aktuell?',i:'Rolling Forecast',a:'12-/18-Monatsausblick mit wenigen Größen; Prognose von Vergütung trennen.',s:'Topic 09 ml-bfk-forecast'},
+{q:'Warum weicht das Ist vom Plan ab, und wer verantwortet es?',i:'Soll-Ist, Preis-/Verbrauchs-/Beschäftigungsabweichung',a:'Verantwortung nach Beeinflussbarkeit; nicht jede Abweichung gehört zur Kostenstelle.',s:'Topic 09 ml-bfk-kostenkontrolle, ml-bfk-zerlegung'},
+{q:'Wie viel Kontrolle ist sinnvoll?',i:'Stichprobenanalyse',a:'Totalkontrolle wäre zu teuer und kann negative Verhaltenswirkungen auslösen.',s:'Topic 09 ml-bfk-stichprobe'},
+{q:'Messen die Kennzahlen das Richtige, ohne Fehlanreize?',i:'Kennzahlenauswahl (drei Prüffragen)',a:'Strategiebezug, Messqualität, Wirkung: Beeinflussbarkeit, dysfunktionale Verhaltenswirkungen, Einbindung der Verantwortlichen.',s:'Topic 02 ml-kennzahlen-auswahl'},
+{q:'Genügen finanzielle Kennzahlen?',i:'Finanzielle und nicht finanzielle Kennzahlen, Vergleichsbezug',a:'Kosteninformationen allein decken nicht alle Erfolgsfaktoren ab; erst der Bezug macht Daten interpretierbar.',s:'Topic 06 ml-report-inhalt'},
+{q:'Wie bekommt jede Zielgruppe die richtige Information?',i:'Berichtswesen: Typ, Adressat, Form',a:'Adressat, Hierarchie, verfügbare Zeit und erwartete Reaktion bestimmen die Darstellung; Abweichungsbericht bei Schwellenwert.',s:'Topic 06 ml-report-typen, ml-report-nutzung'},
+{q:'Operativ optimieren oder strategisch neu ausrichten?',i:'Gap-Analyse, Controlling-Ebenen',a:'Operative Optimierung verkleinert die operative Lücke; die strategische Lücke verlangt die strategische Perspektive.',s:'Topic 01 ml-ebenen-gap'},
+{q:'Wer trägt welche Verantwortung in der Entscheidung?',i:'Manager und Controller',a:'Manager: Ergebnisverantwortung; Controller: Transparenzverantwortung und kritischer Counterpart.',s:'Topic 01 ml-manager-controller; Topic 07 ml-op-controllerrollen'},
+]} />
+<Callout type="merksatz">
+Laut Topic 02 lösen wertbasierte Methoden das **Prognose- und Unsicherheitsproblem** der Unternehmensführung nicht; sie bieten einen Rahmen für einen strukturierten und transparenten Umgang damit. Die Kennzahl begründet und begrenzt die Entscheidung, sie ersetzt sie nicht: Die ältere Prüfungsübersicht verlangt eine „echte Führungsentscheidung“ – „KI darf dabei helfen, aber nicht denken“.
+</Callout>
+
+Fundstellen zur Führungsseite: [Topic 04 · Führung als Verantwortung](/topic/multidimensional-leadership/ml-fuehrungspersoenlichkeit#ml-fp-verantwortung) (`ml-fp-verantwortung`) · [Topic 04 · Bedingungen des Führungserfolgs](/topic/multidimensional-leadership/ml-fuehrungspersoenlichkeit#ml-fp-erfolg) (`ml-fp-erfolg`) · [Topic 04 · Hierarchie und Führungsentscheidungen](/topic/multidimensional-leadership/ml-fuehrungspersoenlichkeit#ml-fp-hierarchie) (`ml-fp-hierarchie`)
+
+<SourceNote>Case-Teaser für die schriftliche Prüfung (Stand 01.12.2026) · S. 1–2 · §2, §3, §6 · Gesamtprüfung S. 2 · Prüfungsleistung (Stand 16.10.2026) · PDF-Seiten 2–3; Zuordnungstabelle als Querverweis auf Topics 01–09</SourceNote>
+</section>
+
+<section id="ml-rw-minicase-baeckerei">
+
+## Übungs-Mini-Case 1: Bäckerei Hoffmann & Sohn
+
+<Callout type="info" title="Original der Dozentur, ohne Musterlösung">
+Die Übungsfall-PDF „Übung Mini-Case, Stand 12.12.2025“ (5 PDF-Seiten) enthält zwei Kurzfälle mit je zwei Szenarien „(2 Varianten zur Auswahl)“. Fall- und Aufgabentexte stehen hier **wortgetreu**. Die PDF enthält **keine Musterlösung**; PDF-Seite 5 ist bis auf die Fußzeile leer. Unter „Lösung“ steht deshalb jeweils ein **Strukturvorschlag nach der Teaser-Struktur – keine Musterlösung der Dozentur**. Der Fall nennt keine Zahlen; Rechnungen gehören nur mit offengelegten Annahmen in die Antwort.
+</Callout>
+
+<Card title="Kurzfall: „Bäckerei Hoffmann & Sohn“" tone="accent">
+
+Die Bäckerei Hoffmann & Sohn ist ein familiengeführter Handwerksbetrieb in Oberbayern mit 28 Mitarbeitenden und 6 Filialen.
+Gegründet vor 42 Jahren von Karl Hoffmann (64), steht der Betrieb für Qualität, Regionalität und persönliche Kundenbindung.
+Seit zwei Jahren ist Sohn Lukas Hoffmann (32) mit in der Geschäftsführung.
+Er hat BWL studiert, möchte Prozesse digitalisieren, Lieferketten optimieren und Social Media stärker nutzen.
+Karl Hoffmann sieht darin Chancen, aber auch Risiken für die handwerkliche Identität.
+Aktuell steht der Betrieb unter Druck:
+
+- steigende Energie- und Rohstoffkosten
+- Fachkräftemangel in der Backstube
+- sinkende Margen bei gleichbleibenden Preisen
+
+Lukas schlägt vor, ein KI-gestütztes Planungstool einzusetzen, das Absatzprognosen erstellt, Personalplanung optimiert und Marketingaktionen automatisiert.
+Karl ist skeptisch:
+„Brot ist kein Algorithmus. Unsere Kunden kommen wegen Vertrauen – nicht wegen Technik.“
+In der Belegschaft gibt es gemischte Reaktionen:
+Einige hoffen auf Entlastung, andere fürchten Kontrolle und Arbeitsplatzabbau.
+
+</Card>
+
+<Exercise title={"Mini-Case 1 · Szenario A – Digitalisierung & Vertrauen"} question={<><p>{"Als Geschäftsführung müssen Sie entscheiden, ob und wie das KI-Tool eingeführt wird."}</p><p>{"Aufgaben:"}</p><p>{"1. Analysieren Sie die Situation (Z.B. Akteure, Interessen, Spannungsfelder, finanzielle Situation)."}</p><p>{"2. Treffen Sie eine klare Entscheidung."}</p><p>{"3. Begründen Sie diese werteorientiert."}</p><p>{"4. Skizzieren Sie kurz, wie Sie die Entscheidung kommunizieren (Z.B. Belegschaft, Kunden, Geldgeber)."}</p></>}>
+
+**Strukturvorschlag, keine Musterlösung der Dozentur.** Die Übungsfall-PDF enthält keine Lösung.
+
+1. **Analyse (Aufgabe 1):** Akteure aus dem Fall (Karl, Lukas, Belegschaft, Kunden; Geldgeber laut Aufgabe 4), ihre Interessen und das Spannungsfeld Digitalisierung ↔ handwerkliche Identität und Vertrauen. Finanzielle Situation nur so weit, wie der Fall sie nennt: steigende Energie- und Rohstoffkosten, sinkende Margen bei gleichbleibenden Preisen, Fachkräftemangel.
+2. **Entscheidung (Aufgabe 2):** eine klare Option mit Umfang und Rahmen („ob und wie“), keine Aufzählung aller Möglichkeiten.
+3. **Werte (Aufgabe 3):** Begründung über Verantwortung gegenüber Mitarbeitenden, Kunden und Unternehmen; Ängste vor Kontrolle ernst nehmen.
+4. **Controlling:** passende Instrumente benennen statt Zahlen zu erfinden, z. B. Nutzwertanalyse für nicht monetäre Ziele, Kostenvergleich bzw. Deckungsbeitrag für die Wirtschaftlichkeit, Kennzahlenauswahl mit Blick auf dysfunktionale Verhaltenswirkungen (Tabelle oben).
+5. **Kommunikation (Aufgabe 4):** je Adressat (Belegschaft, Kunden, Geldgeber) Botschaft und Form.
+6. **KI-Reflexion und Schluss:** KI-Nutzung offenlegen und kritisch bewerten; „Ich entscheide mich für … weil …“.
+
+</Exercise>
+
+<Exercise title={"Mini-Case 1 · Szenario B – Führung im Generationenkonflikt"} question={<><p>{"Der Konflikt zwischen Vater und Sohn spitzt sich zu."}</p><p>{"Karl fühlt sich übergangen, Lukas blockiert."}</p><p>{"Aufgaben:"}</p><p>{"1. Beschreiben Sie das Führungsproblem."}</p><p>{"2. Entwickeln Sie einen Lösungsvorschlag, der Beziehung und Zukunft berücksichtigt."}</p><p>{"3. Welche Rolle spielen Haltung, Kommunikation und Verantwortung?"}</p></>}>
+
+**Strukturvorschlag, keine Musterlösung der Dozentur.** Die Übungsfall-PDF enthält keine Lösung.
+
+1. **Analyse (Aufgabe 1):** Führungsproblem benennen: Konflikt zweier Geschäftsführer im Generationenwechsel, Rollen und Erwartungen beider Seiten; Bezug zu Unternehmensführung und Personalführung (Topic 04).
+2. **Entscheidung (Aufgabe 2):** ein konkreter Lösungsvorschlag, der laut Aufgabe **Beziehung und Zukunft** zugleich berücksichtigt.
+3. **Werte (Aufgabe 3):** Haltung, Kommunikation und Verantwortung je mit Bezug auf die Situation erläutern; Selbstreflexion als Führungsaufgabe (Topic 04).
+4. **Controlling:** wo sinnvoll, Transparenz als Entscheidungsgrundlage für beide Seiten, z. B. gemeinsame, nachvollziehbare Kennzahlen statt persönlicher Positionen (Topic 01: Transparenzverantwortung; Topic 02: Einbindung der Verantwortlichen).
+5. **KI-Reflexion und Schluss:** KI-Nutzung offenlegen; „Ich entscheide mich für … weil …“.
+
+</Exercise>
+
+<SourceNote>Übungsfälle-KV-Mini-Case-12-2025.pdf · „Übung Mini-Case, Stand 12.12.2025“ · PDF-Seiten 1–2 · www.frankarmbruster.de; Strukturvorschlag redaktionell nach Case-Teaser S. 2</SourceNote>
+</section>
+
+<section id="ml-rw-minicase-pflegezentrum">
+
+## Übungs-Mini-Case 2: Pflegezentrum Sonnenblick
+
+<Card title="Kurzfall: „Pflegezentrum Sonnenblick“" tone="teal">
+
+Das Pflegezentrum Sonnenblick ist eine privat geführte Pflegeeinrichtung in Bayern mit
+
+- 92 Bewohnerinnen und Bewohnern
+- 58 Mitarbeitenden (Pflege, Verwaltung, Service)
+
+Leiterin der Einrichtung ist Sabine Keller (45), examinierte Pflegefachkraft mit Zusatzqualifikation im Management.
+Sie gilt als engagiert, empathisch, aber stark belastet.
+Die Einrichtung steht unter erheblichem Druck:
+
+- Personalmangel und hohe Krankenstände
+- steigende Dokumentationspflichten
+- zunehmende Kritik von Angehörigen („zu wenig Zeit“, „unpersönlich“)
+- wirtschaftlicher Druck durch Kostenträger
+
+Ein externer Anbieter bietet ein KI-gestütztes Assistenzsystem an:
+
+- automatische Pflegedokumentation per Spracheingabe
+- KI-basierte Einsatz- und Schichtplanung
+- Analyse von Pflegeverläufen zur Frühwarnung (z. B. Sturzrisiken)
+
+Die Geschäftsführung sieht darin Effizienz und Entlastung.
+Ein Teil des Pflegepersonals reagiert skeptisch:
+„Pflege ist Beziehung, kein Algorithmus.“
+Auch Angehörige äußern Bedenken:
+„Wird meine Mutter jetzt von Maschinen betreut?“
+Sabine Keller muss entscheiden, wie sie mit dem Angebot umgeht.
+
+</Card>
+
+<Exercise title={"Mini-Case 2 · Szenario A – Effizienz vs. Fürsorge"} question={<><p>{"Sie sind Leiter:in des Pflegezentrums."}</p><p>{"Aufgaben:"}</p><p>{"1. Analysieren Sie die Situation (Z.B Stakeholder, Interessen, Spannungsfelder, finanzielle Auswirkungen)."}</p><p>{"2. Treffen Sie eine Entscheidung zum Einsatz des KI-Systems."}</p><p>{"3. Begründen Sie diese werteorientiert (Z.B.Menschenwürde, Verantwortung, Qualität, Unternehmenswert)."}</p><p>{"4. Skizzieren Sie die Kommunikation gegenüber z.B."}</p><p>{"o Pflegepersonal"}</p><p>{"o Angehörigen"}</p><p>{"o Träger/Geschäftsführung"}</p><p>{"o Geldgebern"}</p></>}>
+
+**Strukturvorschlag, keine Musterlösung der Dozentur.** Die Übungsfall-PDF enthält keine Lösung.
+
+1. **Analyse (Aufgabe 1):** Stakeholder aus dem Fall (Leitung, Pflegepersonal, Bewohnerinnen und Bewohner, Angehörige, Geschäftsführung, Kostenträger, Anbieter), Interessen, Spannungsfeld Effizienz ↔ Fürsorge. Finanzielle Auswirkungen nur qualitativ oder mit offengelegten Annahmen: Der Fall nennt Kostendruck, aber keine Beträge.
+2. **Entscheidung (Aufgabe 2):** klare Entscheidung zum Einsatz, gegebenenfalls nach Funktionen des Systems getrennt (Dokumentation, Schichtplanung, Frühwarnung).
+3. **Werte (Aufgabe 3):** die in der Aufgabe genannten Werte ausdrücklich abwägen; „Unternehmenswert“ mit dem Wertbegriff des Moduls verbinden (Topic 02/05: Wert erst nach Kapitalkosten, Methoden lösen Unsicherheit nicht).
+4. **Controlling:** Nutzwertanalyse für Qualität und Akzeptanz neben Kosten; Kennzahlen mit nicht finanziellen Größen (Topic 06); Kennzahlenwirkung auf Verhalten prüfen (Topic 02).
+5. **Kommunikation (Aufgabe 4):** Botschaft je Adressat aus der Aufgabe.
+6. **KI-Reflexion und Schluss:** KI-Nutzung offenlegen und kritisch bewerten; „Ich entscheide mich für … weil …“.
+
+</Exercise>
+
+<Exercise title={"Mini-Case 2 · Szenario B – Führung unter moralischem Druck"} question={<><p>{"Das Team ist gespalten."}</p><p>{"Einige Mitarbeitende drohen mit Kündigung, andere fordern sofortige Entlastung."}</p><p>{"Aufgaben:"}</p><p>{"1. Beschreiben Sie das zentrale Führungsproblem."}</p><p>{"2. Wie führen Sie Ihr Team durch diese Situation?"}</p><p>{"3. Welche Rolle spielen Haltung, Transparenz und Selbstführung?"}</p></>}>
+
+**Strukturvorschlag, keine Musterlösung der Dozentur.** Die Übungsfall-PDF enthält keine Lösung.
+
+1. **Analyse (Aufgabe 1):** zentrales Führungsproblem benennen: gespaltenes Team mit gegensätzlichen Forderungen unter Belastung.
+2. **Entscheidung (Aufgabe 2):** konkretes Vorgehen der Leitung – Schritte, Beteiligung, Zeitrahmen.
+3. **Werte (Aufgabe 3):** Haltung, Transparenz und Selbstführung je auf die Situation beziehen; Selbstführung ist auch Kompetenzziel des Case-Teasers (§4).
+4. **Controlling:** Transparenz über die Entscheidungsgrundlagen; Kontrolle mit Augenmaß, weil Totalkontrolle negative Verhaltenswirkungen auslösen kann (Topic 09, Stichproben).
+5. **KI-Reflexion und Schluss:** KI-Nutzung offenlegen; „Ich entscheide mich für … weil …“.
+
+</Exercise>
+
+<SourceNote>Übungsfälle-KV-Mini-Case-12-2025.pdf · „Übung Mini-Case, Stand 12.12.2025“ · PDF-Seiten 3–4; PDF-Seite 5 nur Fußzeile · www.frankarmbruster.de; Strukturvorschlag redaktionell nach Case-Teaser S. 2</SourceNote>
+</section>

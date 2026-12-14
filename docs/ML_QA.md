@@ -84,11 +84,27 @@ Skript 2 und der Workshop-Selbstcheck-Fragebogen fehlen. Workshop-Seite 4 hat
 eine abweichende Semesterangabe. Die Bezeichnungen „Effizient“ und „Dekoratives
 prozedurales Wissen“ auf Seite 23 bleiben als ungewöhnlicher Quellwortlaut
 kenntlich. Der pauschale Haftungssatz bleibt ein Workshop-Leitsatz.
-Die EVA-Rundungsabweichung bleibt sichtbar. Ein verbindliches Prüfungsformat,
-eine Dauer oder Gewichtung sind in den beiden PDFs nicht belegt.
+Die EVA-Rundungsabweichung bleibt sichtbar. Prüfungsformat, Dauer und Gewichtung
+sind inzwischen durch drei Prüfungs-PDFs belegt (siehe `ML_SOURCE_MAP.md`).
 
 Geänderte Bereiche: neues Modul unter
 `src/modules/semester-5/multidimensional-leadership/`, Registrierung in
 `src/data/moduleRegistry.js` und `src/data/semesters.js`, optionale DataChart-API,
 zwei Prüfskripte, `docs/ML_*.md`, API-Ergänzung in `TOPIC_BUILD_SPEC.md`,
 `CONTENT_INDEX.md` und `TASK_LOG.md`. Keine Commits oder Pushes ausgeführt.
+
+## Integration Topics 05–09 und 04-Ergänzung (13.12.2026)
+
+Neun Topics, 68 Sections, 14 Quelleneinträge. Details, gelöste COMPONENT-GAPs und
+Risiken: `ML_INTEGRATION_REPORT.md`.
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| `node tools/check-ml-module.mjs` | PASS: 9 Topics, 68 Sections, 143 Palettenvisuals, 14 Quellen, 0 PDF-Downloads, keine offenen COMPONENT-GAP-Marker |
+| `npm run lint` | 0 Fehler, 4 bestehende Warnungen (FullContentView, Surface3DImpl, Visuals-Registry, Button) |
+| `npm run build` | Erfolgreich inkl. Assetprüfung (keine PDFs, < 25 MiB); bekannte Chunk-/Plugin-Timing-Hinweise |
+| `node tools/check-ml-browser.mjs …` (Vite-Dev) | PASS: 18 Routen (9 Topics × 1440 hell / 390 dunkel, reduzierte Bewegung), 136 Sections, 366 Figuren erfasst, 0 Konsolen-/Laufzeit-/Mermaidfehler, kein Seitenoverflow, keine abgeschnittenen Texte, Mermaid-Schrift ≥ 12 px, TOC-Sprung zur letzten Section je Topic |
+
+Zusätzlich: Klicknavigation 04 → 05 → 06 → 07 → 08 → 09 und zurück ohne Konsolenfehler;
+die drei umgebauten Abbildungen (T06 Praxis-Abb. 8/9, T07 Abb. 11-19) in beiden Ansichten
+einzeln gesichtet und mit den Quellseiten verglichen.

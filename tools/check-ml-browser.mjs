@@ -12,6 +12,7 @@ const browser = await chromium.launch({ headless: true, channel: process.env.PLA
 const failures = [];
 const results = [];
 const files = fs.readdirSync(`${root}/topics`).filter(f => /^\d\d-.*\.js$/.test(f)).sort();
+const { module: moduleData } = await import(pathToFileURL(path.resolve(root, 'module.js')));
 const entries = await Promise.all(files.map(async file => ({ file, meta: (await import(pathToFileURL(path.resolve(root, 'topics', file)))).meta })));
 async function settled(page) {
   await page.waitForSelector('h1', { timeout: 120000 });
@@ -32,10 +33,11 @@ for (const mode of [{ name: 'desktop', width: 1440, height: 1000, theme: 'light'
   await page.goto(`${baseURL}/semester/semester-5`, { waitUntil: 'networkidle' });
   await page.locator('a[href="/module/multidimensional-leadership"]').click();
   await page.waitForURL('**/module/multidimensional-leadership');
-  if (await page.locator('a[href^="/topic/multidimensional-leadership/"]').count() < 4) failures.push('Missing topic links');
+  await page.locator(`a[href="/topic/multidimensional-leadership/${entries.at(-1).meta.id}"]`).first().waitFor({ timeout: 30000 }).catch(() => {});
+  if (await page.locator('a[href^="/topic/multidimensional-leadership/"]').count() < entries.length) failures.push('Missing topic links');
   const pdfLinks = await page.locator('aside a[target="_blank"]').evaluateAll(els => els.map(el => el.href));
   if (pdfLinks.length) failures.push('Source PDFs must not be linked');
-  if (await page.locator('main aside li').count() !== 2) failures.push('Expected two bibliographic source references');
+  if (await page.locator('main aside li').count() !== moduleData.sources.length) failures.push(`Expected ${moduleData.sources.length} bibliographic source references`);
   await page.screenshot({ path: `${output}/${mode.name}-module.png`, fullPage: true });
   for (const { file, meta } of entries) {
     console.log(`Checking ${mode.name} ${meta.id}`);

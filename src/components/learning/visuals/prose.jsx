@@ -4,9 +4,9 @@
 // registered separately in index.jsx.
 
 export const proseComponents = {
-  h2: props => <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground" {...props} />,
-  h3: props => <h4 className="mt-1 text-lg font-semibold text-foreground" {...props} />,
-  h4: props => <h5 className="text-base font-semibold text-foreground" {...props} />,
+  h2: props => <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground [overflow-wrap:break-word] max-sm:hyphens-auto max-sm:[hyphenate-limit-chars:20_8_8]" {...props} />,
+  h3: props => <h4 className="mt-1 text-lg font-semibold text-foreground [overflow-wrap:break-word] max-sm:hyphens-auto max-sm:[hyphenate-limit-chars:20_8_8]" {...props} />,
+  h4: props => <h5 className="text-base font-semibold text-foreground [overflow-wrap:break-word] max-sm:hyphens-auto max-sm:[hyphenate-limit-chars:20_8_8]" {...props} />,
   p: props => <p className="leading-relaxed text-[var(--color-text-secondary)]" {...props} />,
   // Bullet lists carry most of the study content now, so the marker is a small
   // cobalt dot. It is positioned absolutely (not as a flex sibling): a flex li
@@ -17,7 +17,7 @@ export const proseComponents = {
   ol: props => <ol className="ml-5 flex list-decimal flex-col gap-2 text-[var(--color-text-secondary)] marker:font-semibold marker:text-primary" {...props} />,
   li: props => (
     <li
-      className="leading-relaxed [ul>&]:relative [ul>&]:pl-5 before:[ul>&]:absolute before:[ul>&]:left-0 before:[ul>&]:top-[0.62em] before:[ul>&]:size-1.5 before:[ul>&]:rounded-full before:[ul>&]:bg-primary before:[ul>&]:content-['']"
+      className="leading-relaxed [overflow-wrap:break-word] max-sm:hyphens-auto max-sm:[hyphenate-limit-chars:20_8_8] [ul>&]:relative [ul>&]:pl-5 before:[ul>&]:absolute before:[ul>&]:left-0 before:[ul>&]:top-[0.62em] before:[ul>&]:size-1.5 before:[ul>&]:rounded-full before:[ul>&]:bg-primary before:[ul>&]:content-['']"
       {...props}
     />
   ),
