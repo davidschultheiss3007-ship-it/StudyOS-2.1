@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useParams, useSearchParams, Link } from 'react-router-dom';
+import { TopicContent } from '@/components/learning/ContentSection.jsx';
 import { CalendarDays, FileText } from 'lucide-react';
 import { getModuleById, getTopicsForModule, getQuestionsForModule, getExamsForModule } from '@/data/moduleRegistry.js';
 import { getSemesterById } from '@/data/semesters.js';
@@ -31,12 +32,49 @@ const TABS = [
 
 export function Module() {
   const { moduleId } = useParams();
+  const [params] = useSearchParams();
   const [activeArea, setActiveArea] = useState('learn');
   const mod = getModuleById(moduleId);
+  const showNotebook = mod?.Notebook && params.get('ansicht') === 'hefteintrag';
+  useEffect(() => {
+    if (mod?.Notebook) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [mod, showNotebook]);
 
   if (!mod) return <PageError message="Modul nicht gefunden." />;
 
   const semester = getSemesterById(mod.semesterId);
+  const views = mod.Notebook && (
+    <nav aria-label="Lernansichten" className="mt-5 flex flex-wrap gap-2 print:hidden">
+      <Link to={`/module/${moduleId}`} aria-current={!showNotebook ? 'page' : undefined}
+        className={buttonVariants({ variant: showNotebook ? 'secondary' : 'primary', size: 'sm' })}>Einzelthemen</Link>
+      <Link to={`/topic/${moduleId}/${mod.overviewId}`}
+        className={buttonVariants({ variant: 'secondary', size: 'sm' })}>Gesamtansicht</Link>
+      <Link to="?ansicht=hefteintrag" aria-current={showNotebook ? 'page' : undefined}
+        className={buttonVariants({ variant: showNotebook ? 'primary' : 'secondary', size: 'sm' })}>Hefteintrag</Link>
+    </nav>
+  );
+  if (showNotebook) {
+    return (
+      <PageShell>
+        <Breadcrumbs items={[
+          { label: 'Startseite', to: '/' },
+          { label: mod.title, to: `/module/${moduleId}` },
+          { label: 'Hefteintrag' },
+        ]} />
+        {views}
+        <article className="mx-auto mt-5 max-w-3xl rounded-xl border border-border bg-card p-5 [overflow-wrap:anywhere] sm:p-10 print:border-0 print:p-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul>li]:pl-0 [&_li]:marker:text-primary [&_li]:before:hidden">
+          <header className="mb-8 border-b border-border pb-5">
+            <p className="text-sm font-medium text-muted-foreground">{mod.title}</p>
+            <h1 className="text-3xl font-bold tracking-tight">Hefteintrag</h1>
+          </header>
+          <TopicContent Content={mod.Notebook} />
+        </article>
+        <Link to={`/module/${moduleId}`} className={buttonVariants({ variant: 'secondary', className: 'mt-5 print:hidden' })}>
+          Zurück zum Lernbereich
+        </Link>
+      </PageShell>
+    );
+  }
   const topicData = getTopicsForModule(moduleId);
   const questions = getQuestionsForModule(moduleId);
   const exams = getExamsForModule(moduleId);
@@ -51,7 +89,7 @@ export function Module() {
   const firstTopic = allTopics[0];
 
   return (
-    <PageShell>
+    <PageShell className={mod.Notebook ? 'max-sm:[&_h1]:text-xl max-sm:[&_h1]:[overflow-wrap:anywhere]' : undefined}>
       <Breadcrumbs items={[
         { label: 'Startseite', to: '/' },
         { label: semester?.title ?? mod.semesterId, to: `/semester/${mod.semesterId}` },
@@ -63,7 +101,7 @@ export function Module() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex min-w-0 items-start gap-4">
             <span
-              className="flex size-12 shrink-0 items-center justify-center rounded-[12px] text-base font-bold tracking-tight"
+              className={`flex size-12 shrink-0 items-center justify-center rounded-[12px] text-base font-bold tracking-tight ${mod.Notebook ? 'max-sm:hidden' : ''}`}
               style={{ color: mod.accent, background: `color-mix(in srgb, ${mod.accent} 14%, transparent)` }}
               aria-hidden="true"
             >
@@ -114,6 +152,7 @@ export function Module() {
       />
 
       {/* Tab panels */}
+      {activeArea === 'learn' && views}
       <div className="mt-6">
         {activeArea === 'learn' && (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
