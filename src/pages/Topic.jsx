@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import { Check, FileText, Clock } from 'lucide-react';
 import { getTopicById, getModuleById } from '@/data/moduleRegistry.js';
 import { getSemesterById } from '@/data/semesters.js';
@@ -13,6 +13,7 @@ import { markTopicDone, unmarkTopicDone, isTopicDone, setLastTopic } from '@/app
 
 export function Topic() {
   const { moduleId, topicId } = useParams();
+  const { hash } = useLocation();
   const [doneState, setDoneState] = useState(() => ({ topicId, value: isTopicDone(topicId) }));
 
   const mod = getModuleById(moduleId);
@@ -22,9 +23,29 @@ export function Topic() {
   const done = doneState.topicId === topicId ? doneState.value : isTopicDone(topicId);
 
   useEffect(() => {
-    const frame = window.requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' }));
-    return () => window.cancelAnimationFrame(frame);
-  }, [moduleId, topicId]);
+    const id = hash.slice(1);
+    const section = id && topic?.sections?.some(s => s.id === id) && document.getElementById(id);
+    if (!section) {
+      const frame = window.requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' }));
+      return () => window.cancelAnimationFrame(frame);
+    }
+
+    // Lazy charts earlier in the chapter can move the anchor after mount.
+    // Follow those layout changes only until the reader takes control.
+    const observer = new ResizeObserver(() => {
+      section.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+    observer.observe(section.parentElement);
+    const events = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    const timeout = window.setTimeout(stop, 5000);
+    function stop() {
+      observer.disconnect();
+      window.clearTimeout(timeout);
+      events.forEach(event => window.removeEventListener(event, stop));
+    }
+    events.forEach(event => window.addEventListener(event, stop, { passive: true }));
+    return stop;
+  }, [moduleId, topicId, topic, hash]);
 
   if (!mod || !topic) return <PageError message="Topic nicht gefunden." />;
 

@@ -62,7 +62,7 @@ export function Module() {
           { label: 'Hefteintrag' },
         ]} />
         {views}
-        <article className="mx-auto mt-5 max-w-3xl rounded-xl border border-border bg-card p-5 [overflow-wrap:anywhere] sm:p-10 print:border-0 print:p-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul>li]:pl-0 [&_li]:marker:text-primary [&_li]:before:hidden">
+        <article className="mx-auto mt-5 max-w-5xl rounded-xl border border-border bg-card p-3 [overflow-wrap:anywhere] sm:p-8 print:border-0 print:p-0 [&_figure]:break-inside-avoid [&_h3]:break-after-avoid [&_h4]:break-after-avoid [&_table]:[overflow-wrap:normal] max-sm:[&_td]:px-2 max-sm:[&_th]:px-2">
           <header className="mb-8 border-b border-border pb-5">
             <p className="text-sm font-medium text-muted-foreground">{mod.title}</p>
             <h1 className="text-3xl font-bold tracking-tight">Hefteintrag</h1>

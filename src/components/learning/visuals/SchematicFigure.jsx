@@ -24,7 +24,7 @@ export function SchematicFigure({ title, source, description, width = 900, heigh
   return (
     <figure className="my-2 min-w-0 overflow-hidden rounded-xl border border-border bg-card">
       {title && <figcaption id={labelId} className="border-b border-border px-4 py-2.5 text-sm font-medium text-foreground">{title}</figcaption>}
-      <div className="overflow-x-auto p-4" role="region" aria-label={title ?? 'Schematische Abbildung'} tabIndex={0}>
+      <div className="overflow-x-auto p-4" role="region" aria-labelledby={title ? labelId : undefined} aria-label={title ? undefined : 'Schematische Abbildung'} tabIndex={0}>
         <svg viewBox={`0 0 ${width} ${height}`} className="block h-auto w-full" style={{ minWidth }} role="img" aria-labelledby={title ? labelId : undefined} aria-label={title ? undefined : 'Schematische Abbildung'} aria-describedby={description ? descId : undefined}>
           {description && <desc id={descId}>{description}</desc>}
           <defs>
