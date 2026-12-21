@@ -6,11 +6,9 @@ product
 
 ## Users
 
-A university student (currently Semester 4: Asset Management, Behavioral Finance,
-HR, Business English) preparing for written exams. Context: focused study sessions
-at a desk, often returning daily to continue where they left off. The job to be
-done is "show me what to study next and let me get into the material with zero
-friction." Everything is local-first / offline (data lives in the browser).
+A university student preparing for assessments across modules and semesters.
+Support focused sessions, handwritten notes and returning to the right place.
+Course materials are local and progress lives in the browser.
 
 ## Product Purpose
 
@@ -18,7 +16,7 @@ StudyOS is a personal learning operating system: a dashboard that plans the week
 tracks progress per module, and surfaces structured learning content, quizzes, and
 paper-style practice exams. Success looks like the student opening the app and
 immediately knowing the single next action, then disappearing into the content.
-It is the successor to "StudyOS 2.0" and must clearly exceed it in polish.
+
 
 ## Brand Personality
 
@@ -45,7 +43,7 @@ and focus; the cool gray canvas keeps long study sessions easy on the eyes.
    never decoration. The tool disappears into the task.
 4. **Consistent affordances.** Same tile system, same card vocabulary, same focus
    ring everywhere. A "module" looks like a module on every screen.
-5. **Exceed 2.0 through craft, not features.** The win is in spacing, weight,
+5. **Prioritize craft.** The win is in spacing, weight,
    states, and the invisible details.
 
 ## Accessibility & Inclusion

@@ -1,0 +1,4 @@
+interface:
+  display_name: "StudyOS · Hefteintrag"
+  short_description: "Prüfungsstoff verknüpfen, visualisieren und prüfen"
+  default_prompt: "Erstelle mit $studyos-hefteintrag den Hefteintrag für das angegebene StudyOS-Modul."

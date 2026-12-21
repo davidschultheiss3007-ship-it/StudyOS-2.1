@@ -57,23 +57,17 @@ KaTeX for math, in-content visuals via the learning/visuals system.
   bordered span), tight title+meta rhythm, full-row hover + focus ring.
 - **Badge / ProgressBar / Button**: cobalt primary, cool-neutral secondary.
 
-## Learning palette (in-content visuals)
+## Learning visuals
 
-`src/components/learning/visuals/` holds the MDX-injected components for topic
-content (auto-available in `.mdx` via `visuals/index.jsx`; heavy libs lazy-loaded).
-Tone is always carried by **full border + tinted surface + tone-colored title/dot**,
-never a side-stripe. All colors resolve through the `--learning-*` tokens, so dark
-mode is automatic.
+Design the explanation around what the learner should see, compare or do.
+Preserve the visual identity through tokens, typography and spacing. Let the
+content determine composition, scale and rhythm. Repetition can aid comparison.
 
-- **Card / Columns / Exam**: the card-dense "Hefteintrag" primitives — a framed
-  study block (tone, optional `exam` purple frame + "Klausur" badge), a responsive
-  side-by-side container, and an inline purple exam-phrase marker.
-- **Figures**: `Formula` (KaTeX), `DataChart` (Recharts), `Diagram` (Mermaid),
-  `Scene3D` + `Surface3D` (R3F: risk/return cloud and parametric utility/value
-  surfaces, wrapped in `Explorable` as optional enrichment), `Timeline`,
-  `QuadrantMatrix`, `ProportionBar`, `CompareCard`, `SpectrumAxis`, `DecisionTree`,
-  `KpiGrid`, `DataTable`, `DefinitionBox`, `Callout`, `SourceNote`.
-- Authoring contract + component API: `docs/TOPIC_BUILD_SPEC.md`.
+Use the MDX library in `src/components/learning/visuals/`, compose primitives,
+draw a dedicated SVG or import a local component. Share genuinely reusable
+patterns. Keep special styling scoped to the illustration. Provide a text
+equivalent, readable labels and responsive, printable geometry. Review both
+the individual figure and the flow of the whole page.
 
 ## Motion
 
