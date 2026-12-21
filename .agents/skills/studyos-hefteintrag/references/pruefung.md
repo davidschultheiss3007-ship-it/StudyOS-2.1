@@ -19,7 +19,7 @@ npm run lint
 npm run build
 ```
 
-Die Skripte prüfen Struktur und Belegzuordnung. Eine Textfundstelle beweist keine fachliche Vollständigkeit. Prüfe im Browser `/module/<moduleId>?ansicht=hefteintrag` in beiden Modi, Desktop 1440 hell, Mobil 390/360 dunkel, Themewechsel und Druck. Prüfe alle Sprungziele, Moduswechsel, Konsolenfehler, KaTeX, Lesbarkeit, Überläufe und Zeitbudgets. Befunde und Screenshots im Laufordner sichern. Vorbestehende Warnungen separat nennen.
+Bei der Bestandsaufnahme alter Hefte erlaubt `--legacy` am Belegprüfer Kapitelangaben nur im Linktitel. Für die Abnahme neuer Hefte den Standard verwenden. Die Skripte prüfen Struktur und Belegzuordnung. Eine Textfundstelle beweist keine fachliche Vollständigkeit. Prüfe im Browser `/module/<moduleId>?ansicht=hefteintrag` in beiden Modi, Desktop 1440 hell, Mobil 390/360 dunkel, Themewechsel und Druck. Prüfe alle Sprungziele, Moduswechsel, Konsolenfehler, KaTeX, Lesbarkeit, Überläufe und Zeitbudgets. Befunde und Screenshots im Laufordner sichern. Vorbestehende Warnungen separat nennen.
 
 ## Eine Korrekturrunde
 

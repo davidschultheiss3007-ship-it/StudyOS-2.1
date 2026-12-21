@@ -206,9 +206,6 @@ Read the HR2 and HR3 source headers/agendas and map by *content*, not filename. 
 | 09 | `personalcontrolling-onboarding-laufbahnplanung` | `HR9_md+PDF.md` |
 | 10 | `arbeitsorganisation-und-personalbeurteilung` | `HR10_md+PDF.md` |
 
-### Business English — *no source material; placeholder only*
-Keep `status: 'planned'`, `hasContent: false`. No subject content authored.
-
 ### Semester 5 — Analyse von Finanzdaten & Data Science
 
 App module: `data-science`; sources: `sources/semester-5/Data Science/` (existing folder name).

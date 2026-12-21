@@ -7,7 +7,7 @@ export const meta = {
     { title: 'Wire', detail: '3 module assemblers rewrite topics/index.js + patch module.js, then a central build' },
     { title: 'Components', detail: 'one central agent closes reported component gaps (shared edits)' },
     { title: 'Audit', detail: 'fidelity audit per topic vs its source, fixed in place' },
-    { title: 'Quality', detail: 'visual-density / quality upgrade per topic, no new facts' },
+    { title: 'Quality', detail: 'learning design review per topic, no new facts' },
     { title: 'Exams', detail: 'per module fill questions.js + exams.js' },
     { title: 'Final', detail: 'final production build + UI/UX audit, fixed green' },
   ],
@@ -98,7 +98,7 @@ const BUILD_SCHEMA = {
           figureType: { type: 'string', description: 'e.g. waterfall chart, Sankey, annotated cost curve' },
           mustShow: { type: 'string', description: 'all data/labels/structure from the source, with exact values' },
           whyNotExisting: { type: 'string', description: 'why shared edits help' },
-          proposal: { type: 'string', description: '"extend <Component>: <prop>" or "new <GenericName>"' },
+          proposal: { type: 'string', description: 'proposed visual design and affected files' },
         },
       },
     },
@@ -109,19 +109,19 @@ const BUILD_SCHEMA = {
 
 const built = await parallel(TOPICS.map((t) => () =>
   agent(
-    `You are a StudyOS Markdown-to-MDX topic builder. Build the learning topic "${t.slug}" (${t.mod} Kapitel ${t.nn}), one of the remaining topics in a 24-topic build. Visual quality is the top priority.
+    `You are a StudyOS Markdown-to-MDX topic builder. Build the learning topic "${t.slug}" (${t.mod} Kapitel ${t.nn}), part of the fixed Semester 4 manifest. Visual quality is the top priority.
 
 PRIMARY SOURCE (read it FULLY — it is Markdown with per-slide visual-reconstruction briefings): ${t.src}
 FIGURES / NUMBERS: glob sources/ for the matching PDF of this chapter and view every slide as an image —
-the PDF is authoritative for figures, formulas, tables and exact numbers (FIGURE FIDELITY below).
+the PDF is authoritative for figures, formulas, tables and exact numbers.
 This module's accent color is ${t.accent.toUpperCase()} — prefer tone="${t.accent === 'blue' ? 'accent' : t.accent}"/"accent" on emphasis cards where natural.
 
-TARGET FILES — write EXACTLY these two (plus cropped originals in ${t.dir}/assets/ for figure path C):
+TARGET FILES (plus assets for path C and any local visuals uniquely named for this topic):
   ${t.dir}/topics/${t.nn}-${t.slug}.js   (meta export; meta.id MUST equal "${t.slug}")
   ${t.dir}/topics/${t.nn}-${t.slug}.mdx  (body, each <section id> matching a meta.sections[] id)
 
 ${t.newEntry
-  ? `This is a NEW topic not yet in module.js. Use title "${t.title}". Read a sibling entry in ${t.dir}/module.js to copy the "Modul · ..." source-label style and pick a sensible estimatedMinutes.`
+  ? `Check for an existing entry before adding anything. For missing entries use title "${t.title}". Read a sibling entry in ${t.dir}/module.js to copy the "Modul · ..." source-label style and pick a sensible estimatedMinutes.`
   : `Copy title / source / estimatedMinutes VERBATIM from the matching topic entry in ${t.dir}/module.js (match by id "${t.slug}").`}
 
 Include keyTakeaways, examFocus and pitfalls that reflect the actual source.
@@ -175,7 +175,7 @@ await parallel(MODULES.map((m) => () =>
    Read the existing index.js first and keep its import style. KEEP topics already present (do not drop
    the already-built exemplars).
 2. ${m.addEntries.length
-      ? `Add these NEW topic entries to ${m.dir}/module.js topics[] in NN order, matching the sibling object
+      ? `Add only MISSING entries from this list to ${m.dir}/module.js topics[] in NN order, matching the sibling object
          shape exactly (id, title, status:'available', hasContent:true, source, estimatedMinutes). Read each
          topic's meta .js to copy its title/source/estimatedMinutes: ${m.addEntries.map((e) => `${e.nn}:${e.slug}`).join(', ')}.
          Place each entry at the correct chapter position in the array.`
@@ -212,8 +212,7 @@ log(`Components: ${gaps.length} gap(s) reported.`)
 let componentsOut = 'no gaps reported'
 if (gaps.length) {
   componentsOut = await agent(
-    `You are the central StudyOS component builder. Topic builders reported figures that they could not
-rebuild with the existing learning palette. Close EVERY gap so no topic needs a screenshot of a chart,
+    `Coordinate shared visual edits requested by the topic builders. Close EVERY gap so no topic needs a screenshot of a chart,
 schema, table or formula.
 
 READ FIRST: docs/TOPIC_BUILD_SPEC.md (§2–3), DESIGN.md, src/styles/tokens.css,
@@ -224,7 +223,7 @@ ${JSON.stringify(gaps, null, 2)}
 
 PROCEDURE
 1. View each gap's source slide as an image (glob sources/ for the chapter PDF) — the slide is the reference.
-2. Deduplicate: group gaps of the same figure type across topics; one solution per group.
+2. Group related requests where a shared solution makes sense.
 3. Choose the clearest faithful design per group, including purpose-built SVG or React.
    Use semantic tokens and keep changes to shared components backward compatible.
 4. In each affected .mdx replace the {/* COMPONENT-GAP: <gapId> */} marker AND its placeholder Callout with
@@ -243,7 +242,7 @@ log(`Components: ${String(componentsOut).slice(0, 200)}`)
 
 // ---------------------------------------------------------------------------
 // PHASE 3+4 — Audit then Quality, PIPELINED per topic (no barrier): each topic
-// is audited against its source and fixed, then quality/visual-density upgraded.
+// is audited against its source and fixed, then reviewed for learning value.
 // ---------------------------------------------------------------------------
 const AUDIT_SCHEMA = {
   type: 'object',
@@ -277,7 +276,7 @@ NEVER invent content to fill a gap — if the source lacks it, flag it instead. 
 faithful. Return the structured result (findings + fixesApplied).`,
     { label: `audit:${t.mod}-${t.nn}`, phase: 'Audit', schema: AUDIT_SCHEMA, agentType: 'general-purpose' },
   ),
-  // Stage 2 — quality / visual-density upgrade
+  // Stage 2 — quality review
   (audit, t) => agent(
     `You are a learning-design + visual-quality editor for StudyOS. Upgrade ${t.dir}/topics/${t.nn}-${t.slug}.mdx.
 Review the rendered page against its learning goals. Improve understanding and rhythm
