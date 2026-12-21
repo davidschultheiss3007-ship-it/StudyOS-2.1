@@ -4,6 +4,7 @@ const KEYS = {
   QUIZ_RESULTS: 'studyos_quiz_results',
   TOPIC_PROGRESS: 'studyos_topic_progress',
   TASK_STATE: 'studyos_task_state',
+  NOTEBOOK_COPY_MODE: 'studyos_notebook_copy_mode',
 };
 
 function safeGet(key, fallback) {
@@ -106,4 +107,14 @@ export function getStats(allModules) {
     quizPoints: totalQuizPoints,
     studyHours: Math.round(completedCount * 0.75),
   };
+}
+
+// Hefteintrag view preference: reading mode (with evidence links) or copy mode
+// (only what goes into the handwritten notebook).
+export function getNotebookCopyMode() {
+  return safeGet(KEYS.NOTEBOOK_COPY_MODE, false) === true;
+}
+
+export function setNotebookCopyMode(enabled) {
+  safeSet(KEYS.NOTEBOOK_COPY_MODE, Boolean(enabled));
 }

@@ -12,7 +12,8 @@ import { Button, buttonVariants } from '@/components/ui/Button.jsx';
 import { SegmentedControl } from '@/components/ui/SegmentedControl.jsx';
 import { ProgressBar } from '@/components/ui/ProgressBar.jsx';
 import { PageShell, PageError } from '@/components/layout/PageShell.jsx';
-import { getCompletedTopics } from '@/app/storage.js';
+import { getCompletedTopics, getNotebookCopyMode, setNotebookCopyMode } from '@/app/storage.js';
+import { NotebookModeContext } from '@/components/learning/notebook/notebookMode.js';
 import { moduleInitials } from '@/lib/utils.js';
 
 function getStatusBadge(status) {
@@ -34,6 +35,12 @@ export function Module() {
   const { moduleId } = useParams();
   const [params] = useSearchParams();
   const [activeArea, setActiveArea] = useState('learn');
+  const [copyMode, setCopyMode] = useState(getNotebookCopyMode);
+  const changeCopyMode = value => {
+    const enabled = value === 'copy';
+    setCopyMode(enabled);
+    setNotebookCopyMode(enabled);
+  };
   const mod = getModuleById(moduleId);
   const showNotebook = mod?.Notebook && params.get('ansicht') === 'hefteintrag';
   useEffect(() => {
@@ -63,11 +70,29 @@ export function Module() {
         ]} />
         {views}
         <article className="mx-auto mt-5 max-w-5xl rounded-xl border border-border bg-card p-3 [overflow-wrap:anywhere] sm:p-8 print:border-0 print:p-0 [&_figure]:break-inside-avoid [&_h3]:break-after-avoid [&_h4]:break-after-avoid [&_table]:[overflow-wrap:normal] max-sm:[&_td]:px-2 max-sm:[&_th]:px-2">
-          <header className="mb-8 border-b border-border pb-5">
-            <p className="text-sm font-medium text-muted-foreground">{mod.title}</p>
-            <h1 className="text-3xl font-bold tracking-tight">Hefteintrag</h1>
+          <header className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5">
+            <div>
+              <p className="text-sm font-medium text-muted-foreground">{mod.title}</p>
+              <h1 className="text-3xl font-bold tracking-tight">Hefteintrag</h1>
+              <p className="mt-1 max-w-[60ch] text-sm text-muted-foreground">
+                {copyMode
+                  ? 'Abschreibmodus · Belege, Herleitungshinweise und Nur-lesen-Blöcke sind ausgeblendet.'
+                  : 'Lesemodus · mit Belegen zum Skript und Kontextblöcken, die nicht ins Heft müssen.'}
+              </p>
+            </div>
+            <SegmentedControl
+              role="group"
+              size="sm"
+              ariaLabel="Ansicht des Hefteintrags"
+              className="print:hidden"
+              options={[{ value: 'read', label: 'Lesemodus' }, { value: 'copy', label: 'Abschreibmodus' }]}
+              value={copyMode ? 'copy' : 'read'}
+              onChange={changeCopyMode}
+            />
           </header>
-          <TopicContent Content={mod.Notebook} />
+          <NotebookModeContext.Provider value={copyMode}>
+            <TopicContent Content={mod.Notebook} />
+          </NotebookModeContext.Provider>
         </article>
         <Link to={`/module/${moduleId}`} className={buttonVariants({ variant: 'secondary', className: 'mt-5 print:hidden' })}>
           Zurück zum Lernbereich

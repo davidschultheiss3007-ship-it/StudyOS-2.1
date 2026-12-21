@@ -1,19 +1,35 @@
-import { SourceLink } from '@/components/learning/visuals/SourceNote.jsx'
+import { Cite, Abgeleitet, NurLesen, Zeitbudget } from '@/components/learning/notebook/NotebookParts.jsx'
 import { references } from './heftquellen.js'
 
-export const cite = page => <SourceLink {...references[page]} />
+export const cite = page => <Cite {...references[page]} />
 
 <section id="anforderungen">
 
+**So arbeitest du damit** · Alles außerhalb der gestrichelten Nur-lesen-Blöcke gehört ins Heft. Grafiken als Handskizze übernehmen, Tabellen als Tabelle. Der **Abschreibmodus** blendet Belege und Kontext aus. Gesamtbudget ≈ **4 Stunden** mit Mitdenken.
+
+<NurLesen title="Leseschlüssel">
+
 **S.** = Seite im Gesamt-PDF ab Deckblatt · **F.** = gedruckte Folie · **AB** = Arbeitsblatt Beschaffung. Belege öffnen das Einzelthema im neuen Tab. **Abgeleitet** markiert eigene Schlüsse und Rechnungen.
+
+</NurLesen>
 
 ## 1 · Wann macht Qualität zufrieden?
 
-<DefinitionBox term="Qualität">
+<Zeitbudget min={35} />
 
-Grad, in dem **inhärente Merkmale** eines Objekts Anforderungen erfüllen. {cite(47)} Kunden erwarten Nutzen, Hersteller Wirtschaftlichkeit, die Allgemeinheit Sicherheit und Umweltschutz. {cite(36)}
+<DefinitionBox term="Qualität (ISO 9000:2005)">
+
+Grad, in dem ein **Satz inhärenter Merkmale alle Anforderungen** erfüllt. {cite(47)} <Abgeleitet />Qualität ist ein Erfüllungsgrad. Messen oder bewerten kann man nur die einzelnen Merkmale. Anforderungen kommen von Kunden (Nutzen), Hersteller (Wirtschaftlichkeit) und Allgemeinheit (Sicherheit, Umwelt). {cite(36)}
 
 </DefinitionBox>
+
+<DataTable caption={<>Garvin · fünf Qualitätsansätze {cite(49)}</>} columns={[{key:'a',label:'Ansatz'},{key:'k',label:'Kern'},{key:'b',label:'Beispiel'}]} rows={[
+  {a:'Transzendent',k:'Subjektiv empfunden, „das Formvollendete“',b:'–'},
+  {a:'Produktbezogen',k:'Messbare, klassifizierbare Eigenschaften',b:'Edelmetallanteil im Ring'},
+  {a:'Kundenbezogen',k:'Vom Kunden wahrgenommene Merkmale',b:'Kraftstoffverbrauch'},
+  {a:'Wertbezogen',k:'Preis bzw. Kosten im Verhältnis zum Nutzen',b:'3-Liter-Auto: zu teuer, kein Erfolg'},
+  {a:'Produktionsbezogen',k:'Sekundärmerkmale der Herstellung',b:'Rollwiderstand → Verbrauch'},
+]} />
 
 <Columns>
 <SchematicFigure title={<>Kano · Erfüllungsgrad und Zufriedenheit {cite(58)}</>} width={300} height={260} minWidth={0}
@@ -29,72 +45,62 @@ Grad, in dem **inhärente Merkmale** eines Objekts Anforderungen erfüllen. {cit
     {kind:'text',x:150,y:14,anchor:'middle',text:'Kundenzufriedenheit',weight:600},
     {kind:'text',x:150,y:254,anchor:'middle',text:'Unzufriedenheit'},
     {kind:'text',x:18,y:52,text:'Begeisterung',tone:'purple',weight:700},
-    {kind:'text',x:18,y:72,text:'Sonderausstattung'},
     {kind:'text',x:292,y:72,text:'Leistung',anchor:'end',tone:'accent',weight:700},
     {kind:'text',x:292,y:119,text:'Erfüllungsgrad',anchor:'end'},
     {kind:'text',x:5,y:149,text:'Nicht erfüllt'},
-    {kind:'text',x:5,y:170,text:'Rost'},
     {kind:'text',x:285,y:166,text:'Übertroffen',anchor:'end'},
     {kind:'text',x:277,y:199,text:'Basis',tone:'positive',weight:700,anchor:'end'},
-    {kind:'text',x:277,y:218,text:'Erwartet',anchor:'end'},
   ]} />
 <div>
-<Card compact tone="purple" title="Begeisterung · überraschend">
-
-Eine unerwartete **Sonderausstattung** begeistert. Fehlt sie, vermisst sie niemand. {cite(58)}
-
-</Card>
-<Card compact tone="accent" title="Leistung · ausdrücklich verlangt">
-
-Je länger das Auto hält, desto zufriedener der Kunde. Rost enttäuscht die Erwartung. {cite(58)}
-
-</Card>
-<Card compact tone="positive" title="Basis · selbstverständlich">
-
-Fehlt die Grundfunktion, entsteht Ärger. Erfüllung allein begeistert kaum. {cite(58)}
-
-</Card>
-**Zeitpfeil** · Was heute begeistert, kann morgen selbstverständlich sein. {cite(58)}
-</div>
-</Columns>
-
-<Columns>
-<DataChart title={<>Zehnerregel · Kostenfaktor je Fehler {cite(41)}</>} type="line" curve="monotone" height={235}
-  xKey="stufe" xLabel="Wertschöpfungsstufe" yAxisWidth={39} yDomain={[0,1000]}
-  yTicks={[0,200,400,600,800,1000].map(value => ({value,label:value.toLocaleString('de-DE')}))}
-  valueLabels referenceLines={[{y:1000,dashed:false}]} data={[
-    {stufe:'1',faktor:0.1},{stufe:'2',faktor:1},{stufe:'3',faktor:10},{stufe:'4',faktor:100},{stufe:'5',faktor:1000},
-  ]} series={[{key:'faktor',name:'Kostenfaktor / Fehler',dot:true}]} />
-<div>
-<DataTable columns={[{key:'step',label:'Fehler entdeckt bei …'},{key:'effect',label:'Folge'}]} rows={[
-  {step:'1 · Beratung',effect:<>Vertrag erneut prüfen {cite(41)}</>},
-  {step:'2 · Entwurf',effect:<>Auftrag ergänzen, recherchieren {cite(41)}</>},
-  {step:'3 · Realisierung',effect:<>Personal- und Technikaufwand {cite(41)}</>},
-  {step:'4 · Übergabe',effect:<>Reparatur, Austausch, Verzug {cite(41)}</>},
-  {step:'5 · Kunde',effect:<>Reklamation, Rückruf, Marktanteil sinkt {cite(41)}</>},
+<DataTable columns={[{key:'a',label:'Forderung'},{key:'s',label:'Kunde …'},{key:'w',label:'Wirkung'}]} rows={[
+  {a:'Basis',s:'unausgesprochen, selbstverständlich',w:'Fehlt sie → Ärger. Erfüllt → kaum Begeisterung'},
+  {a:'Leistung',s:'ausgesprochen, bewusst',w:'Je besser erfüllt, desto zufriedener (Lebensdauer; Rost enttäuscht)'},
+  {a:'Begeisterung',s:'unausgesprochen, noch nicht bewusst',w:'Begeistert (Sonderausstattung). Fehlt sie → vermisst niemand'},
 ]} />
-**Faustregel** · Pro Stufe später etwa zehnfache Fehlerkosten. {cite(41)}
+**Zeitpfeil** · Begeisterung → Leistung → Basis. Was heute begeistert, ist morgen selbstverständlich. {cite(58)}
 </div>
 </Columns>
 
 <Columns>
-<Card compact title="Wer trägt Verantwortung?">
+<DataTable caption={<>Zehnerregel · Kostenfaktor je Fehler {cite(41)}</>} columns={[{key:'s',label:'Fehler entdeckt bei …'},{key:'f',label:'Faktor',align:'right'},{key:'e',label:'Folge'}]} rows={[
+  {s:'1 · Beratung / Auftrag',f:'0,1',e:'Vertrag erneut prüfen'},
+  {s:'2 · Entwurf / Design',f:'1',e:'Auftrag ergänzen'},
+  {s:'3 · Realisierung',f:'10',e:'Personal- und Technikaufwand'},
+  {s:'4 · Übergabe',f:'100',e:'Reparatur, Austausch, Verzug'},
+  {s:'5 · Beim Kunden',f:'1.000',e:'Reklamation, Rückruf, Marktanteil sinkt'},
+]} />
+<div>
+<Card compact tone="accent" title="Was rechnet sich?">
 
-Handwerk und Zünfte → Trennung von Arbeit und Kontrolle {cite('30–31')} → Qualität als Aufgabe des ganzen Betriebs. {cite(59)} Im Kundenmarkt zählen Wünsche und Zuverlässigkeit stärker als Stückzahl. {cite(34)}
+Qualität, Zeit und Kosten abwägen. {cite(12)} **Drei Kostenarten** · Fehlerverhütungs-, Prüf- und Fehlerkosten. {cite(13)} {cite(15)} {cite(16)} Fehler kosten Vertrauen und Absatz. {cite(22)} Qualität kann Preisakzeptanz und Rentabilität steigern. {cite('38–39')}
+
+<Abgeleitet />**Konsequenz der Zehnerregel** · Fehler früh verhüten statt spät finden.
 
 </Card>
-<Card compact title="Was rechnet sich?">
+</div>
+</Columns>
 
-Qualität, Zeit und Kosten abwägen. {cite(12)} Vorbeugung und Prüfung kosten Geld. {cite(13)} {cite(15)} Fehler gefährden Vertrauen und Absatz. {cite(22)} Mit Qualität können Preisakzeptanz und Rentabilität steigen. {cite('38–39')} Beim Kostenvergleich den Marktanteil beachten. {cite(37)}
+<Columns>
+<DataTable caption={<>Hersteller- vs. Kundenmarkt {cite(34)}</>} columns={[{key:'d',label:''},{key:'h',label:'Herstellermarkt (ungesättigt)'},{key:'k',label:'Kundenmarkt (gesättigt)'}]} rows={[
+  {d:'Kennzeichen',h:'Mangel, Produktionsorientierung',k:'Überangebot, Konkurrenz'},
+  {d:'Kaufentscheid',h:'Erhältlichkeit, Bedarf',k:'Funktion, Qualität, Styling, Prestige'},
+  {d:'Strategie',h:'Produktion optimieren',k:'Kundenwunscherfüllung optimieren'},
+  {d:'Vorrang',h:'Stückzahl, Rationalisierung',k:'Innovation, Qualität, Zuverlässigkeit'},
+]} />
+<Card compact tone="purple" title={<>7M · Einflussfaktoren auf die Qualität {cite(62)}</>}>
+
+**Mensch · Maschine · Material · Methode · Messbarkeit · Management · Mitwelt**
+
+Ohne Mitwelt sind es die **6M** des QM-Prinzips. {cite(127)} Sie bilden auch die Gräten im Ishikawa-Diagramm (Abschnitt 5).
 
 </Card>
 </Columns>
 
-<Callout type="pitfall" title="Vorgaben erfüllt, Einsatz verfehlt">
+<NurLesen title="Fallbeispiele aus Kapitel 1">
 
-Ein unvollständiges Pflichtenheft und verkürzte Erprobung lassen Risiken offen. {cite(25)} {cite(27)} **Abgeleitet** · Unter realen Bedingungen testen. {cite(27)} Bei Audi folgten laut Fallanalyse auf die Pedalverwechslung Schaltsperre, Nachrüstung und Werbung. {cite('20–21')}
+Ein unvollständiges Pflichtenheft und verkürzte Erprobung lassen Risiken offen (A-Klasse, Elchtest). {cite(25)} {cite(27)} Bei Audi folgten laut Fallanalyse auf die Pedalverwechslung Schaltsperre, Nachrüstung und Werbung. {cite('20–21')} Historisch: Handwerk und Zünfte → Trennung von Arbeit und Kontrolle {cite('30–31')} → Qualität als Aufgabe des ganzen Betriebs. {cite(59)}
 
-</Callout>
+</NurLesen>
 
 </section>
 
@@ -102,18 +108,10 @@ Ein unvollständiges Pflichtenheft und verkürzte Erprobung lassen Risiken offen
 
 ## 2 · Vom Wunsch zum Prüfmerkmal
 
-**Garvins fünf Sichtweisen** · Exzellenz, Produkteigenschaft, Kundennutzen, Preis-Leistungs-Verhältnis und Einhaltung von Vorgaben. {cite(49)}
+<Zeitbudget min={25} />
 
 <Columns>
-<Timeline events={[
-  {label:'1',title:'QFD · Was wird gewünscht?',text:<>Kundenwünsche sammeln und gewichten. {cite(250)}</>},
-  {label:'2',title:'Wie erfüllen wir sie?',text:<>Technische Merkmale ableiten. {cite(250)}</>},
-  {label:'3',title:'Wie viel?',text:<>Zielwerte und Richtung festlegen. {cite(250)}</>},
-  {label:'4',title:'Was beeinflusst sich?',text:<>Wechselwirkungen prüfen. {cite(251)} Matrix → Wunsch und Technik. Dach → technische Merkmale untereinander. {cite(249)}</>},
-  {label:'5',title:'Warum verbessern?',text:<>Mit der Konkurrenz vergleichen. {cite(251)}</>},
-  {label:'6',title:'Ziele überprüfen',text:<>Kennzahlen und Zielwerte ableiten. {cite(251)}</>},
-]} />
-<SchematicFigure title={<>House of Quality · Vom Wunsch zur Technik {cite(249)}</>} width={300} height={243} minWidth={0} elements={[
+<SchematicFigure title={<>QFD · House of Quality {cite(249)}</>} width={300} height={243} minWidth={0} elements={[
   {kind:'polygon',points:[[81,67],[150,5],[219,67]],tone:'purple',fill:true},
   {kind:'text',x:150,y:54,text:'WIE ↔ WIE',anchor:'middle',weight:600},
   {kind:'rect',x:81,y:72,width:138,height:39,fill:true,tone:'accent'},
@@ -122,8 +120,6 @@ Ein unvollständiges Pflichtenheft und verkürzte Erprobung lassen Risiken offen
   {kind:'text',x:39,y:144,text:'WAS\nWunsch',anchor:'middle',weight:600},
   {kind:'rect',x:81,y:116,width:138,height:75,fill:true,tone:'muted'},
   {kind:'text',x:150,y:141,text:'Beziehung\nWAS ↔ WIE',anchor:'middle'},
-  {kind:'text',x:89,y:183,text:'Markt',fontSize:14},
-  {kind:'text',x:210,y:183,text:'Technik',anchor:'end'},
   {kind:'rect',x:224,y:116,width:74,height:75,fill:true,tone:'warning'},
   {kind:'text',x:261,y:144,text:'WARUM\nVergleich',anchor:'middle',weight:600},
   {kind:'rect',x:2,y:196,width:74,height:42,fill:true,tone:'positive'},
@@ -131,41 +127,41 @@ Ein unvollständiges Pflichtenheft und verkürzte Erprobung lassen Risiken offen
   {kind:'rect',x:81,y:196,width:138,height:42,fill:true,tone:'accent'},
   {kind:'text',x:150,y:213,text:'WIE VIEL\nZielwert',anchor:'middle',weight:600},
 ]} />
+<div>
+**QFD übersetzt Kundenwünsche in technische Merkmale.** Reihenfolge · Wünsche sammeln und gewichten (WAS) → technische Merkmale (WIE) → Zielwerte (WIE VIEL) → Wechselwirkungen im Dach → Konkurrenzvergleich (WARUM) → Kennzahlen ableiten. {cite(250)} {cite(251)}
+
+<Card tone="accent" compact title="Priorität je Spalte">
+
+Je Wunsch **Gewicht × Beziehungsstärke**, dann addieren. {cite(252)} Maus, Kraftaufwand: <Formula inline expr="8\cdot9+5\cdot3=87" /> Punkte. {cite('252–253')}
+
+</Card>
+</div>
 </Columns>
 
 <Columns>
-<DataTable caption="4W · Vom Kundenwunsch zur Spielpassung" columns={[{key:'q',label:'Frage'},{key:'a',label:'Stift und Bohrung'}]} rows={[
+<DataTable caption="4W der Merkmalsauswahl (nicht die Prüfplan-W!)" columns={[{key:'q',label:'Frage'},{key:'a',label:'Stift und Bohrung'}]} rows={[
   {q:'Was?',a:<>Leicht verschiebbar {cite(157)}</>},
-  {q:'Wie?',a:<>Spiel zwischen den Teilen {cite(157)}</>},
-  {q:'Womit?',a:<>Stift dünner als Bohrung {cite(157)}</>},
-  {q:'Wie viel?',a:<>Nennmaße und Toleranzen {cite(157)}</>},
+  {q:'Wie?',a:'Spiel zwischen den Teilen'},
+  {q:'Womit?',a:'Stift dünner als Bohrung'},
+  {q:'Wie viel?',a:'Nennmaße und Toleranzen'},
 ]} />
-<div>
-<Card tone="accent" compact title="QFD · Priorität je Spalte">
+<Callout type="pitfall" title="Taguchi · Verlust auch innerhalb der Toleranz">
 
-Je Wunsch **Gewicht × Beziehungsstärke** rechnen, dann addieren. {cite(252)} Für den Kraftaufwand der Maus ergibt das
-
-<Formula inline expr="8\cdot9+5\cdot3=87" /> Punkte. {cite('252–253')}
-
-</Card>
-<Callout type="pitfall" title="Taguchi · Auch innerhalb der Toleranz">
-
-Abstand zum Sollwert erzeugt Verlust. {cite(261)} Robuste Prozesse reagieren wenig auf Störgrößen. {cite(262)}
+Jede Abweichung vom Sollwert erzeugt Verlust. {cite(261)} Robuste Prozesse reagieren wenig auf Störgrößen. {cite(262)}
 
 </Callout>
-</div>
 </Columns>
 
 <Columns>
 <DecisionTree root={{label:<>Harte Merkmale messen, weiche beurteilen {cite(54)}</>,children:[
   {label:'Quantitativ · Zahlen',detail:<>Stetig → Länge. Diskret → Fehlerzahl. {cite(142)}</>},
-  {label:'Qualitativ · Kategorien',detail:<>Nominal → Farbe. Ordinal → Rangfolge (Einordnung nach dem Notenbeispiel, siehe Quellhinweis). {cite(142)}</>},
+  {label:'Qualitativ · Kategorien',detail:<>Nominal → Farbe. Ordinal → Rangfolge, z. B. Noten. {cite(142)}</>},
 ]}} />
 <div>
 <Formula title={<>Ausfallrate {cite(145)}</>} expr="\lambda(t)=\frac{f(t)}{1-F(t)}" legend={[
   {sym:'f(t)',desc:'Ausfalldichte'},{sym:'F(t)',desc:'Ausfall bis t (kumuliert)'},
 ]} />
-**Zuverlässigkeit** bedeutet ausfallfreie Funktion. Verfügbarkeit berücksichtigt auch Stillstand und Wartung. Sicherheit betrifft Gefahren, Risiko zusätzlich das Schadensausmaß. {cite(144)}
+**Zuverlässigkeit** = ausfallfreie Funktion. **Verfügbarkeit** berücksichtigt auch Stillstand und Wartung. **Risiko** = Gefahr + Schadensausmaß. {cite(144)}
 </div>
 </Columns>
 
@@ -175,9 +171,11 @@ Abstand zum Sollwert erzeugt Verlust. {cite(261)} Robuste Prozesse reagieren wen
 
 ## 3 · Wer liefert was an wen?
 
+<Zeitbudget min={25} />
+
 <DefinitionBox term="Prozess">
 
-Wiederholbare Tätigkeiten verwandeln einen messbaren **Input** durch Wertschöpfung in messbaren **Output** für einen Kunden. {cite(176)} Ein Verfahren beschreibt, wie die Arbeit abläuft. {cite(137)}
+Einzelne oder zusammengesetzte Tätigkeiten erzeugen ein Produkt nach den **Anforderungen des Kunden**. Merkmale · **messbarer Input und Output**, fügt **Werte** hinzu, **wiederholbar**, klare **Prozessgrenzen** zwischen Lieferant und Kunde. {cite(176)} Ein Verfahren beschreibt, wie die Arbeit abläuft. {cite(137)}
 
 </DefinitionBox>
 
@@ -206,24 +204,24 @@ Wiederholbare Tätigkeiten verwandeln einen messbaren **Input** durch Wertschöp
   {kind:'text',x:234,y:203,anchor:'middle',text:'Wie?',weight:700},
   {kind:'text',x:234,y:224,anchor:'middle',text:'Methoden und\nAnweisungen'},
 ]} />
-**Swimlane** · Eine Bahn je Zuständigkeit. Jeder Wechsel markiert eine Übergabe. {cite(180)}
+**Swimlane** · Eine Bahn je Zuständigkeit. Jeder Bahnwechsel = Übergabe, also Schnittstelle. {cite(180)}
 </div>
 <div>
 <Timeline events={[
-  {title:<>Abgrenzen {cite(181)}</>,text:<>Beschaffung nach Genehmigung. Vom Einordnen des Bedarfs bis zur Lieferung an den Anforderer. {cite('AB1')}</>},
-  {title:<>Ist analysieren {cite(181)}</>,text:<>Turtle ausfüllen. {cite(186)} Wer übernimmt nach der Lieferung? Zum Beispiel die Rechnungslegung. {cite('AB1')}</>},
-  {title:<>Soll entwerfen {cite(181)}</>,text:<>Sollwerte für die Kontrolle festlegen. {cite(189)}</>},
-  {title:<>Verbesserung umsetzen {cite(181)}</>},
-  {title:<>Ergebnis validieren {cite(181)}</>,text:<>Ist mit Soll vergleichen. {cite(189)}</>},
+  {title:<>Abgrenzen {cite(181)}</>,text:<>Start und Ende festlegen, z. B. Bedarf einordnen bis Lieferung an den Anforderer. {cite('AB1')}</>},
+  {title:'Ist analysieren',text:<>Turtle ausfüllen. {cite(186)}</>},
+  {title:'Soll entwerfen',text:<>Sollwerte für die Kontrolle festlegen. {cite(189)}</>},
+  {title:'Verbesserung umsetzen'},
+  {title:'Ergebnis validieren',text:<>Ist mit Soll vergleichen. {cite(189)}</>},
 ]} />
-**Fünf Phasen** beschreiben das Vorgehen. {cite(181)} **Sechs Detailebenen** reichen von der Prozesslandschaft zum Einzelschritt. {cite(183)}
+**5 Phasen** = Vorgehen. **6 Detailebenen** = von der Prozesslandschaft bis zum Einzelschritt. Nicht verwechseln! {cite(183)}
 </div>
 </Columns>
 
 <CompareCard items={[
-  {title:'Führung',accent:'purple',points:[<>Gibt die Richtung vor. {cite(184)}</>,<>Wertschätzung und Teamklima hängen mit Motivation zusammen. {cite(82)}</>]},
-  {title:'Kernprozess',accent:'accent',points:[<>Erzeugt Kundennutzen, z. B. durch die Produkterstellung. {cite(176)} {cite(184)}</>]},
-  {title:'Unterstützung',accent:'positive',subtitle:cite(184),points:['Stellt Personal und Arbeitsmittel bereit.']},
+  {title:'Führungsprozess',accent:'purple',subtitle:cite(184),points:['Gibt die Richtung vor']},
+  {title:'Kernprozess',accent:'accent',subtitle:cite(184),points:['Erzeugt direkt Kundennutzen, z. B. Produkterstellung']},
+  {title:'Unterstützungsprozess',accent:'positive',subtitle:cite(184),points:['Stellt Personal und Arbeitsmittel bereit']},
 ]} />
 
 </section>
@@ -232,39 +230,51 @@ Wiederholbare Tätigkeiten verwandeln einen messbaren **Input** durch Wertschöp
 
 ## 4 · Wie verhindern wir Fehler?
 
-**QM** setzt die Qualitätsstrategie des Unternehmens um. {cite(124)} Qualität planen → erzeugen → prüfen → lenken und sichern. {cite(123)} {cite(125)} **Abgeleitet** · Die Endprüfung entdeckt Fehler erst nach ihrer Entstehung. {cite(125)}
+<Zeitbudget min={35} />
+
+<Callout type="examfocus" title={<>Leitsatz · Qualität nicht erprüfen, sondern erzeugen {cite(123)}</>}>
+
+Qualität entsteht in allen Prozessen. <Abgeleitet />Die Endprüfung findet Fehler erst, wenn sie schon entstanden sind.
+
+</Callout>
+
+<DataTable caption={<>Aufgaben des QM {cite(123)}</>} columns={[{key:'a',label:'Aufgabe'},{key:'b',label:'Kern'}]} rows={[
+  {a:'Qualitätsplanung',b:<>Qualitätsziele sowie nötige Prozesse und Ressourcen festlegen {cite(136)}</>},
+  {a:'Qualitätsprüfung',b:<>Feststellen, inwieweit ein Prüfobjekt eine Forderung erfüllt {cite(148)}</>},
+  {a:'Qualitätslenkung',b:<><strong>Unmittelbar</strong> · laufende Tätigkeit oder Produkt korrigieren. <strong>Mittelbar</strong> · Fähigkeit für künftige Abläufe verbessern (Vorbeugung, Korrektur, Förderung) {cite(170)}</>},
+  {a:'Qualitätssicherung',b:'Vierte Aufgabe im QM-Prinzip'},
+]} />
 
 ### FMEA · Risiko vor und nach der Maßnahme
 
-System, Konstruktion oder Prozess wählen. {cite(245)} Fehler, Folge und Ursache ermitteln → Risiko bewerten → Maßnahme umsetzen. {cite('240–241')} Danach neu bewerten. {cite(246)}
+Fehlermöglichkeiten **vorbeugend** untersuchen: System-, Konstruktions- oder Prozess-FMEA. {cite(245)} Fehler, Folge, Ursache → Risiko bewerten → Maßnahme → neu bewerten. {cite('240–241')} {cite(246)}
 
 <Columns>
 <div>
-<Formula title={<>Risikoprioritätszahl · je Faktor 1 bis 10 {cite(241)}</>} expr="\mathrm{RPZ}=B\cdot A\cdot E" />
-<DataTable caption="Einfallstelle an der Stoßstange" columns={[{key:'f',label:'Faktor'},{key:'a',label:'Vorher',align:'right'},{key:'b',label:'Nachher',align:'right'}]} rows={[
-  {f:<>B · Bedeutung {cite(246)}</>,a:6,b:6},
-  {f:<>A · Auftreten {cite(246)}</>,a:10,b:1},
-  {f:<>E · Entdeckung {cite(246)}</>,a:10,b:10},
-  {f:<>RPZ {cite(246)}</>,a:600,b:60},
+<Formula title={<>Risikoprioritätszahl {cite(241)}</>} expr="\mathrm{RPZ}=B\cdot A\cdot E\qquad(1\ldots10\ \text{je Faktor})" />
+<DataTable caption="Beispiel · Einfallstelle an der Stoßstange" columns={[{key:'f',label:'Faktor'},{key:'a',label:'Vorher',align:'right'},{key:'b',label:'Nachher',align:'right'}]} rows={[
+  {f:<>B · Bedeutung für den Kunden {cite(246)}</>,a:6,b:6},
+  {f:'A · Auftreten',a:10,b:1},
+  {f:'E · Entdeckung',a:10,b:10},
+  {f:'RPZ',a:600,b:60},
 ]} highlight={row=>row.a!==row.b} />
-**Geänderte Wandstärke** senkt nur das Auftreten. {cite(246)}
+Geänderte Wandstärke senkt nur das Auftreten. {cite(246)}
 </div>
 <div>
-<DecisionTree root={{label:<>Poka Yoke · Fehler und Ursache bestimmen {cite(258)}</>,children:[
-  {label:'Menschlicher Irrtum?',children:[
-    {label:'Ja → Nur durch Vollprüfung vermeidbar?',children:[
-      {label:'Ja → Tritt der Fehler plötzlich auf?',children:[
-        {label:<>Ja → Irrtum beschreiben. {cite(258)} Beispiel für die technische Vermeidung → codierter Stecker. {cite(259)}</>},
-      ]},
-    ]},
-  ]},
-  {label:'Nein bei einer der Fragen',detail:<>Andere Methode zur Fehlervermeidung wählen. {cite(258)}</>},
-]}} />
-<Callout type="pitfall">
+<Card compact tone="purple" title="So liest du die RPZ">
 
-**E = 10** bedeutet, dass das Merkmal nicht geprüft wird oder nicht prüfbar ist. {cite(244)} **Abgeleitet** · Die RPZ ordnet Risiken und ist keine Wahrscheinlichkeit. {cite(241)} Auch 60 ist nicht null. {cite(246)}
+**1 = gut, 10 = schlecht.** Hohe Entdeckungswahrscheinlichkeit → niedriges E. **E = 10** heißt: nicht prüfbar. {cite(244)}
 
-</Callout>
+Ab einer RPZ von **100–150** Maßnahmen einleiten. {cite(244)}
+
+<Abgeleitet />Die RPZ ordnet Risiken, sie ist keine Wahrscheinlichkeit. Auch 60 ist nicht null: B und E bleiben unverändert.
+
+</Card>
+<Card compact tone="accent" title={<>Poka Yoke {cite(258)}</>}>
+
+**Unbeabsichtigte Fehlhandlungen vermeiden**, z. B. technisch durch einen codierten Stecker. {cite(259)} Geeignet, wenn der Fehler auf einen **menschlichen Irrtum** zurückgeht, **nur durch 100-%-Prüfung** vermeidbar ist und **plötzlich** auftritt. {cite(258)}
+
+</Card>
 </div>
 </Columns>
 
@@ -274,22 +284,20 @@ System, Konstruktion oder Prozess wählen. {cite(245)} Fehler, Folge und Ursache
 <div>
 <DataTable columns={[{key:'n',label:'Schritt'},{key:'p',label:'Festlegen'}]} rows={[
   {n:'1 · Was?',p:<>Auftrag und Prüfmerkmal {cite(156)}</>},
-  {n:'2 · Wann?',p:<>Zeitpunkt, Art, Umfang {cite(156)}</>},
-  {n:'3 · Wer?',p:<>Personal, Ort, Prüfmittel {cite(156)}</>},
-  {n:'4 · Wie?',p:<>Anweisung, Dokumentation, Auswertung {cite(156)}</>},
+  {n:'2 · Wann?',p:'Zeitpunkt, Art, Umfang'},
+  {n:'3 · Wer?',p:'Personal, Ort, Prüfmittel'},
+  {n:'4 · Wie?',p:'Anweisung, Dokumentation, Auswertung'},
 ]} />
-Eigen- oder Fremdprüfung bestimmt die Zuständigkeit. {cite(150)} Vollprüfung erfasst jedes Teil, eine Stichprobe spart Aufwand. {cite(158)}
+**Eigen- oder Fremdprüfung** = wer prüft. {cite(150)} **Vollprüfung** erfasst jedes Teil, **Stichprobe** spart Aufwand. {cite(158)}
 </div>
 <div>
 <Card title="Dynamische Prüfung · Beispiel" tone="accent" compact>
 
-Voll → verschärft → **normal (Start)** → reduziert → Skip-Lot (Lose überspringen). {cite(159)}
-
-Drei gute Ergebnisse → eine Stufe leichter. Ein schlechtes bei reduziert → verschärft. Nach drei Skip-Lot-Prüfungen → normal. {cite(159)}
+Voll → verschärft → **normal (Start)** → reduziert → Skip-Lot. Drei gute Ergebnisse → eine Stufe leichter. Ein schlechtes bei reduziert → verschärft. Nach drei Skip-Lot-Prüfungen → normal. {cite(159)}
 
 </Card>
 <Formula title={<>Vollständiges Messergebnis {cite(99)}</>} expr="M=\bar{x}-u_s\pm u_x" />
-Prüfmittel überwachen, kalibrieren, ggf. justieren. {cite(161)} Zufällige Abweichungen streuen. {cite('97–98')} Vom Mittelwert die bekannte systematische Abweichung <Formula inline expr="u_s" /> abziehen, Unsicherheit <Formula inline expr="u_x" /> angeben. {cite(99)}
+Systematische Abweichung <Formula inline expr="u_s" /> abziehen, zufällige streuen → Unsicherheit <Formula inline expr="u_x" /> angeben. {cite('97–98')} Prüfmittel überwachen und kalibrieren. {cite(161)}
 </div>
 </Columns>
 
@@ -299,91 +307,51 @@ Prüfmittel überwachen, kalibrieren, ggf. justieren. {cite(161)} Zufällige Abw
 
 ## 5 · Wann muss ich eingreifen?
 
+<Zeitbudget min={35} />
+
 <Columns>
 <div>
 <DataTable columns={[{key:'p',label:'Prüfung'},{key:'u',label:'Überwachen'},{key:'r',label:'Regeln'}]} rows={[
   {p:'Stichprobe',u:'SQÜ',r:<>SPC {cite(191)}</>},
-  {p:'100 %',u:'KQÜ',r:<>KPR {cite(191)}</>},
+  {p:'100 %',u:'KQÜ',r:'KPR'},
 ]} />
-Überwachung **erkennt** Abweichungen. {cite(191)} Regelung führt Messwerte zurück → Soll und Ist vergleichen {cite(189)} → eingreifen → erneut messen. {cite(192)}
+**Kernunterschied = Rückkopplung.** Überwachung erkennt nur Abweichungen (gut/schlecht). {cite(191)} Regelung vergleicht Soll und Ist und greift in den Prozess ein → erneut messen. {cite(189)} {cite(192)}
 
-**Kartenwahl** · 3–5 Teile → Mittelwert und Spannweite R, bei 3 oder 5 alternativ Median und R. Über 10 meist Mittelwert und Standardabweichung s. {cite(279)}
+**Beispiel** · Werkzeugverschleiß zeigt sich in den Stichproben als Trend auf der Regelkarte → Werkzeug rechtzeitig wechseln, bevor Ausschuss entsteht. {cite(193)}
 </div>
 <DecisionTree root={{label:<>Stichprobe ziehen → Kennwert eintragen {cite(280)}</>,children:[
-  {label:'Ungewöhnliches Muster?',detail:<>Folge auf einer Seite (Run) oder Trend → Ursache prüfen, ggf. eingreifen und neu messen. {cite(280)}</>},
+  {label:'Ungewöhnliches Muster?',detail:'Run (Folge auf einer Seite) oder Trend → Ursache prüfen, ggf. eingreifen.'},
   {label:'Sonst nach Lage entscheiden',children:[
-    {label:'Innerhalb der Warngrenzen',detail:<>Freigeben, regulär weiterprüfen. {cite(280)}</>},
+    {label:'Innerhalb der Warngrenzen',detail:'Freigeben, regulär weiterprüfen.'},
     {label:'Zwischen Warn- und Eingriffsgrenze',detail:<>Freigeben, sofort nachprüfen. {cite(281)}</>},
-    {label:'Jenseits der Eingriffsgrenze',detail:<>Eingreifen, Teile vollständig prüfen. {cite(281)}</>},
+    {label:'Jenseits der Eingriffsgrenze',detail:'Eingreifen, Teile vollständig prüfen.'},
   ]},
 ]}} />
 </Columns>
 
 <Columns>
-<SchematicFigure title={<>Normalverteilung · Anteil im jeweiligen Bereich {cite(274)}</>} width={300} height={225} minWidth={0} elements={[
-  ...[
-    {z:3,share:'99,73 %',tone:'purple'},
-    {z:2.58,share:'99,01 %',tone:'muted'},
-    {z:1.96,share:'95,00 %',tone:'accent'},
-    {z:1,share:'68,28 %',tone:'muted'},
-  ].flatMap(({z,share,tone},i)=>[
-    {kind:'line',x1:150,y1:18+i*24,x2:150+z*43,y2:18+i*24,tone,arrowEnd:true,strokeWidth:1.1},
-    {kind:'line',x1:150,y1:18+i*24,x2:150-z*43,y2:18+i*24,tone,arrowEnd:true,strokeWidth:1.1},
-    {kind:'text',x:150,y:14+i*24,anchor:'middle',text:share,weight:600},
-    ...[-1,1].map(side=>({kind:'line',x1:150+side*z*43,y1:20+i*24,x2:150+side*z*43,y2:192,tone,strokeWidth:0.8,dashed:true})),
-  ]),
-  {kind:'line',x1:5,y1:192,x2:295,y2:192,tone:'muted'},
-  {kind:'polyline',tone:'accent',strokeWidth:2.5,points:Array.from({length:101},(_,i)=>{
-    const z=(i-50)*0.065
-    return [150+43*z,192-92*Math.exp(-z*z/2)]
-  })},
-  ...['−3σ','−2σ','−σ','μ','σ','2σ','3σ'].map((text,i)=>({kind:'text',x:21+i*43,y:212,text,anchor:'middle'})),
-]} />
+<DataTable caption={<>Normalverteilung · Anteil innerhalb {cite(274)} {cite(278)}</>} columns={[{key:'b',label:'Bereich'},{key:'s',label:'Anteil',align:'right'},{key:'g',label:'Grenze'}]} rows={[
+  {b:'μ ± 1σ',s:'68,28 %',g:'–'},
+  {b:'μ ± 1,96σ',s:'95,00 %',g:'– (nicht WG!)'},
+  {b:'μ ± 2σ',s:'95,45 %',g:'Warngrenzen UWG / OWG'},
+  {b:'μ ± 3σ',s:'99,73 %',g:'Eingriffsgrenzen UEG / OEG'},
+]} highlight={row=>row.g.startsWith('Warn')||row.g.startsWith('Eingriff')} />
 <div>
-<Card title="Warnen oder eingreifen?" tone="accent" compact>
+**Toleranzgrenzen** UTG / OTG = Vorgabe für das **Produkt**. Warn- und Eingriffsgrenzen = Streuung des **Prozesses**. {cite('275–276')}
 
-Normalverteilte Stichprobenkennwerte streuen um **μ**. **σ** misst die Streuung. {cite(274)} WG = Warngrenze, EG = Eingriffsgrenze. U/O = unten/oben. {cite(276)}
-
-</Card>
-<DataTable columns={[{key:'name',label:'Grenzen'},{key:'rule',label:'Lage'},{key:'share',label:'Darin'}]} rows={[
-  {name:'UWG / OWG',rule:'μ ± 2σ',share:<>95,45 % {cite(278)}</>},
-  {name:'UEG / OEG',rule:'μ ± 3σ',share:<>99,73 % {cite(278)}</>},
-]} />
-<Callout type="pitfall">
-
-**95,00 %** gehören zu ±1,96σ. {cite(274)} Toleranzgrenzen (UTG/OTG) gelten für das Produkt. {cite('275–276')}
-
-</Callout>
+**Kartenwahl** · 3–5 Teile → Mittelwert und Spannweite R (bei 3 oder 5 alternativ Median und R). Über 10 Teile → Mittelwert und Standardabweichung s. {cite(279)}
 </div>
 </Columns>
 
-<CompareCard items={[
-  {title:'Unmittelbar lenken',accent:'accent',subtitle:cite(170),points:['Laufende Tätigkeit oder Produkt korrigieren.']},
-  {title:'Mittelbar lenken',accent:'positive',subtitle:cite(170),points:['Fähigkeit für zukünftige Abläufe verbessern.']},
-]} />
-
-### Q7 · Vom Befund zur Ursache {cite(266)}
+### Q7 · die sieben Qualitätswerkzeuge {cite(266)}
 
 <DataTable columns={[{key:'q',label:'Frage'},{key:'a',label:'Werkzeug und Ergebnis'}]} rows={[
-  {q:'Was tritt auf?',a:<>Fehlersammelliste zählt je Art. {cite(271)} Histogramm zeigt Häufigkeiten je Klasse. {cite('272–273')}</>},
-  {q:'Wann?',a:<>Regelkarte verfolgt Kennwerte über die Zeit. {cite(275)}</>},
-  {q:'Was zuerst?',a:<>Pareto sortiert absteigend. {cite(138)} Bei Kosten zählt Anzahl × Kosten je Fehler. {cite(282)} <strong>Abgeleitet</strong> · Der häufigste Fehler muss nicht der teuerste sein. {cite(282)}</>},
-  {q:'Warum?',a:<>Brainstorming sammelt Ideen. {cite(286)} Ishikawa ordnet Ursachen einer Wirkung als Fischgräte zu. {cite('283–284')}</>},
-  {q:'Bezug?',a:<>Korrelation zeigt Zusammenhänge. {cite(270)} <strong>Abgeleitet</strong> · Sie belegt keine Ursache. {cite(75)}</>},
+  {q:'Was tritt auf?',a:<>① <strong>Fehlersammelliste</strong> zählt je Fehlerart. {cite(271)} ② <strong>Histogramm</strong> zeigt Häufigkeiten je Klasse (relativ = Anzahl je Klasse / Gesamtzahl). {cite('272–273')}</>},
+  {q:'Wann?',a:<>③ <strong>Regelkarte</strong> verfolgt Kennwerte über die Zeit. {cite(275)}</>},
+  {q:'Was zuerst?',a:<>④ <strong>Pareto</strong> sortiert absteigend. Bei Kosten: Anzahl × Kosten je Fehler. {cite(282)} <Abgeleitet />Der häufigste Fehler ist nicht unbedingt der teuerste.</>},
+  {q:'Warum?',a:<>⑤ <strong>Brainstorming</strong> sammelt Ideen. {cite(286)} ⑥ <strong>Ishikawa</strong> ordnet Ursachen einer Wirkung als Fischgräte zu, Gräten = 7M. {cite('283–284')}</>},
+  {q:'Bezug?',a:<>⑦ <strong>Korrelationsdiagramm</strong> zeigt Zusammenhänge. {cite(270)} <Abgeleitet />Korrelation belegt keine Ursache.</>},
 ]} />
-
-<Columns>
-<Card compact title="Histogramm">
-
-Relativ = Beobachtungen je Klasse / Gesamtzahl. {cite(273)} Kumuliert = Häufigkeiten bis zur betrachteten Klasse addieren. {cite(272)}
-
-</Card>
-<Card compact title="Ishikawa · Einflussfaktoren">
-
-**6M** · Mensch, Maschine, Material, Methode, Messbarkeit, Management. {cite(127)} Bei **7M** kommt die Mitwelt hinzu. {cite(62)}
-
-</Card>
-</Columns>
 
 </section>
 
@@ -391,64 +359,68 @@ Relativ = Beobachtungen je Klasse / Gesamtzahl. {cite(273)} Kumuliert = Häufigk
 
 ## 6 · Verbessern und den Erfolg sichern
 
+<Zeitbudget min={35} />
+
 <Columns>
 <div>
 <Diagram title={<>SDCA · Den besten Ablauf sichern {cite(200)}</>} height={320} chart={'flowchart TB\n S(["Standardisieren<br/>Ablauf festlegen"]) --> D(["Do · Ausführen"])\n D --> C(["Check · Überprüfen"])\n C --> A(["Act · Festschreiben"])\n A --> S'} />
-**PDCA** beginnt mit Planen. Im **SDCA** ersetzt der Standard den Plan, bis eine bessere Methode gefunden ist. {cite(200)}
+**PDCA** beginnt mit Planen. Im **SDCA** ersetzt der Standard den Plan, **bis eine bessere Methode gefunden ist**. {cite(200)} **KVP** verbessert in kleinen Schritten, **Innovation** verändert sprunghaft. {cite(169)}
 </div>
 <div>
-<Card title="KVP · Kontinuierlich verbessern" tone="positive" compact>
+<Card title="KVP · Werkzeuge" tone="positive" compact>
 
 **3Mu** · Muda = Verschwendung, Muri = Überlastung, Mura = Unregelmäßigkeit. {cite(201)}
 
-**6W** · Wer? Was? Wo? Wann? Warum? Wie? Dazu → Wieso nicht anders? {cite(205)}
+**6W** · Wer? Was? Wo? Wann? Warum? Wie? + Wieso nicht anders? {cite(205)}
 
-**5S** · Sortieren → ordnen → reinigen → standardisieren → Disziplin halten. {cite(202)} Griffbereite Werkzeuge verkürzen Rüstwege. {cite(203)}
+**5S** · Sortieren → ordnen → reinigen → standardisieren → Disziplin halten. {cite(202)}
 
 </Card>
 <Card title={<>Six Sigma · Streuung senken {cite(207)}</>} tone="accent" compact>
 
-Kundenwunsch in ein messbares kritisches Merkmal (**CTQ**) übersetzen. {cite(212)}
+Kundenwunsch → messbares kritisches Merkmal (**CTQ**). {cite(212)}
 
-**DMAIC** · Problem definieren → Ist messen → Ursachen analysieren → Einflussfaktoren verbessern → Ergebnis überwachen. {cite(208)}
+**DMAIC** · Define (Problem) → Measure (Ist) → Analyze (Ursachen) → Improve (Einflussfaktoren) → Control (überwachen). {cite(208)}
 
-Bei langfristiger Verschiebung um 1,5σ entsprechen 6σ im Modell **3,4 Fehlern je Million**. {cite('209–210')}
+6σ mit langfristiger Verschiebung um 1,5σ → **3,4 Fehler je Million**. {cite('209–210')}
 
 </Card>
 </div>
 </Columns>
-
-**Innovation** verändert Abläufe sprunghaft. {cite(169)} Klassische PPS steuert zentral nach Plan. {cite(230)} Kanban zieht Nachschub nach Bedarf entgegen dem Materialfluss. {cite(231)} Simultaneous Engineering überlappt Entwicklungsschritte. {cite(232)}
 
 <Columns>
 <div>
 ### Benchmarking · Von wem lernen? {cite(255)}
 
-<DataTable columns={[{key:'a',label:'Art'},{key:'b',label:'Nutzen und Grenze'}]} rows={[
-  {a:'Intern',b:<>Leichte Datenerhebung, enger Blick {cite(256)}</>},
-  {a:'Konkurrenz',b:<>Klare Marktposition, schwer zugängliche Daten {cite(256)}</>},
-  {a:'Funktional',b:<>Ideen von Nichtkonkurrenten, schwierige Übertragung {cite(256)}</>},
-  {a:'Allgemein',b:<>Ähnliche Abläufe anderer Bereiche direkt nutzbar, schwer zu finden {cite(256)}</>},
+<DataTable columns={[{key:'a',label:'Art'},{key:'v',label:'+'},{key:'n',label:'−'}]} rows={[
+  {a:'Intern',v:'Daten leicht erhebbar',n:<>enger Blick {cite(256)}</>},
+  {a:'Konkurrenz',v:'klare Marktposition',n:'Daten schwer zugänglich'},
+  {a:'Funktional',v:'Ideen von Nichtkonkurrenten',n:'Übertragung schwierig'},
+  {a:'Allgemein',v:'ähnliche Abläufe direkt nutzbar',n:'Partner schwer zu finden'},
 ]} />
 </div>
 <div>
-### M7 · Von der Idee zum Plan {cite(285)}
+### M7 · die sieben Managementwerkzeuge {cite(285)}
 
 <DecisionTree nodes={[
-  {label:'Ordnen',detail:<>Affinität gruppiert Ideen. {cite(287)} Relation verbindet sie. Viele Pfeile hinaus → Ursache, hinein → Wirkung. {cite(288)}</>},
-  {label:'Auswählen',detail:<>Portfolio vergleicht auf zwei Achsen. {cite(289)} Matrix zeigt Beziehungen. {cite(290)} Baum gliedert ein Problem in Ursachen und Unterursachen. {cite(292)}</>},
-  {label:'Realisieren',detail:<>Netzplan verbindet Vorgänger und Dauer. {cite('294–295')} Problementscheidungsplan ordnet Störungen Gegenmaßnahmen zu. {cite(296)}</>},
+  {label:'Ordnen',detail:<>① <strong>Affinität</strong> gruppiert Ideen. {cite(287)} ② <strong>Relation</strong> verbindet sie: viele Pfeile hinaus → Ursache, hinein → Wirkung. {cite(288)}</>},
+  {label:'Auswählen',detail:<>③ <strong>Portfolio</strong> vergleicht auf zwei Achsen. {cite(289)} ④ <strong>Matrix</strong> zeigt Beziehungen. {cite(290)} ⑤ <strong>Baum</strong> gliedert in Ursachen und Unterursachen. {cite(292)}</>},
+  {label:'Realisieren',detail:<>⑥ <strong>Netzplan</strong> verbindet Vorgänger und Dauer. {cite('294–295')} ⑦ <strong>Problementscheidungsplan</strong> ordnet Störungen Gegenmaßnahmen zu. {cite(296)}</>},
 ]} />
 </div>
 </Columns>
 
-<Callout type="examfocus" title={<>Netzplan · Abgeleitet · Der kritische Pfad bestimmt die Gesamtdauer {cite(295)}</>}>
-
-Frühester bzw. spätester Anfang aus dem jeweiligen Ende berechnen. {cite(294)}
+<Callout type="examfocus" title={<>Netzplan · Der kritische Pfad bestimmt die Gesamtdauer {cite(295)}</>}>
 
 <Formula inline expr="\mathrm{FAZ}=\mathrm{FEZ}-d" /> und <Formula inline expr="\mathrm{SAZ}=\mathrm{SEZ}-d" /> mit Dauer d. {cite(294)}
 
 </Callout>
+
+<NurLesen title="Produktionssteuerung">
+
+Klassische PPS steuert zentral nach Plan. {cite(230)} Kanban zieht Nachschub nach Bedarf, entgegen dem Materialfluss. {cite(231)} Simultaneous Engineering überlappt Entwicklungsschritte. {cite(232)} 5S: Griffbereite Werkzeuge verkürzen Rüstwege. {cite(203)}
+
+</NurLesen>
 
 </section>
 
@@ -456,66 +428,56 @@ Frühester bzw. spätester Anfang aus dem jeweiligen Ende berechnen. {cite(294)}
 
 ## 7 · Wo geht Leistung verloren?
 
-<Columns>
-<DataChart type="bar" title={<>Abfüllprozess · Leistungsanteil in % {cite(221)}</>} height={265} xKey="art" yAxisWidth={28}
-  yDomain={[0,80]} yTicks={[0,10,20,30,40,50,60,70,80].map(value=>({value,label:String(value)}))}
-  valueLabels data={[
-    {art:'N',anteil:66.97},{art:'S',anteil:13.09},{art:'B',anteil:11.10},{art:'F',anteil:8.84},
-  ]} series={[{key:'anteil',name:'Leistungsanteil (%)'}]} />
-<div>
-<DataTable columns={[{key:'a',label:'Leistung'},{key:'b',label:'Beispiel'}]} rows={[
-  {a:'N · Nutzleistung',b:<>Montage schafft Wert {cite(218)}</>},
-  {a:'S · Stützleistung',b:<>Einspannen ist nötig {cite(218)}</>},
-  {a:'B · Blindleistung',b:<>Ungeplanter Stillstand {cite(218)}</>},
-  {a:'F · Fehlleistung',b:<>Nacharbeit, Ausschuss {cite(218)}</>},
+<Zeitbudget min={30} />
+
+<DataTable caption={<>Leistungsarten {cite(217)} {cite(218)}</>} columns={[{key:'a',label:'Leistung'},{key:'g',label:'geplant?'},{key:'w',label:'werterhöhend?'},{key:'b',label:'Beispiel'},{key:'z',label:'Ziel'}]} rows={[
+  {a:'N · Nutzleistung',g:'ja',w:'ja',b:'Montage',z:'optimieren'},
+  {a:'S · Stützleistung',g:'ja',w:'nein',b:'Einspannen (notwendig)',z:'optimieren'},
+  {a:'B · Blindleistung',g:'nein',w:'nein',b:'ungeplanter Stillstand',z:'vermeiden'},
+  {a:'F · Fehlleistung',g:'nein',w:'nein',b:'Nacharbeit, Ausschuss',z:'vermeiden'},
 ]} highlight={row=>row.a.startsWith('N')} />
-<Formula title={<>Prozesswirkungsgrad {cite(219)} · Beispiel {cite(221)}</>} expr="\eta=\frac{N}{N+S+B+F}\approx0{,}67" />
-</div>
-</Columns>
 
 <Columns>
 <div>
-<DataChart type="bar" title={<>Technische Störungen · Kosten in € {cite(222)}</>} height={250} xKey="anlage" yAxisWidth={37}
+<Formula title={<>Prozesswirkungsgrad {cite(219)}</>} expr="\eta=\frac{N}{N+S+B+F}" />
+Beispiel Abfüllprozess · N = 66,97 % → η ≈ 0,67. {cite(221)} Bewertung in Euro = **Stunden × Kostensatz je Stunde**. {cite(218)}
+</div>
+<div>
+<Formula title={<>Von der Maschine zum Gesamtprozess {cite(219)}</>} expr="\begin{aligned}\eta_M&=\frac{n}{t\cdot r}\\\eta_{Pi}&=\eta_i\cdot\eta_M\\\eta_{ges}&=\eta_{P1}\cdot\eta_{P2}\cdots\end{aligned}" />
+n = Stückzahl, t = Produktionszeit, r = Taktzahl. **Teilwirkungsgrade multiplizieren, nicht addieren.**
+</div>
+</Columns>
+
+**Wo zuerst ansetzen?** · Beim größten Kostenblock (im Beispiel die Anlage Transnova). Vermeidungskosten gegen Einsparung abwägen. {cite(222)} {cite(224)} <Abgeleitet />Zeitanteile und Kostenanteile können voneinander abweichen.
+
+<NurLesen title="Zahlen des Fallbeispiels">
+
+<DataChart type="bar" title={<>Technische Störungen · Kosten in € {cite(222)}</>} height={220} xKey="anlage" yAxisWidth={37}
   yDomain={[0,2500]} yTicks={[0,500,1000,1500,2000,2500].map(value=>({value,label:value.toLocaleString('de-DE')}))}
   valueLabels data={[
-    {anlage:'T',kosten:1926.6},{anlage:'K',kosten:997.1},{anlage:'P',kosten:709.8},{anlage:'R',kosten:50.7},
+    {anlage:'Transnova',kosten:1926.6},{anlage:'Kartonierer',kosten:997.1},{anlage:'Pagomat',kosten:709.8},{anlage:'Rovema',kosten:50.7},
   ]} series={[{key:'kosten',name:'Kosten (€)',color:'var(--color-module-purple)'}]} />
-**T**ransnova · **K**artonierer · **P**agomat · **R**ovema {cite(222)}
-</div>
-<div>
-<Card compact tone="purple" title="Wo zuerst ansetzen?">
 
-Transnova verursacht die höchsten Störungskosten. {cite(222)} Vermeidungskosten gegen Einsparung abwägen. {cite(224)} **Euro = Stunden × Kostensatz je Stunde**. {cite(218)} **Abgeleitet** · Zeitanteile und Kostenanteile können abweichen. {cite(220)}
+Leistungsanteile Abfüllprozess: N 66,97 % · S 13,09 % · B 11,10 % · F 8,84 %. {cite(221)}
 
-</Card>
-<Formula title={<>Von der Maschine zum Gesamtprozess {cite(219)}</>} expr="\begin{aligned}\eta_M&=\frac{n}{t\cdot r}\\\eta_{Pi}&=\eta_i\cdot\eta_M\\\eta_{ges}&=\eta_{P1}\cdot\eta_{P2}\cdots\end{aligned}" />
-n = Stückzahl, t = Produktionszeit, r = Taktzahl. **Teilwirkungsgrade als Dezimalzahlen multiplizieren.** {cite(219)}
-</div>
-</Columns>
+</NurLesen>
 
 ### Lieferanten bewerten · Beispiel
 
 <DataTable columns={[{key:'q',label:'QZ'},{key:'v',label:'Bewertung'},{key:'g',label:<>Anteil {cite(113)}</>,align:'right'}]} rows={[
-  {q:'QZ1 · Serie',v:<>100 − 2000 × alle Serienrügen / Lieferungen {cite(114)}</>,g:'50 %'},
-  {q:'QZ2 · ppm',v:<>100 − E × B × ppm / 1000 {cite(116)}</>,g:'30 %'},
+  {q:'QZ1 · Serie',v:<>100 − 2000 × <strong>alle</strong> Serienrügen / Lieferungen {cite(114)}</>,g:'50 %'},
+  {q:'QZ2 · ppm',v:<>100 − E × B × ppm / 1000, mit E = 1, B = 4 {cite(116)}</>,g:'30 %'},
   {q:'QZ3 · System',v:<>Zertifizierung {cite(117)}</>,g:'10 %'},
   {q:'QZ4 · Muster',v:<>100 − 1000 × Musterrügen / Musterprüflose {cite(118)}</>,g:'10 %'},
 ]} />
 
-<Columns>
-<Callout type="pitfall" title="Lieferungen zählen oder Stückzahl messen?">
+**ppm** = **berechtigt** beanstandete Menge / Gesamtmenge × 1 Mio. QZ1 zählt dagegen alle Rügen je Lieferung. {cite('115–116')} Logistik separat = pünktliche Lieferpositionen / Lieferungen × 100. {cite(118)}
 
-**ppm** = berechtigt beanstandete Menge / Gesamtmenge × 1 Million. {cite('115–116')} QZ1 zählt dagegen sämtliche Rügen je Lieferung. {cite(114)}
+<Card compact tone="accent" title={<>Balanced Scorecard {cite(263)}</>}>
 
-</Callout>
-<Card compact title="Faktoren und Termine">
-
-Entwicklungsfaktor E = 1, Branchenfaktor B = 4. {cite(116)}
-
-Logistik separat = pünktliche Lieferpositionen / Lieferungen × 100. {cite(118)}
+Übersetzt die Strategie je Perspektive in **Ziele, Kennzahlen, Vorgaben und Maßnahmen**. Vier Perspektiven · Finanzen, Kunden, interne Prozesse, Lernen und Entwicklung.
 
 </Card>
-</Columns>
 
 </section>
 
@@ -523,22 +485,24 @@ Logistik separat = pünktliche Lieferpositionen / Lieferungen × 100. {cite(118)
 
 ## 8 · Wie wird Qualität verbindlich?
 
-**Normung** vereinheitlicht. Eine Norm hält den anerkannten Konsens fest. {cite(301)} Sie kann Begriffe, Verfahren oder Produkte betreffen. {cite(303)} Branchenregeln ergänzen allgemeine Normen. {cite(306)}
+<Zeitbudget min={30} />
+
+**Normung** vereinheitlicht. Eine **Norm** hält den anerkannten Konsens fest {cite(301)} und kann Begriffe, Verfahren oder Produkte betreffen. {cite(303)} Branchenregeln ergänzen allgemeine Normen. {cite(306)}
 
 <Columns>
 <div>
 <DataTable columns={[{key:'n',label:'ISO'},{key:'q',label:'Wofür?'}]} rows={[
   {n:'9000',q:<>Begriffe und Grundlagen {cite(314)}</>},
-  {n:'9001',q:<>Anforderungen an das QM-System {cite(314)}</>},
-  {n:'9004',q:<>Leistung verbessern {cite(314)}</>},
-  {n:'19011',q:<>Audits durchführen {cite(314)}</>},
+  {n:'9001',q:'Anforderungen an das QM-System'},
+  {n:'9004',q:'Leistung verbessern'},
+  {n:'19011',q:'Audits durchführen'},
 ]} highlight={row=>row.n==='9001'} />
-**QM-System** verbindet Qualitätspolitik, Zuständigkeiten, Abläufe und Ressourcen. {cite(311)} Ein integriertes System verbindet z. B. Qualität und Umweltmanagement. {cite(309)}
+**QM-System** verbindet Qualitätspolitik, Zuständigkeiten, Abläufe und Ressourcen. {cite(311)} Integriert = z. B. Qualität + Umwelt. {cite(309)}
 </div>
 <Timeline events={[
   {label:'1–3',title:'Vorbereiten',text:<>Projekt vorbereiten → Ziele setzen → Ist aufnehmen. {cite(312)}</>},
-  {label:'4–6',title:'Aufbauen',text:<>Lücken analysieren → System festlegen → Maßnahmen umsetzen. {cite(312)}</>},
-  {label:'7–9',title:'Nachweisen',text:<>Wirksamkeit prüfen → Zertifizierung vorbereiten → zertifizieren. {cite(312)}</>},
+  {label:'4–6',title:'Aufbauen',text:'Lücken analysieren → System festlegen → Maßnahmen umsetzen.'},
+  {label:'7–9',title:'Nachweisen',text:'Wirksamkeit prüfen → Zertifizierung vorbereiten → zertifizieren.'},
 ]} />
 </Columns>
 
@@ -548,31 +512,25 @@ Logistik separat = pünktliche Lieferpositionen / Lieferungen × 100. {cite(118)
 
 <CompareCard items={[
   {title:'Was wird geprüft?',accent:'accent',subtitle:cite(318),points:['Produkt, Prozess oder gesamtes System']},
-  {title:'Wer prüft?',accent:'purple',subtitle:cite(319),points:['1st Party · eigene Organisation','2nd Party · extern beim Lieferanten','3rd Party · Zertifizierungsstelle']},
-  {title:'Wie wird geprüft?',accent:'positive',subtitle:cite(320),points:['Planen → Nachweise sammeln → Ergebnisse besprechen → Bericht → Maßnahmen verfolgen']},
+  {title:'Wer prüft?',accent:'purple',subtitle:cite(319),points:['1st Party · eigene Organisation','2nd Party · beim Lieferanten','3rd Party · Zertifizierungsstelle']},
+  {title:'Wie?',accent:'positive',subtitle:cite(320),points:['Planen → Nachweise sammeln → besprechen → Bericht → Maßnahmen verfolgen']},
 ]} />
 
-<Callout type="pitfall" title={<>Abgeleitet · Zertifiziertes System ≠ fehlerfreie Produkte {cite(318)}</>}>
-
-Beispielzyklus → Zertifizierung → Überwachung → nach drei Jahren Wiederholungsaudit. {cite(322)}
-
-</Callout>
+Zertifizierung → Überwachung → nach drei Jahren Wiederholungsaudit. {cite(322)} <Abgeleitet />Zertifiziertes System ≠ fehlerfreie Produkte.
 
 ### TQM · Alle tragen zum langfristigen Erfolg bei
 
-Ziele sind Kundenzufriedenheit und gesellschaftlicher Nutzen. {cite(323)} Die **Balanced Scorecard** übersetzt Strategie in Ziele, Kennzahlen, Vorgaben und Maßnahmen für Finanzen, Kunden, interne Prozesse sowie Lernen und Entwicklung. {cite(263)}
+Ziele sind Kundenzufriedenheit und gesellschaftlicher Nutzen. {cite(323)}
 
 <Columns>
-<Card compact tone="accent" title="EFQM 2014 · Befähiger 50 %">
+<Card compact tone="accent" title={<>EFQM 2014 · Befähiger 50 % {cite(325)}</>}>
 
-Je **10 %** für Führung, Mitarbeiter, Strategie, Partnerschaften und Ressourcen sowie Prozesse, Produkte und Dienstleistungen. {cite(325)}
+Je **10 %** · Führung · Mitarbeiter · Strategie · Partnerschaften und Ressourcen · Prozesse, Produkte und Dienstleistungen.
 
 </Card>
 <Card compact tone="positive" title="Ergebnisse 50 %">
 
-Je **10 %** für Mitarbeiter und Gesellschaft. {cite(325)}
-
-Je **15 %** für Kunden und Schlüsselergebnisse. {cite(325)}
+Je **10 %** · Mitarbeiter · Gesellschaft. Je **15 %** · Kunden · Schlüsselergebnisse.
 
 </Card>
 </Columns>
@@ -583,20 +541,21 @@ Je **15 %** für Kunden und Schlüsselergebnisse. {cite(325)}
 
 <section id="quellen">
 
-## Quellen und Leseschlüssel
+<NurLesen title="Quellen und Hinweise zum Skriptstand">
 
-**Gesamtskript** · „Vorlesung gesamt.pdf“, Qualitätsmanagement V 2.0, Oktober 2025, 327 PDF-Seiten. „S.“ zählt ab dem Deckblatt, „F.“ folgt der gedruckten Nummer. Kapitel und Abschnitt des Einzelthemas stehen im Linktitel. Die Links führen zum Abschnitt, nicht zur PDF-Datei.
+**Gesamtskript** · „Vorlesung gesamt.pdf“, Qualitätsmanagement V 2.0, Oktober 2025, 327 PDF-Seiten. „S.“ zählt ab dem Deckblatt, „F.“ folgt der gedruckten Nummer. Die Links führen zum Abschnitt des Einzelthemas, nicht zur PDF-Datei.
 
 **AB 1** · „202411 HDBW WS2425 Vorlesung Qualitätsmanagement – Gesamte Unterlagen Prozessmanagement (1).pdf“, Seite 1 von 7, Prozessidentifikation und -abgrenzung „Beschaffung durchführen“. {cite('AB1')}
 
-### Hinweise zum Skriptstand
-
-- **Zehnerregel** · Die Nummern 1–5 ordnen die fünf Stufen zu. Die Verbindung der gedruckten Faktoren ist schematisch. {cite(41)} Auch die Kano-Kurven sind qualitativ. {cite(58)}
-- **Ordnung** · Die Folie verneint die Rangfolge ordinaler Merkmale. Die Einordnung im Hefteintrag folgt dem Notenbeispiel. {cite(142)}
-- **Phasen** · Der Ablauf folgt der Übersicht. {cite(181)} Die Detailfolien benennen Phase 3 und 4 anders. {cite(187)} {cite(189)} Im Turtle-Modell steht zweimal „Womit?“, unten links sind Kennzahlen gemeint. {cite(186)}
+- **Zehnerregel und Kano** · Die Verbindung der gedruckten Faktoren ist schematisch, die Kano-Kurven sind qualitativ. {cite(41)} {cite(58)}
+- **Ordinale Merkmale** · Die Folie verneint die Rangfolge ordinaler Merkmale. Der Hefteintrag folgt dem Notenbeispiel. {cite(142)}
+- **Prozessphasen** · Der Ablauf folgt der Übersicht. {cite(181)} Die Detailfolien benennen Phase 3 und 4 anders. {cite(187)} Im Turtle-Modell steht zweimal „Womit?“; unten links sind Kennzahlen gemeint. {cite(186)}
+- **Qualitätssicherung** · Das Skript nennt sie als vierte QM-Aufgabe, definiert sie im Ausschnitt aber nicht eigens. {cite(123)}
 - **Störungskosten** · Für 2.180 Minuten nennt die Übersicht 3.678,75 €. {cite(220)} Die Detailkosten ergeben **abgeleitet** 3.684,20 €. {cite('222–223')}
-- **QFD** · Der Text nennt 31 % für den Kraftaufwand. {cite(252)} Die Tabellen zeigen 49 %. Die Prozentzeile ergibt **abgeleitet** 110 %. {cite('253–254')}
-- **Statistik** · Die Glockenkurve ist schematisch, die vier Intervallanteile sind gedruckt. {cite(274)} Der Ausschnitt nennt Korrelation und Brainstorming als Q7. {cite(266)} Die Folien 316–327 und 331–334 fehlen zwischen {cite(279)} und {cite(280)} bzw. {cite(282)} und {cite(283)}.
+- **QFD** · Der Text nennt 31 % für den Kraftaufwand. {cite(252)} Die Tabellen zeigen 49 %, die Prozentzeile ergibt **abgeleitet** 110 %. {cite('253–254')}
+- **Statistik** · Die Intervallanteile sind gedruckt. {cite(274)} Der Ausschnitt nennt Korrelation und Brainstorming als Q7. {cite(266)} Die Folien 316–327 und 331–334 fehlen. {cite(279)} {cite(282)}
 - **Modellstand** · Die ISO-Zuordnung folgt der dargestellten Normenfamilie. {cite(314)} Die Gewichte gehören zum EFQM-Modell von 2014. {cite(325)}
+
+</NurLesen>
 
 </section>

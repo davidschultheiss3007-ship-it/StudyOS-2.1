@@ -7,6 +7,7 @@ const pagesBySection = {
     ['12', 'S. 12 · F. 12'],
     ['13', 'S. 13 · F. 13'],
     ['15', 'S. 15 · F. 15'],
+    ['16', 'S. 16 · F. 16'],
   ],
   'qm1-nichtqualitaet-kundenvertrauen-und-haftung': [
     ['20–21', 'S. 20–21 · F. 21–22'],
@@ -65,6 +66,7 @@ const pagesBySection = {
     ['127', 'S. 127 · F. 134'],
   ],
   'qm2-qualitaetsplanung-und-qm-prozesse': [
+    ['136', 'S. 136 · F. 146'],
     ['137', 'S. 137 · F. 147'],
     ['138', 'S. 138 · F. 148'],
   ],
@@ -74,6 +76,7 @@ const pagesBySection = {
     ['145', 'S. 145 · F. 155'],
   ],
   'qm2-qualitaetspruefung-und-audits': [
+    ['148', 'S. 148 · F. 158'],
     ['150', 'S. 150 · F. 160'],
   ],
   'qm2-pruefplan-merkmale-und-pruefumfang': [
@@ -112,6 +115,7 @@ const pagesBySection = {
     ['189', 'S. 189 · F. 213'],
   ],
   'qm3-regelung-ueberwachung-und-spc': [
+    ['193', 'S. 193 · F. 218'],
     ['191', 'S. 191 · F. 216'],
     ['192', 'S. 192 · F. 217'],
     ['AB1', 'AB 1 · S. 1'],
@@ -132,6 +136,7 @@ const pagesBySection = {
     ['212', 'S. 212 · F. 245'],
   ],
   'qm4-leistungsarten-und-prozesswirkungsgrad': [
+    ['217', 'S. 217 · F. 250'],
     ['218', 'S. 218 · F. 251'],
     ['219', 'S. 219 · F. 252'],
   ],
