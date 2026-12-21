@@ -52,12 +52,15 @@ const pagesBySection = {
     ['99', 'S. 99 · F. 106'],
   ],
   'qm1-bewertungssegmente-und-lieferantenbewertung': [
+    ['112', 'S. 112 · F. 119'],
     ['113', 'S. 113 · F. 120'],
     ['114', 'S. 114 · F. 121'],
     ['115–116', 'S. 115–116 · F. 122–123'],
     ['116', 'S. 116 · F. 123'],
     ['117', 'S. 117 · F. 124'],
     ['118', 'S. 118 · F. 125'],
+    ['119', 'S. 119 · F. 126'],
+    ['120', 'S. 120 · F. 127'],
   ],
   'qm2-prinzip-ziele-und-qualitaetsfaktoren': [
     ['123', 'S. 123 · F. 130'],

@@ -19,9 +19,15 @@ export const cite = page => <Cite {...references[page]} />
 
 <DefinitionBox term="Qualität (ISO 9000:2005)">
 
-Grad, in dem ein **Satz inhärenter Merkmale alle Anforderungen** erfüllt. {cite(47)} <Abgeleitet />Qualität ist ein Erfüllungsgrad. Messen oder bewerten kann man nur die einzelnen Merkmale. Anforderungen kommen von Kunden (Nutzen), Hersteller (Wirtschaftlichkeit) und Allgemeinheit (Sicherheit, Umwelt). {cite(36)}
+Grad, in dem ein **Satz inhärenter Merkmale alle Anforderungen** erfüllt. {cite(47)} <Abgeleitet />Qualität ist ein Erfüllungsgrad. Messen oder bewerten kann man nur die einzelnen Merkmale.
 
 </DefinitionBox>
+
+<DataTable caption={<>Wer stellt welche Anforderungen an Qualität? {cite(36)}</>} columns={[{key:'gruppe',label:'Gruppe'},{key:'ziele',label:'Drei Interessen'}]} rows={[
+  {gruppe:'Kunden',ziele:'Zuverlässigkeit, Gebrauchstauglichkeit und Haltbarkeit'},
+  {gruppe:'Produzenten',ziele:'Marktakzeptanz, wirtschaftliche und beherrschte Produktion, begrenzte Risiken aus Produkthaftung und Garantie'},
+  {gruppe:'Allgemeinheit',ziele:'Sozialverträgliche Produktion, Umweltverträglichkeit und Sicherheit von Produkt und Produktion'},
+]} />
 
 <DataTable caption={<>Garvin · fünf Qualitätsansätze {cite(49)}</>} columns={[{key:'a',label:'Ansatz'},{key:'k',label:'Kern'},{key:'b',label:'Beispiel'}]} rows={[
   {a:'Transzendent',k:'Subjektiv empfunden, „das Formvollendete“',b:'–'},
@@ -153,10 +159,16 @@ Jede Abweichung vom Sollwert erzeugt Verlust. {cite(261)} Robuste Prozesse reagi
 </Columns>
 
 <Columns>
-<DecisionTree root={{label:<>Harte Merkmale messen, weiche beurteilen {cite(54)}</>,children:[
+<div>
+<DecisionTree root={{label:<>Qualitätsmerkmale {cite(54)} {cite(112)}</>,children:[
+  {label:'Harte Merkmale messen',detail:'Länge mit dem Sollwert vergleichen. Gefordert sind 20 mm, gemessen werden 19 mm.'},
+  {label:'Weiche Merkmale beurteilen',detail:'Das Aussehen eines Produkts auf einer Skala von 1 bis 10 bewerten.'},
+]}} />
+<DecisionTree root={{label:'Wie werden Merkmale erfasst?',children:[
   {label:'Quantitativ · Zahlen',detail:<>Stetig → Länge. Diskret → Fehlerzahl. {cite(142)}</>},
   {label:'Qualitativ · Kategorien',detail:<>Nominal → Farbe. Ordinal → Rangfolge, z. B. Noten. {cite(142)}</>},
 ]}} />
+</div>
 <div>
 <Formula title={<>Ausfallrate {cite(145)}</>} expr="\lambda(t)=\frac{f(t)}{1-F(t)}" legend={[
   {sym:'f(t)',desc:'Ausfalldichte'},{sym:'F(t)',desc:'Ausfall bis t (kumuliert)'},
@@ -297,7 +309,13 @@ Voll → verschärft → **normal (Start)** → reduziert → Skip-Lot. Drei gut
 
 </Card>
 <Formula title={<>Vollständiges Messergebnis {cite(99)}</>} expr="M=\bar{x}-u_s\pm u_x" />
-Systematische Abweichung <Formula inline expr="u_s" /> abziehen, zufällige streuen → Unsicherheit <Formula inline expr="u_x" /> angeben. {cite('97–98')} Prüfmittel überwachen und kalibrieren. {cite(161)}
+**Messabweichungen unterscheiden** {cite('97–98')}
+
+- **Systematisch** · Die Ursache ist erfasst. Bekannte Abweichung <Formula inline expr="u_s" /> vom Mittelwert abziehen.
+- **Zufällig** · Nicht erfasste Einflüsse lassen Messwerte streuen. Messunsicherheit <Formula inline expr="u_x" /> angeben.
+- **Grob** · Die Ursache ist vermeidbar.
+
+Prüfmittel überwachen und kalibrieren. {cite(161)}
 </div>
 </Columns>
 
@@ -472,6 +490,34 @@ Leistungsanteile Abfüllprozess: N 66,97 % · S 13,09 % · B 11,10 % · F 8,84 %
 ]} />
 
 **ppm** = **berechtigt** beanstandete Menge / Gesamtmenge × 1 Mio. QZ1 zählt dagegen alle Rügen je Lieferung. {cite('115–116')} Logistik separat = pünktliche Lieferpositionen / Lieferungen × 100. {cite(118)}
+
+<DataTable caption={<>Achslagerwerk GmbH · Rechenweg mit den Formularwerten {cite(120)} <Abgeleitet /></>} columns={[{key:'schritt',label:'Schritt'},{key:'rechnung',label:'Rechnung'},{key:'punkte',label:'Gewichtet',align:'right'}]} rows={[
+  {schritt:'QZ1',rechnung:'100 − 2.000 × 123 / 100.867 ≈ 97,56',punkte:'× 0,5 → 48,78'},
+  {schritt:'ppm',rechnung:'349 / 100.867 × 1 Mio. ≈ 3.460',punkte:'–'},
+  {schritt:'QZ2',rechnung:'100 − 1 × 4 × 3.460 / 1.000 = 86,16',punkte:'× 0,3 → 25,85'},
+  {schritt:'QZ3',rechnung:'Zertifizierung laut Formular · 90',punkte:'× 0,1 → 9,00'},
+  {schritt:'QZ4',rechnung:'100 − 1.000 × 6 / 402 ≈ 85,07',punkte:'× 0,1 → 8,50*'},
+  {schritt:'Qualität',rechnung:'48,78 + 25,85 + 9,00 + 8,50 = 92,13',punkte:'× 0,65 → 59,88'},
+  {schritt:'Logistik',rechnung:'464 / 483 × 100 → 96,06*',punkte:'× 0,35 → 33,62'},
+  {schritt:'Gesamt',rechnung:'59,88 + 33,62 = 93,50',punkte:'A · Grün'},
+]} />
+
+<Callout type="warn" title="Warum weicht die Kontrollrechnung ab?">
+
+**QZ1** ergibt laut Formel mit 483 Lieferungen −409,32 Punkte. Die gedruckten 97,56 ergeben sich mit der Liefermenge von 100.867 Stück. {cite(114)} {cite(120)}
+
+<Abgeleitet /> **Rundung** · Das Formular kürzt die beiden mit Stern markierten Werte. Auf zwei Stellen gerundet ergeben sich bei QZ4 **8,51** und bei der Logistik **96,07**. Die Klasse bleibt **A**.
+
+</Callout>
+
+<DataTable caption={<>Gesamtpunktzahl · 65 % Qualität und 35 % Logistik {cite(119)} {cite(120)}</>} columns={[{key:'bereich',label:'Punkte'},{key:'klasse',label:'Lieferantenklasse'}]} rows={[
+  {bereich:'90 bis 100',klasse:'A · Grün'},
+  {bereich:'80 bis unter 90',klasse:'AB · Gelb'},
+  {bereich:'60 bis unter 80',klasse:'B · Rot'},
+  {bereich:'Über 0 bis unter 60',klasse:'C · Schwarz'},
+]} />
+
+Für Aufträge berücksichtigt das Beispiel **A-Lieferanten**. {cite(119)} Das Formular lässt 0 Punkte offen. {cite(120)}
 
 <Card compact tone="accent" title={<>Balanced Scorecard {cite(263)}</>}>
 
