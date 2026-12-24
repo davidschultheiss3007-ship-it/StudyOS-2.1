@@ -1,0 +1,182 @@
+/* Vorlesung 8 · Gründungsphasen der GmbH */
+
+.wr8-ph__axis {
+  position: relative;
+  height: 3.6rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.wr8-ph__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0.55rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-border) 0%, var(--learning-accent-border) 40%, var(--color-accent) 100%);
+}
+
+.wr8-ph__event {
+  position: absolute;
+  top: 0;
+  display: grid;
+  justify-items: center;
+  transform: translateX(-50%);
+  text-align: center;
+  width: 12rem;
+}
+
+.wr8-ph__event--0 { left: calc(100% / 3); }
+.wr8-ph__event--1 { left: calc(200% / 3); }
+
+.wr8-ph__dot {
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-top: 0.15rem;
+  border-radius: 50%;
+  background: var(--color-bg-card);
+  border: 2px solid var(--color-accent);
+}
+
+.wr8-ph__elabel {
+  margin-top: 0.3rem;
+  font-size: var(--font-size-xs);
+  font-weight: 650;
+  color: var(--wr-ink);
+}
+
+.wr8-ph__enorm {
+  font-size: var(--font-size-xs);
+  color: var(--wr-ink-3);
+}
+
+.wr8-ph__cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wr8-ph__col {
+  margin: 0;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--wr-line);
+  border-radius: var(--radius-lg);
+  background: var(--learning-inset-bg);
+  transition: opacity var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.wr8-ph__col::before {
+  content: none;
+}
+
+.wr8-ph__col:last-child {
+  border-color: var(--learning-accent-border);
+}
+
+.wr8-ph__col.is-dim {
+  opacity: 0.45;
+}
+
+.wr8-ph__col.is-on {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+
+.wr8-ph__when {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: var(--font-size-xs);
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-on-accent-subtle);
+}
+
+.wr8-ph__n {
+  display: inline-grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: var(--learning-accent-surface);
+  font-size: var(--font-size-xs);
+}
+
+.wr8-ph__name {
+  margin: 0.35rem 0 0.55rem;
+  font-family: var(--wr-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--wr-ink);
+}
+
+.wr8-ph__dl {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.45;
+}
+
+.wr8-ph__dl dt {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--wr-ink-3);
+}
+
+.wr8-ph__dl dd {
+  margin: 0.1rem 0 0;
+  color: var(--wr-ink);
+}
+
+.wr8-ph__case {
+  margin: 0.7rem 0 0;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--wr-line);
+  font-family: var(--wr-serif);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  color: var(--wr-ink-2);
+}
+
+@media (max-width: 760px) {
+  .wr8-ph__axis {
+    display: none;
+  }
+
+  .wr8-ph__cols {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .wr8-ph__col {
+    position: relative;
+    margin-left: 0.9rem;
+    border-radius: var(--radius-md);
+  }
+
+  .wr8-ph__col + .wr8-ph__col {
+    margin-top: 2.1rem;
+  }
+
+  .wr8-ph__col + .wr8-ph__col::after {
+    position: absolute;
+    top: -1.75rem;
+    left: 0;
+    font-size: var(--font-size-xs);
+    font-weight: 650;
+    color: var(--color-accent);
+  }
+
+  .wr8-ph__col:nth-child(2)::after { content: '● Notarielle Beurkundung · § 2 GmbHG'; }
+  .wr8-ph__col:nth-child(3)::after { content: '● Eintragung · § 11 Abs. 1 GmbHG'; }
+}
+
+@media print {
+  .wr8-ph .wr-chipset { display: none; }
+  .wr8-ph__col.is-dim { opacity: 1; }
+}

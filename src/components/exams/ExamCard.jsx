@@ -1,10 +1,30 @@
 import { Badge } from '@/components/ui/Badge.jsx';
 import { Button } from '@/components/ui/Button.jsx';
-import { getExamTaskCount, getExamTotalPoints, renderPoints } from './examUtils.jsx';
+import { getExamTaskCount, getExamTotalPoints, getWorkload, renderPoints } from './examUtils.jsx';
 
-export function ExamCard({ exam, onOpen }) {
+export function ExamCard({ exam, onOpen, paper, openRef }) {
   const taskCount = getExamTaskCount(exam);
   const totalPoints = getExamTotalPoints(exam);
+
+  if (paper) {
+    return (
+      <article className="s5-exam-preview">
+        <div className="s5-exam-timing">
+          <strong>{exam.durationMinutes} min</strong>
+          <span>{renderPoints(totalPoints)}</span>
+        </div>
+        <div className="min-w-0">
+          <h3 className="text-lg font-semibold tracking-tight">{exam.title}</h3>
+          <p className="mt-1 text-sm font-medium">{exam.isDemo ? 'Demo · ' : ''}{exam.label && `${exam.label} · `}{getWorkload(exam)}</p>
+          {exam.description && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{exam.description}</p>}
+          {exam.topics?.length > 0 && (
+            <p className="mt-3 text-sm text-muted-foreground" aria-label="Prüfungsthemen">{exam.topics.join(' · ')}</p>
+          )}
+        </div>
+        <Button ref={openRef} onClick={() => onOpen(exam)}>Prüfung öffnen</Button>
+      </article>
+    );
+  }
 
   return (
     <article className="flex flex-col gap-4 rounded-xl border border-border bg-card p-5">

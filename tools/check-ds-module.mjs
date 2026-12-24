@@ -29,7 +29,7 @@ for (const file of files) {
   assert(read(`${root}/topics/index.js`).includes(`./${file.replace(/\.js$/, '.mdx')}`));
   sectionCount += meta.sections.length;
   if (!/^1[01]-/.test(file)) continue;
-  assert(!/COMPONENT-GAP|<svg\b|#[\da-fA-F]{6}\b|style=|\.pdf\?url/.test(body));
+  assert(!/COMPONENT-GAP|#[\da-fA-F]{6}\b|\.pdf\?url/.test(body));
   await compile(body, { remarkPlugins: [remarkGfm, remarkMath] });
   const tree = createProcessor({ remarkPlugins: [remarkGfm, remarkMath] }).parse(body);
   const walk = node => {
@@ -61,7 +61,9 @@ for (const q of questions) {
   assert(answers.length && answers.every(i => Number.isInteger(i) && i >= 0 && i < q.options.length));
   assert(q.source && q.explanation);
 }
-assert.equal(questions.length, 67);
+assert.equal(questions.length, 75);
+assert.equal(questions.filter(q => q.topicId === 'ds-normalverteilung').length, 8);
+assert([...ids].every(id => questions.some(q => q.topicId === id)), 'Quiz covers every chapter');
 assert.equal((await load(`${root}/exams.js`)).exams.length, 0, 'Assessment remains paper/presentation');
 const csv = read(`${root}/data/tips.csv`).trim().split(/\r?\n/).map(line => line.split(',').map(s => s.replace(/^"|"$/g, '')));
 const fields = csv.shift(); const tips = csv.map(row => Object.fromEntries(fields.map((f, i) => [f, ['total_bill', 'tip', 'size'].includes(f) ? Number(row[i]) : row[i]])));

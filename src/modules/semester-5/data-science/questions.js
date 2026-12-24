@@ -725,6 +725,126 @@ export const questions = [
     explanation: 'Vermeide 3D, und setze Farben nur ein, wenn sie den Vergleich unterstützen. Eine bewusst gewählte Achsenskalierung und Boxplots für den Gruppenvergleich fördern dagegen den visuellen Vergleich.',
   },
   {
+    id: 'ds-normalverteilung-q01',
+    topicId: 'ds-normalverteilung',
+    source: 'Analyse von Finanzdaten & Data Science · Kapitel 5 · Folien 233–236',
+    type: 'single',
+    question: 'Zwei Normalverteilungen haben denselben Mittelwert. Wie verändert sich die Dichtekurve bei größerer Standardabweichung?',
+    options: [
+      'Sie verschiebt sich nach rechts und behält ihre Höhe.',
+      'Sie wird schmaler und höher.',
+      'Sie wird breiter und flacher.',
+      'Ihre Gesamtfläche nimmt zu.'
+    ],
+    correctAnswer: 2,
+    explanation: 'Die Lage bleibt gleich. Die Streuung wächst, sodass sich dieselbe Fläche von 1 auf einen breiteren Bereich verteilt.'
+  },
+  {
+    id: 'ds-normalverteilung-q02',
+    topicId: 'ds-normalverteilung',
+    source: 'Analyse von Finanzdaten & Data Science · Kapitel 5 · Folien 239–240',
+    type: 'single',
+    question: 'Wie ist ein z-Wert von −3 zu lesen?',
+    options: [
+      'Der Messwert liegt drei Standardabweichungen unter dem Mittelwert.',
+      'Der Messwert ist zwingend negativ.',
+      'Der Messwert liegt drei Prozent unter dem Mittelwert.',
+      'Die Standardabweichung beträgt −3.'
+    ],
+    correctAnswer: 0,
+    explanation: 'Bei z = (x − μ) / σ beschreibt das Vorzeichen die Richtung und der Betrag die Entfernung in Standardabweichungen. Der Rohwert x kann positiv sein.'
+  },
+  {
+    id: 'ds-normalverteilung-q03',
+    topicId: 'ds-normalverteilung',
+    source: 'Analyse von Finanzdaten & Data Science · Kapitel 5 · Folien 241–242',
+    type: 'single',
+    question: 'Für einen normalverteilten Testwert liefert xpnorm(60, mean = 55, sd = 15) den Wert 0,6305587. Was bedeutet das?',
+    options: [
+      'Rund 63 % erzielen genau 60 Punkte.',
+      'Rund 63 % erzielen mehr als 60 Punkte.',
+      '60 % erzielen höchstens 63 Punkte.',
+      'Rund 63 % erzielen höchstens 60 Punkte.'
+    ],
+    correctAnswer: 3,
+    explanation: 'xpnorm liefert die Fläche links der gegebenen Grenze. Der Anteil oberhalb von 60 liegt entsprechend bei rund 37 %.'
+  },
+  {
+    id: 'ds-normalverteilung-q04',
+    topicId: 'ds-normalverteilung',
+    source: 'Analyse von Finanzdaten & Data Science · Kapitel 5 · Folien 243–245',
+    type: 'single',
+    question: 'Welche Grenzen schließen bei normalverteilten Werten mit μ = 100 und σ = 15 ungefähr 95 % der Werte um den Mittelwert ein?',
+    options: [
+      '85 und 115',
+      '70 und 130',
+      '55 und 145',
+      '95 und 105'
+    ],
+    correctAnswer: 1,
+    explanation: 'Die 68–95–99,7-Regel ordnet rund 95 % dem Intervall μ ± 2σ zu. Hier ergibt das 100 ± 30.'
+  },
+  {
+    id: 'ds-normalverteilung-q05',
+    topicId: 'ds-normalverteilung',
+    source: 'Analyse von Finanzdaten & Data Science · Kapitel 5 · Folien 246–247',
+    type: 'single',
+    question: 'Du kennst die Verteilung und suchst die Punktgrenze, die 90 % der Ergebnisse nicht überschreiten. Was berechnest du?',
+    options: [
+      'Die Dichte an der Stelle 90',
+      'Das 0,9-Quantil der Verteilung',
+      'Die Verteilungsfunktion an der Stelle 0,9',
+      'Die Standardabweichung der oberen 10 %'
+    ],
+    correctAnswer: 1,
+    explanation: 'Die Quantilsfunktion übersetzt eine vorgegebene Wahrscheinlichkeit in eine Wertegrenze. Die Verteilungsfunktion geht den umgekehrten Weg.'
+  },
+  {
+    id: 'ds-normalverteilung-q06',
+    topicId: 'ds-normalverteilung',
+    source: 'Analyse von Finanzdaten & Data Science · Kapitel 5 · Folien 255–256',
+    type: 'single',
+    question: 'Gabi erreicht 65 Punkte bei μ = 50 und σ = 10. Max erreicht 230 Punkte bei μ = 200 und σ = 30. Wer liegt relativ zur eigenen Testgruppe weiter über dem Mittelwert?',
+    options: [
+      'Max, denn sein Rohwert ist höher.',
+      'Beide liegen gleich weit darüber.',
+      'Gabi, denn ihr z-Wert ist höher.',
+      'Max, denn sein absoluter Abstand zum Mittelwert ist größer.'
+    ],
+    correctAnswer: 2,
+    explanation: 'Für Gabi ergibt sich (65 − 50) / 10 = 1,5, für Max (230 − 200) / 30 = 1. Der standardisierte Abstand macht die beiden Tests vergleichbar.'
+  },
+  {
+    id: 'ds-normalverteilung-q07',
+    topicId: 'ds-normalverteilung',
+    source: 'Analyse von Finanzdaten & Data Science · Kapitel 5 · Folie 264',
+    type: 'single',
+    question: 'Welche Beobachtung im Normal-Q-Q-Plot spricht für eine gute Übereinstimmung mit der Normalverteilung?',
+    options: [
+      'Die empirischen Quantile liegen nahe der Referenzgeraden.',
+      'Alle Punkte liegen nahe einer horizontalen Linie.',
+      'Die Punkte weichen an beiden Enden systematisch stark ab.',
+      'Die Stichprobenwerte liegen in zeitlicher Reihenfolge vor.'
+    ],
+    correctAnswer: 0,
+    explanation: 'Der Plot vergleicht empirische mit theoretischen Quantilen. Ein annähernd gerader Verlauf stützt die Modellannahme, liefert aber keinen Beweis.'
+  },
+  {
+    id: 'ds-normalverteilung-q08',
+    topicId: 'ds-normalverteilung',
+    source: 'Analyse von Finanzdaten & Data Science · Kapitel 5 · Folie 272',
+    type: 'single',
+    question: 'Welche Eigenschaften einer Verteilung prüft der Jarque-Bera-Test gemeinsam auf Abweichungen von der Normalverteilung?',
+    options: [
+      'Mittelwert und Median',
+      'Minimum und Maximum',
+      'Varianz und Standardabweichung',
+      'Schiefe und Wölbung'
+    ],
+    correctAnswer: 3,
+    explanation: 'Die Teststatistik erfasst Abweichungen von den für die Normalverteilung erwarteten Werten der Schiefe und Kurtosis.'
+  },
+  {
     "id": "ds-test-q01",
     "topicId": "ds-hypothesentests",
     "source": "Analyse von Finanzdaten & Data Science · Folien 277–279",

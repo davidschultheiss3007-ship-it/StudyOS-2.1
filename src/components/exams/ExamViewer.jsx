@@ -4,9 +4,9 @@ import { Badge } from '@/components/ui/Badge.jsx';
 import { Button } from '@/components/ui/Button.jsx';
 import { ExamSection } from './ExamSection.jsx';
 import { SolutionToggle } from './SolutionToggle.jsx';
-import { getExamTaskCount, getExamTotalPoints, renderPoints } from './examUtils.jsx';
+import { getExamTaskCount, getExamTotalPoints, getWorkload, renderPoints } from './examUtils.jsx';
 
-export function ExamViewer({ exam, onBack }) {
+export function ExamViewer({ exam, onBack, paper, titleRef }) {
   const [showSolutions, setShowSolutions] = useState(false);
   const sectionsWithOffsets = (exam.sections ?? []).reduce((items, section) => {
     const previous = items.at(-1);
@@ -15,8 +15,8 @@ export function ExamViewer({ exam, onBack }) {
   }, []);
 
   return (
-    <section className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <section className={paper ? 's5-exam-paper flex flex-col gap-6' : 'flex flex-col gap-6'}>
+      <div ref={paper ? titleRef : undefined} tabIndex={paper ? -1 : undefined} className="flex scroll-mt-5 flex-wrap items-center justify-between gap-3">
         <Button variant="ghost" size="sm" onClick={onBack}>
           <ArrowLeft className="size-4" aria-hidden="true" /> Zurück zu Prüfungen
         </Button>
@@ -36,7 +36,7 @@ export function ExamViewer({ exam, onBack }) {
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground" aria-label="Prüfungsdaten">
           <span>{exam.durationMinutes ?? 0} min</span>
           <span>{renderPoints(getExamTotalPoints(exam))}</span>
-          <span>{getExamTaskCount(exam)} Aufgaben</span>
+          <span>{paper ? getWorkload(exam) : `${getExamTaskCount(exam)} Aufgaben`}</span>
         </div>
       </header>
 
@@ -59,9 +59,23 @@ export function ExamViewer({ exam, onBack }) {
         </div>
       )}
 
+      {paper && sectionsWithOffsets.length > 1 && (
+        <nav className="s5-exam-index" aria-label="Prüfungsteile">
+          {sectionsWithOffsets.map(({ section }) => (
+            <button type="button" key={section.id} onClick={() => {
+              const target = document.getElementById(`paper-${section.id}`);
+              target?.focus({ preventScroll: true });
+              target?.scrollIntoView({ block: 'start' });
+            }}>
+              <span>{section.title}</span>
+              {section.points != null && <span>{renderPoints(section.points)}</span>}
+            </button>
+          ))}
+        </nav>
+      )}
       <div className="flex flex-col gap-8">
         {sectionsWithOffsets.map(({ section, startIndex }) => (
-          <ExamSection key={section.id} section={section} startIndex={startIndex} showSolutions={showSolutions} revealMode={exam.revealMode} />
+          <ExamSection paper={paper} key={section.id} section={section} startIndex={startIndex} showSolutions={showSolutions} revealMode={exam.revealMode} />
         ))}
       </div>
     </section>

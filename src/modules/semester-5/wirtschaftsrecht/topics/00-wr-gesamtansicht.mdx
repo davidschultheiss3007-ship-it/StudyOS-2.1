@@ -18,24 +18,19 @@ import Kapitel9 from './10-wr-verein-ag-und-se.mdx';
 import { meta as kapitel9 } from './10-wr-verein-ag-und-se.js';
 import Kapitel10 from './09-wr-gesetzestexte-und-definitionen.mdx';
 import { meta as kapitel10 } from './09-wr-gesetzestexte-und-definitionen.js';
-import { proseComponents } from '@/components/learning/visuals/prose.jsx';
-
-export const List = proseComponents.ul;
-export const Item = proseComponents.li;
+import { Kapitelweg, Wiederholung } from './studio-wr1/Register.jsx';
 
 <section id="wr-gesamt-kapitel-1">
 
 <ChapterDivider number={1} title={"Vorlesung 1 · Kaufleute im Handelsrecht"} source={"Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 1 · Folien 1–57"} />
 
+<Kapitelweg kapitel={kapitel1} frage="Wann ändert sich Annas Status und welche Folgen hängen daran?" />
+
 <Kapitel1 />
 
 ### Lernanker und Prüfungsschwerpunkte
 
-<Card title="Kernaussagen" tone="accent">
-<List>{kapitel1.keyTakeaways.map((text, index) => <Item key={index}>{text}</Item>)}</List>
-</Card>
-
-<ExamFocusBox examFocus={kapitel1.examFocus} pitfalls={kapitel1.pitfalls} />
+<Wiederholung kapitel={kapitel1} />
 
 </section>
 
@@ -43,15 +38,13 @@ export const Item = proseComponents.li;
 
 <ChapterDivider number={2} title={"Vorlesung 2 · Handelsregister"} source={"Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 2 · Folien 1–31"} />
 
+<Kapitelweg kapitel={kapitel2} frage="Welche Information konnte ein Geschäftspartner im Register finden?" />
+
 <Kapitel2 />
 
 ### Lernanker und Prüfungsschwerpunkte
 
-<Card title="Kernaussagen" tone="accent">
-<List>{kapitel2.keyTakeaways.map((text, index) => <Item key={index}>{text}</Item>)}</List>
-</Card>
-
-<ExamFocusBox examFocus={kapitel2.examFocus} pitfalls={kapitel2.pitfalls} />
+<Wiederholung kapitel={kapitel2} />
 
 </section>
 
@@ -59,15 +52,13 @@ export const Item = proseComponents.li;
 
 <ChapterDivider number={3} title={"Vorlesung 3 · Firmenrecht"} source={"Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 3 · Folien 1–55"} />
 
+<Kapitelweg kapitel={kapitel3} frage="Welchen Namen darf die GmbH führen und was übernimmt sie mit einer fremden Firma?" />
+
 <Kapitel3 />
 
 ### Lernanker und Prüfungsschwerpunkte
 
-<Card title="Kernaussagen" tone="accent">
-<List>{kapitel3.keyTakeaways.map((text, index) => <Item key={index}>{text}</Item>)}</List>
-</Card>
-
-<ExamFocusBox examFocus={kapitel3.examFocus} pitfalls={kapitel3.pitfalls} />
+<Wiederholung kapitel={kapitel3} />
 
 </section>
 
@@ -75,15 +66,13 @@ export const Item = proseComponents.li;
 
 <ChapterDivider number={4} title={"Vorlesung 4 · Prokura und Handlungsvollmacht"} source={"Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 4 · Folien 1–59"} />
 
+<Kapitelweg kapitel={kapitel4} frage="Wessen Unterschrift bindet Annas GmbH?" />
+
 <Kapitel4 />
 
 ### Lernanker und Prüfungsschwerpunkte
 
-<Card title="Kernaussagen" tone="accent">
-<List>{kapitel4.keyTakeaways.map((text, index) => <Item key={index}>{text}</Item>)}</List>
-</Card>
-
-<ExamFocusBox examFocus={kapitel4.examFocus} pitfalls={kapitel4.pitfalls} />
+<Wiederholung kapitel={kapitel4} />
 
 </section>
 
@@ -91,15 +80,13 @@ export const Item = proseComponents.li;
 
 <ChapterDivider number={5} title={"Vorlesung 5 · Der Handelsvertreter"} source={"Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 5 · Folien 1–55"} />
 
+<Kapitelweg kapitel={kapitel5} frage="Was kann Max während seiner Tätigkeit und nach dem Vertragsende verlangen?" />
+
 <Kapitel5 />
 
 ### Lernanker und Prüfungsschwerpunkte
 
-<Card title="Kernaussagen" tone="accent">
-<List>{kapitel5.keyTakeaways.map((text, index) => <Item key={index}>{text}</Item>)}</List>
-</Card>
-
-<ExamFocusBox examFocus={kapitel5.examFocus} pitfalls={kapitel5.pitfalls} />
+<Wiederholung kapitel={kapitel5} />
 
 </section>
 
@@ -107,15 +94,13 @@ export const Item = proseComponents.li;
 
 <ChapterDivider number={6} title={"Vorlesung 6 · Handelsgeschäfte und Handelskauf"} source={"Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 6 · Folien 1–58"} />
 
+<Kapitelweg kapitel={kapitel6} frage="Was verändert sich für die GmbH beim Bestellen, Bezahlen und Prüfen der Ware?" />
+
 <Kapitel6 />
 
 ### Lernanker und Prüfungsschwerpunkte
 
-<Card title="Kernaussagen" tone="accent">
-<List>{kapitel6.keyTakeaways.map((text, index) => <Item key={index}>{text}</Item>)}</List>
-</Card>
-
-<ExamFocusBox examFocus={kapitel6.examFocus} pitfalls={kapitel6.pitfalls} />
+<Wiederholung kapitel={kapitel6} />
 
 </section>
 
@@ -123,15 +108,13 @@ export const Item = proseComponents.li;
 
 <ChapterDivider number={7} title={"Vorlesung 7 · Personengesellschaften und stille Gesellschaft"} source={"Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 7 · Folien 1–58"} />
 
+<Kapitelweg kapitel={kapitel7} frage="Wer handelt für die Gesellschaft und wessen Vermögen steht auf dem Spiel?" />
+
 <Kapitel7 />
 
 ### Lernanker und Prüfungsschwerpunkte
 
-<Card title="Kernaussagen" tone="accent">
-<List>{kapitel7.keyTakeaways.map((text, index) => <Item key={index}>{text}</Item>)}</List>
-</Card>
-
-<ExamFocusBox examFocus={kapitel7.examFocus} pitfalls={kapitel7.pitfalls} />
+<Wiederholung kapitel={kapitel7} />
 
 </section>
 
@@ -139,15 +122,13 @@ export const Item = proseComponents.li;
 
 <ChapterDivider number={8} title={"Vorlesung 8 · Die GmbH"} source={"Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 8 · Folien 1–58"} />
 
+<Kapitelweg kapitel={kapitel8} frage="Welche Pflichten bleiben trotz Haftungsbeschränkung bestehen?" />
+
 <Kapitel8 />
 
 ### Lernanker und Prüfungsschwerpunkte
 
-<Card title="Kernaussagen" tone="accent">
-<List>{kapitel8.keyTakeaways.map((text, index) => <Item key={index}>{text}</Item>)}</List>
-</Card>
-
-<ExamFocusBox examFocus={kapitel8.examFocus} pitfalls={kapitel8.pitfalls} />
+<Wiederholung kapitel={kapitel8} />
 
 </section>
 
@@ -155,15 +136,13 @@ export const Item = proseComponents.li;
 
 <ChapterDivider number={9} title={"Vorlesung 9 · Verein, AG und SE"} source={"Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 9 · Folien 1–58"} />
 
+<Kapitelweg kapitel={kapitel9} frage="Wie verteilen Verein, AG und SE Leitung und Kontrolle?" />
+
 <Kapitel9 />
 
 ### Lernanker und Prüfungsschwerpunkte
 
-<Card title="Kernaussagen" tone="accent">
-<List>{kapitel9.keyTakeaways.map((text, index) => <Item key={index}>{text}</Item>)}</List>
-</Card>
-
-<ExamFocusBox examFocus={kapitel9.examFocus} pitfalls={kapitel9.pitfalls} />
+<Wiederholung kapitel={kapitel9} />
 
 </section>
 
@@ -171,14 +150,12 @@ export const Item = proseComponents.li;
 
 <ChapterDivider number={10} title={"Nachschlagewerk · Gesetzestexte und Definitionen"} source={"Wirtschaftsrecht 2 · Relevante Gesetzestexte · WS 2026/2027 · Seiten 9–356 (Inhaltsverzeichnis: Seiten 1–8)"} />
 
+<Kapitelweg kapitel={kapitel10} frage="Wo steht die Vorschrift und welche Fassung gibt die Sammlung wieder?" />
+
 <Kapitel10 />
 
 ### Lernanker und Prüfungsschwerpunkte
 
-<Card title="Kernaussagen" tone="accent">
-<List>{kapitel10.keyTakeaways.map((text, index) => <Item key={index}>{text}</Item>)}</List>
-</Card>
-
-<ExamFocusBox examFocus={kapitel10.examFocus} pitfalls={kapitel10.pitfalls} />
+<Wiederholung kapitel={kapitel10} />
 
 </section>

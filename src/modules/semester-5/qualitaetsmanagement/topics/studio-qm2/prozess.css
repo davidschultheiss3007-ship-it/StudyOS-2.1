@@ -1,0 +1,114 @@
+/* Kapitel 3 · Prozessmanagement */
+
+/* Phasentreppe: die Stufenhöhe trägt die Achse „Prozessorientierung“. */
+.v2-qm2-treppe { font-family: var(--v2-qm2-din); }
+.v2-qm2-treppe ol { list-style: none; margin: 0; padding: 0; }
+.v2-qm2-treppe li { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.85rem 0.9rem; border-top: 3px solid var(--color-module-orange); background: color-mix(in srgb, var(--color-module-orange) calc(7% + var(--i) * 5%), var(--learning-sheet-bg)); }
+.v2-qm2-treppe li > span { font-size: 0.82rem; font-weight: 600; color: var(--color-text-secondary); }
+.v2-qm2-treppe li > strong { font-size: 1.02rem; font-weight: 700; line-height: 1.22; color: var(--color-text-primary); overflow-wrap: anywhere; hyphens: auto; }
+.v2-qm2-treppe li > em { font-style: normal; font-size: 0.83rem; line-height: 1.4; color: var(--color-text-secondary); }
+.v2-qm2-treppe li small { display: block; font-size: 0.78rem; color: var(--color-text-muted); }
+.v2-qm2-treppe__x, .v2-qm2-treppe__y { display: block; font-size: 0.86rem; font-weight: 650; color: var(--color-text-secondary); }
+.v2-qm2-treppe__x { margin-top: 0.5rem; text-align: right; }
+.v2-qm2-treppe__y { margin-bottom: 0.5rem; }
+@media (max-width: 859px) {
+  .v2-qm2-treppe li { margin-left: calc(var(--i) * 0.7rem); }
+}
+@media (min-width: 860px) {
+  .v2-qm2-treppe { position: relative; padding-left: 2rem; }
+  .v2-qm2-treppe ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; min-height: 25rem; border-left: 1.5px solid var(--color-text-secondary); border-bottom: 1.5px solid var(--color-text-secondary); }
+  .v2-qm2-treppe li { min-height: calc(9rem + var(--i) * 3.7rem); }
+  .v2-qm2-treppe__y { position: absolute; left: 0; bottom: 3rem; margin: 0; writing-mode: vertical-rl; transform: rotate(180deg); }
+}
+
+/* Sechs Ebenen: Bildspalte und Bedeutung auf einer Zeile. */
+.v2-qm2-ebenen { list-style: none; margin: 0; padding: 0; }
+.v2-qm2-ebenen li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.5rem 1rem; align-items: center; padding-block: 0.8rem; border-top: 1px solid var(--color-border); }
+.v2-qm2-ebenen li > b { font-family: var(--v2-qm2-din); font-size: 1.7rem; font-weight: 700; line-height: 1; color: color-mix(in srgb, var(--color-module-orange) 65%, var(--color-text-primary)); }
+.v2-qm2-ebenen__bild { display: block; width: 100%; max-width: 34rem; height: auto; }
+.v2-qm2-ebenen p { grid-column: 2; margin: 0; font-size: 0.93rem; line-height: 1.5; color: var(--color-text-secondary); }
+.v2-qm2-ebenen p strong { display: block; font-size: 1rem; font-weight: 680; color: var(--color-text-primary); overflow-wrap: anywhere; }
+@media (min-width: 860px) {
+  .v2-qm2-ebenen li { grid-template-columns: 2.6rem minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.6rem; }
+  .v2-qm2-ebenen p { grid-column: 3; }
+}
+
+/* Technologiewechsel: drei Schritte, die in das Kriterium münden. */
+.v2-qm2-technik { display: grid; gap: 1rem 1.6rem; font-size: 0.95rem; line-height: 1.55; color: var(--color-text-secondary); }
+.v2-qm2-technik p, .v2-qm2-technik ul { margin: 0; }
+.v2-qm2-technik ul { padding-left: 1.1rem; list-style: disc; }
+.v2-qm2-technik strong { display: block; margin-bottom: 0.25rem; font-size: 1.05rem; font-weight: 680; line-height: 1.28; color: var(--color-text-primary); }
+.v2-qm2-technik > *:not(:last-child) { padding-bottom: 1rem; border-bottom: 1px solid var(--color-border); }
+.v2-qm2-technik__ziel { padding: 1rem 1.1rem; background: color-mix(in srgb, var(--color-module-purple) 13%, var(--learning-sheet-bg)); }
+.v2-qm2-technik__ziel strong { margin: 0.35rem 0 0; font-size: 1.5rem; letter-spacing: -0.02em; }
+@media (min-width: 860px) {
+  .v2-qm2-technik { grid-template-columns: 1fr 1.05fr 1.2fr 1.15fr; }
+  .v2-qm2-technik > *:not(:last-child) { padding: 1rem 1.2rem 1rem 0; border-bottom: 0; border-right: 1px solid var(--color-border); }
+}
+
+/* Vier Verfahren: Zeile = Regelung oder Überwachung, Spalte = Prüfumfang. */
+.v2-qm2-verf { display: grid; gap: 1.1rem 2.4rem; }
+.v2-qm2-verf__kopf { padding-bottom: 0.45rem; border-bottom: 2px solid var(--color-module-orange); font-size: 0.93rem; color: var(--color-text-secondary); }
+.v2-qm2-verf__kopf:not(:first-child) { margin-top: 0.8rem; border-color: var(--color-accent); }
+.v2-qm2-verf__kopf strong { margin-right: 0.6rem; font-size: 1.15rem; font-weight: 700; color: var(--color-text-primary); }
+.v2-qm2-verf__zelle { min-width: 0; }
+.v2-qm2-verf__zelle p { margin: 0 0 0.6rem; font-size: 0.95rem; color: var(--color-text-secondary); }
+.v2-qm2-verf__zelle p strong { margin-right: 0.35rem; font-size: 1.2rem; font-weight: 720; color: var(--color-text-primary); }
+.v2-qm2-verf__zelle svg { display: block; width: 100%; height: auto; }
+.v2-qm2-verf__zelle text { font-family: var(--v2-qm2-din); }
+@media (min-width: 760px) {
+  .v2-qm2-verf { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .v2-qm2-verf__kopf { grid-column: 1 / -1; }
+}
+
+/* Prozessblatt: Durchlauf in der Mitte, Kunden und Ressourcen darunter. */
+.v2-qm2-blatt { display: grid; margin: 0; border: 1.5px solid var(--color-text-secondary); background: var(--color-surface); }
+.v2-qm2-blatt > div { min-width: 0; padding: 0.7rem 0.8rem 0.85rem; border-bottom: 1px solid var(--color-border-strong); }
+.v2-qm2-blatt dt { font-size: 0.78rem; font-weight: 600; line-height: 1.35; color: var(--color-text-muted); overflow-wrap: break-word; hyphens: auto; }
+.v2-qm2-blatt dt span { display: inline-block; min-width: 1.4em; margin-right: 0.3rem; font-family: var(--v2-qm2-din); font-weight: 700; color: color-mix(in srgb, var(--color-module-teal) 70%, var(--color-text-primary)); }
+.v2-qm2-blatt dd { margin: 0.3rem 0 0; font-size: 0.93rem; font-weight: 560; line-height: 1.42; color: var(--color-text-primary); overflow-wrap: break-word; hyphens: auto; }
+.v2-qm2-blatt .v2-qm2-blatt__frage { margin-top: 0.4rem; font-size: 0.8rem; font-weight: 400; color: var(--color-text-secondary); }
+.v2-qm2-blatt > [data-feld='name'] dd:first-of-type { font-size: 1.3rem; font-weight: 720; line-height: 1.15; }
+.v2-qm2-blatt > :is([data-feld='ausloeser'], [data-feld='erster'], [data-feld='letzter'], [data-feld='outcome']) { background: color-mix(in srgb, var(--color-module-teal) 11%, var(--color-surface)); }
+.v2-qm2-blatt .v2-qm2-blatt__zeile { min-height: 3.2rem; background: repeating-linear-gradient(to bottom, transparent 0 1.5rem, var(--color-border-strong) 1.5rem calc(1.5rem + 1px)); }
+@media (min-width: 900px) {
+  .v2-qm2-blatt {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-areas: 'name name zweck zweck zweck zweck' 'ein ausloeser erster letzter outcome aus' 'kunden kunden erwart erwart erwart erwart' 'mensch mensch info info umgebung umgebung' 'erfolg erfolg erfolg erfolg erfolg erfolg';
+  }
+  .v2-qm2-blatt > div { border-right: 1px solid var(--color-border-strong); }
+  .v2-qm2-blatt > [data-feld='name'] { grid-area: name; }
+  .v2-qm2-blatt > [data-feld='zweck'] { grid-area: zweck; border-right: 0; }
+  .v2-qm2-blatt > [data-feld='ein'] { grid-area: ein; }
+  .v2-qm2-blatt > [data-feld='ausloeser'] { grid-area: ausloeser; }
+  .v2-qm2-blatt > [data-feld='erster'] { grid-area: erster; }
+  .v2-qm2-blatt > [data-feld='letzter'] { grid-area: letzter; }
+  .v2-qm2-blatt > [data-feld='outcome'] { grid-area: outcome; }
+  .v2-qm2-blatt > [data-feld='aus'] { grid-area: aus; border-right: 0; }
+  .v2-qm2-blatt > [data-feld='kunden'] { grid-area: kunden; }
+  .v2-qm2-blatt > [data-feld='erwart'] { grid-area: erwart; border-right: 0; }
+  .v2-qm2-blatt > [data-feld='mensch'] { grid-area: mensch; }
+  .v2-qm2-blatt > [data-feld='info'] { grid-area: info; }
+  .v2-qm2-blatt > [data-feld='umgebung'] { grid-area: umgebung; border-right: 0; }
+  .v2-qm2-blatt > [data-feld='erfolg'] { grid-area: erfolg; border-right: 0; }
+}
+
+/* Schreibbögen */
+.v2-qm2-bogen__kopf { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; align-items: baseline; padding-bottom: 0.6rem; }
+.v2-qm2-bogen__kopf strong { flex: 1 1 18rem; font-size: 1.05rem; font-weight: 700; color: var(--color-text-primary); }
+.v2-qm2-bogen__kopf span { flex: 0 1 13rem; border-bottom: 1px solid var(--color-text-muted); font-size: 0.8rem; color: var(--color-text-muted); }
+.v2-qm2-bogen table { width: 100%; border-collapse: collapse; background: var(--color-surface); }
+.v2-qm2-bogen th { padding: 0.5rem 0.55rem; border: 1px solid var(--color-border-strong); font-size: 0.8rem; font-weight: 650; line-height: 1.35; text-align: left; vertical-align: bottom; color: var(--color-text-primary); }
+.v2-qm2-bogen th small { display: block; margin-top: 0.15rem; font-size: 0.78rem; font-weight: 500; color: var(--color-text-secondary); }
+.v2-qm2-bogen td { height: 2.05rem; padding: 0.2rem 0.55rem; border: 1px solid var(--color-border-strong); font-size: 0.82rem; color: var(--color-text-muted); }
+
+@media print {
+  .v2-qm2-blatt, .v2-qm2-verf__zelle, .v2-qm2-treppe { break-inside: avoid; }
+}
+
+@media print {
+ .v2-qm2-bogen table { table-layout:fixed; min-width:0 !important; width:100%; }
+ .v2-qm2-bogen :is(th,td) { padding:.3rem; hyphens:auto; overflow-wrap:anywhere; font-size:8.5pt; }
+ .v2-qm2-bogen th small { font-size:8pt; }
+ .v2-qm2-bogen tr { break-inside:avoid; }
+}

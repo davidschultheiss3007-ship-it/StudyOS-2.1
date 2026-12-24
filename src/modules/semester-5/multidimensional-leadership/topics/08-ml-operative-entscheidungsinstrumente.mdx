@@ -1,28 +1,42 @@
+import { Notiz } from './studio-ml2/kit.jsx';
+import { Zielkatalog, Entscheidungsblatt, Rechenweg } from './studio-ml2/Plan.jsx';
+import { Arbeitsdaten, Massstab, Gegenueber, These, Spalten, Lesestueck } from './studio-ml2/Seminar.jsx';
+import { meta } from './08-ml-operative-entscheidungsinstrumente.js';
+import { MlTopic } from '../design/MlTopic.jsx';
+import { MlInstrumentFinder } from '../design/figures.jsx';
+
+<MlTopic meta={meta}>
+
 <section id="ml-oe-kostenvergleich">
 
 ## Kostenvergleich: Welche Kosten sind relevant?
 
-<Card title="Einordnung · 11.4" tone="accent">
+<MlInstrumentFinder />
+
+
+<Lesestueck title="Einordnung · 11.4" tone="accent">
 
 Operative Planung und Kontrolle beanspruchen einen Großteil der Controllerarbeit. Die Quelle erläutert deshalb **Vorgehen und Anwendungsvoraussetzungen** gebräuchlicher Planungsinstrumente und anschließend zweier Kontrollinstrumente. Der auf S. 322 auslaufende vorherige Abschnitt betont zusätzlich die wichtige und im Zeitverlauf gestiegene Rolle des **kritischen Counterparts**.
 
-</Card>
+</Lesestueck>
 
-<DefinitionBox term="Kostenvergleichsrechnung">
+<These term="Kostenvergleichsrechnung">
 Kurzfristige Handlungsalternativen anhand ihrer entscheidungsrelevanten Kosten vergleichen. Relevant sind **nur Kosten, die sich durch die konkrete Entscheidung verändern oder verändern lassen**.
-</DefinitionBox>
+</These>
 
-<Columns count={3}>
-<Card title="Erfolgswirkungen">Die Unterschiede der Alternativen wirken ausschließlich und direkt als Kosten.</Card>
-<Card title="Kapazität">Keine langfristig wirksame Kapazitätsänderung; dafür wäre eine Investitionsrechnung erforderlich.</Card>
-<Card title="Information">Hinreichende Sicherheit der zu ermittelnden Informationen.</Card>
-</Columns>
+<Spalten variant="oe-kostenvergleich">
+<Lesestueck title="Erfolgswirkungen">Die Unterschiede der Alternativen wirken ausschließlich und direkt als Kosten.</Lesestueck>
+<Lesestueck title="Kapazität">Keine langfristig wirksame Kapazitätsänderung; dafür wäre eine Investitionsrechnung erforderlich.</Lesestueck>
+<Lesestueck title="Information">Hinreichende Sicherheit der zu ermittelnden Informationen.</Lesestueck>
+</Spalten>
 
 Typische Anwendungen sind die Wahl von Fertigungsverfahren sowie kurzfristige Bereitstellungswege für Material und Dienstleistungen.
 
 ### X-presso · Kosten- und Leistungsplan der Instandhaltung
 
-<DataTable caption="Abb. 11-20 · Plankosten in Euro; leere Zellen wie im Druck" columns={['Kostenart / Kennzahl', 'variabel', 'fix', 'gesamt'].map((label, i) => ({key: `c${i}`, label}))} rows={[
+<Rechenweg input="Plankosten" output="Verrechnungssätze">
+
+<Entscheidungsblatt caption="Abb. 11-20 · Plankosten in Euro; leere Zellen wie im Druck" columns={['Kostenart / Kennzahl', 'variabel', 'fix', 'gesamt'].map((label, i) => ({key: `c${i}`, label}))} rows={[
 ['Gemeinkostenlöhne', '906.000', '', '906.000'],
 ['Gehälter', '12.700', '150.000', '150.000'],
 ['Werkzeugkosten', '12.500', '', '12.700'],
@@ -39,17 +53,21 @@ Typische Anwendungen sind die Wahl von Fertigungsverfahren sowie kurzfristige Be
 ['Planverrechnungssatz', '28,22 €', '', '39,99 €'],
 ].map(r => Object.fromEntries(r.map((v, i) => [`c${i}`, v])))} />
 
-<Callout type="warn" title="Quellfehler: verschobene Teilbeträge">
+<Notiz ton="warn" title="Quellfehler: verschobene Teilbeträge">
 In Abb. 11-20 passen ab „Gehälter“ die gedruckten variablen/fixen Beträge zeilenweise nicht zur Gesamtspalte. Die Tabelle erhält diese Druckpositionen. Die Summen sind konsistent und werden im Folgetext verwendet; eine Zuordnung der verschobenen Werte zu vermeintlich richtigen Kostenarten wird hier nicht unterstellt.
-</Callout>
+</Notiz>
 
 <Formula title="Verrechnungssätze gemäß Quelle, gerundet" expr="k_v=\frac{931\,200}{33\,000}=28{,}22\;\text{Euro/h},\qquad k_{voll}=\frac{1\,319\,700}{33\,000}=39{,}99\;\text{Euro/h}" />
+
+</Rechenweg>
 
 ### Reparatur eines Premium-Kaffeevollautomaten
 
 Das Gerät hat einen Verkaufspreis von ca. **10.000 Euro**. Zur Wahl stehen Eigenreparatur und ein externer Dienstleister. Die folgenden drei Rechnungen verwenden dieselben Ausgangsdaten, aber unterschiedliche Kostenbegriffe.
 
-<DataTable caption="Abb. 11-21 · Vergleich kurzfristig relevanter Kosten" columns={[{key:'a',label:'Daten'},{key:'b',label:'Eigeninstandhaltung'},{key:'c',label:'Fremdinstandhaltung'}]} rows={[
+<Rechenweg input="Drei Kostenbegriffe" output="Eigen- oder Fremdinstandhaltung?">
+
+<Entscheidungsblatt ergebnis label="Kurzfristige Entscheidung" caption="Abb. 11-21 · Vergleich kurzfristig relevanter Kosten" columns={[{key:'a',label:'Daten'},{key:'b',label:'Eigeninstandhaltung'},{key:'c',label:'Fremdinstandhaltung'}]} rows={[
 {a:'Instandhaltungsmaterial',b:'51,25 €',c:'99,60 €'},
 {a:'Arbeitszeit der Techniker',b:'7,5 h',c:'5,0 h'},
 {a:'Stundensatz der Techniker',b:'0,00 €',c:'45,00 €'},
@@ -58,7 +76,7 @@ Das Gerät hat einen Verkaufspreis von ca. **10.000 Euro**. Zur Wahl stehen Eige
 {a:'Gesamtkosten',b:'53,75 €',c:'353,53 €'},
 ]} />
 
-<DataTable caption="Abb. 11-21 · Vergleich variabler Kosten" columns={[{key:'a',label:'Daten'},{key:'b',label:'Eigeninstandhaltung'},{key:'c',label:'Fremdinstandhaltung'}]} rows={[
+<Entscheidungsblatt ergebnis label="Variable Kosten" caption="Abb. 11-21 · Vergleich variabler Kosten" columns={[{key:'a',label:'Daten'},{key:'b',label:'Eigeninstandhaltung'},{key:'c',label:'Fremdinstandhaltung'}]} rows={[
 {a:'Instandhaltungsmaterial',b:'51,25 €',c:'99,60 €'},
 {a:'Arbeitszeit der Techniker',b:'7,5 h',c:'5,0 h'},
 {a:'Stundensatz der Techniker',b:'28,22 €',c:'45,00 €'},
@@ -67,7 +85,7 @@ Das Gerät hat einen Verkaufspreis von ca. **10.000 Euro**. Zur Wahl stehen Eige
 {a:'Gesamtkosten',b:'265,40 €',c:'353,53 €'},
 ]} />
 
-<DataTable caption="Abb. 11-21 · Vergleich Vollkosten" columns={[{key:'a',label:'Daten'},{key:'b',label:'Eigeninstandhaltung'},{key:'c',label:'Fremdinstandhaltung'}]} rows={[
+<Entscheidungsblatt ergebnis label="Vollkosten" caption="Abb. 11-21 · Vergleich Vollkosten" columns={[{key:'a',label:'Daten'},{key:'b',label:'Eigeninstandhaltung'},{key:'c',label:'Fremdinstandhaltung'}]} rows={[
 {a:'Instandhaltungsmaterial',b:'51,25 €',c:'99,60 €'},
 {a:'Arbeitszeit der Techniker',b:'7,5 h',c:'5,0 h'},
 {a:'Stundensatz der Techniker',b:'39,99 €',c:'45,00 €'},
@@ -76,20 +94,22 @@ Das Gerät hat einen Verkaufspreis von ca. **10.000 Euro**. Zur Wahl stehen Eige
 {a:'Gesamtkosten',b:'353,68 €',c:'353,53 €'},
 ]} />
 
+</Rechenweg>
+
 <Formula title="Relevante Eigenkosten und Fremdkosten" expr="K_E=51{,}25+2{,}50=53{,}75\;\text{Euro},\qquad K_F=99{,}60+5\cdot45+28{,}93=353{,}53\;\text{Euro}" />
 
-<Callout type="examfocus">
+<Notiz ton="examfocus">
 Bei **Unterbeschäftigung und unveränderbarer Personalkapazität** lösen die 7,5 eigenen Technikerstunden keine zusätzlichen Personalkosten aus. Eigenreparatur spart dann, aus den Druckwerten nachgerechnet, **299,78 Euro**. Variable Kosten zeigen noch einen Vorteil der Eigenreparatur; Vollkosten kehren die Rangfolge wegen einer Differenz von 0,15 Euro um. **Planungsvariabel bedeutet nicht kurzfristig veränderbar.**
-</Callout>
+</Notiz>
 
-<Card title="Grenzen der Empfehlung" tone="warning">
+<Lesestueck title="Grenzen der Empfehlung" tone="warning">
 
 - Die kurzfristige Rechnung setzt freie Technikerstunden voraus. Bei Engpässen muss die andere, durch die Reparatur verdrängte Verwendung der Kapazität einbezogen werden: **regulative Kostendifferenzen / Opportunitätsbetrachtung**.
 - Schlechtere Reparaturqualität kann Neudefekte, Kundenverärgerung und Erlösausfälle auslösen. Dann genügt der reine Kostenvergleich nicht.
 - Nicht unmittelbar monetär quantifizierbare Wirkungen verlangen ergänzend eine Nutzwertanalyse.
 - Die Vollkostentabelle rundet 7,5 × 39,99 auf 299,93 Euro; der Druckwert bleibt erhalten.
 
-</Card>
+</Lesestueck>
 
 <SourceNote>Weber/Schäffer 2016 · 11.4 und 11.4.1 · PDF-Seiten 23–25 · Buch S. 322–324 · Abb. 11-20/11-21</SourceNote>
 </section>
@@ -98,23 +118,27 @@ Bei **Unterbeschäftigung und unveränderbarer Personalkapazität** lösen die 7
 
 ## Gestufte Deckungsbeiträge und Programmplanung
 
-<DefinitionBox term="Deckungsbeitragsrechnung als Entscheidungsmethode">
+<These term="Deckungsbeitragsrechnung als Entscheidungsmethode">
 Den direkt zurechenbaren Erlösen einer Handlungsalternative werden ihre direkt zurechenbaren Kosten gegenübergestellt. Der Rest trägt zur Deckung ohnehin anfallender Kosten bei. Gemeint ist hier eine **Methode zur Lösung von Entscheidungsproblemen**, nicht die Bezeichnung eines ganzen Kostenrechnungssystems.
-</DefinitionBox>
+</These>
+
+<Rechenweg input="Relevante Erlöse und Kosten" output="Deckungsbeitrag">
 
 <Formula expr="DB=E_{relevant}-K_{relevant}" />
 
-<Card title="Wann ein positiver Deckungsbeitrag genügt" tone="accent" exam>
+<Lesestueck title="Wann ein positiver Deckungsbeitrag genügt" tone="accent" exam>
 
 Ohne Kapazitätsengpass erhöht eine Alternative mit positivem Deckungsbeitrag ceteris paribus den Unternehmenserfolg, **wenn alle entscheidungsrelevanten Erfolgswirkungen erfasst sind**. Anwendungsfelder sind Absatz-/Produktionsprogrammplanung (Art, Menge, Preise) und Vertriebspolitik (z. B. Werbemittel oder belieferte Märkte).
 
-</Card>
+</Lesestueck>
+
+</Rechenweg>
 
 ### Vollständige Programmplanung der X-presso AG
 
 Privatkunden **P**: PA, PB, PC, PD; Geschäftskunden **G**: GA, GB. Abb. 11-22 enthält neben der gestuften Erfolgsrechnung bereits die spätere Kapazitätsprüfung. Alle Beträge bleiben wie gedruckt; Stückwerte in Euro, Kapazitäten in Stunden, Mengen in ME.
 
-<DataTable caption="Abb. 11-22 · Zeilen 1–32 und Spalten 1–12 vollständig; leere Zellen bedeuten keine ausgewiesene Angabe" columns={['Zeile','Daten','1 · PA','2 · PB','3 · PC','4 · PD','5 · P insges.','6 · GA','7 · GB','8 · G insges.','9 · P/G insges.','10 · Stelle 1','11 · Stelle 2','12 · Stelle 3'].map((label,i)=>({key:`c${i}`,label}))} rows={[
+<Entscheidungsblatt matrix caption="Abb. 11-22 · Zeilen 1–32 und Spalten 1–12 vollständig; leere Zellen bedeuten keine ausgewiesene Angabe" columns={['Zeile','Daten','1 · PA','2 · PB','3 · PC','4 · PD','5 · P insges.','6 · GA','7 · GB','8 · G insges.','9 · P/G insges.','10 · Stelle 1','11 · Stelle 2','12 · Stelle 3'].map((label,i)=>({key:`c${i}`,label}))} rows={[
 ['1','PLANABSATZMENGEN [ME]','1.200','550','380','750','','2.400','1.250','','','','',''],
 ['2','FERTIGUNGSKAPAZITÄT','','','','','','','','','','3.500,00','500,00','750,00'],
 ['3','Bruttoerlöse','155,20','184,00','225,00','203,60','','95,15','123,90','','','','',''],
@@ -149,11 +173,15 @@ Privatkunden **P**: PA, PB, PC, PD; Geschäftskunden **G**: GA, GB. Abb. 11-22 e
 ['32','Reduzierung PLAN-DB IV','','','','18.780,58','','','','','','','',''],
 ].map(r=>Object.fromEntries(r.map((v,i)=>[`c${i}`,v])))} />
 
+<Rechenweg input="Deckungsbeitragsstufen" output="Beispiel PA" parallel>
+
 <Formula title="Stufen pro Produkt" expr="DB_I=Nettoerl\ddot ose-absatzabh\ddot angige\ Kosten,\qquad DB_{II}=DB_I-Materialeinzelkosten-Fertigungseinzelkosten" />
 <Formula title="Beispiel PA · Rechenweg aus Druckwerten" expr="155{,}20-4{,}10=151{,}10;\quad151{,}10-15{,}65-1{,}99=133{,}46;\quad133{,}46-86{,}15-15{,}99=31{,}32;\quad31{,}32\cdot1\,200=37\,584" />
 
-<Columns count={2}>
-<Card title="Produktgruppe prüfen" tone="teal">
+</Rechenweg>
+
+<Spalten variant="oe-deckungsbeitraege">
+<Lesestueck title="Produktgruppe prüfen" tone="teal">
 
 - Alle sechs Stück-DB II sind positiv.
 - Die DB von GA und GB müssen **gemeinsam die zurechenbaren Fixkosten von Fertigungsbereich 2** decken.
@@ -161,8 +189,8 @@ Privatkunden **P**: PA, PB, PC, PD; Geschäftskunden **G**: GA, GB. Abb. 11-22 e
 - P: 145.507,10 − 78.871,12 = **66.635,98 Euro DB III**.
 - Ohne diese Gruppendeckung könnte der gemeinsame Verzicht und Kapazitätsabbau günstiger sein.
 
-</Card>
-<Card title="Unternehmen prüfen" tone="accent">
+</Lesestueck>
+<Lesestueck title="Unternehmen prüfen" tone="accent">
 
 - DB III beider Gruppen: **84.525,49 Euro**.
 - Abzüglich Fixkosten Fertigungsbereich 1: **52.453,87 Euro**.
@@ -170,8 +198,8 @@ Privatkunden **P**: PA, PB, PC, PD; Geschäftskunden **G**: GA, GB. Abb. 11-22 e
 - Gedrucktes Ergebnis: **19.173,97 Euro DB IV**.
 - Vor Kapazitätsprüfung lautet die Empfehlung: beide Produktgruppen mit allen Produkten anbieten.
 
-</Card>
-</Columns>
+</Lesestueck>
+</Spalten>
 
 <SourceNote>Weber/Schäffer 2016 · 11.4.2 · PDF-Seiten 25–27 · Buch S. 324–326 · Abb. 11-22</SourceNote>
 </section>
@@ -180,12 +208,18 @@ Privatkunden **P**: PA, PB, PC, PD; Geschäftskunden **G**: GA, GB. Abb. 11-22 e
 
 ## Engpassplanung und Grenzen monetärer Kalküle
 
-<KpiGrid items={[{value:'24 h',label:'Freie Kapazität Stelle 1',accent:'positive'},{value:'11 h',label:'Freie Kapazität Stelle 2',accent:'positive'},{value:'−220,30 h',label:'Kapazitätsdefizit Stelle 3',accent:'negative'}]} />
+<Massstab items={[{value:'24 h',label:'Freie Kapazität Stelle 1',accent:'positive'},{value:'11 h',label:'Freie Kapazität Stelle 2',accent:'positive'},{value:'−220,30 h',label:'Kapazitätsdefizit Stelle 3',accent:'negative'}]} />
+
+<Rechenweg input="Kapazität prüfen" output="Deckungsbeitrag je Engpassstunde" parallel>
 
 <Formula title="Kapazitätsprüfung · Stelle 3" expr="48+93{,}50+288{,}80+540=970{,}30\;h;\qquad750-970{,}30=-220{,}30\;h" />
 <Formula title="Spezifischer Deckungsbeitrag" expr="db_{Engpass}=\frac{Plan\text{-}DB_{II}\;insgesamt}{Kapazit\ddot atsbedarf}=\frac{St\ddot uck\text{-}DB_{II}}{Stunden\ je\ ME}" />
 
-<DataTable caption="Abb. 11-22 · Rangfolge am einzigen Engpass (Stelle 3)" columns={[{key:'p',label:'Produkt'},{key:'r',label:'Rang'},{key:'db',label:'DB je Engpassstunde'},{key:'h',label:'Nutzung'},{key:'q',label:'Realisierbare Menge'},{key:'s',label:'DB II insgesamt'}]} rows={[
+</Rechenweg>
+
+<Rechenweg input="Rangfolge" output="Realisierbare Mengen">
+
+<Entscheidungsblatt rang caption="Abb. 11-22 · Rangfolge am einzigen Engpass (Stelle 3)" columns={[{key:'p',label:'Produkt'},{key:'r',label:'Rang'},{key:'db',label:'DB je Engpassstunde'},{key:'h',label:'Nutzung'},{key:'q',label:'Realisierbare Menge'},{key:'s',label:'DB II insgesamt'}]} rows={[
 {p:'PA',r:'1',db:'783,00 €',h:'48,00 h',q:'1.200,00',s:'37.584,00 €'},
 {p:'PB',r:'2',db:'272,88 €',h:'93,50 h',q:'550,00',s:'25.514,50 €'},
 {p:'PC',r:'3',db:'125,95 €',h:'288,80 h',q:'380,00',s:'36.373,60 €'},
@@ -194,44 +228,46 @@ Privatkunden **P**: PA, PB, PC, PD; Geschäftskunden **G**: GA, GB. Abb. 11-22 e
 
 <Formula title="Rechenweg der PD-Zuteilung (aus Quellwerten abgeleitet)" expr="750-48-93{,}50-288{,}80=319{,}70\;h;\qquad x_{PD}=\frac{319{,}70}{0{,}72}=444{,}027\ldots\;ME" />
 
-<Callout type="examfocus">
-Den Engpass in **fallender Reihenfolge des spezifischen DB** verplanen: PA → PB → PC → PD. PD wird auf **444,03 statt 750 ME** reduziert; im Fließtext heißt es vereinfacht 444 Stück. Der gedruckte Plan-DB-IV-Rückgang beträgt **18.780,58 Euro**. Das Ergebnis bleibt knapp positiv: aus den beiden gedruckten Ergebniswerten nachgerechnet **393,39 Euro**. Bei **mehreren Engpässen** nennt die Quelle Verfahren der linearen Programmierung.
-</Callout>
+</Rechenweg>
 
-<Callout type="warn" title="Rundung und Mengenteilbarkeit">
+<Notiz ton="examfocus">
+Den Engpass in **fallender Reihenfolge des spezifischen DB** verplanen: PA → PB → PC → PD. PD wird auf **444,03 statt 750 ME** reduziert; im Fließtext heißt es vereinfacht 444 Stück. Der gedruckte Plan-DB-IV-Rückgang beträgt **18.780,58 Euro**. Das Ergebnis bleibt knapp positiv: aus den beiden gedruckten Ergebniswerten nachgerechnet **393,39 Euro**. Bei **mehreren Engpässen** nennt die Quelle Verfahren der linearen Programmierung.
+</Notiz>
+
+<Notiz ton="warn" title="Rundung und Mengenteilbarkeit">
 Die Quelle rechnet kontinuierlich mit 444,027… ME und druckt 444,03. Eine Ganzzahllösung ist nicht ausgewiesen. 46.035,00 − 27.254,43 ergibt 18.780,57; die Quelle druckt bei der Reduktion 18.780,58. Beide Originalwerte bleiben erhalten.
-</Callout>
+</Notiz>
 
 ### Grenzen und Steckbrief · Abb. 11-23
 
-<Columns count={2}>
-<Card title="Kurzcharakterisierung und Prämissen">
+<Spalten variant="oe-engpass">
+<Lesestueck title="Kurzcharakterisierung und Prämissen">
 
 - Bewertung kurzfristiger Handlungsalternativen ausschließlich mit monetären Größen.
 - Kostenvergleich: allein relevante Kosten; DB-Rechnung: relevante Kosten **und Erlöse**.
 - Kurzfristiger Horizont, gegebene Kapazitäten, hinreichende Planungssicherheit.
 
-</Card>
-<Card title="Merkmale des Vorgehens">
+</Lesestueck>
+<Lesestueck title="Merkmale des Vorgehens">
 
 - Relevante Kosten ermitteln und kostenminimale Alternative wählen.
 - Oder: relevante Kosten/Erlöse ermitteln, DB bilden und die Alternative mit dem höchsten DB wählen; bei einem Engpass Kapazitätsbezug herstellen.
 
-</Card>
-</Columns>
-<CompareCard items={[
+</Lesestueck>
+</Spalten>
+<Gegenueber variant="oe-engpass" items={[
 {title:'Kurzbeurteilung · Vorteile',accent:'positive',points:['Direkte Abbildung des dominanten kurzfristigen Unternehmensziels.','Methodisch einfaches Vorgehen.']},
 {title:'Kurzbeurteilung · Grenzen',accent:'warning',points:['Relevante Kosten/Erlöse müssen für jede Einzelentscheidung bestimmt werden: Informationskosten, Manipulierbarkeit und Informationsdefekte laufender Kostenrechnung.','Nichtmonetäre Wirkungen bleiben ausgeklammert; gegebene Kapazitäten sind häufig nur näherungsweise realistisch.','Einseitige Kurzfristsicht kann zu nachgiebiger Preispolitik führen.']},
 ]} />
 
-<Card title="Entscheidungen und Produkte sind verbunden" tone="warning">
+<Lesestueck title="Entscheidungen und Produkte sind verbunden" tone="warning">
 
 - Erlöse stammen aus Absatzentscheidungen, Kosten aus gesonderten Produktions-/Beschaffungs&shy;entscheidungen. Ihre Zusammenfassung braucht einen hinreichend engen Verbund.
 - **Zeitliche Nachfrageverbunde** (treue Kunden) und **Kaufverbunde zwischen Produkten** können eine isoliert vorteilhafte Produkteinstellung nachteilig machen.
 - Gemeinkosten zeigen Kostenverbunde; auch Erlösverbunde müssen transparent werden. Eine exakte Quantifizierung ist meist kaum möglich.
 - Verkäuferurteile oder Kundenbefragungen können Verbunde aufzeigen. Subjektive Informationen lassen sich ergänzend nutzwertanalytisch strukturieren.
 
-</Card>
+</Lesestueck>
 
 <SourceNote>Weber/Schäffer 2016 · 11.4.2 · PDF-Seiten 27–29 · Buch S. 326–328 · Abb. 11-22/11-23</SourceNote>
 </section>
@@ -240,15 +276,15 @@ Die Quelle rechnet kontinuierlich mit 444,027… ME und druckt 444,03. Eine Ganz
 
 ## Nutzwertanalyse: Ziele und Gewichte
 
-<DefinitionBox term="Nutzwertanalyse">
+<These term="Nutzwertanalyse">
 Mehrdimensionale Bewertung von Handlungsalternativen: unterschiedliche Kriterien werden zu einem Gesamtwert pro Alternative zusammengeführt. Das Verfahren ergänzt oder ersetzt rein monetäre Bewertungen, wenn mehrere Zielsetzungen und nicht exakt monetarisierbare Wirkungen zu berücksichtigen sind. Es dient der **Entscheidungsvorbereitung** und ist wegen seiner subjektiven Prägung durch weitere Instrumente zu ergänzen.
-</DefinitionBox>
+</These>
 
-<Card title="Systematisch, aber subjektiv" tone="accent">
+<Lesestueck title="Systematisch, aber subjektiv" tone="accent">
 
 Als „Utility Analysis“ in den USA entwickelt und insbesondere durch Zangemeister in den 1970er-Jahren in Deutschland eingeführt. Der Vorteil liegt im klaren, teilweise wiederholt zu durchlaufenden Ablauf: **Zielsystem analysieren → gewichten → Alternativen bewerten → aggregieren und vorauswählen**.
 
-</Card>
+</Lesestueck>
 
 ### 1 · Ziele messbar und überschneidungsfrei machen
 
@@ -260,13 +296,17 @@ Als „Utility Analysis“ in den USA entwickelt und insbesondere durch Zangemei
 
 ### 2 · Stufenweise gewichten
 
-<Diagram title="Abb. 11-24 · Zielkatalog: Stufengewicht / Gewicht am Gesamtziel" minWidth="content" height={530} chart={'flowchart TB\nZ["Zieloptimale Durchführung der Reparatur des Kaffeevollautomaten · 100 %"]\nZ --> Q["Qualität der Reparatur · 40 % / 40 %"]\nZ --> T["Zeitliche Dauer der Reparatur · 15 % / 15 %"]\nZ --> K["Vermeidung von Kundenirritation · 25 % / 25 %"]\nZ --> O["Koordinationsbedarf · 10 % / 10 %"]\nZ --> P["Personalwirtschaftliche Aspekte · 10 % / 10 %"]\nQ --> D["Dauerhaftigkeit der Reparatur · 75 % / 30 %"]\nQ --> A["Äußerliche Qualität der Verarbeitung · 25 % / 10 %"]\nK --> E["Einheitliches Auftreten gegenüber Kunden · 60 % / 15 %"]\nK --> I["Gesicherter Informationsfluss · 40 % / 10 %"]'} source="PDF-Seite 30 · Buch S. 329" />
+<Rechenweg input="Gewicht je Stufe" output="Gewicht am Gesamtziel">
 
-<Formula title="Gesamtgewicht eines Unterziels · Nachrechnung aus Abb. 11-24" expr="g_{Dauerhaftigkeit}=0{,}40\cdot0{,}75=0{,}30;\qquad g_{Auftreten}=0{,}25\cdot0{,}60=0{,}15" />
+<Zielkatalog />
 
-<Callout type="pitfall" title="Gewichte sind Werturteile">
+<Formula title="Gesamtgewicht eines Unterziels · Nachrechnung aus Abb. 11-24" expr="\begin{aligned}g_{Dauerhaftigkeit}&=0{,}40\cdot0{,}75\\&=0{,}30\\g_{Auftreten}&=0{,}25\cdot0{,}60\\&=0{,}15\end{aligned}" />
+
+</Rechenweg>
+
+<Notiz ton="pitfall" title="Gewichte sind Werturteile">
 Teilgewichte summieren sich innerhalb jeder Stufe auf das Gewicht ihres Oberziels. Ihre Bedeutung kann von den erreichten Ausprägungen abhängen: Reparaturdauer wiegt anders, wenn alle Alternativen schnell sind, als bei einzelnen gravierenden Verzögerungen. Mehrere Personen sollen Gewichte abstimmen und der Entscheidungsinstanz offenlegen. **Nutzenadditivität ist eine weitreichende Vereinfachung.**
-</Callout>
+</Notiz>
 
 <SourceNote>Weber/Schäffer 2016 · 11.4.3 · PDF-Seiten 29–30 · Buch S. 328–329 · Abb. 11-24</SourceNote>
 </section>
@@ -275,26 +315,28 @@ Teilgewichte summieren sich innerhalb jeder Stufe auf das Gewicht ihres Oberziel
 
 ## Bewertung, Nutzwertprofil und Alternativenauswahl
 
-<Columns count={2}>
-<Card title="3 · Zielerfüllung bewerten" tone="teal">
+<Spalten variant="oe-nutzwert">
+<Lesestueck title="3 · Zielerfüllung bewerten" tone="teal">
 
 - Unterschiedliche Dimensionen in dimensionslose Punktwerte überführen, z. B. **Skala 1 bis 5** mit gleich langen Abschnitten.
 - Schwer messbare Ziele (etwa Kooperationsbereitschaft) bleiben subjektiv; Punkte im Team diskutieren, möglichst unter Moderation eines Controllers.
 - Mindestzielerreichungsgrade sichern Realisierbarkeit und Akzeptanz: Unzulässige Alternativen vor der Gesamtauswahl ausschließen.
 
-</Card>
-<Card title="4 · Aggregieren und vorauswählen" tone="accent" exam>
+</Lesestueck>
+<Lesestueck title="4 · Aggregieren und vorauswählen" tone="accent" exam>
 
 - Zielerfüllungsgrad mit dem Zielgewicht multiplizieren, Produkte addieren.
 - Den Gesamtpunktwert mit den **gesondert gehaltenen quantifizierbaren Kosten und Erlösen** vergleichen.
 - Erst dann die insgesamt beste Lösung auswählen. Auch diese Abwägung bleibt wertungsabhängig.
 
-</Card>
-</Columns>
+</Lesestueck>
+</Spalten>
+
+<Rechenweg input="Gewichte und Punktwerte" output="Nutzwert je Alternative">
 
 <Formula title="Aggregation · Schreibweise des beschriebenen Rechenwegs" expr="N_j=\sum_i g_i\,u_{ij}" legend={[{sym:'g_i',desc:'Gesamtgewicht des Teilziels i'},{sym:'u_{ij}',desc:'Zielerfüllungsgrad der Alternative j beim Teilziel i'}]} />
 
-<DataTable caption="Abb. 11-25 · Sämtliche gedruckten Gewichte und gewichteten Punktwerte" columns={[{key:'a',label:'Ziel / Art'},{key:'g',label:'Gewicht'},{key:'e',label:'Eigeninstandhaltung'},{key:'f',label:'Fremdinstandhaltung'}]} rows={[
+<Entscheidungsblatt ergebnis caption="Abb. 11-25 · Sämtliche gedruckten Gewichte und gewichteten Punktwerte" columns={[{key:'a',label:'Ziel / Art'},{key:'g',label:'Gewicht'},{key:'e',label:'Eigeninstandhaltung'},{key:'f',label:'Fremdinstandhaltung'}]} rows={[
 {a:'Qualität · Dauerhaftigkeit der Reparatur',g:'0,30',e:'1,20',f:'1,50'},
 {a:'Qualität · Äußerliche Qualität der Verarbeitung',g:'0,10',e:'0,40',f:'0,40'},
 {a:'Zeitliche Dauer der Reparatur',g:'0,15',e:'0,30',f:'0,45'},
@@ -305,6 +347,8 @@ Teilgewichte summieren sich innerhalb jeder Stufe auf das Gewicht ihres Oberziel
 {a:'Gesamtergebnis (wie gedruckt)',g:'',e:'3,95',f:'3,55'},
 ]} />
 
+</Rechenweg>
+
 <DataChart title="Abb. 11-25 · Punkt-/Linienprofil (Quadrat = Eigen, Kreis = Fremd)" minWidth={850} type="scatter" xKey="x" yKey="y" xDomain={[0.8,5.2]} yDomain={[0.5,8.5]} xLabel="Punktwerte" height={560} yAxisWidth={190} xTicks={[1,2,3,4,5].map(value=>({value,label:String(value)}))} yTicks={[
 {value:8,label:'Dauerhaftigkeit'},{value:7,label:'Äußerliche Qualität'},{value:6,label:'Zeitliche Dauer'},{value:5,label:'Einheitliches Auftreten'},{value:4,label:'Informationsfluss'},{value:3,label:'Koordinationsbedarf'},{value:2,label:'Personalwirtschaft'},{value:1,label:'Gesamtergebnis'},
 ]} series={[
@@ -312,18 +356,18 @@ Teilgewichte summieren sich innerhalb jeder Stufe auf das Gewicht ihres Oberziel
 {key:'f',name:'Fremdinstandhaltung',pointShape:'circle',line:true,data:[{x:5.0,y:8},{x:4.2756,y:7},{x:2.9989,y:6},{x:4.0,y:5},{x:2.9989,y:4},{x:2.0067,y:3},{x:1.0052,y:2}]},
 ]} markers={[{x:3.9687,y:1,label:'',color:'var(--color-module-blue)'},{x:3.4657,y:1,label:'',color:'var(--color-module-purple)'}]} source="Grafische Positionen aus PDF-Vektorkoordinaten rekonstruiert, lokal an den fünf Skalenlinien kalibriert; Werte sind keine neu behaupteten Bewertungen. Gewichtete Druckwerte und Summen stehen in der Tabelle. PDF 31 / S. 330." />
 
-<Callout type="warn" title="Quellwidersprüche im Nutzwertprofil">
+<Notiz ton="warn" title="Quellwidersprüche im Nutzwertprofil">
 Die gedruckten Fremd-Teilwerte ergeben **3,75**, die Tabelle nennt **3,55**. Der Fremd-Profilpunkt beim Koordinationsbedarf steht auf **2**; das entspräche bei Gewicht 0,10 einem Beitrag von **0,20**, gedruckt sind jedoch **0,40**. Ersetzt man nur diese Zelle rechnerisch durch 0,20, ergibt sich 3,55 – das ist eine mögliche Erklärung, keine stillschweigende Korrektur. Auch die Punkte bei „Äußerliche Qualität“ und die Gesamtpunkte sind grafisch nicht exakt an ihren tabellarisch implizierten Werten positioniert. Der Nachbau erhält die Vektorpositionen und die Druckwerte getrennt.
-</Callout>
+</Notiz>
 
 ### Instrumentensteckbrief · Abb. 11-26
 
-<DataTable columns={[{key:'a',label:'Gruppe'},{key:'b',label:'Inhalt'}]} rows={[
+<Arbeitsdaten layout="atlas" columns={[{key:'a',label:'Gruppe'},{key:'b',label:'Inhalt'}]} rows={[
 {a:'Kurzcharakterisierung',b:'Alternativenbewertung bei mehrfacher, nicht oder nur ausschnittweise monetärer Zielsetzung; Ergänzung bzw. Ersatz monetärer Bewertungsverfahren.'},
 {a:'Prämissen',b:'Kardinale Nutzenskalierung; Additivität und Unabhängigkeit nichtmonetärer Ziele; Beherrschung subjektiver Zielgewichtung/Alternativenbewertung; Qualifizierbarkeit von Gewichtungen und Bewertungen; Präferenzunabhängigkeit der Kriterien und Alternativen.'},
 {a:'Merkmale',b:'Gesamtziel zerlegen, Teilziele bewerten, Alternativen bezüglich jedes Teilziels bewerten, gewichtete Bewertungen aggregieren.'},
 ]} />
-<CompareCard items={[
+<Gegenueber variant="oe-nutzwert" items={[
 {title:'Kurzbeurteilung · Vorteile',accent:'positive',points:['Systematisches Vorgehen und hohe Problemtransparenz.','Subjektive Werturteile weitgehend objektivieren.','Basis tiefgehender Kommunikationsprozesse.']},
 {title:'Kurzbeurteilung · Grenzen',accent:'warning',points:['Gefahr von Scheingenauigkeit.','Methodenmissbrauch durch Willkür und Macht.','Aufwendiges Verfahren.']},
 ]} />
@@ -335,42 +379,50 @@ Die gedruckten Fremd-Teilwerte ergeben **3,75**, die Tabelle nennt **3,55**. Der
 
 ## Nutzschwellen und zwei Break-even-Modelle
 
-<DefinitionBox term="Nutzschwellenanalyse">
+<These term="Nutzschwellenanalyse">
 Kritische Werte bestimmen, bei denen sich die Vorteilhaftigkeit einer Entscheidung ändert oder eine Zielgröße gerade eine Grenze erreicht. In der Erfolgsprognose ist der **Break-even-Point** die Absatzmenge, bei der Umsatz und Gesamtkosten bzw. Deckungsbeiträge und Fixkosten übereinstimmen.
-</DefinitionBox>
+</These>
 
-<Card title="Anlagenwahl unter unsicherem Absatz">
+<Lesestueck title="Anlagenwahl unter unsicherem Absatz">
 
 Eine wenig automatisierte, günstige Maschine hat höhere variable Kosten; ein teurer Automat niedrigere leistungsabhängige Kosten. Die kritische Menge zeigt, ab wann der Automat günstiger wird. Liegt die Schwelle z. B. bei **500 Stück**, die Absatzerwartung aber zwischen **450 und 550**, entscheidet die Schwelle allein die Wahl nicht.
 
-</Card>
+</Lesestueck>
 
 ### X-presso · Ein neuer High-End-Kaffeevollautomat
 
-<KpiGrid items={[{value:'10.000 €',label:'p · Preis je verkaufte Einheit'},{value:'800 €',label:'v · Variable Kosten je produzierte Einheit'},{value:'4.600.000 €',label:'F · Fixkosten pro Jahr'}]} />
+<Massstab items={[{value:'10.000 €',label:'p · Preis je verkaufte Einheit'},{value:'800 €',label:'v · Variable Kosten je produzierte Einheit'},{value:'4.600.000 €',label:'F · Fixkosten pro Jahr'}]} />
+
+<Rechenweg input="Umsatz und Gesamtkosten" output="Schnittpunkt">
 
 <Formula title="1 · Umsatz-Gesamtkostenmodell · vollständige Umformung" expr="U=K\quad\Longleftrightarrow\quad p\,x=F+v\,x\quad\Longleftrightarrow\quad x=\frac{F}{p-v}=\frac{4\,600\,000}{10\,000-800}=500\;\text{Stück}" />
 
 <DataChart title="Break-Even-Analyse: Das Umsatz-Gesamtkostenmodell" minWidth={800} preserveSeriesOrder type="line" xType="number" xKey="x" xDomain={[0,780]} yDomain={[0,7.8]} xLabel="x · Stück" yLabel="Mio. Euro" height={410} xTicks={[0,100,200,300,400,500,600].map(value=>({value,label:String(value)}))} yTicks={[0,1,2,3,4,5,6,7].map(value=>({value,label:String(value)}))} data={[{x:0,u:0,k:4.6,f:4.6},{x:500,u:5,k:5,f:4.6},{x:780,u:7.8,k:5.224,f:4.6}]} series={[{key:'u',name:'Umsatzlinie (x × p)'},{key:'k',name:'Gesamtkostenlinie (x × kᵥ) + Kf'},{key:'f',name:'Fixkostenlinie'}]} referenceLines={[
-{segment:[{x:500,y:0},{x:500,y:5}],label:'500 St. · Break-even-point',labelPosition:'insideLeft'},
+{segment:[{x:500,y:0},{x:500,y:5}],label:'500 St. · Break-even-point',labelPosition:'left'},
 {segment:[{x:160,y:3.2},{x:360,y:3.2}],label:'Verlust',strokeWidth:0},
 {segment:[{x:660,y:6},{x:780,y:6}],label:'Gewinn',strokeWidth:0},
 {segment:[{x:730,y:0},{x:730,y:4.6}],label:'zu deckende Kosten Kf',labelPosition:'left',dashed:false},
 {segment:[{x:730,y:4.6},{x:730,y:5.184}],label:'Variable Kosten (x × kᵥ)',labelPosition:'left',dashed:false},
 ]} source="PDF 34 / Buch S. 333; Geraden aus den gedruckten p, v und F berechnet, Euro in Mio. Euro umgerechnet. Zwischen-/Randpunkte sind abgeleitete Stützpunkte, keine Beobachtungen." />
 
+</Rechenweg>
+
+<Rechenweg input="Deckungsbeitrag und Fixkosten" output="Gewinnschwelle">
+
 <Formula title="2 · Deckungsbeitragsmodell · vollständige Umformung" expr="p\,x=F+v\,x\quad\Longleftrightarrow\quad(p-v)x=F\quad\Longleftrightarrow\quad(10\,000-800)x=4\,600\,000\quad\Longleftrightarrow\quad x=500\;\text{Stück}" />
 
 <DataChart title="Break-Even-Analyse: Das Deckungsbeitrags-Modell" minWidth={800} preserveSeriesOrder type="line" xType="number" xKey="x" xDomain={[0,780]} yDomain={[0,7.8]} xLabel="x · Stück" yLabel="Mio. Euro" height={410} xTicks={[0,100,200,300,400,500,600].map(value=>({value,label:String(value)}))} yTicks={[0,1,2,3,4,5,6,7].map(value=>({value,label:String(value)}))} data={[{x:0,db:0,f:4.6},{x:500,db:4.6,f:4.6},{x:780,db:7.176,f:4.6}]} series={[{key:'db',name:'Deckungsbeitragslinie (x × (p − kᵥ))'},{key:'f',name:'Fixkostenlinie'}]} referenceLines={[
-{segment:[{x:500,y:0},{x:500,y:4.6}],label:'500 St. · Break-even-point',labelPosition:'insideLeft'},
+{segment:[{x:500,y:0},{x:500,y:4.6}],label:'500 St. · Break-even-point',labelPosition:'left'},
 {segment:[{x:120,y:2.8},{x:300,y:2.8}],label:'Verlust',strokeWidth:0},
 {segment:[{x:660,y:6},{x:780,y:6}],label:'Gewinn',strokeWidth:0},
 {segment:[{x:730,y:0},{x:730,y:4.6}],label:'zu deckende Kosten Kf',labelPosition:'left',dashed:false},
 ]} source="PDF 34 / Buch S. 333; DB-Gerade aus den gedruckten Werten berechnet. Quelle des Buchbeispiels: in Anlehnung an Coenenberg/Fischer/Günther 2012, S. 317 ff." />
 
-<Callout type="merksatz">
+</Rechenweg>
+
+<Notiz ton="merksatz">
 Bei **500 Stück** entsteht weder Gewinn noch Verlust. Links davon decken Umsatz bzw. DB die Kosten nicht; rechts davon entsteht Gewinn. Im ersten Modell liegt der Schnitt bei **5 Mio. Euro**, im zweiten bei **4,6 Mio. Euro** (beide Ordinaten aus den gedruckten Daten berechnet).
-</Callout>
+</Notiz>
 
 <SourceNote>Weber/Schäffer 2016 · 11.4.4 · PDF-Seiten 32–34 · Buch S. 331–333. Der Auszug verweist auf Übungsbuch A.13/B.2, enthält deren Aufgaben jedoch nicht.</SourceNote>
 </section>
@@ -379,7 +431,9 @@ Bei **500 Stück** entsteht weder Gewinn noch Verlust. Links davon decken Umsatz
 
 ## Prämissen, Unsicherheit und Simulation
 
-<Card title="Das einfache Break-even-Modell setzt viel voraus" tone="warning">
+<Rechenweg input="Entscheidung unter Unsicherheit" output="Zwei Berechnungswege">
+
+<Lesestueck title="Das einfache Break-even-Modell setzt viel voraus" tone="warning">
 
 - Kosten/Erlöse hängen allein von Beschäftigung bzw. Ausbringungsmenge ab. Andere Einflüsse – Beschaffungs-/Verkaufspreise, Bestandsänderungen, produktionstechnische Größen – werden vernachlässigt.
 - Proportionale Erlöse und lineare Kostenfunktionen; sämtliche Daten und Funktionen gelten als sicher und bekannt.
@@ -387,17 +441,21 @@ Bei **500 Stück** entsteht weder Gewinn noch Verlust. Links davon decken Umsatz
 - Keine Veränderungen innerhalb der Periode und keine mehrperiodigen Entwicklungen; selbst die Periodenzurechnung von Fixkosten ist praktisch nicht immer eindeutig.
 - Kapazitätssprünge oder Rabattschwellen können **mehrere Nutzschwellen** erzeugen und die Aussagekraft für Erfolgsprognosen verringern.
 
-</Card>
+</Lesestueck>
 
-<CompareCard items={[
+<Gegenueber variant="oe-simulation" items={[
 {title:'Wahrscheinlichkeitsrechnung',points:['Theoretisch exakter Weg von Erwartungswerten bis zu komplexen Modellen.','Benötigt Kenntnis der Wahrscheinlichkeitsverteilung unsicherer Daten; diese Informationen fehlen häufig.']},
 {title:'Nutzschwellenanalyse',accent:'accent',points:['Bestimmt kritische Werte bzw. Grenzen der Vorteilhaftigkeit.','Prüft, wie weit eine Einflussgröße verändert werden kann, bevor die Empfehlung kippt.']},
 {title:'Simulationsrechnung',accent:'positive',points:['Spielt unterschiedliche Bedingungskonstellationen durch; mehrere Einflussgrößen können variieren.','Fragt allgemein nach Zielgrößen bei geänderten Einflussgrößen und muss keine kritische Grenze suchen.','Hilft, die Tragfähigkeit einer vorab ermittelten Handlungsempfehlung realistischer einzuschätzen.']},
 ]} />
 
-<Callout type="examfocus">
+</Rechenweg>
+
+<Notiz ton="examfocus">
 Eine Rechenlösung bleibt von ihren Annahmen abhängig. Das bewusste Offenlassen kritischer Einflussfaktoren kann die Akzeptanz der Entscheidungsvorbereitung erhöhen. Die Quelle betont die hohe Bedeutung von Simulation auch durch ihre Verbreitung in kaufmännischer Software. Hier endet Abschnitt 11.4.4; **Zero-Base Budgeting ab 11.4.5 folgt in Topic 09**.
-</Callout>
+</Notiz>
 
 <SourceNote>Weber/Schäffer 2016 · 11.4.4 · PDF-Seiten 33–35, auf PDF 35 ausschließlich der Abschluss vor 11.4.5 · Buch S. 332–334</SourceNote>
 </section>
+
+</MlTopic>

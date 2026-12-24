@@ -1,0 +1,66 @@
+.qm-zielwandel, .qm-kostenvergleich, .qm-fehlerkosten {
+  --tinte: var(--color-on-accent-subtle);
+  container-type: inline-size;
+  break-inside: avoid;
+  margin-block: 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+.topic-prose .qm-zielwandel, .topic-prose .qm-fehlerkosten ol {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1.2rem;
+}
+.topic-prose .qm-zielwandel li {
+  border-top: 2px solid var(--tinte);
+  padding-top: .75rem;
+  font-size: .95rem;
+  margin: 0;
+}
+.qm-zielwandel b, .qm-fehlerkosten b {
+  display: block;
+  color: var(--tinte);
+  margin-bottom: .35rem;
+  font: 600 1.4rem/1.2 Georgia, serif;
+  hyphens: auto;
+}
+.qm-kostenvergleich {
+  display: grid;
+  align-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem),1fr));
+  gap: 1rem 2rem;
+}
+.qm-kostenvergleich p {
+  font: 1.6rem/1.25 Georgia, serif;
+  max-width: 24ch;
+}
+.qm-kostenvergleich strong { color: var(--tinte); }
+.topic-prose .qm-kostenvergleich table { border-collapse: collapse; width: 100%; margin: 0; }
+.qm-kostenvergleich caption { text-align: left; font-size: .85rem; padding-bottom: .6rem; }
+.topic-prose .qm-kostenvergleich :is(td,th) {
+  font-size: clamp(.78rem, 3cqi, 1rem);
+  text-align: center;
+  padding: .5rem .15rem;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--tinte) var(--intensitaet, 0%), transparent);
+}
+.qm-kostenvergleich th:first-child { text-align: left; }
+.qm-fehlerkosten small { margin-left: .5em; color: var(--color-text-secondary); }
+.topic-prose .qm-fehlerkosten ol { grid-template-columns: repeat(5, minmax(0,1fr)); gap: 0; }
+.topic-prose .qm-fehlerkosten li {
+  padding: .8rem 0;
+  position: relative;
+  border-block: 1px solid var(--color-border-strong);
+}
+.qm-fehlerkosten b { font-size: clamp(1.25rem, 4.5cqi, 3rem); margin: .25rem 0; }
+.qm-fehlerkosten em { position: absolute; right: 12%; top: 45%; font-size: .88rem; font-style: normal; }
+@container (max-width: 550px) {
+  .topic-prose .qm-fehlerkosten ol { grid-template-columns: 1fr; }
+  .topic-prose .qm-fehlerkosten li { display:grid; grid-template-columns: 1fr 1fr 3rem; align-items: center; padding: .3rem 0; margin:0; border-top:0; }
+  .qm-fehlerkosten em { position: static; }
+}
+@media print {
+  .qm-kostenvergleich, .qm-zielwandel, .qm-fehlerkosten { container-type: normal; }
+}

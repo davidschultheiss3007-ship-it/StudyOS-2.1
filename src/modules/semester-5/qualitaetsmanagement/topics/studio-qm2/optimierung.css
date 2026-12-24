@@ -1,0 +1,24 @@
+.v2-qm2-themen,.v2-qm2-siebenm,.v2-qm2-sechsw,.v2-qm2-weg,.v2-qm2-eta,.v2-qm2-anlagen,.v2-qm2-abzug,.v2-qm2-auftrag,.v2-qm2-paper { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); margin-block:1rem; overflow-wrap:anywhere; }
+.v2-qm2-themen > *,.v2-qm2-siebenm > *,.v2-qm2-sechsw > *,.v2-qm2-weg > *,.v2-qm2-eta > *,.v2-qm2-anlagen > *,.v2-qm2-abzug > *,.v2-qm2-auftrag > *,.v2-qm2-paper > * { border-top:2px solid var(--color-module-teal); padding:.75rem 0; font-size:.92rem; }
+.v2-qm2-eta__band { height:1.75rem; display:flex; margin:.5rem 0; }
+.v2-qm2-anlagen { grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); font-variant-numeric:tabular-nums }
+.v2-qm2-anlagen__saeule { height:6rem; display:flex; align-items:flex-end; background:var(--learning-inset-bg) }
+.v2-qm2-anlagen__saeule i { display:block; width:100%; background:var(--color-module-teal) }
+.v2-qm2-konto,.v2-qm2-kontrast,.v2-qm2-quoten { width:100%; font-size:.87rem; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; text-align:left }
+.v2-qm2-konto { min-width:46rem; text-align:right }
+.v2-qm2-konto th { text-align:left }
+:is(.v2-qm2-konto,.v2-qm2-kontrast,.v2-qm2-quoten) :is(td,th) { padding:.55rem; border-bottom:1px solid var(--learning-sheet-border); vertical-align:top }
+.v2-qm2-konto__art,.v2-qm2-konto__summe,.v2-qm2-quoten thead,.v2-qm2-kontrast thead { background:var(--learning-inset-bg); font-weight:650 }
+.v2-qm2-abzug__wert,.v2-qm2-siebte,.v2-qm2-paper__titel { font-size:1.25rem; font-weight:630; color:var(--learning-teal-text) }
+.v2-qm2-abzug__wert strong,.v2-qm2-siebte span,.v2-qm2-weg b,.v2-qm2-paper span,.v2-qm2-anlagen b { display:block; font-size:.83rem; color:var(--color-text-secondary); margin-bottom:.3rem }
+.v2-qm2-paper__frage { font-weight:650 }
+.v2-qm2-sechsw ol,.v2-qm2-siebenm ul { padding-left:1.2rem }
+.v2-qm2-sechsw ol { list-style:decimal }
+.v2-qm2-siebenm ul { list-style:disc }
+@media print { .v2-qm2-konto {min-width:0;font-size:8.5pt} }
+
+.v2-qm2-sechsw h5,.v2-qm2-siebenm h5 { color:var(--color-text-primary); font-size:1rem; font-weight:650; margin-bottom:.45rem }
+.v2-qm2-sechsw li,.v2-qm2-siebenm li { margin-block:.3rem; padding-left:.2rem }
+.v2-qm2-weg strong,.v2-qm2-abzug strong,.v2-qm2-paper b { display:block; margin-bottom:.35rem }
+.v2-qm2-auftrag ol,.v2-qm2-abzug ul { padding-inline-start:1.35rem; list-style:disc }
+.v2-qm2-konto__summe td { text-align:right }

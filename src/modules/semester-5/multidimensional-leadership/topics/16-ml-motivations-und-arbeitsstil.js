@@ -1,0 +1,38 @@
+export const meta = {
+  id: 'ml-motivations-und-arbeitsstil',
+  title: 'Kapitel 16 · Selbsttest: Motivations- und Arbeitsstil als Führungsperson',
+  source: 'EM-Test-Handout „Arbeitsblatt Motivations- & Arbeitsstil als Führungsperson“ · 40 PDF-Seiten · Wintersemester 2025/2026 · Modul Leadership · © Prof. Dr. Jeanine von Stehlik, MBA & Frank Armbruster M.A.',
+  estimatedMinutes: 60,
+  sections: [
+    { id: 'ml-em-einordnung', title: 'Einordnung, Aufbau und Grenzen des Handouts', pages: 'Handout S. 1–2, 11, 21, 27, 31, 40' },
+    { id: 'ml-em-motivation-test', title: 'Fragebogen Motivationsstil', pages: 'Handout S. 2–7' },
+    { id: 'ml-em-motivation-profil', title: 'Motivationsprofil und Motivationsquadrat', pages: 'Handout S. 8–11' },
+    { id: 'ml-em-motivation-richtungen', title: 'Auswertung: acht Motivationsrichtungen', pages: 'Handout S. 12–20' },
+    { id: 'ml-em-arbeitsstil-test', title: 'Fragebogen Arbeitsstil', pages: 'Handout S. 21–26' },
+    { id: 'ml-em-arbeitsstil-profil', title: 'Arbeitsstilprofil und Arbeitsstilmodell', pages: 'Handout S. 27–31' },
+    { id: 'ml-em-arbeitsstil-typen', title: 'Auswertung: acht Arbeitsstiltypen', pages: 'Handout S. 32–39' },
+    { id: 'ml-em-reflexion', title: 'Ergebnis nutzen: Selbstreflexion und Präsentation', pages: 'Handout S. 2, 11, 27, 31 · Bezug Kapitel 04 und 12' },
+  ],
+  keyTakeaways: [
+    'Das Handout enthält zwei Selbsttests mit je 80 Aussagen, bewertet mit 0 bis 4 Punkten.',
+    'Der Motivationsstil wird in acht Richtungen ausgewertet: Wettbewerb, Macht, strategische Ausrichtung, Selbstdarstellung, Leistung, Fachorientierung, harmonische Beziehungen, Beständigkeit.',
+    'Der Arbeitsstil wird in acht Typen ausgewertet: Verwalter, Erfinder/Kreativer, Stratege/Visionär, Pionier/Gründer, Machtstratege, Experte, Detaillist, Patriarch.',
+    'Jede Richtung bzw. jeder Typ fasst zehn Aussagen; die Summe liegt damit zwischen 0 und 40 Punkten.',
+    'Laut Handout sagt der Test nichts über die Eignung zur Führungskraft aus und kennt kein „gutes“ oder „schlechtes“ Ergebnis.',
+    'Man ist laut Handout ein „Mischtyp“; in der Regel prägen die zwei oder drei Typen mit der höchsten Punktzahl das tägliche Arbeitsverhalten.',
+    'Jede Ausprägung hat in den Beschreibungen Stärken und typische Fehlentwicklungen, z. B. wird der Verwalter zum ängstlichen „Absicherer“ oder der Experte zum „Edelsachbearbeiter“.',
+  ],
+  examFocus: [
+    'Den Test als Selbstreflexionsinstrument einordnen, nicht als Eignungsdiagnostik.',
+    'Für die mündliche Prüfung: Stärken und Gefahren einer Motivationsrichtung oder eines Arbeitsstils mit dem Handout belegen.',
+    'Zusammenhänge erkennen, die das Handout selbst herstellt, z. B. Harmoniestreben gepaart mit natürlicher Autorität und Machtstreben.',
+    'Grenzen benennen: Selbstauskunft, kein Normwert, keine Theoriequelle zu Motivationstheorien.',
+  ],
+  pitfalls: [
+    'Aus der höchsten Punktzahl eine Führungseignung ableiten; das Handout schließt das ausdrücklich aus.',
+    'Den Füllgrad im Quadrat dieses Kapitels für eine Skala des Handouts halten: Er ist eine eigene Ergänzung (Summe ÷ 40).',
+    'Den Motivationsstil-Typ „Machtorientierung“ und den Arbeitsstil-Typ „Machtstratege“ gleichsetzen: Es sind getrennte Tests mit unterschiedlichen Aussagen.',
+    'Das Handout als Fachliteratur zu Motivationstheorien zitieren.',
+    'Übersehen, dass die Fußzeilen zwischen „Leadership“ und „Kommunikationswerkstatt“ wechseln und das Semester WS 2025/2026 lautet.',
+  ],
+};

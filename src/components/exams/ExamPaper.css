@@ -1,0 +1,228 @@
+.s5-exams, .s5-exam-paper {
+  overflow-wrap: anywhere;
+}
+
+.s5-exam-preview, .s5-exam-paper {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+.s5-exam-preview {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  padding: 1.5rem;
+}
+
+.s5-exam-timing {
+  display: grid;
+  min-width: 6rem;
+  gap: .15rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+  font-size: .875rem;
+}
+
+.s5-exam-timing strong {
+  font-size: 1.25rem;
+  color: var(--color-text-primary);
+  letter-spacing: -.025em;
+}
+
+.s5-exam-paper {
+  padding: clamp(1rem, 4vw, 3rem);
+  max-width: 58rem;
+  margin-inline: auto;
+}
+
+.s5-exam-paper header > div,
+.s5-exam-paper > div:first-child > div,
+.s5-exam-paper article > div:first-child {
+  flex-wrap: wrap;
+  row-gap: .5rem;
+}
+
+.s5-exam-paper header h2 {
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.s5-exam-paper header span, .s5-exam-paper [aria-label="Prüfungsthemen"] span {
+  line-height: 1.5;
+}
+
+.s5-exam-paper [aria-label="Prüfungsdaten"] {
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.s5-exam-paper [aria-label="Bearbeitungshinweise"] {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.s5-exam-paper [aria-label="Bearbeitungshinweise"] ul {
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.s5-exam-index {
+  display: grid;
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+}
+
+.s5-exam-index button {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: .8rem 1rem;
+  text-align: left;
+  font-size: .875rem;
+  gap: 1rem;
+  font-weight: 550;
+}
+
+.s5-exam-index button + button {
+  border-top: 1px solid var(--color-border);
+}
+
+.s5-exam-index button:hover span:first-child {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.s5-exam-index button span:nth-child(2) {
+  flex: none;
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.s5-exam-paper section[id] > :first-child {
+  border-color: var(--color-text-primary);
+}
+
+.s5-exam-paper section[id] h3 {
+  font-size: 1.3rem;
+  line-height: 1.35;
+  letter-spacing: -.018em;
+}
+
+.s5-exam-paper article {
+  padding: .5rem 0 1.25rem;
+  border: none;
+  border-radius: 0;
+}
+
+.s5-exam-paper article + article {
+  border-top: 1px solid var(--color-border);
+  padding-top: 1.75rem;
+}
+
+.s5-exam-paper article h4 {
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.s5-exam-paper article p {
+  max-width: 76ch;
+}
+
+.s5-exam-paper article > div:nth-child(2) {
+  font-size: 1rem;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+}
+
+.s5-exam-paper article > button {
+  border: 1px solid var(--color-border-strong);
+  min-height: 2.4rem;
+}
+
+@media (max-width: 1050px) {
+  .s5-exam-preview {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  .s5-exam-timing {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+  }
+}
+
+/* Leave the sticky two-row application navigation above scroll targets. */
+@media (max-width: 900px) {
+  .s5-exam-paper [tabindex="-1"],
+  .s5-exam-preview button {
+    scroll-margin-top: 9rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .s5-exam-paper section[id] > :first-child {
+    flex-direction: column;
+  }
+  .s5-exam-paper [aria-label="Lösungsanzeige"] {
+    width: 100%;
+  }
+  .s5-exam-paper [aria-label="Lösungsanzeige"] button {
+    flex: auto;
+    min-height: 2.5rem;
+    padding-inline: .5rem;
+  }
+}
+
+@media print {
+  .app-layout:has(.s5-exam-paper) {
+    display: block;
+  }
+  .app-layout:has(.s5-exam-paper) > :not(main),
+  .app-layout :has(.s5-exam-paper) > :not(.s5-exam-paper, :has(.s5-exam-paper)),
+  .s5-exam-paper > div:first-child,
+  .s5-exam-paper :is(button, nav) {
+    display: none;
+  }
+  .app-layout__main:has(.s5-exam-paper),
+  .app-layout__main :has(.s5-exam-paper),
+  .s5-exam-paper {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    max-width: none;
+    min-height: 0;
+    overflow: visible;
+  }
+  .app-layout:has(.s5-exam-paper) * {
+    color: CanvasText !important;
+    background: Canvas !important;
+    color-scheme: light;
+  }
+  .s5-exam-paper,
+  .s5-exam-paper > div:last-child,
+  .s5-exam-paper section[id],
+  .s5-exam-paper section[id] > div:last-child {
+    display: block;
+  }
+  .s5-exam-paper section, .s5-exam-paper header {
+    margin-block: 1rem;
+  }
+  .s5-exam-paper :is(header, h3, h4, h5, h6, article > div:first-child, section[id] > :first-child) {
+    break-after: avoid;
+  }
+  .s5-exam-paper article div:has(> h6) { break-inside: avoid; }
+  .s5-exam-paper :is(p, li) {
+    orphans: 3;
+    widows: 3;
+  }
+}

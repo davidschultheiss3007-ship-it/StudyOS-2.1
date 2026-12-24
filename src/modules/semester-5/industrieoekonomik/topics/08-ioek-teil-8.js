@@ -1,17 +1,17 @@
 export const meta = {
   id: 'ioek-teil-8',
   title: 'Teil 8 · Bertrand-Preiskampf und seine Auswege',
-  source: 'Industrieökonomik · WS 26/27 · Teil 8 · Kapitel 12d–12e · Folien 200–223 (24 PDF-Seiten)',
-  estimatedMinutes: 100,
+  source: 'Industrieökonomik · WS 26/27 · Teil 8 · Kapitel 12d–12e · Folien 200–223 (24 PDF-Seiten) · Vertiefung Teil 8, S. 1',
+  estimatedMinutes: 115,
   sections: [
-    { id: 'ioek-8-nachfrage', title: 'Nachfrage und Bertrand-Paradoxon', pages: 'Folien 200–203' },
-    { id: 'ioek-8-preisreaktionen', title: 'Preisreaktionen bei homogenen Gütern', pages: 'Folien 204–208' },
+    { id: 'ioek-8-nachfrage', title: 'Nachfrage und Bertrand-Paradoxon', pages: 'Folien 200–203 · Vertiefung S. 1, Aufgabe 1' },
+    { id: 'ioek-8-preisreaktionen', title: 'Preisreaktionen bei homogenen Gütern', pages: 'Folien 204–208 · Vertiefung S. 1, Aufgaben 2–3' },
     { id: 'ioek-8-preisprozess', title: 'Preiskampf im Angebots-Nachfrage-Diagramm', pages: 'Folie 209' },
     { id: 'ioek-8-bestpreis', title: 'Ausweg 1: Best-Preis-Garantie', pages: 'Folien 210–211' },
-    { id: 'ioek-8-differenzierung', title: 'Ausweg 2: Produktdifferenzierung und Herleitung', pages: 'Folien 212–216' },
+    { id: 'ioek-8-differenzierung', title: 'Ausweg 2: Produktdifferenzierung und Herleitung', pages: 'Folien 212–216 · Vertiefung S. 1, Aufgabe 4' },
     { id: 'ioek-8-pd-grafiken', title: 'Differenzierung: Preisreaktionen im Bild', pages: 'Folien 217–220' },
     { id: 'ioek-8-gleichgewicht', title: 'Gleichgewichtspreise und Grenzfälle', pages: 'Folie 221' },
-    { id: 'ioek-8-quersubvention', title: 'Ausweg 3: Quersubventionierung', pages: 'Folien 222–223' },
+    { id: 'ioek-8-quersubvention', title: 'Ausweg 3: Quersubventionierung', pages: 'Folien 222–223 · Vertiefung S. 1, Aufgabe 5' },
   ],
   keyTakeaways: [
     'Bei homogenen Gütern erhält der günstigere Anbieter die gesamte Nachfrage; bei gleichen Preisen teilen die Anbieter sie hälftig.',
@@ -32,6 +32,7 @@ export const meta = {
     'Wirkung von Gamma und a auf Reaktionskurven, Abhängigkeit und Achsenabschnitte zuordnen.',
     'Gleichgewichtspreis und Grenzfälle Gamma gegen 1 bzw. Gamma 0 interpretieren.',
     'Quersubventionierung und die notwendige Verlustdeckung erklären.',
+    'Vertiefung Teil 8: Paradoxon, Preisgrenzen, Lückenschema der Reaktionsfunktion, Preisfaktoren und Steigung sowie die durch Quersubventionierung aufgehobene Gesetzmäßigkeit beantworten.',
   ],
   pitfalls: [
     'Die doppelte Foliennummer 200 als identischen Inhalt behandeln; Teil 8 setzt Teil 7 mit einer neuen Folie fort.',
@@ -42,5 +43,6 @@ export const meta = {
     'Gamma 1 direkt in den durch 1 − γ² dividierten Nachfrageausdruck einsetzen.',
     'Best-Preis-Garantie mit einer ausdrücklichen Preisabsprache gleichsetzen.',
     'Die Verluste der quersubventionierten Produktlinie mit Verlusten des gesamten Unternehmens gleichsetzen.',
+    'Die Abbildung zu Vertiefung 4 d als differenzierte Reaktionsfunktion lesen; sie zeigt die homogene Preisreaktion mit 45°-Diagonale.',
   ],
 };

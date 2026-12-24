@@ -1,0 +1,1191 @@
+{
+ "motivation": {
+  "items": [
+   {
+    "n": 1,
+    "text": "Ich bin ein ehrgeiziger Mensch",
+    "page": 2
+   },
+   {
+    "n": 2,
+    "text": "Ich mag Unerledigtes nicht liegen lassen. Lieber arbeite ich abends etwas länger und habe dann die Sachen vom Tisch.",
+    "page": 2
+   },
+   {
+    "n": 3,
+    "text": "Ich spiele oft mit Ideen, Zukunftsmodellen und Visionen, auch wenn nichts Unmittelbares dabei herauskommt.",
+    "page": 2
+   },
+   {
+    "n": 4,
+    "text": "Schon während der Schulzeit und Ausbildung war es ein Ziel für mich, besser und erfolgreicher zu sein als andere",
+    "page": 2
+   },
+   {
+    "n": 5,
+    "text": "Ich kann mich ziemlich beharrlich an Aufgaben festbeißen, die andere längst aufgegeben haben.",
+    "page": 3
+   },
+   {
+    "n": 6,
+    "text": "Ich bin lieber verlässlich und beständig als genial und dabei unbeständig.",
+    "page": 3
+   },
+   {
+    "n": 7,
+    "text": "Wenn es um die sachliche Richtigkeit und um die fachliche Qualität geht, gibt es bei mir keine Kompromisse.",
+    "page": 3
+   },
+   {
+    "n": 8,
+    "text": "Ich lege großen Wert darauf, dass meine Erfolge anerkannt werden und dass möglichst viele davon erfahren.",
+    "page": 3
+   },
+   {
+    "n": 9,
+    "text": "Es fällt mir leicht, andere anzuleiten und zu Zielen zu führen.",
+    "page": 3
+   },
+   {
+    "n": 10,
+    "text": "Mir fällt es eigentlich nie schwer, mich mit anderen zu einigen.",
+    "page": 3
+   },
+   {
+    "n": 11,
+    "text": "Kann sein, dass ich auf andere etwas rückständig wirke. Für mich hat sich jedoch oft herausgestellt, dass das Bewährte am Ende besser war als viele der Neuerungen.",
+    "page": 3
+   },
+   {
+    "n": 12,
+    "text": "Ich habe mir meinen Beruf ganz bewusst ausgewählt. Es wäre für mich schwer, in einem Beruf zu arbeiten, der mich fachlich nicht interessiert.",
+    "page": 3
+   },
+   {
+    "n": 13,
+    "text": "Ich neige zu visionärem Denken und muss manchmal leider Rücksicht darauf nehmen, dass andere nicht so weit vorausdenken können oder wollen.",
+    "page": 3
+   },
+   {
+    "n": 14,
+    "text": "Ich glaube, dass der Weg der kleinen Schritte bei Neuerungen Und Änderungen fast immer der Beste ist.",
+    "page": 3
+   },
+   {
+    "n": 15,
+    "text": "Wenn unter Kollegen Konflikte oder Beziehungsstörungen entstehen, werde ich oft um Ausgleich und Vermittlung gebeten.",
+    "page": 3
+   },
+   {
+    "n": 16,
+    "text": "Ich lese auch in meiner Freizeit sehr gerne aktuelle Publikationen zu meinem Fachgebiet.",
+    "page": 3
+   },
+   {
+    "n": 17,
+    "text": "Ich denke langfristig und bin wenig an den Details des Tagesgeschäftes interessiert.",
+    "page": 3
+   },
+   {
+    "n": 18,
+    "text": "Ich suche mir im beruflichen Umfeld meine Kontakte in erster Linie danach aus, ob sie mir nutzen können.",
+    "page": 3
+   },
+   {
+    "n": 19,
+    "text": "In Gruppen auch außerhalb des Berufslebens strebe ich meistens schnell nach Führerschaft.",
+    "page": 3
+   },
+   {
+    "n": 20,
+    "text": "Viele Probleme erledigen sich von selbst, wenn man einfach abwartet und erst einmal gar nichts tut.",
+    "page": 3
+   },
+   {
+    "n": 21,
+    "text": "Bei Konflikten bin ich eher diplomatisch und verzichte darauf, stur meinen Willen durchzusetzen.",
+    "page": 3
+   },
+   {
+    "n": 22,
+    "text": "Ich ziehe in Meetings und Konferenzen oft die Gesprächsführung an mich und finde dann auch Gehör.",
+    "page": 4
+   },
+   {
+    "n": 23,
+    "text": "Ich mag es nicht, wenn ich wegen Unerwartetem meinen geplanten Tagesablauf umstoßen muss.",
+    "page": 4
+   },
+   {
+    "n": 24,
+    "text": "Ich neige durchaus zu Platzhirschverhalten und lasse es nicht zu, dass andere sich in meinen Bereich einmischen.",
+    "page": 4
+   },
+   {
+    "n": 25,
+    "text": "Ich bin vom Typ her eher ungeduldig und kann nicht lange auf Entscheidungen oder Ergebnisse warten.",
+    "page": 4
+   },
+   {
+    "n": 26,
+    "text": "Ich vermeide es, mir von anderen helfen zu lassen.",
+    "page": 4
+   },
+   {
+    "n": 27,
+    "text": "Für mich ist es wichtig, dass ich auf meine Leistungen stolz sein kann.",
+    "page": 4
+   },
+   {
+    "n": 28,
+    "text": "Ich bin ständig auf der Suche nach neuen Methoden, Techniken und Erkenntnissen, die für mein Fachgebiet wichtig sind.",
+    "page": 4
+   },
+   {
+    "n": 29,
+    "text": "Bevor ich Änderungen oder Neuerungen vorschlage, überlege ich sehr gründlich, wie die anderen wohl darauf reagieren werden.",
+    "page": 4
+   },
+   {
+    "n": 30,
+    "text": "In der Regel treffe ich die Entscheidungen allein und frage auch nicht andere um Rat.",
+    "page": 4
+   },
+   {
+    "n": 31,
+    "text": "Durch meine Neigung zu Konkurrenzdenken habe ich mir sicher auch einige Feinde geschaffen.",
+    "page": 4
+   },
+   {
+    "n": 32,
+    "text": "Ich vergleiche meine Leistungen, Ergebnisse und Erfolge eigentlich immer mit denen anderer.",
+    "page": 4
+   },
+   {
+    "n": 33,
+    "text": "Ich interessiere mich für Manipulationstechniken und wende sie auch an, wenn es meinen Zielen dient.",
+    "page": 4
+   },
+   {
+    "n": 34,
+    "text": "Man kann die Karriere wie ein Schachspiel sehen. Ich überlege mir meine Züge jedenfalls genau.",
+    "page": 4
+   },
+   {
+    "n": 35,
+    "text": "Ich strebe beruflich ganz bewusst Status und Prestige an.",
+    "page": 4
+   },
+   {
+    "n": 36,
+    "text": "Aufstiegsmöglichkeiten bedeuten mir mehr als ein gutes Betriebsklima.",
+    "page": 4
+   },
+   {
+    "n": 37,
+    "text": "Im Zweifel ist mir mein guter Ruf bei Vorgesetzten wichtiger als die harmonische Beziehung zu Kollegen.",
+    "page": 4
+   },
+   {
+    "n": 38,
+    "text": "In der Regel berate ich mich mit anderen, wenn ich eine wichtige Entscheidung zu treffen habe.",
+    "page": 4
+   },
+   {
+    "n": 39,
+    "text": "Ich nehme es im Vergleich zu anderen mit Regeln und Vorschriften genauer.",
+    "page": 4
+   },
+   {
+    "n": 40,
+    "text": "Mir gehen oft Dinge durch den Kopf, die ich noch nicht verwirklichen kann.",
+    "page": 4
+   },
+   {
+    "n": 41,
+    "text": "Ich stehe oft und gerne im Mittelpunkt.",
+    "page": 5
+   },
+   {
+    "n": 42,
+    "text": "Auch die beste Einzelarbeit ist nie so gut wie das, was in einer qualifizierten Gruppe entsteht.",
+    "page": 5
+   },
+   {
+    "n": 43,
+    "text": "Ich bluffe auch gelegentlich und tue so, als wüsste ich mehr, als tatsächlich der Fall ist.",
+    "page": 5
+   },
+   {
+    "n": 44,
+    "text": "Ich bin nicht der Typ, der lange herumgrübelt. Ich packe die Dinge lieber sofort an und erledige sie.",
+    "page": 5
+   },
+   {
+    "n": 45,
+    "text": "Es fällt mir oft schwer, die Geduld aufzubringen, anderen etwas erklären zu müssen. Oft mache ich es dann lieber schnell selbst.",
+    "page": 5
+   },
+   {
+    "n": 46,
+    "text": "Ich bin eitel genug, meine Leistungen und Erfolge immer auch unübersehbar herauszustellen.",
+    "page": 5
+   },
+   {
+    "n": 47,
+    "text": "Ich lege großen Wert auf Höflichkeit und Umgangsformen.",
+    "page": 5
+   },
+   {
+    "n": 48,
+    "text": "Ich vermeide es, an Projekten und Vorhaben mitzuarbeiten, die mir kaum Vorteile bringen können.",
+    "page": 5
+   },
+   {
+    "n": 49,
+    "text": "Die Planung und Vorbereitung von Projekten macht mir mehr Spaß als die Umsetzung.",
+    "page": 5
+   },
+   {
+    "n": 50,
+    "text": "Ich pflege gezielt Kontakte mit einflussreichen und bekannten Persönlichkeiten, notfalls auch mit Leuten, die ich nicht besonders mag.",
+    "page": 5
+   },
+   {
+    "n": 51,
+    "text": "Es befriedigt mich, wenn ich das Ergebnis meiner Arbeit sehen kann.",
+    "page": 5
+   },
+   {
+    "n": 52,
+    "text": "Auch wenn es nur ein Spiel ist, kann ich nur schwer verlieren. Ich will dann auch gleich eine Revanche.",
+    "page": 5
+   },
+   {
+    "n": 53,
+    "text": "Ich plane meine berufliche Entwicklung über einen längeren Zeitraum hinweg. Dafür habe ich klare Strategien.",
+    "page": 5
+   },
+   {
+    "n": 54,
+    "text": "Ich lasse keine Gelegenheit aus, vor großen Gruppen zu sprechen.",
+    "page": 5
+   },
+   {
+    "n": 55,
+    "text": "Ich habe ein gutes Durchhaltevermögen und kann im Vergleich zu anderen viel mehr Dinge erledigen.",
+    "page": 5
+   },
+   {
+    "n": 56,
+    "text": "Ich lege Wert darauf, in meinem Fachgebiet Top-Experte zu sein.",
+    "page": 5
+   },
+   {
+    "n": 57,
+    "text": "Tagträumen ist für mich wichtig. Ich komme dabei oft zu verblüffend guten Problemlosungen.",
+    "page": 5
+   },
+   {
+    "n": 58,
+    "text": "Wenn ich auf ein fachliches Problem oder eine ungeklärte Frage stoße, dann lasse ich nicht locker, bis ich eine Lösung oder Antwort habe.",
+    "page": 5
+   },
+   {
+    "n": 59,
+    "text": "In der Regel ist es besser, auf Erfahrungen aufzubauen und bestehende Verfahren zu verbessern, als immer wieder neue zu entwickeln.",
+    "page": 6
+   },
+   {
+    "n": 60,
+    "text": "Ich interessiere mich für wissenschaftliche Fragestellungen und für neue Entwicklungen in meinem Fachgebiet.",
+    "page": 6
+   },
+   {
+    "n": 61,
+    "text": "Die meisten Entscheidungen sind dann gut, wenn sie im Konsens getroffen werden.",
+    "page": 6
+   },
+   {
+    "n": 62,
+    "text": "Es ist mir unangenehm, wenn die Situation unklar ist. Das Ungewisse liegt mir nicht.",
+    "page": 6
+   },
+   {
+    "n": 63,
+    "text": "Ich habe einen Riecher für zukünftige Ereignisse und Trends. Ich mache mir auch immer viele Gedanken dazu.",
+    "page": 6
+   },
+   {
+    "n": 64,
+    "text": "Die fachliche Herausforderung ist für mich wichtiger als der Aufstieg in der Hierarchie.",
+    "page": 6
+   },
+   {
+    "n": 65,
+    "text": "Ich spreche auch an meinem Arbeitsplatz oft mit anderen über private Dinge.",
+    "page": 6
+   },
+   {
+    "n": 66,
+    "text": "Auf persönliche Angriffe reagiere ich empfindlich. Ich setze mich dann sofort zur Wehr.",
+    "page": 6
+   },
+   {
+    "n": 67,
+    "text": "Ich versuche oft, meinen Willen durchzusetzen, auch gegenüber Vorgesetzten.",
+    "page": 6
+   },
+   {
+    "n": 68,
+    "text": "Für mich ist der Beruf auch ein Wettkampf. Nur die Besten siegen.",
+    "page": 6
+   },
+   {
+    "n": 69,
+    "text": "Für mich ist es nicht notwendig, dass man mir nach einer Phase guter Arbeit eine Beförderung anbietet.",
+    "page": 6
+   },
+   {
+    "n": 70,
+    "text": "Ich habe eine Vorliebe für langfristige Strategien und Planungsaufgaben.",
+    "page": 6
+   },
+   {
+    "n": 71,
+    "text": "Ich habe Probleme damit, Vorgesetzte zu akzeptieren, die mir fachlich unterlegen sind.",
+    "page": 6
+   },
+   {
+    "n": 72,
+    "text": "Ich neige dazu, andere Menschen zu beeinflussen und strebe es auch an, Kontrolle über sie zu bekommen.",
+    "page": 6
+   },
+   {
+    "n": 73,
+    "text": "Ein hohes Leistungsniveau ist mir sehr wichtig.",
+    "page": 6
+   },
+   {
+    "n": 74,
+    "text": "Ich kann es nur schwer ertragen, mit einem Vorhaben zu scheitern. Ich will möglichst immer Sieger sein.",
+    "page": 6
+   },
+   {
+    "n": 75,
+    "text": "Letztlich sind im Beruf gute Arbeitsergebnisse wichtiger als zwischenmenschliche Beziehungen.",
+    "page": 6
+   },
+   {
+    "n": 76,
+    "text": "Ich neige zu Selbstinszenierungen und genieße es, im Rampenlicht zu stehen.",
+    "page": 6
+   },
+   {
+    "n": 77,
+    "text": "Ich bin ein pflichtbewusster Mensch. Faulheit, Leerlauf und Pfusch gibt es bei mir nicht.",
+    "page": 6
+   },
+   {
+    "n": 78,
+    "text": "Spannungen und Konflikte mit anderen belasten mich. Ich bin deshalb auch oft derjenige, der den ersten Schritt zur Versöhnung tut.",
+    "page": 7
+   },
+   {
+    "n": 79,
+    "text": "Eine geordnete Lebensweise und planmäßiges Vorgehen liegen mir.",
+    "page": 7
+   },
+   {
+    "n": 80,
+    "text": "Ich stelle häufig Kontakte zwischen anderen Personen her.",
+    "page": 7
+   }
+  ],
+  "groups": [
+   {
+    "id": "wettbewerb",
+    "label": "Wettbewerbsorientierung",
+    "nr": 1,
+    "items": [
+     1,
+     4,
+     25,
+     31,
+     32,
+     36,
+     48,
+     52,
+     68,
+     74
+    ],
+    "text": [
+     "Wettbewerbsorientierung zeugt von einem starken Konkurrenzdenken. Man sieht sich stets im Vergleich mit anderen und will sich an ihnen messen. Das Berufsleben wird durchaus kämpferisch verstanden. Es gibt „Sieger“ und „Verlierer“, und man möchte natürlich bei den Siegern sein. Wettbewerbsorientierte Menschen zeichnen sich häufig durch Ungeduld aus. Sie mögen nicht lange warten oder lange an Aufgaben herum tüfteln. Da gehen sie lieber schnell mit der nächsten Herausforderung an den Start und kämpfen um den nächsten Sieg.",
+     "Wettbewerbsorientierte Menschen haben nicht selten Feinde. Das gilt vor allem, wenn sie im Interesse der eigenen Ziele auch mit Tricks und unfairen Methoden kämpfen. Man merkt es ihnen auch an, dass sie keine guten Verlierer sind und häufig auch keine guten Sieger. Sie prahlen mit Erfolgen und demütigen mitunter sogar ihre unterlegenen Gegner.",
+     "Man kann nicht immer davon ausgehen, dass wettbewerbsorientiertere Menschen sich auch wirklich mit Feiereifer in den Kampf begeben. Es gibt auch Pessimisten und Enttäuschte unter ihnen, die sich vor lauter Angst vor einer Niederlage erst gar nicht dem Wettbewerb stellen. Dass man seinen Berufsweg auch ohne ständigen Vergleich mit anderen gehen kann, kommt ihnen gar nicht in den Sinn. Wenn sie zum Beispiel schon in der Schule oder auch im Kreise der Geschwister immer wieder zu den Verlierern gehörten, dann kann es sein, dass sie sich im Berufsleben gar nicht mehr in den „Kampf“ trauen. Sie meiden Wettbewerbssituationen, haben dann auch keine Siegeschancen und verfolgen trotzdem neidvoll und verbittert, wie andere vorankommen.",
+     "Die meisten wettbewerbsorientierten Menschen sind jedoch robuste Kämpfernaturen, die sich immer wieder lustvoll mit anderen messen. Wenn sie dabei fair bleiben und regelmäßig erfolgreich sind, finden sie als Führungskräfte in ihren Mitarbeitern in der Regel begeisterte Anhänger. Es motiviert, für einen „Winner“ zu arbeiten."
+    ],
+    "pages": "S. 12"
+   },
+   {
+    "id": "macht",
+    "label": "Machtorientierung",
+    "nr": 2,
+    "items": [
+     9,
+     18,
+     19,
+     22,
+     24,
+     26,
+     30,
+     33,
+     67,
+     72
+    ],
+    "text": [
+     "Machtorientierte Menschen streben eigentlich immer eine Führungsposition an. Wenn es ihnen nicht gelingt, in der Hierarchie aufzusteigen, dann verlegen sie ihr Streben in eine andere Richtung. Das kann im Betriebsrat sein, auch im privaten Vereins- oder Parteileben. Machtorientierte wollen Einfluss haben und andere Menschen steuern. Ihnen ist auch der eigene Machtbereich wichtig. Sie hassen es, wenn man ihre Kompetenzen streitig macht oder ihnen „reinredet“. Ganz unangenehm ist ihnen das Gefühl von Unterlegenheit oder Abhängigkeit. Sie nehmen nicht gerne etwas von anderen an und lassen sich auch nicht helfen. Auch der netteste Versuch, ihnen Gutes zu tun, wird von ihnen leicht als Dominanzstreben aufgefasst. Das macht es Kollegen oft schwer, mit Machtmenschen auszukommen. Sie sind sehr oft sehr wohl hilfsbereit, geben jedoch keine Chance, auch einmal ihnen gegenüber die Überlegenheit des Helfers zu genießen. Auch stellt sich bei Machtmenschen im Nachhinein oft heraus, dass sie als Wohntäter ewige Dankbarkeit erwarten. Ihre vermeintlich selbstlose Hilfe ist dann doch wieder nur ein Mittel gewesen, sich andere gefügig zu machen.",
+     "Positiv für eine Führungslaufbahn wirkt es sich aus, wenn Machtorientierung und natürliche Autorität zusammentreffen. Dann folgen die Mitarbeiter problemlos, weil sie die „Leaderqualifikation“ spüren.",
+     "Machtorientierung ohne natürliche Autorität kann heute nur noch in traditionell geführten Unternehmen zu einer erfolgreichen Führungslaufbahn verhelfen. Dort wird die natürliche Autorität durch eine institutionelle ersetzt. Man kann Gehorsam verlangen, weil man Chef ist und basta!",
+     "Machtorientierte Menschen, denen der angestrebte Aufstieg in eine Machtposition nicht gelingt, können sich zu störenden Rebellen, Querulanten und Rädelsführern entwickeln. Dann haben sie die „Macht“, mit ihren Anhängern die wirklich Mächtigen zu nerven.",
+     "Bei Machtmenschen können zwei typische Fehlentwicklungen auftreten. Die eine liegt im unstillbaren Machthunger. Nie ist man mit dem Erreichten zufrieden. Es muss immer noch weiter hinauf gehen. Solche Persönlichkeiten zerreiben sich und ihre Mitarbeiter in ewigen Machtkämpfen mit echten und eingebildeten Rivalen. Die andere Fehlentwicklung kann zu einer Bunkermentalität führen. Der machthungrige Vorgesetzte wird von der Angst gequält, an Einfluss auf seine Mitarbeiter zu verlieren. Er schottet sich deshalb so weit es geht vor den Einflüssen anderer ab. Seine Mitarbeiter sollen möglichst nicht mit den Kollegen anderer Abteilungen kommunizieren. Sie sollen keine „Geheimnisse“ ausplaudern und sich nicht mit „Fremden“ verbünden. Dieses angstvolle Abschotten der „eigenen“ Leute vor fremden Einflüssen wird dann gerne als besonders enge Teamorientierung und besonders „familiäres“ Zusammenhalten getarnt. So kommt es zu dem typischen „Abteilungsdenken“. Das geht fast nie von den Mitarbeitern aus, sondern fast immer von angstvollen und machthungrigen Vorgesetzten."
+    ],
+    "pages": "S. 13–14"
+   },
+   {
+    "id": "strategie",
+    "label": "Strategische Ausrichtung",
+    "nr": 3,
+    "items": [
+     3,
+     13,
+     17,
+     34,
+     40,
+     49,
+     53,
+     57,
+     63,
+     70
+    ],
+    "text": [
+     "Personen mit strategischer Ausrichtung versacken nie in den Niederungen täglichen Kleinkrams und unwichtiger Details. Sie können auch bei Widerständen und Problemen langfristige Ziele gut im Auge behalten und haben einen klaren Blick für Prioritäten. Sie entwickeln Visionen und setzen Trends, für die andere gar nicht den vorausschauenden Blick haben. Von ihnen gehen die Zukunftsplanungen aus. Sie bringen neue Ideen ins Unternehmen, die nachhaltig den Markterfolg sichern.",
+     "Strategische Menschen halten nicht an Traditionen fest, wenn ihnen neue Erkenntnisse gekommen sind. Sie haben auch einen langen Atem, bei aktuellen Hemmnissen dennoch die zukünftigen Ziele zu verfolgen.",
+     "Eine Gefahr kann darin bestehen, dass strategisch orientierte Menschen sich nicht in das Sehnen nach Beständigkeit und in die Ängste ihrer Mitmenschen einfühlen können. Sie verstehen nicht, was andere am Vertrauten festhalten lässt, wenn es doch so gute Chancen im Neuen gibt.",
+     "Eine andere Gefahr kann sich für die persönliche Karriere dann ergeben, wenn man als langfristig denkender Stratege übersieht, wir kurzfristig heute in vielen Unternehmen gedacht und entschieden wird. In vielen Unternehmen ist vor allem durch das Modell des Profit Centers die strategische Orientierung auch der Vorstände verloren gegangen. Es kommt kaum noch darauf an, ob etwas langfristig Erfolg verspricht, wenn man stattdessen wie gebannt auf die Zahlen des jeweils nächsten Quartalsberichtes starrt. Dann kann ein Karrierist mit schnellen Erfolgen einen Strategen unversehens ins Aus bringen."
+    ],
+    "pages": "S. 14"
+   },
+   {
+    "id": "selbstdarstellung",
+    "label": "Neigung zur Selbstdarstellung",
+    "nr": 4,
+    "items": [
+     8,
+     35,
+     37,
+     41,
+     43,
+     46,
+     50,
+     54,
+     66,
+     76
+    ],
+    "text": [
+     "Wer zur Selbstdarstellung neigt, dem ist der eigene Ruf äußerst wichtig. Man möchte von vielen gekannt, bewundert und auch beneidet werden. Der Gedanke, in der Menge unterzugehen, ist einer Persönlichkeit mit dieser Neigung unerträglich. Hierzu gehört auch immer eine Portion Eitelkeit. Diese kann sich auf die eigene Leistung, auf die Herkunft oder auf andere Dinge beziehen, die einen positiv von anderen unterscheiden. Bei der Eitelkeit besteht natürlich auch immer die Gefahr der Selbstüberschätzung. Man ist von Glanz der eigenen Person geblendet.",
+     "Wer sich selbst gerne positiv in den Mittelpunkt stellt, meidet in der Regel den Umgang mit Verlierern und sucht stattdessen jede Chance zum „Schulterschluss mit der Prominenz“. Man sorgt dafür, dass man in die höchsten Kreise kommt und möglichst oft in der Gesellschaft von Mächtigen gesehen wird. Das kann für die Karriere eine durchaus erfolgreiche Taktik sein. Wenn zum Beispiel eine Top-Position zu vergeben ist, dann sind die Selbstdarsteller den Geschäftsführern, Personalchefs oder Vorständen natürlich viel bekannter und damit chancenreicher als die Bescheidenen, die immer nur brav ihre Pflicht tun, vielleicht gute Leistung erbringen, jedoch keine „Ausstrahlung“ haben.",
+     "Selten gibt es jedoch auch die Selbstdarsteller, die sich besonders gerne in Kreisen von Schwachen, Bedeutungslosen und Versagern tummeln. Dann spricht man wohl auch davon, dass „unter Blinden der Einäugige König“ ist. Das passiert, wenn die Neigung zur Selbstdarstellung mit mangelndem Selbstbewusstsein gekoppelt ist. Dann sucht sich die nach Selbstdarstellung strebende Person ein möglichst graues Umfeld, um dort als glanzvoller Star aufzutreten.",
+     "Erfolgreiche Selbstdarsteller unter Führungskräften sind bei ihren Mitarbeitern oft recht beliebt. Der Glanz des eigenen Vorgesetzten fällt auf das eigene Team ab. Die wenigsten möchten lieber einer „grauen Maus“ untergeordnet sein.",
+     "Auf der anderen Seite liegt die Neigung zur Selbstdarstellung immer auch die Gefahr, dass man mit dem Bluffen und Angeben übertreibt. Irgendwann steht man dann womöglich als „Blender“ da.",
+     "Eine weitere Gefahr für die Karriere kann sich ergeben, wenn Selbstdarsteller in Konkurrenz zueinander um die Gunst der „Oberen“ und der „Masse“ buhlen. Die „Masse“ wendet sich angewidert von den „Profilneurotikern“ ab. Die „Oberen“ nutzen möglicherweise solche Situationen aus, indem sie am Ende doch einen Dritten befördern, der seriöser auftritt."
+    ],
+    "pages": "S. 15–16"
+   },
+   {
+    "id": "leistung",
+    "label": "Leistungsorientierung",
+    "nr": 5,
+    "items": [
+     2,
+     27,
+     44,
+     45,
+     51,
+     55,
+     69,
+     73,
+     75,
+     77
+    ],
+    "text": [
+     "Leistungsorientierte Menschen arbeiten hart und wollen ansehnliche Ergebnisse produzieren. Sie sind tatkräftig, packen die Dinge an und bringen sie zu Ende. Sie sind von einem hohen Arbeitsethos geprägt und können oft kaum still sitzen vor eifrigem Pflichtbewusstsein und gründlich überfülltem Terminplaner. Die Gefahr ist dabei natürlich, dass sie sich selbst die Muße zum Nachdenken nicht gönnen.",
+     "Vor allem in Führungspositionen tun sich leistungsorientierte Menschen oft schwer. Die vielen Besprechungen und Meetings und Aktennotizen nerven sie sehr. Sie denken immer wieder bedauernd, was sie alles wegarbeiten könnten, müssten sie nicht die Zeit nutzlos in Meetings herumsitzen. Was sie dabei unterschätzen, ist, dass Meetings oft gar nicht der Kommunikation zu einem Thema dienen, sondern eher als Arenen der Macht und Selbstdarstellung, als Treffpunkte für Beziehungspflege und Tratschaustausch. Wer im ständigen Leistungswahn das unterschätzt und sich um die Meetings herumdrückt, um stattdessen „richtig“ zu arbeiten, der verpasst so manche gute Chance, den eigenen Aufstieg zu sichern und den Erfolg der eigenen Abteilung zu vermarkten.",
+     "Eine andere Gefahr bei leistungsorientierten Vorgesetzten besteht darin, dass sie bei ihren Mitarbeitern zu verhassten „Einpeitschern“ werden. Sie versuchen noch das Letzte aus ihren „Human Resources“ herauszuholen. Wenn Mitarbeiter sich gegen die Überforderung wehren, dann hören sie womöglich: “Wir haben früher auch 14 Stunden an Tag gearbeitet.“ Oder: „Ich bin schließlich Samstags auch im Büro.“ Leistungsorientierte Chefs ahnen oft gar nicht, dass viele Mitarbeiter überhaupt keine Lust haben, sich am Wettlauf um den ersten Herzinfarkt zu beteiligen."
+    ],
+    "pages": "S. 16"
+   },
+   {
+    "id": "fach",
+    "label": "Fachorientierung",
+    "nr": 6,
+    "items": [
+     5,
+     7,
+     12,
+     16,
+     28,
+     56,
+     58,
+     60,
+     64,
+     71
+    ],
+    "text": [
+     "Wenn die Motivation in Richtung Fachorientierung geht, dann ist sie an das betreffende Sach- oder Wissensgebiet geknüpft, in dem die Person beruflich oder privat tätig ist. Wer Glück hat, kann sich im Berufsleben dem Sachgebiet widmen, dem das eigene Interesse gilt. In dem Falle ist es oft viel befriedigender, hoch qualifizierter Experte zu sein und sich ständig auf dem neuesten Stand der Wissenschaft zu halten, als einer Führungslaufbahn nachzugehen und dann letztlich die Aufgaben, die man am liebsten selbst bearbeiten würde, an Mitarbeiter delegieren zu müssen. Stark fachorientierte Vorgesetzte können sich oft nur schwer von einer Sache trennen. Am wenigsten ertragen sie es, wenn die Mitarbeiter am Ende bessere Experten sind als sie selbst. Das kann dazu führen, dass die Führungskraft mit den Mitarbeitern darum wetteifert, wer am meisten weiß und am meisten kann.",
+     "Wer nicht das Glück hat, einen Beruf ergreifen zu können, der sich mit dem eigenen Fachinteresse deckt, der wird während der Freizeit sein Gebiet als Spezialist pflegen. Dabei kann es sich um künstlerische, wissenschaftliche oder andere Themen handeln. Nun kommt es auf den Grad der „Besessenheit“ an. Mancher ist damit zufrieden, jede freie Minute seinem Hobby nachgehen zu können und dort Spitzenleistungen oder höchsten Wissenstand zu erzielen. Dann wird zwar der Beruf davon nicht beeinträchtigt, doch die betreffende Person bringt oft weder das notwendige Engagement noch die zusätzliche Zeit auf, um sich über das normale Maß hinaus im Beruf einzusetzen. In Unternehmen, in denen der Aufstieg wenig Engagement über den Achtstundentag hinaus verlangt, ist es nicht unüblich, dass Führungskräfte nebenher noch begeisterte Archäologen oder Sänger im Opernchor sind. Man kann Geschäftsführer sein und gleichzeitig zu den Spitzenleuten der Fachwelt für Raupenzucht oder Jazzmusik gehören. In den Unternehmen, in denen es kaum feste Arbeitszeiten gibt, in denen man nur etwas werden kann, wenn man sieben Tage in der Woche an nichts anderes denkt als den Job, lässt sich das nicht verwirklichen. Man kann Bereichsleiter einer Unternehmensberatung sein und sich intensiv für Meereskunde interessieren, aber man stellt eines Tages fest, dass man sich diesem Thema seit Jahren leider hat nicht mehr widmen können.",
+     "Manchen erfolgreichen Führungskräften solcher Unternehmen gelingt es, sich damit abzufinden, dass das Leben im Grunde an den eigenen Interessen vorbeigeht. Manche Führungskräfte verbittern jedoch, wenn sie nach Jahren erkennen, dass sie eigentlich etwas anderes lieber getan hätten.",
+     "Hohe Motivation in Richtung eines bestimmtes Fachgebietes geht fast immer mit dem Wunsch einher, sich ständig auf dem neuesten Stand zu halten, sich immer mehr zu spezialisieren, sich immer intensiver mit dem Thema zu befassen.",
+     "Wer stark in diese Motivationsrichtung neigt, sollte sich vor der Übernahme einer Führungsaufgabe überlegen: Will ich wirklich im Interesse von beruflichem Aufstieg, von mehr Macht, mehr Geld und mehr Prestige auf das verzichten, wozu ich im Grunde am meisten Lust habe?",
+     "Eine Gefahr bei sehr fachorientierten Führungspersonen kann auch sein, dass es ihnen schwer fällt alle Mitarbeiter gleichwertig zu sehen. Sie neigen häufig dazu, sich unter den Mitarbeitern einen Elitekreis unter denjenigen aufzubauen, die ebenfalls vom Fachgebiet „besessen“ sind. Die Mitarbeiter, für die der Job nur ein Job ist, stehen dann am Rande und fühlen sich vom Chef und seinen „Lieblingen“ ausgeschlossen."
+    ],
+    "pages": "S. 16–18"
+   },
+   {
+    "id": "harmonie",
+    "label": "Streben nach harmonischen Beziehungen",
+    "nr": 7,
+    "items": [
+     10,
+     15,
+     21,
+     29,
+     38,
+     42,
+     61,
+     65,
+     78,
+     80
+    ],
+    "text": [
+     "Harmonie mit anderen Menschen anzustreben kann für eine Führungskraft sowohl positiv als auch negativ sein. Gepaart mit natürlicher Autorität und einem gesunden Maß an Machstreben, stellt sie fast eine ideale Voraussetzung für die Führungsposition dar. Das Führungsverhalten ist motivierend und teaminterne Probleme wie, zum Beispiel, Mobbing oder Rangkämpfe finden keinen Nährboden. Wer als Vorgesetzter Wert auf harmonische Beziehungen legt, achtet darauf, wie sich die Mitarbeiter fühlen, wie die Zusammenarbeit möglichst gut und stressfrei funktionieren kann. Auch im Kreis der Führungskollegen kommt es selten zu ernsten Konflikten oder zu schuldigen Kommunikationsverweigerungen. Wer harmonische Beziehungen will, will den Kontakt mit anderen und will, dass diese Kontakte kooperativ und nicht rivalisierend geprägt sind.",
+     "Wenn das Streben nach harmonischen Beziehungen jedoch nicht mit einem gewissen Machtstreben gepaart ist, wirkt sich das für eine Führungslaufbahn fast immer schädlich aus. Man spricht auch schnell von „harmoniesüchtigen“ Chefs, die aus Angst vor dem Schmollen der Mitarbeiter keine Leistung verlangen mögen und damit letztlich auf Leistungsverweigerern sitzen bleiben. Solche Chefs können sich auch nicht im Kreise ihrer Führungskollegen durchsetzen. Ständig greifen andere in ihre Kompetenzen ein, nehmen ihnen Ressourcen weg oder setzen sie unter Druck. Das sind die typischen „netten“ Chefs. Man kann sie menschlich so gut leiden, weil sie immer nett sind und so verständnisvoll auf die Sorgen anderer Rücksicht nehmen, weil sie niemals anderen in die Quere kommen, weil sie sich alles Unangenehme aufbürden lassen, selber jedoch keine harten Forderungen durchpauken können… Ja, diese „Herzchen der Hierarchie“ werden gemocht, jedoch fast immer mit einem Hauch von Mitleid und Verachtung. Man weiß, dass ihnen der nötige „Biss“ fehlt.",
+     "Ein anderes Problem kann durch das Streben nach harmonischen Beziehungen dann entstehen, wenn die betreffende Person Dienst und Privatleben nicht klar trennt. Harmoniesüchtige Chefs neigen manchmal dazu, auch eine private Beziehung mit Mitarbeitern und Kunden einzugehen. Das soll dann angeblich der guten Teamzusammenhalt oder den guten Geschäftsbeziehungen dienen. Tatsächlich werden solche Vertraulichkeiten oft schamlos ausgenutzt. Mitarbeiter, die ihren eigenen Vorgesetzten als liebesbedürftigen Duzfreund kennengelernt haben, können ihn natürlich leicht unter Druck setzen, ihnen doch diesen oder jenen Gefallen zu tun. Das Gleiche gilt für Kunden.",
+     "Streben nach harmonischen Beziehungen geht fast immer auch mit der Sorge um die eigene Beliebtheit einher. Das ist der Pferdefuß bei dieser zunächst positiven Motivationsrichtung. Unliebsame Entscheidungen zu treffen ist dann natürlich besonders schwierig.",
+     "Wer hier eine starke Neigung in sich spürt, sollte sich lieber von Führungspersonen in krisengeschüttelten Unternehmen und von Hochleistungsbetrieben fernhalten. Dort sind immer unharmonische Beziehungen zu ertragen und Dinge zu entscheiden, die einen höchst unbeliebt machen können."
+    ],
+    "pages": "S. 18–19"
+   },
+   {
+    "id": "bestaendigkeit",
+    "label": "Vorliebe für Beständigkeit",
+    "nr": 8,
+    "items": [
+     6,
+     11,
+     14,
+     20,
+     23,
+     39,
+     47,
+     59,
+     62,
+     79
+    ],
+    "text": [
+     "Das klingt zunächst bieder und für unsere heutige Zeit „total out“. Wir sollen doch, so hören wir immer, dynamisch, flexibel, innovativ und risikobereit sein.",
+     "Tatsächlich ist die Vorliebe für Beständigkeit oft gar nicht so verkehrt. Das bedeutet nicht unbedingt ein Kleben an Veraltetem. Es kann sich dahinter auch sehr wohl die gesunde Erkenntnis verbergen, dass man manches auch erst einmal in Ruhe beobachten und abwägen sollte, bevor man sich zwar trendorientiert, aber übereilt mit Feuereifer in die neuesten Management-Moden stürzt, die im Rhythmus von drei bis vier Jahren von den Unternehmensberatungen als endgültige Heilslehren verkündet werden.",
+     "Vor allem die Beständigen sind es oft, die den Mitarbeitern das stabile Umfeld geben, in denen sie zu Top-Leistungen kommen können. In ihrem Umfeld bleiben gute Leute, in die man schließlich auch einiges an Fort- und Weiterbildung gesteckt hat, dauerhaft und flüchten nicht nach kurzer Zeit zum nächsten Job. Vor allem die Beständigen sind es, die bei den Kunden dafür sorgen, dass das Unternehmen nicht als „windig“ gilt, sondern seinen guten Ruf als zuverlässiger Geschäftspartner behält.",
+     "Auf der anderen Seite kann Beständigkeit auch recht schädlich werden. Das passiert, wenn Angst ihre Ursache ist. Angst vor Unklarem und Neuerungen kann lähmen und zu Stillstand führen. Dann kommt es bei Führungskräften zur gefährlichen Neigung, Entscheidungen zu verschleppen, notwendig Modernisierungen zu boykottieren und die Augen vor absehbaren Entwicklungen einfach zu verschließen.",
+     "Wer eine starke Neigung zum Festhalten am beständigen in sich spürt, der sollte sich wohl überlegen, in welchem Unternehmen und in welcher Branche er ein entsprechend stabiles Umfeld findet. Wer bei sich feststellt, kaum in dieser Richtung motiviert zu sein, der sollte sich ebenfalls bewusst für oder gegen Unternehmen oder Brachen entscheiden. Es ist frustrierend, ständig verzweifelt gegen Neuerungen anzukämpfen. Es ist nicht minder frustrierend, ständig mit innovativen Vorstellungen gegen Wände zu laufen."
+    ],
+    "pages": "S. 19–20"
+   }
+  ]
+ },
+ "work": {
+  "items": [
+   {
+    "n": 1,
+    "text": "Ich sichere mich bei Entscheidungen sehr wohl auch nach oben hin ab.",
+    "page": 21
+   },
+   {
+    "n": 2,
+    "text": "Ich denke öfter darüber nach, wie ich andere für meine Ziele einsetzen kann. Ich schrecke auch vor Manipulationen nicht zurück, wenn ich damit meinen Zielen näher komme.",
+    "page": 21
+   },
+   {
+    "n": 3,
+    "text": "Ich kann schlecht Chefs über mir ertragen. Mit Vorgesetzten habe ich schnell Reibereien.",
+    "page": 21
+   },
+   {
+    "n": 4,
+    "text": "Ich glaube, dass ich in meinem Team allein deshalb kaum Konflikte habe, weil jeder die Regeln kennt und sich daran halten kann.",
+    "page": 21
+   },
+   {
+    "n": 5,
+    "text": "Es kommt - auch im privaten Bereich - häufiger vor, dass ich Dinge anfange und dann liegen lasse, bis ich sie irgendwann vergessen habe.",
+    "page": 21
+   },
+   {
+    "n": 6,
+    "text": "Ich krame nie in alten Unterlagen herum. Mich interessiert die Zukunft, nicht die Vergangenheit.",
+    "page": 21
+   },
+   {
+    "n": 7,
+    "text": "Ich schließe im beruflichen Umfeld keine Freundschaften. Dienstlich und privat halte ich getrennt.",
+    "page": 21
+   },
+   {
+    "n": 8,
+    "text": "Ich halte es für richtig, dass ich als Führungskraft auch über die familiären Verhältnisse meiner Mitarbeiter informiert bin. Viele beruflichen Probleme haben ihre Ursachen in privaten Belastungen.",
+    "page": 22
+   },
+   {
+    "n": 9,
+    "text": "Ich habe die Geduld, schwächeren Mitarbeitern komplizierte Dinge auch mehrmals zu erklären, bis sie sie verstanden haben.",
+    "page": 22
+   },
+   {
+    "n": 10,
+    "text": "Ich empfinde den Anblick unordentlicher Schreibtische als störend.",
+    "page": 22
+   },
+   {
+    "n": 11,
+    "text": "Ich bin in meinem Sachgebiet Experte. Darauf lege ich auch großen Wert.",
+    "page": 22
+   },
+   {
+    "n": 12,
+    "text": "Ich bin bei allen Entscheidungen absolut unbestechlich und an den Tatsachen orientiert. Ich lasse niemals fünf gerade sein.",
+    "page": 22
+   },
+   {
+    "n": 13,
+    "text": "Es ist durchaus möglich, dass manche mich für einen „Platzhirsch“ halten. Ich lasse es tatsächlich nicht zu, dass man mir in meinem Bereich hineinregiert oder mir Kompetenzen streitig macht.",
+    "page": 22
+   },
+   {
+    "n": 14,
+    "text": "Ich habe nicht immer den genauen Überblick, welcher meiner Mitarbeiter gerade was macht. Aber ich gehe davon aus, dass man Erwachsene auch nicht immer kontrollieren muss.",
+    "page": 22
+   },
+   {
+    "n": 15,
+    "text": "Ich glaube, dass einige meiner Kollegen und Mitarbeiter mich für einen Erbsenzähler halten.",
+    "page": 22
+   },
+   {
+    "n": 16,
+    "text": "Ich könnte mir gut vorstellen, mich irgendwann einmal selbständig zu machen.",
+    "page": 22
+   },
+   {
+    "n": 17,
+    "text": "Ich plane eher langfristig und lasse mich auch bei Widerständen nicht von meinen Zielen abbringen.",
+    "page": 22
+   },
+   {
+    "n": 18,
+    "text": "Ich glaube, dass Kollegen mich manchmal für sehr dominant halten.",
+    "page": 22
+   },
+   {
+    "n": 19,
+    "text": "Kann sein, dass andere manchmal mich und meine Ideen für überdreht und sogar ein wenig „verrückt“ halten.",
+    "page": 22
+   },
+   {
+    "n": 20,
+    "text": "Mir würde es Spaß machen, im Ausland für das Unternehmen eine Niederlassung aufzubauen. Ich bin ein Pionier.",
+    "page": 22
+   },
+   {
+    "n": 21,
+    "text": "Ich tüftele gerne an neuen Ideen herum und probiere vieles selber aus.",
+    "page": 22
+   },
+   {
+    "n": 22,
+    "text": "Ich glaube, dass Mitarbeiter letztlich nur dann Respekt vor ihrer Führungskraft haben, wenn sie wissen, dass diese selbst auch Experte ist.",
+    "page": 22
+   },
+   {
+    "n": 23,
+    "text": "Ich sehe es als meine Aufgabe an, jeden meiner Mitarbeiter beruflich zu fördern.",
+    "page": 22
+   },
+   {
+    "n": 24,
+    "text": "Wenn ich Aufgaben delegiere, dann vergewisserte ich mich immer ganz genau, dass alles so gemacht wird, wie ich es haben will.",
+    "page": 22
+   },
+   {
+    "n": 25,
+    "text": "Vielleicht halten mich einige meiner Kollegen für formalistisch. Aber ich habe nun einmal gerne klare Verhältnisse.",
+    "page": 23
+   },
+   {
+    "n": 26,
+    "text": "Meine Mitarbeiter haben im Vergleich zu denen anderer Bereiche mehr Freiräume. Das will ich auch bewusst so haben. Gute Ideen können nicht entstehen, wo alles geregelt ist.",
+    "page": 23
+   },
+   {
+    "n": 27,
+    "text": "Ich will beruflich aufsteigen. Ich könnte mir gar nicht vorstellen, jemals in einer Position zu sein, in der ich sagen würde: „Jetzt reicht es.“",
+    "page": 23
+   },
+   {
+    "n": 28,
+    "text": "Ich kann es nicht gut ertragen, wenn andere sich mit „vielleicht“ oder „wahrscheinlich“ oder „vermutlich“ um klare Aussagen herumdrücken.",
+    "page": 23
+   },
+   {
+    "n": 29,
+    "text": "Nachlässig arbeitende Mitarbeiter regen mich auf.",
+    "page": 23
+   },
+   {
+    "n": 30,
+    "text": "Ich habe es öfter erlebt, dass demotivierte Mitarbeiter anderer Bereiche nach einer Versetzung in mein Team dann doch wieder ganz brauchbar wurden. Ich meine, dass man sich als Führungskraft auch bewusst der „Problemfälle“ annehmen muss.",
+    "page": 23
+   },
+   {
+    "n": 31,
+    "text": "Mir fällt es schwer, mich von der Sacharbeit zu lösen. In der Hinsicht muss ich mich oft selber disziplinieren.",
+    "page": 23
+   },
+   {
+    "n": 32,
+    "text": "Es kommt öfter vor, dass ich mit meinen Gedanken und Ideen den Kollegen weit voraus bin und dann auch nicht immer auf Verständnis stoße.",
+    "page": 23
+   },
+   {
+    "n": 33,
+    "text": "Wenn ich die Anforderungen an meine Position vollständig beherrsche und alles gut im Griff habe, wird mir langweilig. Ich suche mir dann ein neues Betätigungsfeld.",
+    "page": 23
+   },
+   {
+    "n": 34,
+    "text": "Ich kann mich gut in die Sorgen und Probleme von Mitarbeitern hineinversetzen.",
+    "page": 23
+   },
+   {
+    "n": 35,
+    "text": "Ich glaube, dass viele meiner Kollegen weniger Probleme hätten, wenn sie ihre Bereiche klarer Strukturieren würden.",
+    "page": 23
+   },
+   {
+    "n": 36,
+    "text": "Ich mache oft zu viele Dinge auf einmal. Es kann passieren, dass ich mich dabei verzettle.",
+    "page": 23
+   },
+   {
+    "n": 37,
+    "text": "Im Zweifel mache ich mich lieber unbeliebt, als dass ich nachgebe, wo ich nicht zustimmen kann.",
+    "page": 23
+   },
+   {
+    "n": 38,
+    "text": "Ich lege mich öfter mit Kollegen und Vorgesetzten an.",
+    "page": 23
+   },
+   {
+    "n": 39,
+    "text": "Es macht mich rasend, wenn Änderungen und Neuerungen in Besprechungen endlos ausdiskutiert werden, weil kleinkrämerische Ängste die Kollegen vor der Umsetzung zurückschrecken lassen.",
+    "page": 23
+   },
+   {
+    "n": 40,
+    "text": "Aus den persönlichen Problemen von Kollegen und Mitarbeitern halte ich mich strikt heraus.",
+    "page": 24
+   },
+   {
+    "n": 41,
+    "text": "Ich tue gerne einiges für das Betriebsklima. Ich glaube, dass es für die gute Zusammenarbeit hilfreich ist, wenn man sich auch gelegentlich in der Freizeit mit den Mitarbeitern trifft.",
+    "page": 24
+   },
+   {
+    "n": 42,
+    "text": "Kann sein, dass etliche meiner Kollegen mich für bürokratisch halten.",
+    "page": 24
+   },
+   {
+    "n": 43,
+    "text": "Ich beschäftige mich viel mit zukünftigen Entwicklungen und möchte meinen Part dabei spielen.",
+    "page": 24
+   },
+   {
+    "n": 44,
+    "text": "Ich verfüge über natürliche Autorität.",
+    "page": 24
+   },
+   {
+    "n": 45,
+    "text": "Ich fühle mich als Führungskraft bewusst für meine Mitarbeiter verantwortlich. Ich kümmere mich um jeden Einzelnen.",
+    "page": 24
+   },
+   {
+    "n": 46,
+    "text": "Bei mir wird praktisch nie „auf den letzten Drücker“ gearbeitet. „Aufschieberitis“ lasse ich nicht zu.",
+    "page": 24
+   },
+   {
+    "n": 47,
+    "text": "Meine beruflichen Erfolge basieren auf Leistungen, die im Vergleich zu denen meiner Kollegen überdurchschnittlich waren und sind.",
+    "page": 24
+   },
+   {
+    "n": 48,
+    "text": "Ich bin ein „Zupacker“. Je schwieriger die Aufgabe, desto mehr Spaß habe ich daran.",
+    "page": 24
+   },
+   {
+    "n": 49,
+    "text": "Ich bin oft sprunghaft im Denken und im Sprechen. Andere können mir dann nicht immer folgen.",
+    "page": 24
+   },
+   {
+    "n": 50,
+    "text": "Mir fällt es nicht schwer, bei aktuellen Konflikten nachzugeben, wenn ich dafür langfristig meine Ziele erreiche.",
+    "page": 24
+   },
+   {
+    "n": 51,
+    "text": "Kritikgespräche mit Mitarbeitern fallen mir schwer. Es ist mir unangenehm, Gefühle zu verletzen.",
+    "page": 24
+   },
+   {
+    "n": 52,
+    "text": "Ich habe stets Ordnung in meinen Unterlagen und Vorgängen. Bei mir lässt sich alles wiederfinden und rekonstruieren.",
+    "page": 24
+   },
+   {
+    "n": 53,
+    "text": "Ich habe lieber wenig Mitarbeiter, auf die ich mich verlassen kann, als viele, die es mit ihren Pflichten nicht so genau nehmen.",
+    "page": 24
+   },
+   {
+    "n": 54,
+    "text": "Ich habe mir meinen beruflichen Aufstieg erarbeitet. Aufstieg durch Schmeichelei oder Verbindungen gibt es bei mir nicht.",
+    "page": 24
+   },
+   {
+    "n": 55,
+    "text": "Meine Mitarbeiter sind auf mich eingeschworen. Dabei bin ich absolut kein „weicher“ Chef. Eher das Gegenteil!",
+    "page": 24
+   },
+   {
+    "n": 56,
+    "text": "Routinearbeiten sind mir ein Gräuel. Ich habe auch Verständnis für Mitarbeiter, die dabei etwas nachlässig sind.",
+    "page": 25
+   },
+   {
+    "n": 57,
+    "text": "Ich habe ständig einen klaren Überblick über aktuelle Trends und Marktentwicklungen. Da halte ich mein Wissen stets auf dem neuesten Stand.",
+    "page": 25
+   },
+   {
+    "n": 58,
+    "text": "Für meinen Bereich habe ich alles gut geregelt. Auch in meiner Abwesenheit wissen meine Mitarbeiter, woran sie sind und was sie zu tun haben.",
+    "page": 25
+   },
+   {
+    "n": 59,
+    "text": "Projektleitung liegt mir viel mehr, als die Leitung einer Abteilung oder eines Bereichs.",
+    "page": 25
+   },
+   {
+    "n": 60,
+    "text": "Ich neige durchaus gelegentlich zum „Fantasieren“ und lasse meine Gedanken zu unrealistischen Projekten schweifen.",
+    "page": 25
+   },
+   {
+    "n": 61,
+    "text": "Mir ist es wichtig, meinen Mitarbeitern ein Vorgesetzter zu sein, dem sie auch bei Problemen und in Konflikten vertrauen können.",
+    "page": 25
+   },
+   {
+    "n": 62,
+    "text": "Mich faszinieren Menschen, die es geschafft haben, erfolgreich ein Unternehmen aufzubauen. Ich informiere mich auch über deren Erfolgsstrategien.",
+    "page": 25
+   },
+   {
+    "n": 63,
+    "text": "Ich merke es sofort, wenn einer meiner Mitarbeiter sich nicht wohl fühlt oder Sorgen hat.",
+    "page": 25
+   },
+   {
+    "n": 64,
+    "text": "Ich lehne Bürokratie entschieden ab. Da ist mir ein gewisses „künstlerisches Chaos“ bedeutend lieber.",
+    "page": 25
+   },
+   {
+    "n": 65,
+    "text": "Auch wenn ich gute Arbeit geleistet habe, bin ich nicht ganz zufrieden. Ich will immer noch etwas Besseres leisten oder noch etwas mehr erreichen.",
+    "page": 25
+   },
+   {
+    "n": 66,
+    "text": "Ich versuche oft, die Entscheidungen anderer in meinem Sinne zu beeinflussen.",
+    "page": 25
+   },
+   {
+    "n": 67,
+    "text": "Ich würde nicht so gerne Vorgesetzter eines bestehenden Bereichs werden, den ich vom Vorgänger übernehme. Lieber baue ich mir selbst etwas auf.",
+    "page": 25
+   },
+   {
+    "n": 68,
+    "text": "Ich habe öfter das Problem, dass mir die Termine weglaufen. Das kommt dann vor, wenn ich besonders sorgfältig an die Dinge herangehe.",
+    "page": 25
+   },
+   {
+    "n": 69,
+    "text": "Ich bin ein Kämpfertyp und baue gerne aus dem Nichts etwas auf, was andere nicht für möglich gehalten hätten.",
+    "page": 25
+   },
+   {
+    "n": 70,
+    "text": "Hektik gibt es bei mir nicht. Dafür bin ich zu sorgfältig. Lieber nehme ich Verspätungen in Kauf und weiß dann, dass alles korrekt ist.",
+    "page": 25
+   },
+   {
+    "n": 71,
+    "text": "Sobald ich etwa Neues – z.B. eine neue Geschäftsstelle - aufgebaut habe, langweilt es mich. Mir macht es wenig Spaß, die Dinge dann nur noch am Laufen zu halten.",
+    "page": 25
+   },
+   {
+    "n": 72,
+    "text": "Manchmal muss ich meine Gedanken durchaus disziplinieren. Ich würde sonst vielleicht doch zu viele Luftschlösser bauen.",
+    "page": 26
+   },
+   {
+    "n": 73,
+    "text": "Ich meine, dass man viele Aufgaben nicht perfekt machen muss. In vielen Fällen reicht eine 80%-Lösung völlig aus.",
+    "page": 26
+   },
+   {
+    "n": 74,
+    "text": "Ich will Macht haben. Mein beruflicher Werdegang ist sehr stark durch mein Machtbestreben bestimmt.",
+    "page": 26
+   },
+   {
+    "n": 75,
+    "text": "Meine Entscheidungsfindungen dauern meistens länger als die der Kollegen.",
+    "page": 26
+   },
+   {
+    "n": 76,
+    "text": "Wenn ich mich einmal in ein Problem vertieft habe, vergesse ich Zeit und Raum.",
+    "page": 26
+   },
+   {
+    "n": 77,
+    "text": "Ich mache meine Pläne allein und treffe auch meine Entscheidungen ohne Einmischung von anderen.",
+    "page": 26
+   },
+   {
+    "n": 78,
+    "text": "Ich kann - im Vergleich zu anderen - mit mehr Geduld auch kleinsten Ungereimtheiten auf den Grund gehen.",
+    "page": 26
+   },
+   {
+    "n": 79,
+    "text": "Ich weiß, dass ich viele der Arbeiten, die ich noch selbst erledige, längst delegieren müsste.",
+    "page": 26
+   },
+   {
+    "n": 80,
+    "text": "Ich löse viele Probleme impulsiv und spontan; oft „aus dem Bauch heraus“.",
+    "page": 26
+   }
+  ],
+  "groups": [
+   {
+    "id": "verwalter",
+    "label": "Verwalter",
+    "nr": 1,
+    "items": [
+     1,
+     4,
+     10,
+     25,
+     28,
+     35,
+     42,
+     46,
+     52,
+     58
+    ],
+    "text": [
+     "Der Verwalter gehört zu den Führungskräften, die gerne Ordnung und Methode in ihren Unterlagen haben und sich an klaren Richtlinien orientieren. Sie wissen, was wie und von wem zu tun ist. Bei Unklarheiten im eigenen Bereich werden die Dinge schnell und dauerhaft geregelt. Der Vorteil des Verwalters ist, dass auch die Mitarbeiter einen guten Überblick darüber haben, wer was bis wann und womit zu tun hat. Man kennt die Regeln und kann sich danach richten. Der Verwalter hat selten Konflikte in seinem Team. Ein ruhiges und sachliches Arbeitsklima und die „geordneten Verhältnisse“ halten den Stress auch bei Termindruck in Grenzen. Fluktuation, Mobbing, Absentismus kommen bei einem Verwalter nur äußerst selten vor.",
+     "Negativ wird es, wenn der Verwalter sich zu einem ängstlichen „Absicherer“ entwickelt. Das kann bei einer Neigung zu Perfektionismus passieren. Dann lebt sich der Verwalter womöglich darin aus, ständig neue Vorschriften, Anordnungen und Arbeitsanweisungen zu entwickeln und in täglichen Rundschreiben zu verbreiten. Hinzu kommen immer neue Formulare und immer feinsinniger ausgeklügelte Regelungen auch für die banalsten Vorgänge. Die Mitarbeiter erleben einen solchen Stil als lähmenden Bürokratismus. Nach und nach werden Kreativität, Experimentierfreude und selbständiges Mitdenken erstickt. Die agilen Mitarbeiter werden sich möglichst schnell einen anderen Vorgesetzten suchen, der ihnen mehr Freiräume und Entwicklungsmöglichkeiten gibt. Die trägen Mitarbeiter und solche, die nur noch schwer einen neuen Job bekommen können, werden einen Großteil der bezahlten Arbeitszeit damit verbringen, sich gegen mögliche spätere Schuldzuweisungen bei Fehlern abzusichern."
+    ],
+    "pages": "S. 32"
+   },
+   {
+    "id": "erfinder",
+    "label": "Erfinder/Kreativer",
+    "nr": 2,
+    "items": [
+     5,
+     14,
+     21,
+     26,
+     36,
+     49,
+     56,
+     64,
+     73,
+     80
+    ],
+    "text": [
+     "Der Erfinder ist voller Ideen und fördert auch bei seinen Mitarbeitern das Denken und Probieren. Nichts ist festgelegt, alles kann noch verbessert und optimiert werden. Diese Führungskraft gibt den Mitarbeitern Freiräume. Sie dürfen auch Fehler machen, sofern sie daraus lernen und die Probleme zügig bereinigen. Der Kernsatz des Kreativen könnte lauten: “Der Kluge macht nur neue Fehler. Der Dummkopf wiederholt seine Fehler. Der Faulpelz macht nichts und damit auch keine Fehler.“ Beim Erfinder als Vorgesetzten verfügen die Mitarbeiter auch über einen großen Entscheidungsspielraum. Das fördert Mitdenken, Engagement und Motivation. Im Team herrscht. eine vorwiegend positive Stimmung mit Freude am ständigen Fortschritt.",
+     "Negativ wird es, wenn der Erfinder oder Kreative zum Chaoten wird. Ständig fängt er etwas an und verliert schon bald wieder das Interesse am Begonnenen. Der Chaot produziert bei den Mitarbeitern Hektik und Unruhe. Überall liegen halbfertige Dinge herum, in tausend Töpfen kochen tausend Süppchen. Was heute eine tolle Idee ist, gilt schon morgen als Schnee von gestern. Vor allem solche Mitarbeiter, die selber nicht so schnell umschalten können, verlieren den Mut. Ratlos versuchen sie immer wieder vergeblich, sich in dem ständigen Wechsel zu orientieren. Kreative Chefs halten nichts von Bürokratie und lehnen bereits einfachste Dokumentationen und Vereinbarungen als viel zu einengend ab. Auch das lässt Mitarbeiter verwirrt rätseln, was im konkreten Fall gilt und erlaubt ist und was nicht. Es kommt immer wieder vor, dass sie heute für etwas gelobt werden, was gestern noch falsch war und umgekehrt. Der chaotische Chef vergisst auch seine Delegationen. Das nutzen listige Mitarbeiter aus. Bevor sie sich an die Arbeit machen, einen Auftrag zu erfüllen, warten sie lieber ab, ob der Chef sich morgen überhaupt noch daran erinnert, wer was erledigen sollte."
+    ],
+    "pages": "S. 32–33"
+   },
+   {
+    "id": "stratege",
+    "label": "Stratege/Visionär",
+    "nr": 3,
+    "items": [
+     6,
+     17,
+     19,
+     32,
+     39,
+     43,
+     50,
+     57,
+     60,
+     72
+    ],
+    "text": [
+     "Der Stratege oder Visionär ist konsequent zukunftsorientiert. Er wittert Trends, Marktentwicklungen und langfristige Chancen. Er verliert sich niemals in kleinkrämerischen Details und verschanzt sich nicht hinter Sacharbeit. Da der Stratege langfristige Ziele vor Augen behält, kann er sich auch im Vergleich zu anderen schneller entscheiden. Außerdem setzt er in der Regel seine Prioritäten richtig. Momentane Niederlagen oder Widerstände entmutigen ihn nicht. Bei Kleinigkeiten ist der Stratege großzügig. Er lässt auch gerne einmal seinen Mitarbeitern den Vortritt, wenn es um die Selbstdarstellung geht. Er ist Geschäftspartnern gegenüber kompromissbereit, solange dadurch die strategischen Gesamtziele nicht gefährdet werden.",
+     "Negativ wird es, wenn der Stratege oder Visionär zum „Spinner“ wird und Luftschlösser baut. Seine Nachlässigkeit in bürokratischen und buchhalterischen Dingen kann ihn und das Unternehmen leicht auch einmal in kostspielige Abenteuer stürzen. Der Visionär unterschätzt den Teufel im Detail. Aufwand, Widerstände und Kosten bedenkt er nicht ausreichend. Es leuchtet ihm oft nicht ein, dass andere ängstlich auf Veränderungen reagieren oder gar nicht den Weitblick haben, sich zukünftige Entwicklungen vorzustellen. Der Stratege ist oft eher ein guter Manager als eine gute Führungskraft. Nicht selten fehlen ihm Einfühlungsvermögen und die notwendige Geduld für die Mitarbeiter.",
+     "Eine andere mögliche Schwäche des Strategen kann seine schnelle Begeisterung für die ständig wechselnden „Management-Methoden“ sein, die das Erreichen strategischer Ziele versprechen. Was immer Trendsetter der Unternehmensberatungsbranche als neueste Weisheit anpreisen, wird der Stratege aufgreifen. Gestern stürzte er sich noch mit aller Energie in Kaizen, heute wird Lean Management eingeführt und morgen alles auf Competency umgestellt. „Change Management“ ist die Lust des Strategen. Wenn er sich von einer Begeisterung mitreißen lässt, wird er eventuell zu leicht das Opfer verkäuferisch geschulter Berater. Dabei bemerkt er nicht, dass seine übertriebene Änderungsbereitschaft das Unternehmen viel zu sehr in ständige Unruhe versetzt. Jede neue Welle der Manager- Gurus aus den USA rollt über die Mitarbeiter. Niemals wird in Ruhe betrachtet, ob sich die Kosten für die Änderungen auch wirtschaftlich gelohnt haben."
+    ],
+    "pages": "S. 33–34"
+   },
+   {
+    "id": "pionier",
+    "label": "Pionier/Gründer",
+    "nr": 4,
+    "items": [
+     3,
+     16,
+     20,
+     33,
+     48,
+     59,
+     62,
+     67,
+     69,
+     71
+    ],
+    "text": [
+     "Der Pionier oder Gründer ist die geeignete Führungskraft, wenn etwas Neues aufzubauen ist. Neue Geschäftsstellen, Niederlassungen, Produktbereiche etc. sollte das Unternehmen von einem Pionier oder Gründer aufbauen lassen. Dieser braucht auch etwas, was er ganz bewusst als sein „Lebenswerk“ betrachten kann. Der Gründer will aus dem Nichts etwas aufbauen. Dem Pionier macht es dabei Spaß, auch gegen harte Widerstände zu kämpfen oder sich in undurchsichtigen Strukturen bewähren zu müssen. Er geht dabei mit Leib und Seele ans Werk. Persönliche Interessen werden zurückgestellt. Tag und Nacht wird am „Lebenswerk“ gearbeitet. Dabei gelingt es ihm auch, seine Mitarbeiter zu begeistern. Wie eine eingeschworene Gemeinschaft packen alle unter der Leitung des Gründers oder Pioniers mit an.",
+     "Negativ wird es, wenn der Gründer oder Pionier nicht begreift, dass Mitarbeiter auch Familien und eigene Interessen haben. Für ihn selbst gibt es neben dem Beruf nichts. Er kann auch nicht verstehen, dass ein junger Familienvater in seinem Team abends noch Frau und Kind sehen möchte. Er kann nicht verstehen, dass ein Sportler nach Feierabend noch zum Training oder ein Hobbykünstler an die Staffelei will. Interessen außerhalb des Berufs wirken auf den Gründer oder Pionier wie mangelndes Engagement. Wenn er selbst sechzehn Stunden am Tag und während des ganzen Wochenendes am Arbeitsplatz ist, wieso dann nicht auch die Mitarbeiter? An diesen Gründern liegt es in der Regel, dass die neuen Unternehmen der Technik-, Tourismus-, Mode- oder Medienbranche fast nur sehr junge Mitarbeiter ohne Familienbindung haben. Chef und Kollegen werden zur Ersatzfamilie.",
+     "Eine andere Schwäche zeigt sich beim Gründer oder Pionier, wenn das von ihm aufgebaute „Lebenswerk“ steht und „nur“ noch geführt werden soll. Dazu ist der Gründer oft nicht mehr in der Lage. Es kann sein, dass er einen Horror vor Routine hat und deshalb unbewusst immer wieder aufs Neue chaotische Zustände wie zu Anfangszeiten produziert. Es kann aber auch sein, dass er nach dem Aufbau plötzlich träge wird und sich ins eine Erinnerungen von „damals, als wir noch bei Nacht und Nebel…“ zurückzieht. Dann verpasst er Chancen zu notwendigen Erneuerungen. Er betrachtet jeden Versuch der Änderung oder Modernisierung als persönlichen Angriff auf sein Werk. Daran liegt es häufig, dass einstmals erfolgreiche Unternehmen langsam, aber sicher in Schwierigkeiten kommen, weil der achtzigjährige Gründer nicht an die nächste Generation abgeben will."
+    ],
+    "pages": "S. 34–35"
+   },
+   {
+    "id": "machtstratege",
+    "label": "Machtstratege",
+    "nr": 5,
+    "items": [
+     2,
+     13,
+     18,
+     27,
+     38,
+     44,
+     55,
+     66,
+     74,
+     77
+    ],
+    "text": [
+     "Der Machtstratege ist meistens bereits auf den ersten Blick als Führungspersönlichkeit zu erkennen. Er hat das gewisse „Etwas“, was man als natürliche Autorität oder auch als Charisma bezeichnet. Auf sehr sachorientierte Kollegen kann der Machtstratege unangenehm dominant oder gar als „Blender“ wirken. Die meisten Mitarbeiter und auch Kollegen erkennen ihn jedoch instinktiv als „Leader“ an. Sein souveränes Auftreten, seine Siegergesten und offen gezeigte Statussymbole lassen ihn immer auch für Fremde sofort aus der Masse heraustreten. Er ist das „Alpha-Tier“. Der Machtstratege selber hat eine feine Witterung für Machtstrukturen und inoffizielle Hierarchien. Er kann diese gezielt für sich nutzen und auch in seinem Interesse beeinflussen. Der Machtstratege lebt in der Regel einen zwar jovialen, niemals jedoch partnerschaftlichen Führungsstil. Er ist der Boss und will das auch von den Mitarbeitern respektiert sehen. Vielfach zum Ärger seiner Kollegen kann sich der Machtstratege ein sehr autoritäres Führungsverhalten erlauben und wird trotzdem (deswegen?) von seinen Mitarbeitern bewundert und sogar geliebt.",
+     "Negativ wird es, wenn der Machtstratege seine Führungsverantwortung vernachlässigt und sich nur noch in Machtkämpfen um Posten und Einflussbereiche auf dem Weg nach oben ergeht. Das Erobern und Kräftemessen macht ihm Spaß. Teamgeist und Kollegialität der anderen Manager werden als Schwäche ausgelegt. Wo er kann, reißt er weitere Machtbereiche an sich und schlägt Konkurrenten aus dem Felde. Es kann dazu kommen, dass der Machtstratege nicht für das Unternehmen, sondern gegen seine Kollegen im Management kämpft. Er will in den Vorstand mit allen Mitteln. Eine andere Schwäche des Machtstrategen kann darin liegen, dass er keine zweite starke Persönlichkeit neben sich zulässt. Mitarbeiter mit Führungspotential oder Aufstiegsambitionen müssen ihn notgedrungen rechtzeitig verlassen. Er lässt sie nicht hochkommen."
+    ],
+    "pages": "S. 35–36"
+   },
+   {
+    "id": "experte",
+    "label": "Experte",
+    "nr": 6,
+    "items": [
+     7,
+     11,
+     22,
+     31,
+     40,
+     47,
+     54,
+     65,
+     76,
+     79
+    ],
+    "text": [
+     "Der Experte ist in der Regel aufgrund seiner überdurchschnittlichen Leistungen in die gehobene Position befördert worden. Er kann viel, weiß mehr als alle anderen und kommt regelmäßig zu den besten Ergebnissen. Fleiß, Wissen, Zuverlässigkeit und Erfahrung zeichnen ihn aus. Irgendwann musste man ihn einfach befördern. Darin liegt das oft beklagte Dilemma. Wenn der Experte in eine Führungsposition aufsteigt, dann gelingt es ihm oft nicht, sich von der Sacharbeit zu lösen. Irgendwie beschleicht ihn immer wieder die Angst, Mitarbeiter könnten ihn im Hinblick auf Wissen und Erfahrung „überholen“ oder ihn nicht mehr respektieren, wenn sie herausfinden, dass er etwas nicht weiß, was sie wissen. Der Experte versteht oft nicht, dass er als Führungskraft dazu da ist, seine Fachleute zu Top-Leistungen zu führen. Stattdessen neigt er dazu, mit seinen Mitarbeitern „um die Wette“ zu arbeiten. Dabei fühlt er sich verpflichtet, immer der Sieger zu sein. Überspitzt ausgedrückt kann man sagen, dass der Experte tief in seiner Seele davon ausgeht, dass der Vorstand von Lufthansa aus Top-Piloten und der Vorstand von Mercedes aus Top-Kfz-Experten besteht und der Kultusminister ein Studienrat mit Prädikatsexamen sein muss. Vom Verstand her weiß der Experte auch, dass dem nicht so ist. Trotzdem wird er immer zwanghaft seine Führungsverantwortung und seine Managementaufgaben vernachlässigen, weil er sich hinter seiner Sacharbeit verschanzt.",
+     "Wenn sich in einem Psychotest herausstellt, dass ein Bewerber sehr starke Neigungen in diese Richtung hat, wird er als Führungskraft vom Personalberater besonders kritisch unter die Lupe genommen. Es gibt bereits viel zu viele „Edelsachbearbeiter“, die sich in Spitzenpositionen als Fehlbesetzung erwiesen haben, jedoch nach den Gesetzen der Besitzstandswahrung nicht mehr von dort verdrängt werden könne."
+    ],
+    "pages": "S. 36–37"
+   },
+   {
+    "id": "detaillist",
+    "label": "Detaillist",
+    "nr": 7,
+    "items": [
+     12,
+     15,
+     24,
+     29,
+     37,
+     53,
+     68,
+     70,
+     75,
+     78
+    ],
+    "text": [
+     "Der Detaillist hat den klaren Blick auch für die kleinsten Dinge. Er erkennt Mängel und Fehler sofort oder sucht mit beharrlicher Geduld nach ihnen. Er forscht nach, ob auch alles bis ins Letzte perfekt und fehlerfrei ist. Der Detaillist trifft niemals Entscheidungen, die er nicht von allen Seiten gründlich bedacht hat. Dabei ist er unbestechlich an rein logisch-sachlichen Kriterien orientiert. Er lässt niemals Fünfe gerade sein oder geht das Risiko einer Fehlentscheidung ein. Solange er nicht ganz genau weiß, dass seine Entscheidung richtig ist, legt er sich auch nicht fest. Weder Termine noch Kosten, noch Konsequenzen für die persönliche Beliebtheit können ihn unter Druck setzen. Auf die Qualitätsarbeit eines Detaillisten kann man sich verlassen. Er wird auch unter großer Belastung nicht hektisch oder nachlässig. Stetig und gründlich tut er das, was getan werden muss.",
+     "Eine große Schwäche des Detaillisten liegt häufig in seiner Neigung, anderen Menschen Fehler und Nachlässigkeiten zu unterstellen. Der Detaillist als Chef will jeden Brief, jedes Protokoll, jeden Bericht, jedes Produkt seiner Abteilung persönlich kontrollieren. Er kann es einfach nicht zulassen, dass etwas aus seinem Bereich herausgeht, was nicht zuvor über seinen Tisch gelaufen ist. Damit macht er sich oft selbst zum Flaschenhals der Produktivität. Hinzu kommt, dass die Mitarbeiter frustriert reagieren, wenn der Chef ständig noch einmal ändert und optimiert, was sie erledigt haben. Lustlos gehen sie and ei Arbeit mit dem Wissen: „Der Alte wird es sowieso ändern.“ Da ihre Ergebnisse in den Augen des Vorgesetzten ohnehin nicht als fehlerfrei anerkannt werden, leisten sie sich Nachlässigkeiten. So kommt es zu Fehlern, die dem Chef wiederum bestätigen: “Ich muss hier alles penibel kontrollieren!“",
+     "Ähnlich wie beim Experten sieht man auch die Neigung zum Detaillisten bei Bewerbern für Führungspositionen sehr kritisch. Entscheidungsscheue oder perfektionistische „Erbsenzähler“, die nicht zwischen wichtig und unwichtig unterscheiden können, sind als Führungskräfte ebenso unbrauchbar wie rabenschwarze Pessimisten, die bei jedem Änderungsprozess Chaos befürchten und erst einmal bewiesen haben wollen, dass das Neue besser ist, bevor sie es einfach einmal ausprobieren. Change Management in einem Unternehmen mit mächtigen Detaillisten an der Spitze ist fast immer zum Scheitern verurteilt. Das bestätigt den Detaillisten natürlich, dass die geplanten Neuerungen sowieso nichts taugten. „Habe ich ja gleich gesagt!“"
+    ],
+    "pages": "S. 37–38"
+   },
+   {
+    "id": "patriarch",
+    "label": "Patriarch",
+    "nr": 8,
+    "items": [
+     8,
+     9,
+     23,
+     30,
+     34,
+     41,
+     45,
+     51,
+     61,
+     63
+    ],
+    "text": [
+     "Der Patriarch fühlt sich gewöhnlich für die Menschen, die er zu führen hat, verantwortlich. Er nimmt seine Führungsaufgabe bewusst wahr. Jeder einzelne Mitarbeiter ist ihm wichtig. Er kennt jeden mit seinen Stärken und Schwächen und setzt jeden entsprechend ein. Er kümmert sich aktiv um die berufliche Förderung und Weiterbildung. Die Mitarbeiter können sich bei ihm in einem motivierenden und stressfreien Raum weitgehend so entfalten, dass sie zu Spitzenleistungen angespornt werden. Der Patriarch wird als „Leader“ anerkannt. Er verfügt über natürliche Autorität und kann auf Druck verzichten. Geringe Fluktuation, wenig Absentismus, niemals Mobbing, harmonische Kollegialität und überdurchschnittliche Leistungsbereitschaft sind Merkmale seines Teams.",
+     "Negativ wird es, wenn der Patriarch nur noch über das Betriebsklima nachdenkt und nur noch das Wohl seiner Mitarbeiter im Sinn hat. Dann entwickelt sich sein Bereich zu einer gemütlichen Kultur aus menschlicher Nähe, doch die Erfolge bleiben aus. Leistungswillige Mitarbeiter wandern ab. Dafür sammelt der Patriarch die Lahmen, Müden, Enttäuschten und Deprimierten um sich. Mit missionarischem und therapeutischem Eifer macht er sich ans eine Lieblingsbeschäftigung: das Motivieren. Er merkt oft nicht einmal, dass seine Kollegen bei ihm die unbrauchbar gewordenen Mitarbeiter „entsorgen“. Sein Bereich entwickelt sich im Unternehmen zum „Club der Versager“. Engagierte und optimistische Mitarbeiter machen einen Bogen um ihn und seine Schützlinge. Wer noch etwas auf sich hält, will auf keinen Fall zu ihm gehören. Ebenfalls negativ ist es, wenn der Patriarch aus Mangel an eigenem Familien- und Privatleben seine Mitarbeiter „adoptiert“. Dann entwickelt sich Gruppenterror. Alle müssen gemeinsam zur Kantine gehen und gleichzeitig ihre Kaffeepause machen. Man muss immer bereit sein, auch private Probleme mit dem Chef zu besprechen und sich in Ehe-, Erziehungs- und sonstigen Fragen der Lebensplanung von ihm beraten lassen. Der Patriarch sieht sich nicht mehr nur als beruflicher Vorgesetzter seiner Mitarbeiter, sondern als Rundumbetreuer. Regelmäßig muss man mit ihm und den Kollegen zum Wochenendausflug oder Grillabend antreten. Gerne darf man dazu den Ehepartner und die Kinder mitbringen. Unter „Teamfähigkeit“ versteht der Patriarch, dass „seine Leute“ am liebsten immer zusammen sind. Wehe dem Mitarbeiter, der Beruf und Privatleben trennen will!"
+    ],
+    "pages": "S. 38–39"
+   }
+  ]
+ }
+}

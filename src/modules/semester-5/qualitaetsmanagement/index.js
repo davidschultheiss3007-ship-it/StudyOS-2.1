@@ -6,5 +6,19 @@ import { exams } from './exams.js';
 import Notebook from './hefteintrag.mdx';
 import { meta as overview } from './topics/00-qm-gesamtansicht.js';
 
+// The third field keeps existing notebook bookmarks usable.
+const notebookSections = [
+  ['bedeutung', 'Qualität und Erfolg'],
+  ['qualitaetsbegriff', 'Kundenzufriedenheit', ['anforderungen']],
+  ['einflussfaktoren', 'Einflussfaktoren'],
+  ['lieferantenbewertung', 'Lieferantenbewertung'],
+  ['qm-prinzip', 'Qualitätsplanung', ['planung']],
+  ['prozesse', 'Prozesse', ['regelung', 'kennzahlen']],
+  ['optimierung', 'Optimierung', ['verbesserung']],
+  ['techniken', 'Qualitätstechniken', ['risiken']],
+  ['werkzeuge', 'Qualitätswerkzeuge'],
+  ['systeme', 'QM-Systeme', ['system']],
+];
+
 // Supplementary reading stays outside the list of completable topics.
-export const bundle = { module: { ...module, Notebook, overviewId: overview.id }, topics, questions, exams };
+export const bundle = { module: { ...module, Notebook, notebookSections, overviewId: overview.id }, topics, questions, exams };

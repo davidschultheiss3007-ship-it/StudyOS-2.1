@@ -1,0 +1,193 @@
+/* Vorlesung 5 · eigene Grafiken */
+
+.wr5-staffel__rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.wr5-staffel__row {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) 7rem;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: var(--font-size-sm);
+}
+
+.wr5-staffel__years {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.wr5-staffel__track {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3px;
+}
+
+.wr5-staffel__cell {
+  height: 1.1rem;
+  border-radius: 3px;
+  background: var(--learning-inset-bg);
+  border: 1px solid var(--learning-inset-border);
+}
+
+.wr5-staffel__cell.is-on {
+  background: var(--learning-accent-surface);
+  border-color: var(--learning-accent-border);
+}
+
+.wr5-staffel__row--max .wr5-staffel__cell.is-on {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.wr5-staffel__label {
+  color: var(--color-text-secondary);
+}
+
+.wr5-staffel__label em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--color-on-accent-subtle);
+}
+
+.wr5-staffel__calc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  margin-top: 0.85rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-md);
+  background: var(--learning-inset-bg);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.wr5-staffel__calc strong {
+  color: var(--color-text-primary);
+}
+
+.wr5-staffel__end {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .wr5-staffel__row { grid-template-columns: 1fr; gap: 0.25rem; }
+}
+
+/* Ausgleichsrechner */
+.wr5-calc__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(11rem, 1.2fr);
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.wr5-calc__year,
+.wr5-calc__result {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.wr5-calc__ylabel {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.wr5-calc__bar {
+  position: relative;
+  height: 6rem;
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--learning-axis-line);
+}
+
+.wr5-calc__demand {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-bottom: 1.5px dashed var(--color-warning);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-on-warning-subtle);
+  white-space: nowrap;
+  padding-bottom: 1px;
+  z-index: 1;
+}
+
+.wr5-calc__bar > .wr5-calc__fill {
+  width: 100%;
+  border-radius: 6px 6px 0 0;
+  background: var(--learning-accent-surface);
+  border: 1px solid var(--learning-accent-border);
+  border-bottom: 0;
+  transition: height var(--transition-base);
+}
+
+.wr5-calc__input {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.wr5-calc__input input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.wr5-calc__input input:focus-visible {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-focus);
+}
+
+.wr5-calc__result {
+  padding: 0.8rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--learning-accent-border);
+  background: var(--learning-accent-surface);
+}
+
+.wr5-calc__avg {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.wr5-calc__formula,
+.wr5-calc__note {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.wr5-calc__note {
+  font-weight: 700;
+  color: var(--color-on-accent-subtle);
+}
+
+@media (max-width: 720px) {
+  .wr5-calc__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wr5-calc__result { grid-column: 1 / -1; }
+  .wr5-calc__ylabel { min-height: 2.4em; }
+}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { getLastTopic } from '@/app/storage.js';
+import { NavLink, useLocation } from 'react-router-dom';
 import { allModules } from '@/data/moduleRegistry.js';
 import { semesters } from '@/data/semesters.js';
 import { getTheme, setTheme } from '@/app/theme.js';
@@ -32,47 +33,46 @@ function ThemeToggle() {
   );
 }
 
-const firstSemester = semesters[0] ?? null;
-const firstModule = allModules[0] ?? null;
-
-const navItems = [
-  {
-    label: 'Übersicht',
-    to: '/',
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
-      </svg>
-    ),
-  },
-  {
-    label: 'Semester',
-    to: firstSemester ? `/semester/${firstSemester.id}` : null,
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
-      </svg>
-    ),
-  },
-  {
-    label: 'Lernbereich',
-    to: firstModule ? `/module/${firstModule.id}` : null,
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-      </svg>
-    ),
-  },
-  {
-    label: 'Quiz',
-    to: firstModule ? `/quiz/${firstModule.id}` : null,
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="10"/>
-      </svg>
-    ),
-  },
-];
+function navigation(semester, mod) {
+  return [
+    {
+      label: 'Übersicht',
+      to: '/',
+      icon: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      ),
+    },
+    {
+      label: 'Semester',
+      to: semester ? `/semester/${semester.id}` : null,
+      icon: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+      ),
+    },
+    {
+      label: 'Lernbereich',
+      to: mod ? `/module/${mod.id}` : null,
+      icon: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+      ),
+    },
+    {
+      label: 'Quiz',
+      to: mod ? `/quiz/${mod.id}` : null,
+      icon: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="10"/>
+        </svg>
+      ),
+    },
+  ];
+}
 
 function SidebarItem({ item, onNavigate }) {
   const content = (
@@ -106,6 +106,14 @@ function SidebarItem({ item, onNavigate }) {
 
 export function Sidebar({ overlay = false, open = true, onClose }) {
   const closeButtonRef = useRef(null);
+  const [, route, id] = useLocation().pathname.split('/');
+  const current = allModules.find(m => m.id === id);
+  const fifth = current?.semesterId === 'semester-5' || (route === 'semester' && id === 'semester-5');
+  const semester = fifth ? semesters.find(s => s.id === 'semester-5') : semesters[0];
+  const recent = fifth && getLastTopic();
+  const mod = fifth ? current ?? allModules.find(m => m.semesterId === semester.id && m.id === recent?.moduleId)
+    ?? allModules.find(m => m.semesterId === semester.id) : allModules[0];
+  const navItems = navigation(semester, mod);
 
   useEffect(() => {
     if (overlay && open) closeButtonRef.current?.focus();
@@ -113,7 +121,7 @@ export function Sidebar({ overlay = false, open = true, onClose }) {
 
   return (
     <aside
-      className={`sidebar ${overlay ? 'sidebar--overlay' : ''} ${overlay && open ? 'sidebar--open' : ''}`}
+      className={`sidebar ${fifth ? 'sidebar--fifth' : ''} ${overlay ? 'sidebar--overlay' : ''} ${overlay && open ? 'sidebar--open' : ''}`}
       aria-label="Hauptnavigation"
       aria-hidden={overlay && !open}
       inert={overlay && !open}

@@ -1288,5 +1288,185 @@ export const questions = [
     ],
     "correctAnswer": 0,
     "explanation": "Die Quelle verknüpft starke negative Reaktionen auf Kürzungen und schwach positive Reaktionen auf Erhöhungen mit Prospect Theory. Dividenden werden daher geglättet, anders als bloße Rückkaufrechte."
+  },
+  {
+    "id": "cfm-q19",
+    "topicId": "cfm-risikomanagement",
+    "source": "Corporate Financial Management · Kapitel 6 · Folie 3",
+    "type": "single",
+    "question": "Was kennzeichnet den asymmetrischen Risikobegriff?",
+    "options": [
+      "Risiko wird über die Standardabweichung gemessen",
+      "Risiko ist die Wahrscheinlichkeit von Verlusten bzw. der Unterschreitung einer Zielvorgabe",
+      "Risiko umfasst nur positive Abweichungen vom Erwartungswert",
+      "Risiko ist ausschließlich die Höhe des Eigenkapitals"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Asymmetrisch zählt nur die Verlustseite (Shortfall-Risiko). Der symmetrische Begriff verwendet die Standardabweichung und berücksichtigt Abweichungen in beide Richtungen."
+  },
+  {
+    "id": "cfm-q20",
+    "topicId": "cfm-risikomanagement",
+    "source": "Corporate Financial Management · Kapitel 6 · Folie 3",
+    "type": "single",
+    "question": "Welche Überwachungsmaßnahme ist laut Quelle systemintegriert?",
+    "options": [
+      "Vier-Augen-Prinzip",
+      "Funktionstrennung",
+      "Programmierung von Plausibilitäten innerhalb der Software",
+      "Codes of Conduct"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Funktionstrennung und Vier-Augen-Prinzip sind organisatorische Sicherungsmaßnahmen; Plausibilitätsprüfungen in der Software sind systemintegriert."
+  },
+  {
+    "id": "cfm-q21",
+    "topicId": "cfm-risikomanagement",
+    "source": "Corporate Financial Management · Kapitel 6 · Folie 4",
+    "type": "single",
+    "question": "Welcher Punkt gehört NICHT zu den Beiträgen des Risikomanagements zum Shareholder Value auf Folie 4?",
+    "options": [
+      "Reduktion der Kapitalkosten",
+      "Stabilisierung der Dividendenzahlungen",
+      "Maximierung des Verschuldungsgrads",
+      "Reduktion der Agency-Kosten"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Folie 4 nennt Kapitalkosten, Insolvenzwahrscheinlichkeit, Dividendenstabilisierung, Wettbewerbsposition und Agency-Kosten. Ein maximaler Verschuldungsgrad ist kein genanntes Ziel."
+  },
+  {
+    "id": "cfm-q22",
+    "topicId": "cfm-risikomanagement",
+    "source": "Corporate Financial Management · Kapitel 6 · Folie 5",
+    "type": "single",
+    "question": "Welche Pflicht des Vorstands nennt die Quelle mit Verweis auf § 91, II AktG?",
+    "options": [
+      "Einrichtung eines Frühwarnsystems",
+      "Wahl der Abschlussprüfer",
+      "Festlegung der Dividende durch die Hauptversammlung",
+      "Bestellung des Aufsichtsrats"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Der Vorstand richtet ein Frühwarnsystem ein (§ 91, II AktG). Der Aufsichtsrat kontrolliert u. a. dieses Frühwarnsystem und den Jahresabschluss."
+  },
+  {
+    "id": "cfm-q23",
+    "topicId": "cfm-risikomanagement",
+    "source": "Corporate Financial Management · Kapitel 6 · Folien 6–7",
+    "type": "single",
+    "question": "Welche Aussage grenzt die Revision richtig ab?",
+    "options": [
+      "Sie ist Teil des Risikomanagements und von ihm weisungsabhängig",
+      "Sie prüft unabhängig, ob Risikofelder vollständig erfasst und Kontrollmechanismen funktionsfähig sind",
+      "Sie stellt ausschließlich Verhaltensrichtlinien für Geschenke auf",
+      "Sie ist rein vergangenheitsorientiert und arbeitet nicht mit dem Aufsichtsrat zusammen"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Die Revision ist unabhängig vom Risikomanagement, prüft Vollständigkeit, Angemessenheit und Funktionsfähigkeit und wird zunehmend gegenwarts- und zukunftsorientiert. Codes of Conduct gehören zur Compliance."
+  },
+  {
+    "id": "cfm-q24",
+    "topicId": "cfm-risikomanagement",
+    "source": "Corporate Financial Management · Kapitel 6 · Folie 8",
+    "type": "single",
+    "question": "Welcher Kategorie ordnet Folie 8 das Risikofeld Kundenbonität zu?",
+    "options": [
+      "Externe Risiken",
+      "Leistungswirtschaftliche Risiken",
+      "Finanzwirtschaftliche Risiken",
+      "Risiken aus Management und Organisation"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Finanzwirtschaftliche Risiken umfassen Kapitalbeschaffung, Überschuldung, Liquidität und Kundenbonität."
+  },
+  {
+    "id": "cfm-q25",
+    "topicId": "cfm-risikomanagement",
+    "source": "Corporate Financial Management · Kapitel 6 · Folie 9",
+    "type": "single",
+    "question": "Welche Rolle hat Schritt 5 im Risikomanagementprozess?",
+    "options": [
+      "Er ersetzt die Messung von Risiken",
+      "Die Prozesskontrolle begleitet alle Schritte 1 bis 4",
+      "Er wird nur bei risikosuchendem Management durchgeführt",
+      "Er besteht ausschließlich aus dem Abschluss von Versicherungen"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Auf der Folie umschließt Schritt 5 „Prozesskontrolle“ die Schritte Identifikation, Messung, Strategie und Methodeneinsatz."
+  },
+  {
+    "id": "cfm-q26",
+    "topicId": "cfm-risikomanagement",
+    "source": "Corporate Financial Management · Kapitel 6 · Folie 13",
+    "type": "single",
+    "question": "Was unterscheidet bedingte von unbedingten Termingeschäften?",
+    "options": [
+      "Bedingte Termingeschäfte werden sofort erfüllt",
+      "Bei bedingten Termingeschäften besteht eine Erfüllungspflicht nur für eine Partei",
+      "Unbedingte Termingeschäfte sind immer individuelle Optionen",
+      "Bei unbedingten Termingeschäften entsteht die Verpflichtung erst bei Erfüllung"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Unbedingte Termingeschäfte (Futures, Forwards) verpflichten beide Parteien, bedingte (Optionen) nur eine. Sofortige Erfüllung kennzeichnet den Kassamarkt."
+  },
+  {
+    "id": "cfm-q27",
+    "topicId": "cfm-risikomanagement",
+    "source": "Corporate Financial Management · Kapitel 6 · Folie 15",
+    "type": "single",
+    "question": "Ein Unternehmen hält eine Aktienposition und fürchtet fallende Kurse. Welcher Hedge passt laut Quelle?",
+    "options": [
+      "Long Hedge mit Long Future",
+      "Short Hedge mit Short Future",
+      "Long Hedge zur Erwerbsvorbereitung",
+      "Kein Hedge möglich, da nur steigende Kurse abgesichert werden können"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Der Short Hedge sichert gegen fallende Kurse: Kursverluste im Basiswert sollen durch Gewinne aus verkauften Futures ausgeglichen werden."
+  },
+  {
+    "id": "cfm-q28",
+    "topicId": "cfm-risikomanagement",
+    "source": "Corporate Financial Management · Kapitel 6 · Folie 17",
+    "type": "single",
+    "question": "Eine Airline sichert den Kerosinpreis mit einem Terminkontrakt auf Öl ab. Welche Folge nennt die Quelle?",
+    "options": [
+      "Es handelt sich um einen Pure Hedge ohne Basisrisiko",
+      "Das Basisrisiko steigt; eine Hedge-Ratio von 1 ist nicht immer optimal",
+      "Das Kreditrisiko entfällt vollständig",
+      "Die Korrelation ist immer perfekt positiv"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Beim Cross Hedge stimmen abzusicherndes Asset und Basiswert nicht überein. Die Korrelation ist nicht perfekt positiv, das Basisrisiko steigt."
+  },
+  {
+    "id": "cfm-q29",
+    "topicId": "cfm-risikomanagement",
+    "source": "Corporate Financial Management · Kapitel 6 · Folie 19",
+    "type": "single",
+    "question": "Welche Folge des Hedgings beschreibt Folie 19 für eine wettbewerbsintensive Branche, in der Wettbewerber nicht hedgen?",
+    "options": [
+      "Die Gewinnmarge wird in jeder Phase stabil",
+      "Höhere Volatilität der Marge durch Hedging",
+      "Das Unternehmen kann Inputpreisänderungen nicht mehr weitergeben",
+      "Hedging senkt immer die Kapitalkosten"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Die Marge des hedgenden Unternehmens steigt deutlich bei steigenden und fällt deutlich bei fallenden Inputpreisen – höhere Volatilität durch Hedging."
+  },
+  {
+    "id": "cfm-q30",
+    "topicId": "cfm-risikomanagement",
+    "source": "Corporate Financial Management · Kapitel 6 · Folie 20",
+    "type": "single",
+    "question": "Welches zusätzliche Risiko entsteht laut Quelle insbesondere bei OTC-Derivaten?",
+    "options": [
+      "Kein zusätzliches Risiko, da das Preisänderungsrisiko eliminiert ist",
+      "Kreditrisiko der Gegenpartei",
+      "Ausschließlich ein steuerliches Risiko",
+      "Ein höheres Preisänderungsrisiko im Basiswert"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Hedging eliminiert nur das Preisänderungsrisiko. Bei OTC-Geschäften entsteht zusätzlich ein Kreditrisiko; auch das Liquiditätsrisiko ist dort besonders relevant."
   }
 ];

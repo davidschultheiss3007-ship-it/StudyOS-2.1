@@ -1,0 +1,70 @@
+/* Corporate Financial Management · Kapitel 01–05, 07, 08. Nur Klassen mit v2-cf1. */
+.v2-cf1 {
+  --ink: var(--color-text-primary);
+  --soft: var(--color-text-secondary);
+  --mute: var(--color-text-muted);
+  --rule: var(--color-border-strong);
+  --hair: var(--learning-inset-border);
+  --wash: var(--learning-inset-bg);
+  --paper: var(--learning-sheet-bg);
+  --blue: var(--color-accent);
+  --blue-t: var(--color-on-accent-subtle);
+  --green: var(--color-module-green);
+  --green-t: var(--color-on-success-subtle);
+  --amber: var(--color-warning);
+  --amber-t: var(--color-on-warning-subtle);
+  --red: var(--color-error);
+  --red-t: var(--color-on-error-subtle);
+  --violet: var(--color-module-purple);
+  --violet-t: var(--learning-purple-text);
+  --serif: Georgia, 'Times New Roman', serif;
+  --num: var(--font-mono);
+  min-width: 0;
+  margin: 0;
+  color: var(--soft);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+/* Rücksetzer ohne Spezifität: Kapitelregeln gewinnen unabhängig von der Ladefolge. */
+:where(.v2-cf1) :where(p, ul, ol, dl, dd, figure, table) { margin: 0; padding: 0; }
+:where(.v2-cf1) :where(strong, b) { color: var(--ink); font-weight: 650; }
+:where(.v2-cf1) :where(h4, h5) { margin: 0; max-width: none; color: var(--ink); font-size: 1.02rem; font-weight: 650; line-height: 1.35; }
+:where(.v2-cf1) :where(section) { min-width: 0; }
+:where(.v2-cf1) :where(section > p, section > ul) { max-width: 70ch; }
+:where(.v2-cf1) :where(em) { font-style: italic; }
+:where(.v2-cf1) :where(small) { font-size: 0.8em; }
+:where(.v2-cf1) :where(a) { color: var(--blue-t); text-decoration: underline; text-underline-offset: 0.2em; }
+:where(.v2-cf1) :where(table) { width: 100%; border-collapse: collapse; }
+:where(.v2-cf1) :where(td, th) { text-align: left; vertical-align: baseline; font-weight: inherit; }
+:where(.v2-cf1) :where(svg[role]) { display: block; width: 100%; height: auto; }
+:where(.v2-cf1) :where(svg[role] text) { fill: var(--ink); font-family: var(--font-family); hyphens: none; }
+.v2-cf1 .n { font-family: var(--num); font-variant-numeric: tabular-nums; white-space: nowrap; hyphens: none; }
+.v2-cf1 .src { color: var(--mute); font-size: 0.78rem; line-height: 1.5; }
+.v2-cf1 .drv { color: var(--violet-t); font-size: 0.78rem; line-height: 1.5; }
+.v2-cf1 .dots { display: grid; gap: 0.4rem; list-style: none; }
+.v2-cf1 .dots > li { position: relative; padding-left: 0.95rem; }
+.v2-cf1 .dots > li::before { content: ''; position: absolute; left: 0; top: 0.68em; width: 0.45rem; border-top: 2px solid var(--mark, var(--green)); }
+.v2-cf1-tex { color: var(--ink); hyphens: none; }
+.v2-cf1-tex--d { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 0.2rem 0; }
+.v2-cf1-tex--d > .katex-display { margin: 0.35rem 0; }
+.v2-cf1-tex--d .katex-display > .katex > .katex-html { white-space: normal; line-height: 1.65; }
+.v2-cf1-tex--d .katex-html > .base { margin-block: .12em; }
+.v2-cf1-sym { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.35rem 1.5rem; font-size: 0.84rem; }
+.v2-cf1-sym > div { display: grid; grid-template-columns: minmax(2.6rem, max-content) minmax(0, 1fr); gap: 0.6rem; align-items: baseline; }
+/* Quellenwiderspruch: Randvermerk mit Korrekturzeichen, keine Hinweiskarte */
+.v2-cf1-err { position: relative; padding: 0.2rem 0 0.2rem 2.4rem; max-width: 78ch; font-size: 0.9rem; }
+.v2-cf1-err::before { content: '≠'; position: absolute; left: 0; top: -0.1rem; font: 400 1.9rem/1 var(--serif); color: var(--amber-t); }
+.v2-cf1-err b:first-child { display: block; color: var(--amber-t); }
+@media (max-width: 640px) { .v2-cf1 { font-size: 0.92rem; } .v2-cf1-err { padding-left: 1.9rem; } }
+@media print { .v2-cf1-tex--d { overflow: visible; } }
+
+.v2-cf1-replay { min-width: 0; border-block: 1px solid var(--color-border-strong); }
+.v2-cf1-replay > summary { padding-block: .85rem; cursor: pointer; color: var(--color-text-primary); font-size: .95rem; font-weight: 600; }
+.v2-cf1-replay > summary::marker { color: var(--color-accent); }
+.v2-cf1-replay[open] { padding-bottom: 1rem; }
+.v2-cf1-replay > summary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }

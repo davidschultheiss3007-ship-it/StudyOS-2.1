@@ -1,591 +1,2291 @@
-import { Cite, Abgeleitet, NurLesen, Zeitbudget } from '@/components/learning/notebook/NotebookParts.jsx'
+import { Abgeleitet, NurLesen, Zeitbudget } from '@/components/learning/notebook/NotebookParts.jsx'
+import {
+  HeftCite, Auftakt, Blatt, Raster, Doppel, Register, Eintrag, Strang, Etappe, Tafel, Kette, Bewertungsbogen,
+} from './heft/HeftParts.jsx'
+import {
+  QtkDreieck, Umfrage, Studienwerte, Zehnerregel, KanoModell, SiebenM, Studiennetz, Messabweichungen, Gewichtsfluss,
+  FehlerKostenVersatz, Badewanne, Pruefdynamik, Lenkungsverlauf, Prozesskette, ServiceFluss, AuditFluss, Schwimmbahnen,
+  Turtle, Eingriffszeitpunkt, Regelkreis, PdcaSdca, Ruestband, SixSigma, Leistungsband, PpsKanban, SimultaneousEngineering,
+  RpzSkala, QfdHaus, Werkprofile, TaguchiVerlust, RobustFigur, ScorecardKreuz, Korrelation, Histogramm, UrwertKarte,
+  Regelkarte, Pareto, Ishikawa, Relationsnetz, Portfolio, Fehlerbaum, Entscheidungsplan, Netzplan, QmsHaus,
+  Prozessmodell, DokuPyramide, Efqm, AuditZeitachse,
+} from './heft/Figuren.jsx'
 import { references } from './heftquellen.js'
 
-export const cite = page => <Cite {...references[page]} />
+export const cite = key => <HeftCite {...references[key]} />
 
-<section id="anforderungen">
+<section id="bedeutung" className="qmh-sec">
 
-**So arbeitest du damit** · Alles außerhalb der gestrichelten Nur-lesen-Blöcke gehört ins Heft. Grafiken als Handskizze übernehmen, Tabellen als Tabelle. Der **Abschreibmodus** blendet Belege und Kontext aus. Gesamtbudget ≈ **4 Stunden** mit Mitdenken.
+<p className="qmh-lead"><b>Ziel dieses Hefts</b> · Die Klausur ist laut Skript eine <b>Freitextklausur von 90 Minuten ohne Hilfsmittel</b> und zählt 100 % der Modulnote (Terminverweis WS 25/26). {cite(5)} Verlangt sind Verständnis, praxisbezogene Anwendung, QM-Systeme, TQM-Steuerung und Bewertungsmodelle. {cite(6)} Alles außerhalb der gestrichelten Nur-lesen-Kästen gehört ins Heft: Grafiken als Handskizze, Tabellen als Tabelle. <b>Abschreibzeit gesamt rund 930 Minuten</b> (gut 15 Stunden, Summe der Abschnittsbudgets) – am besten über mehrere Tage verteilt, Abschnitt für Abschnitt.</p>
 
 <NurLesen title="Leseschlüssel">
 
-**S.** = Seite im Gesamt-PDF ab Deckblatt · **F.** = gedruckte Folie · **AB** = Arbeitsblatt Beschaffung. Belege öffnen das Einzelthema im neuen Tab. **Abgeleitet** markiert eigene Schlüsse und Rechnungen.
+**S.** = Seite im Gesamt-PDF ab Deckblatt · **F.** = gedruckte Folie · **Kap.** = Originalkapitel des Skripts (StudyOS fasst Original 1 und 2 zu Kapitel 1 zusammen, danach ist die StudyOS-Nummer um eins kleiner) · **Arbeitsblatt** = Unterlagen Prozessmanagement. Belege öffnen den passenden Topic-Abschnitt. **Abgeleitet** markiert eigene Schlüsse, Musterrechnungen und Lösungsskizzen. Der **Abschreibmodus** blendet Belege, Herleitungslabel und diese Kästen aus.
 
 </NurLesen>
 
-## 1 · Wann macht Qualität zufrieden?
+<Auftakt bild={<QtkDreieck title={<>Magisches Dreieck QTK {cite(12)}</>} />}>
+
+## 1 · Warum entscheidet Qualität über den Erfolg?
+
+<Zeitbudget min={65} />
+
+Qualität beeinflusst die **Wettbewerbsfähigkeit über Kunde, Image, Markterfolg und Gewinn**. {cite(10)} Erfolg heißt: **Output größer als Input**. Ist der Input größer als der Output, sinkt der Erfolg. {cite(11)}
+
+</Auftakt>
+
+<Raster min={13} art="linien">
+<div>
+
+**Q** = Quality · Qualität so gut wie möglich.
+
+</div>
+<div>
+
+**T** = Time · Zeit so schnell wie möglich.
+
+</div>
+<div>
+
+**C** = Costs · Kosten so günstig wie möglich.
+
+</div>
+</Raster>
+
+Merkschema: **Flexibilität / Erfolg = T × C × Q**, drei Pfeile nach innen. Symbolische Verknüpfung, keine Rechenformel. {cite(12)}
+
+<Abgeleitet />**Zielkonflikt** · Eine kürzere Erprobung spart zunächst Zeit, kann aber Fehler und Folgekosten begünstigen (vgl. A-Klasse). {cite(12)} {cite(27)}
+
+**F&E-Erfolg** verbindet Leistung, Entwicklungszeit, Kosten und Qualität. Leistung ergänzt das Dreieck. {cite(19)}
+
+### Drei Kostenarten der Qualität
+
+<Strang art="reihe">
+
+<Etappe marke="vorher">**Fehlerverhütungskosten** setzen **vor** der Fehlerentstehung an. Beispiel: Anforderungen klären.</Etappe>
+<Etappe marke="beim Prüfen">**Prüfkosten** setzen beim **Feststellen der Erfüllung** an. Beispiel: Tests.</Etappe>
+<Etappe marke="nachher">**Fehlerkosten** setzen an den **Folgen von Abweichungen** an. Beispiel: Nacharbeit, Rückruf.</Etappe>
+
+</Strang>
+
+<Umfrage title={<>Haben sich die Kosten oder Zeiten verringert? {cite(13)} {cite(15)} {cite(16)} {cite(17)}</>} zeilen={[
+  {name:'Fehlerverhütungskosten',werte:[29,42,29]},
+  {name:'Prüfkosten',werte:[24,57,19]},
+  {name:'Fehlerkosten',werte:[51,26,23]},
+  {name:'Durchlauf-/Abwicklungszeit',werte:[32,52,16]},
+]} />
+
+**Umfrage auswerten** · Ja / Nein / unbekannt: Fehlerverhütungskosten 29 / 42 / 29 %, Prüfkosten 24 / 57 / 19 %, Fehlerkosten 51 / 26 / 23 %, Zeitindikator Durchlauf-/Auftragsabwicklungszeit 32 / 52 / 16 %. Nur bei den Fehlerkosten überwiegt „Ja“. **51 % ist ein Antwortanteil, keine Einsparhöhe.** „Unbekannt“ getrennt halten. {cite(13)} {cite(17)} <Abgeleitet />Die Beispiele der ersten beiden Kostenarten sind abgeleitet, die Kostenarten gedruckt.
+
+### Nichtqualität: Fälle nach demselben Raster lösen
+
+**Raster** · Beobachtung → Befund / Ursache → Reaktion und Folgen.
+
+<Raster min={18}>
+
+<Blatt art="fall" kopf="Audi USA 1985–1986">
+
+{cite(20)} {cite(21)} {cite(22)} **Beobachtung** · Unerklärliches Anfahren bei Automatik, tödlicher Unfall.
+
+**Befund / Ursache** · Fallanalyse: **Pedalverwechslung Bremse/Gas**, kein technischer Defekt.
+
+**Reaktion und Folgen** · Konstruktiv **Sperre (Shift Lock)**, marktorientiert **nachrüsten, werben, Neuwagen stark rabattieren**. Eindruck, Audi spreche Kunden die Fahrkompetenz ab → **Misstrauen** gegenüber Technikeraussagen und Fahrzeugsicherheit → **Imageverlust und Absatzeinbruch**.
+
+</Blatt>
+
+<Blatt art="fall" kopf="Lufthansa 2004">
+
+{cite(28)} **Beobachtung** · Fehlerhaftes **Software-Update** → Computersystem fällt aus.
+
+**Befund / Ursache** · Prüffragen: **Testsystem und gründliche Testreihen**? Ist die Produktivumgebung mit vielen Variablen abbildbar? Garantieren Tests Fehlerfreiheit? **Sicherheit bleibt offene Frage**.
+
+**Reaktion und Folgen** · **Handabfertigung, Stornierungen, Verspätungen, Zusatzkosten, Einnahmeverluste**.
+
+</Blatt>
+
+</Raster>
+
+<Blatt art="fall" kopf="A-Klasse">
+
+{cite(25)} {cite(26)} {cite(27)} **Beobachtung** · **Kippt beim Ausweichen zwischen Pylonen**.
+
+**Befund / Ursache** · drei Stränge, die zusammenwirken:
+
+- **Elch-Ausweichtest fehlt im Lastenheft** (Folientitel: „Unvollständiges Pflichtenheft“), Neuentwicklung ohne Frontantriebserfahrung
+- unsichere computergestützte **Fahrsimulation und verkürzte Erprobung** → Risiko bleibt unerkannt
+- **enge Kostenvorgabe → veraltete Hinterachse** → mit anderen Faktoren Kippen
+
+**Reaktion und Folgen** · Zusätzliche Entwicklung, Änderungen, **Umrüstung auch ausgelieferter Fahrzeuge**, Serien-ESP, Marketing, **entgangener Gewinn** aus dem früheren Extra ESP. Direkte Kosten und entgangenen Ertrag trennen.
+
+</Blatt>
+
+**Risikokette** · **Defektes Teil** (Ursache) → **Unfall** (Wirkung) → Produzent und **mögliche Haftung** als weitere Prüfpunkte. Kein Rechtsautomatismus. {cite(23)}
+
+**Wandel der Verantwortung** · **Arbeit und Kontrolle werden getrennt.** Qualität erfordert auch **Voraussicht und geregelte Ausführung**. {cite(31)}
+
+<NurLesen title="Kontext zu den Fällen und zur Geschichte">
+
+Audi: 130.000 Nachrüstungen, 80 Mio. \$ Werbekampagne. {cite(21)} US-TV-Berichte ab Mitte März 1986, US-Auslieferungen 1985 74.000 → 1986 58.000 → 1988 22.900 → 1994 12.600 → 2002 85.700. {cite(22)} A-Klasse: Serien-ESP geschätzt 100 Mio. pro Jahr, Konzernschaden geschätzt 600–800 Mio. €, Aktie vorübergehend bis −14 %. Schätzungen nicht addieren. {cite(26)} Starre Längslenker sparen Platz, lenken in Kurven aber nicht mit. {cite(27)} Lufthansa: 23.09.04, acht Stunden Ausfall, 6.000 Fluggäste, 60 Flüge gestrichen, 46 Gesellschaften betroffen. {cite(28)} US-Schadensersatzklagen können hohe finanzielle Risiken bedeuten. {cite(24)}
+
+Geschichte: Codex Hammurabi (ca. 3.700 Jahre) – der Baumeister haftet für mangelnde Festigkeit. {cite(29)} Zünfte bestellen Gold- und Silberschauer mit unangekündigten Kontrollen. {cite(30)} Krupp 1879: beste Roh- und Hilfsstoffe, geeignete Maschinen, Planung, Ausführung und Kontrolle gegen Stockungen. {cite(31)} Bosch bindet den Markennamen an Versuche, beste Technik und Rohstoffe. {cite(32)}
+
+</NurLesen>
+
+### Vom Herstellermarkt zum Kundenmarkt
+
+<Tafel art="gegenueber">
+
+| Merkmal | Herstellermarkt (ungesättigt) | Kundenmarkt (gesättigt) |
+|---|---|---|
+| Kennzeichen | Produktionsorientierung, Mangel, Nachfrage | Absatzorientierung, Überangebot, Konkurrenz |
+| Kaufentscheid | Erhältlichkeit, Bedarf | Styling, Funktion, Qualität, Prestige, Zusatznutzen |
+| Strategie | Produktion optimieren | Erfüllung der Kundenwünsche optimieren |
+| Vorrang | Stückzahl, Rationalisierung | Innovation, Qualität, Zuverlässigkeit |
+
+{cite(34)}
+
+</Tafel>
+
+<Blatt art="uebung" marke="Gruppenübung" kopf="Marktorientierung und Industrie 4.0">
+
+Marktorientierung im Kontext Industrie 4.0 und Auswirkungen auf das QM **anhand aller vier Vergleichsmerkmale** beschreiben, Ergebnis visualisieren und präsentieren. {cite(35)}
+
+<Abgeleitet />**Lösungsskizze vernetztes, konfigurierbares Produkt**
+
+- **Kennzeichen:** viele Varianten, vernetzte Komponenten → Schnittstellen und Versionsstände erfassen.
+- **Kaufentscheid:** passende Konfiguration, zuverlässige Funktion nach Updates → Kundenwunsch in prüfbare Kriterien übersetzen.
+- **Strategie:** Nutzungsrückmeldungen in die Entwicklung → Fehler je Variante verfolgen, Tests ergänzen.
+- **Vorrang:** schnelle Anpassung bei stabiler Funktion → kritische Kombinationen vor Freigabe testen.
+
+</Blatt>
+
+### Wer stellt welche Forderungen?
+
+<Register art="karten">
+
+<Eintrag>**Kunde** Zuverlässigkeit, Gebrauchstauglichkeit, Haltbarkeit, Service</Eintrag>
+<Eintrag>**Produzent** Marktakzeptanz, wirtschaftliche und beherrschte Produktion, begrenzte Produkthaftungs- und Garantierisiken</Eintrag>
+<Eintrag>**Allgemeinheit** Sozialverträgliche Produktion, Umweltverträglichkeit und Sicherheit von Produkt und Prozess</Eintrag>
+
+</Register>
+
+**Einzelinteresse und Gesamtinteresse können kollidieren** → die drei Perspektiven wechselseitig abstimmen. {cite(36)} <Abgeleitet />Beispiel: Ein billigeres Bauteil nützt dem Produzenten kurzfristig, kann aber Haltbarkeit und Sicherheit gefährden – beides vor Freigabe prüfen.
+
+### Rechnet sich Qualität?
+
+Drei Befunde der Studie nach Buzzell/Gale (im Skript „Buzzle/Gale 1989“):
+
+<Studienwerte title={<>Kosten, Preis und Rendite nach Qualität {cite(37)} {cite(38)} {cite(39)}</>} />
+
+<Raster min={16} art="linien">
+<div>
+
+**Bei fester Qualitätsstufe sinken die relativen Kosten mit höherem Marktanteil.** {cite(37)}
+
+Relative Herstellkosten, Qualität niedrig / mittel / hoch: bis 25 %: 104 / 104 / 104 · 25–60 %: 102 / 102 / 103 · über 60 %: 100 / 100 / 101. Innerhalb einer Gruppe höchstens ein Punkt Unterschied.
+
+</div>
+<div>
+
+**Höhere Qualität geht mit höherer Preisakzeptanz einher.** {cite(38)}
+
+Relativer Preis nach Qualitätsstufe 5 / 4 / 3 / 2 / 1: 100 / 101 / 103 / 106 / 109 %. Achtung: Stufe 5 = niedrig, 1 = hoch.
+
+</div>
+<div>
+
+**ROS und ROI: Beide steigen tendenziell mit Plateaus.** {cite(39)}
+
+Relatives Qualitätsniveau 20 / 40 / 60 / 80 / hoch: ROS 7 / 7 / 9 / 9 / 12 % · ROI 13 / 13 / 21 / 23 / 31 %.
+
+</div>
+</Raster>
+
+**ROS** = Return on Sale = Umsatzrentabilität. **ROI** = Return on Investment = Kapitalrendite. {cite(39)} <Abgeleitet />Von 20 bis „hoch“ steigt der ROS um **5**, der ROI um **18 Prozentpunkte**. Zusammenhang, keine Kausalgarantie.
+
+**Produzentensicht · Qualität wirkt über verschiedene Zeithorizonte auf Umsatz und Gewinn** {cite(40)}
+
+<Strang art="reihe">
+
+<Etappe marke="kurzfristig">Reklamationen, Garantieleistungen, Nacharbeit/Verschrottung, Rückrufaktionen, Prozesseffizienz</Etappe>
+<Etappe marke="mittelfristig">Produkthaftung, Rentabilität, Preisniveau, Kundenzufriedenheit</Etappe>
+<Etappe marke="langfristig">Image, Marktanteil, Wettbewerbsfähigkeit, Kundenloyalität</Etappe>
+
+</Strang>
+
+### Zehnerregel
+
+<Zehnerregel title={<>Kostenfaktor je Fehler nach Entdeckungsstufe {cite(41)}</>} stufen={[
+  {f:'0,1',k:'Beratung'},{f:'1',k:'Design'},{f:'10',k:'Realisierung'},{f:'100',k:'Übergabe'},{f:'1.000',k:'Kunde'},
+]} />
+
+<Tafel art="register">
+
+| Stufe | Faktor | Folge |
+|---|---|---|
+| 1 Kundenberatung, Auftragserteilung | 0,1 | mehrfache Vertragsprüfung |
+| 2 Auftragsmanagement, Ressourcenprüfung, Design | 1 | Auftrag vervollständigen, Lauf- und Recherchezeiten |
+| 3 Abstimmung, Realisierung | 10 | Personal- und Technikaufwand |
+| 4 Bereitstellung, Übergabe | 100 | Reparatur, Austausch, Lieferverzug |
+| 5 Betrieb beim Kunden | 1.000 | Reklamation, Rückruf, gefährdete Marktanteile |
+
+</Tafel>
+
+<Blatt art="merk">
+
+Der **Kostenfaktor je Fehler steigt modellhaft je späterer Wertschöpfungsstufe um den Faktor 10**. {cite(41)} <Abgeleitet /><b>n Übergänge ergeben das Verhältnis 10<sup>n</sup></b>: 1.000 / 0,1 = 10.000 bei vier Übergängen. Konsequenz: **Anforderungen früh prüfen**, Fehler verhüten statt spät finden.
+
+</Blatt>
+
+**Global** · Qualität steht in Wechselwirkung mit **globaler Sicherheit, Klima und Umwelt, Ressourcen und Lebensniveau**. {cite(42)}
+
+**Erfolgsfaktoren** · In der Einschätzung führen **Produktqualität (24,41 %), Mitarbeiterqualität (19,11 %) und Kundenorientierung (16,18 %)** – auch Personal und Kundensicht begründen Erfolg. Einschätzungen, keine kausalen Gewinnanteile. {cite(43)}
+
+</section>
+
+<section id="qualitaetsbegriff" className="qmh-sec">
+
+<Auftakt>
+
+## 2 · Was ist Qualität – und wann ist ein Kunde zufrieden?
 
 <Zeitbudget min={35} />
 
-<DefinitionBox term="Qualität (ISO 9000:2005)">
+QM heißt: **Eigenschaften mit Forderungen vergleichen, Einflussfaktoren gestalten, Erfüllung messbar machen.** {cite(46)}
 
-Grad, in dem ein **Satz inhärenter Merkmale alle Anforderungen** erfüllt. {cite(47)} <Abgeleitet />Qualität ist ein Erfüllungsgrad. Messen oder bewerten kann man nur die einzelnen Merkmale.
+</Auftakt>
 
-</DefinitionBox>
+<Blatt art="satz" marke="Definition" kopf="Qualität (ISO EN 9000:2005 laut Skript)">
 
-<DataTable caption={<>Wer stellt welche Anforderungen an Qualität? {cite(36)}</>} columns={[{key:'gruppe',label:'Gruppe'},{key:'ziele',label:'Drei Interessen'}]} rows={[
-  {gruppe:'Kunden',ziele:'Zuverlässigkeit, Gebrauchstauglichkeit und Haltbarkeit'},
-  {gruppe:'Produzenten',ziele:'Marktakzeptanz, wirtschaftliche und beherrschte Produktion, begrenzte Risiken aus Produkthaftung und Garantie'},
-  {gruppe:'Allgemeinheit',ziele:'Sozialverträgliche Produktion, Umweltverträglichkeit und Sicherheit von Produkt und Produktion'},
+**Grad, in dem ein Satz inhärenter Merkmale alle Anforderungen erfüllt.** {cite(47)}
+
+<Register art="karten">
+
+<Eintrag>**Merkmal** = kennzeichnende Eigenschaft</Eintrag>
+<Eintrag>**inhärent** = innewohnend, im Gegensatz zu zugeordnet</Eintrag>
+<Eintrag>**Anforderung** = festgelegtes, üblicherweise vorausgesetztes oder verpflichtendes Erfordernis bzw. entsprechende Erwartung</Eintrag>
+
+</Register>
+
+</Blatt>
+
+<Register art="lemma">
+
+<Eintrag marke="relativ">**Qualität ist relativ zur Gesamtheit der Einzelforderungen.** Blutdruck 120/80 mm Hg ist ein quantitativer Wert, „im Normalbereich“ das qualitative Urteil. {cite(51)}</Eintrag>
+<Eintrag marke="ohne Einheit">Ein Gegenstand, Vorgang oder Zustand **hat Merkmale. Qualität selbst hat keine physikalische Einheit.** {cite(52)}</Eintrag>
+<Eintrag marke="beschreiben, bewerten">**„Rau“ beschreibt, „zufriedenstellend“ bewertet.** Erst das festgelegte Merkmal entscheidet, welche Antwort passt. {cite(53)}</Eintrag>
+<Eintrag marke="hart, weich">**Harte Merkmale** sind physikalisch messbar (Länge, elektrische Spannung). **Weiche Merkmale** sind nichtphysikalisch und schwer abzugrenzen (Schönheit, Arbeitsverhalten, Wirtschaftlichkeit). {cite(54)}</Eintrag>
+
+</Register>
+
+### Fünf Qualitätsansätze nach Garvin
+
+Dasselbe Produkt, fünf Blickwinkel: {cite(49)}
+
+<Register art="spalten">
+
+<Eintrag>**Transzendent** · subjektives Empfinden von Vollendung bzw. Absolutem. (kein Beispiel genannt)</Eintrag>
+<Eintrag>**Produktbezogen** · messbare, klassifizierbare Eigenschaften. Beispiel: Edelmetallanteil im Ring, Reifegrad des Käses, Zahl der Lackschichten.</Eintrag>
+<Eintrag>**Kundenbezogen** · vom Kunden wahrgenommene Merkmale im Verhältnis zu seinen Anforderungen. Beispiel: Verbrauch eines Kfz aus Kundensicht.</Eintrag>
+<Eintrag>**Wertbezogen** · Kosten bzw. Preis im Verhältnis zum Nutzen. Beispiel: VW-Dreiliterauto: hoher Anschaffungspreis, kein Markterfolg.</Eintrag>
+<Eintrag>**Produktionsbezogen** · Sekundärmerkmale der Entstehung, die produkt-, wert- und kundenbezogene Merkmale ermöglichen. Beispiel: Rollwiderstand beeinflusst Kraftstoffverbrauch.</Eintrag>
+
+</Register>
+
+**Taguchi** · **Jede Sollabweichung ist ein Fehler mit finanziellem Verlust.** Bessere Qualität = geringerer gesellschaftlicher Verlust nach Auslieferung. **Qualitätssicherung minimiert diesen Verlust.** {cite(50)} Skizze und Vergleich in Abschnitt 8.
+
+### Wer fordert was?
+
+<Register art="lemma">
+
+<Eintrag marke="Rahmen">**Interessengruppen und Rahmenbedingungen** · Gesetzliche Vorschriften, Soziales, Umwelt- und Klimaschutz stellen Forderungen an den Produzenten. {cite(55)}</Eintrag>
+<Eintrag marke="Nachfrage">**Kunde** · Individuelle Bedürfnisse, Erfahrung, Preis-Leistungs-Verhältnis und Zufriedenheit prägen die Kundenforderungen. {cite(56)}</Eintrag>
+<Eintrag marke="Angebot">**Produzent** · Ziele, Ressourcen und Strategie bestimmen den Einsatz von Material, Arbeit, Information und Energie. Forderungen an Produktentstehung: **Produktionsfähigkeit, -sicherheit, -wirtschaftlichkeit**. {cite(57)}</Eintrag>
+
+</Register>
+
+**Produkt-, Prozess- und Systemforderungen fließen in die Qualitätspolitik ein.** {cite(55)} {cite(56)}
+
+### Kano-Modell
+
+Kano berücksichtigt **externe und interne Kundenwünsche** bei der Produktentwicklung. {cite(58)} Achsen: **waagerecht Erfüllungsgrad** von nicht erfüllt bis übertroffen, **senkrecht** von Unzufriedenheit bis Kundenzufriedenheit.
+
+<Doppel breit="links">
+
+<KanoModell title={<>Kano · Erfüllungsgrad und Zufriedenheit {cite(58)}</>} />
+
+<Register>
+
+<Eintrag>**Begeisterung** · Kunde: unausgesprochen und **noch unbewusst**. Fehlen kaum nachteilig, Erfüllung begeistert. Kurve: beginnt links **nahe neutral** und steigt nach rechts **steil** an (Sonderausstattung).</Eintrag>
+<Eintrag>**Leistung** (Qualitäts- und Leistungsforderung) · Kunde: bewusst und ausgesprochen. **Mehr Erfüllung erhöht, weniger senkt die Zufriedenheit**. Kurve: **steigende Diagonale durch den Ursprung**: hohe Lebensdauer rechts oben, Rost links unten als enttäuschte Erwartung.</Eintrag>
+<Eintrag>**Basis** · Kunde: unausgesprochen, selbstverständlich. **Fehlen enttäuscht stark**, Erfüllung vermeidet nur Unzufriedenheit. Kurve: steigt von tief unten an und **flacht unter der Nulllinie ab**.</Eintrag>
+
+</Register>
+
+</Doppel>
+
+**Zeitpfeil** schräg nach rechts unten: **Begeisterung → Leistung → Basis**. Was heute begeistert, wird erwartet. {cite(58)}
+
+<Blatt art="uebung" marke="Übung" kopf="Kano auf ein Unternehmen anwenden">
+
+Ein Dienstleistungs- oder Franchiseunternehmen wählen, **alle vier Quadranten** betrachten, das Modell visualisieren und präsentieren. {cite(61)}
+
+<Abgeleitet />**Lieferdienst** · Vollständige Bestellung = Basis, kurze Wartezeit = Leistung, unerwartete Gratisprobe = Begeisterung. Die vier Felder sind **keine vierte Forderungsart**. Wird die Probe regelmäßig erwartet, wird ihr Wegfall zum Ärgernis.
+
+</Blatt>
+
+### Alle Bereiche erzeugen Qualität
+
+**Alle Elemente der Betriebsstruktur einschließlich zentraler Abteilungen beeinflussen die Produktqualität.** {cite(59)}
+
+<Kette label="Betriebsstruktur" steps={[
+  {k:'früh festgelegt',t:'Anspruchsniveau → Akquisition → Entwicklung/Konstruktion → Arbeitsvorbereitung',d:'Entwurf und Fertigungsanweisungen legen Qualität früh fest'},
+  {k:'Herstellung',t:'Einkauf/Materiallager → Fertigung → Prüffeld',d:'Vormaterial-, Fertigungs- und Prüfqualität unterscheiden'},
+  {k:'nach der Fertigung',t:'Warenlager → Versand → Transport → Außenmontage → Service',d:'Lager-, Versand-, Montage- und Servicequalität wirken weiter'},
 ]} />
 
-<DataTable caption={<>Garvin · fünf Qualitätsansätze {cite(49)}</>} columns={[{key:'a',label:'Ansatz'},{key:'k',label:'Kern'},{key:'b',label:'Beispiel'}]} rows={[
-  {a:'Transzendent',k:'Subjektiv empfunden, „das Formvollendete“',b:'–'},
-  {a:'Produktbezogen',k:'Messbare, klassifizierbare Eigenschaften',b:'Edelmetallanteil im Ring'},
-  {a:'Kundenbezogen',k:'Vom Kunden wahrgenommene Merkmale',b:'Kraftstoffverbrauch'},
-  {a:'Wertbezogen',k:'Preis bzw. Kosten im Verhältnis zum Nutzen',b:'3-Liter-Auto: zu teuer, kein Erfolg'},
-  {a:'Produktionsbezogen',k:'Sekundärmerkmale der Herstellung',b:'Rollwiderstand → Verbrauch'},
-]} />
+<NurLesen title="Kano · Quellenhinweis">
 
-<Columns>
-<SchematicFigure title={<>Kano · Erfüllungsgrad und Zufriedenheit {cite(58)}</>} width={300} height={260} minWidth={0}
-  elements={[
-    {kind:'rect',x:10,y:30,width:140,height:100,tone:'purple',fill:true,opacity:0.11},
-    {kind:'rect',x:150,y:130,width:140,height:100,tone:'positive',fill:true,opacity:0.10},
-    {kind:'line',x1:5,y1:130,x2:296,y2:130,arrowEnd:true,tone:'muted',strokeWidth:1.2},
-    {kind:'line',x1:150,y1:236,x2:150,y2:23,arrowEnd:true,tone:'muted',strokeWidth:1.2},
-    {kind:'path',d:'M 14 116 C 135 116 166 105 209 33',tone:'purple',strokeWidth:2.6},
-    {kind:'line',x1:18,y1:221,x2:268,y2:32,tone:'accent',strokeWidth:2.6},
-    {kind:'path',d:'M 95 230 C 130 153 197 145 288 145',tone:'positive',strokeWidth:2.6},
-    {kind:'line',x1:98,y1:93,x2:184,y2:174,tone:'muted',arrowEnd:true,dashed:true},
-    {kind:'text',x:150,y:14,anchor:'middle',text:'Kundenzufriedenheit',weight:600},
-    {kind:'text',x:150,y:254,anchor:'middle',text:'Unzufriedenheit'},
-    {kind:'text',x:18,y:52,text:'Begeisterung',tone:'purple',weight:700},
-    {kind:'text',x:292,y:72,text:'Leistung',anchor:'end',tone:'accent',weight:700},
-    {kind:'text',x:292,y:119,text:'Erfüllungsgrad',anchor:'end'},
-    {kind:'text',x:5,y:149,text:'Nicht erfüllt'},
-    {kind:'text',x:285,y:166,text:'Übertroffen',anchor:'end'},
-    {kind:'text',x:277,y:199,text:'Basis',tone:'positive',weight:700,anchor:'end'},
-  ]} />
-<div>
-<DataTable columns={[{key:'a',label:'Forderung'},{key:'s',label:'Kunde …'},{key:'w',label:'Wirkung'}]} rows={[
-  {a:'Basis',s:'unausgesprochen, selbstverständlich',w:'Fehlt sie → Ärger. Erfüllt → kaum Begeisterung'},
-  {a:'Leistung',s:'ausgesprochen, bewusst',w:'Je besser erfüllt, desto zufriedener (Lebensdauer; Rost enttäuscht)'},
-  {a:'Begeisterung',s:'unausgesprochen, noch nicht bewusst',w:'Begeistert (Sonderausstattung). Fehlt sie → vermisst niemand'},
-]} />
-**Zeitpfeil** · Begeisterung → Leistung → Basis. Was heute begeistert, ist morgen selbstverständlich. {cite(58)}
-</div>
-</Columns>
-
-<Columns>
-<DataTable caption={<>Zehnerregel · Kostenfaktor je Fehler {cite(41)}</>} columns={[{key:'s',label:'Fehler entdeckt bei …'},{key:'f',label:'Faktor',align:'right'},{key:'e',label:'Folge'}]} rows={[
-  {s:'1 · Beratung / Auftrag',f:'0,1',e:'Vertrag erneut prüfen'},
-  {s:'2 · Entwurf / Design',f:'1',e:'Auftrag ergänzen'},
-  {s:'3 · Realisierung',f:'10',e:'Personal- und Technikaufwand'},
-  {s:'4 · Übergabe',f:'100',e:'Reparatur, Austausch, Verzug'},
-  {s:'5 · Beim Kunden',f:'1.000',e:'Reklamation, Rückruf, Marktanteil sinkt'},
-]} />
-<div>
-<Card compact tone="accent" title="Was rechnet sich?">
-
-Qualität, Zeit und Kosten abwägen. {cite(12)} **Drei Kostenarten** · Fehlerverhütungs-, Prüf- und Fehlerkosten. {cite(13)} {cite(15)} {cite(16)} Fehler kosten Vertrauen und Absatz. {cite(22)} Qualität kann Preisakzeptanz und Rentabilität steigern. {cite('38–39')}
-
-<Abgeleitet />**Konsequenz der Zehnerregel** · Fehler früh verhüten statt spät finden.
-
-</Card>
-</div>
-</Columns>
-
-<Columns>
-<DataTable caption={<>Hersteller- vs. Kundenmarkt {cite(34)}</>} columns={[{key:'d',label:''},{key:'h',label:'Herstellermarkt (ungesättigt)'},{key:'k',label:'Kundenmarkt (gesättigt)'}]} rows={[
-  {d:'Kennzeichen',h:'Mangel, Produktionsorientierung',k:'Überangebot, Konkurrenz'},
-  {d:'Kaufentscheid',h:'Erhältlichkeit, Bedarf',k:'Funktion, Qualität, Styling, Prestige'},
-  {d:'Strategie',h:'Produktion optimieren',k:'Kundenwunscherfüllung optimieren'},
-  {d:'Vorrang',h:'Stückzahl, Rationalisierung',k:'Innovation, Qualität, Zuverlässigkeit'},
-]} />
-<Card compact tone="purple" title={<>7M · Einflussfaktoren auf die Qualität {cite(62)}</>}>
-
-**Mensch · Maschine · Material · Methode · Messbarkeit · Management · Mitwelt**
-
-Ohne Mitwelt sind es die **6M** des QM-Prinzips. {cite(127)} Sie bilden auch die Gräten im Ishikawa-Diagramm (Abschnitt 5).
-
-</Card>
-</Columns>
-
-<NurLesen title="Fallbeispiele aus Kapitel 1">
-
-Ein unvollständiges Pflichtenheft und verkürzte Erprobung lassen Risiken offen (A-Klasse, Elchtest). {cite(25)} {cite(27)} Bei Audi folgten laut Fallanalyse auf die Pedalverwechslung Schaltsperre, Nachrüstung und Werbung. {cite('20–21')} Historisch: Handwerk und Zünfte → Trennung von Arbeit und Kontrolle {cite('30–31')} → Qualität als Aufgabe des ganzen Betriebs. {cite(59)}
+Auf S. 58 steht „Rost“ links unten an der Leistungsgeraden. Eine StudyOS-Übungsfrage setzt stillschweigend erwartete Rostfreiheit voraus und zielt damit auf Basis. In der Klausur die Formulierung entscheiden lassen: ausdrücklich verlangte Haltbarkeit = Leistung, selbstverständlich erwartete Rostfreiheit = Basis. {cite(58)}
 
 </NurLesen>
 
 </section>
 
-<section id="planung">
+<section id="einflussfaktoren" className="qmh-sec">
 
-## 2 · Vom Wunsch zum Prüfmerkmal
+<Auftakt>
 
-<Zeitbudget min={25} />
+## 3 · Wovon hängt Qualität ab? Die 7 M
 
-<Columns>
-<SchematicFigure title={<>QFD · House of Quality {cite(249)}</>} width={300} height={243} minWidth={0} elements={[
-  {kind:'polygon',points:[[81,67],[150,5],[219,67]],tone:'purple',fill:true},
-  {kind:'text',x:150,y:54,text:'WIE ↔ WIE',anchor:'middle',weight:600},
-  {kind:'rect',x:81,y:72,width:138,height:39,fill:true,tone:'accent'},
-  {kind:'text',x:150,y:96,text:'WIE · Technik',anchor:'middle',weight:600},
-  {kind:'rect',x:2,y:116,width:74,height:75,fill:true,tone:'positive'},
-  {kind:'text',x:39,y:144,text:'WAS\nWunsch',anchor:'middle',weight:600},
-  {kind:'rect',x:81,y:116,width:138,height:75,fill:true,tone:'muted'},
-  {kind:'text',x:150,y:141,text:'Beziehung\nWAS ↔ WIE',anchor:'middle'},
-  {kind:'rect',x:224,y:116,width:74,height:75,fill:true,tone:'warning'},
-  {kind:'text',x:261,y:144,text:'WARUM\nVergleich',anchor:'middle',weight:600},
-  {kind:'rect',x:2,y:196,width:74,height:42,fill:true,tone:'positive'},
-  {kind:'text',x:39,y:222,text:'Gewicht',anchor:'middle'},
-  {kind:'rect',x:81,y:196,width:138,height:42,fill:true,tone:'accent'},
-  {kind:'text',x:150,y:213,text:'WIE VIEL\nZielwert',anchor:'middle',weight:600},
+<Zeitbudget min={80} />
+
+**7 M = Mensch, Maschine, Material, Methode, Messbarkeit, Management, Mitwelt.** {cite(62)} Hier einmal erklärt. Das QM-Prinzip (Abschnitt 5) nutzt **6 M ohne Mitwelt**, die Fischgräte (Abschnitt 9) die Gräte „Messung“. {cite(127)} {cite(283)}
+
+</Auftakt>
+
+<SiebenM title="Sieben Einflussfaktoren, drei Zählweisen" />
+
+<Raster min={20}>
+
+<Blatt art="uebung" marke="Übung" kopf="Alle 7 M an einem Angebot">
+
+Für ein neues Sachgut oder eine Dienstleistung eines innovativen Unternehmens, das seine Marktposition festigen und ausbauen will, Qualität mit **allen sieben Faktoren** beschreiben, Vorgehen diskutieren, visualisieren, präsentieren. {cite(109)}
+
+<Abgeleitet />**Musterantwort 7 M (neuer Lieferservice)**
+
+- Mensch · geschulte Fahrer → Übergabe
+- Maschine · Kühlgeräte → Temperatur
+- Material · Verpackung → Schutz
+- Methode · Packfolge → Vollständigkeit
+- Messbarkeit · verlässliche Zeitstempel → Pünktlichkeit beurteilbar
+- Management · Schichtplanung → Kapazität
+- Mitwelt · Verkehr → Fahrzeit
+
+</Blatt>
+
+<Blatt art="uebung" marke="Transfer" kopf="Ein QM-Prinzip entwickeln">
+
+**Transferfrage QM-Prinzip** {cite(110)} · Für ein Unternehmen ein QM-Prinzip entwickeln, relevante Aspekte berücksichtigen und das Vorgehen begründen.
+
+<Abgeleitet />Antwortskizze: Qualitätspolitik und Ziele der Leitung festlegen → alle **7 M** als Einflussfaktoren prüfen (dieser Abschnitt) → Aufgaben **Planung, Prüfung, Lenkung, Sicherung** zuordnen (Abschnitt 5) → Prozesse mit Verantwortlichen und Kennzahlen beschreiben (Abschnitt 6) → Verbesserung per PDCA verankern (Abschnitt 7).
+
+Begründung **unternehmensweit**: Fehler entstehen früh in Entwicklung und Planung, ihre Kosten aber spät – nur ein Prinzip über alle Bereiche verhindert sie an der Entstehung.
+
+</Blatt>
+
+</Raster>
+
+### Mensch
+
+**Geschäftsleitung gibt Ziele und Ressourcen. Mitarbeiter setzen Wissen, Kompetenz und Verhalten ein** – zwischen Strukturen/Prozessen und Technologie/Produktionsmitteln. {cite(68)}
+
+<Register art="lemma">
+
+<Eintrag marke="Anforderungen an Mitarbeiter">Information beschaffen, verarbeiten und analysieren · Wissen und Technologie beherrschen · interdisziplinär arbeiten · wechselnde Arbeitstechniken und -mittel. Belastung durch Komplexität, steigende Ergebnisforderungen, Kosten- und Zeitdruck, globale und interkulturelle Arbeitsteilung, Wertewandel, Flexibilität und Verfügbarkeit. {cite(67)}</Eintrag>
+<Eintrag marke="Wünsche">Beruf und Privatleben vereinbaren, Freude an der Arbeit, Zukunftssicherheit, gute Bezahlung, angenehme Kollegen. {cite(69)}</Eintrag>
+<Eintrag marke="Leitidee">**Human Relations** · Soziale Bedürfnisse berücksichtigen → mehr Arbeitszufriedenheit, weniger Widerstand, mehr Arbeitswille → **höhere Qualität und Produktivität**. {cite(71)}</Eintrag>
+<Eintrag marke="Fördern und hemmen">Arbeitsfreude: Veränderungsbereitschaft und Eigenverantwortung fördern, Zurückhaltung beim Wandel und geringe Delegation hemmen · Vertrauen, Leistungsbereitschaft und Förderung stützen Sicherheit und Vereinbarkeit, Misstrauen untergräbt Sicherheit · Umgang miteinander prägt Kollegialität, Konfliktscheu belastet, zu niedrige Entlohnung verletzt den Lohnwunsch. {cite(71)}</Eintrag>
+<Eintrag marke="Steuern">**Material und Betriebsmittel diskursiv steuern, beim Menschen intuitive Abhängigkeiten berücksichtigen** – über Q-Systeme, Personalmanagement (Planung, Führung, Entwicklung) und Personalführung (Zufriedenheit, Intuition, Erfahrung). {cite(73)}</Eintrag>
+<Eintrag marke="Wirkung">Führung und Mitarbeiter prägen intern Qualitätspolitik, Prozesse, Produkte und Dienstleistungen. Extern: Finanzperspektive/Geschäftsergebnis, Zulieferer, Kunden, Gesellschaftsverantwortung. {cite(74)}</Eintrag>
+<Eintrag marke="Führung">Vorgesetzte beraten fachlich und zwischenmenschlich · Lernprozessorientierung hängt mit allen drei Größen zusammen, Arbeitsorganisation mit Durchlaufzeiten und Fehlerhäufigkeit. {cite(76)} {cite(77)}</Eintrag>
+
+</Register>
+
+<Studiennetz title={<>Was korreliert mit Zufriedenheit und Ergebnis? {cite(80)}</>} />
+
+**Studie** · Arbeitsmotivation, Verantwortungsbewusstsein und individuelle Produktivität korrelieren **in beiden Gruppen** mit Zufriedenheit und dem Ergebnisblock (Fehlerquote, Durchlaufzeiten, Produktqualität). **Direkte Verbindung Zufriedenheit → Ergebnis nur mit Personalverantwortung**, ohne Verantwortung gestrichelt. {cite(80)}
+
+**Leseregel der Netzbilder** · Rot durchgezogen = Korrelation, punktiert = keine ausgewiesene Korrelation. **Korrelation ist keine gesicherte Kausalität.** {cite(75)}
+
+<Blatt art="platte" kopf="Führungsmaßnahmen">
+
+- mehr Freiräume und Zeit für persönliche Belange
+- partizipative Führung mit mehr Projektarbeit und mehrheitlicher Zielerreichung
+- **Coaching** löst fachliche und zwischenmenschliche Probleme beratend
+- mit **Zielvorgaben, Planung, Ergebniskontrolle und Leistungsanspruch** motivieren
+- Qualitätspolitik aktiv betreiben, Prozesse hinterfragen, Innovationsklima verbessern, Informationsfluss sichern
+- **Kultur durch Leitbild und gelebte Praxis** prägen, soziales Selbstvertrauen und Bindung stärken
+- Humanfaktor lenken, Ressourcen nach Eignung und Ziel einsetzen {cite(84)} {cite(86)}
+
+</Blatt>
+
+<Raster min={20}>
+
+<Blatt art="uebung" marke="Übungen" kopf="Führungsfall und Generationen Y und Z">
+
+Im Fall mangelhafte Planung, Motivation und Führung als mögliche Produktivitätsverluste prüfen. {cite(63)}
+
+Für die Generationen Y und Z ein Konzept zu veränderten Werten und Ansprüchen erarbeiten, visualisieren, präsentieren. {cite(78)}
+
+<Abgeleitet />Skizze: Vereinbarkeit als Bedarf erfragen, Dienstpläne im Team abstimmen, Entscheidungsspielräume vereinbaren, Führungskräfte coachen bei Konflikten, Zufriedenheit und Prozessdaten (Fehlerquote) getrennt beobachten – keine pauschale Zuschreibung an Y oder Z.
+
+</Blatt>
+
+<Blatt art="uebung" marke="Transfer" kopf="QM 4.0 aus drei Perspektiven">
+
+**Transferfrage QM 4.0** {cite(79)} · Herausforderungen von QM 4.0 für **Unternehmen, Mitarbeiter und Technologie** untersuchen.
+
+<Abgeleitet />Antwortskizze: **Unternehmen** – Prozesse und Prüfdaten vernetzen, Investitionen gegen Fehlerkosten abwägen (Abschnitt 1) · **Mitarbeiter** – Qualifikation und Akzeptanz neuer Mess- und Assistenzsysteme sichern (Mensch, oben) · **Technologie** – Messbarkeit und Datenqualität vor Automatisierung klären, Regelkreise mit Echtzeitdaten (Abschnitt 6, SPC).
+
+Begründung: Alle drei Perspektiven greifen ineinander; Technik ohne geschulte Menschen und klare Prozesse verlagert Fehler nur.
+
+</Blatt>
+
+</Raster>
+
+<NurLesen title="Faktor Mensch · nicht übernommene Studienwerte">
+
+Die Einzelwerte dieser Datenfolien stehen nicht im Heft: Gallup Engagement Index 2001–2015 {cite(64)} · Korrelationsnetze zu Mitarbeiter- und Prozessmerkmalen {cite(81)} sowie zu Bedingungen im Unternehmen {cite(82)} · Vorsprung erfolgreicher Unternehmen in der Finanzperspektive {cite(83)} · Verteilung der Investitionen in Deutschland {cite(85)}
+
+</NurLesen>
+
+### Maschine, Material, Methode
+
+<Blatt art="platte" kopf="Maschine">
+
+Erleichtert Tätigkeiten durch **zusammenwirkende Teile mit mindestens einem beweglichen Teil** für eine bestimmte Anwendung. {cite(87)} **Antriebsmaschine** wandelt zugeführte Energie in kinetische um (Dampfturbine). **Arbeitsmaschine** wandelt kinetische Energie in andere Energiearten um (Pumpe). **Wirkungsgrad ist ein Qualitätsmerkmal.** {cite(88)}
+
+**Anwendung** · Werkzeugmaschine nach Zweck, technischen und betriebswirtschaftlichen Forderungen, Betriebssicherheit, Sozial- und Umweltverträglichkeit auswählen. {cite(89)}
+
+</Blatt>
+
+<Blatt art="platte" kopf="Material">
+
+**Endproduktmerkmale hängen von Materialeigenschaften ab.** {cite(90)}
+
+**Fall ICE 3** {cite(91)} · Radsatzwellen gebrochen trotz geforderter Dauerfestigkeit. Mögliche Ursachen, alle **Ursachen = Hypothesen**:
+
+- Werkstoff 34CrNiMo6 hochfest, aber kerbempfindlicher
+- Leichtbau Ø 160 statt Ø 180 mm (TGV Ø 220 mm)
+- Kerbwirkung mechanisch durch nichtmetallische Einschlüsse oder Oberflächenverletzungen, durch Steinschlag oder Rost
+- Rechenunsicherheit: fehlendes Rissfortschrittsmodell, zu wenig empirische Daten
+- Beanspruchung durch Kurven, Steigungen, Gleisbett
+
+</Blatt>
+
+<Blatt art="platte" kopf="Methode">
+
+**Planmäßiges, folgerichtiges Vorgehen, um ein Ziel zu erreichen.** {cite(92)}
+
+<Register art="spalten">
+
+<Eintrag>**Konventionell** · Literaturrecherche, Analyse natürlicher und bekannter Systeme, Analogien, Messungen, Modelle.</Eintrag>
+<Eintrag>**Intuitiv betont:** Brainstorming, Methode 635, Delphi, Galerie, Synektik (Folie: „Synetik“).</Eintrag>
+<Eintrag>**Diskursiv betont:** physikalische Zusammenhänge systematisch untersuchen, Ordnungsschemata (morphologischer Kasten, Kataloge). {cite(93)}</Eintrag>
+
+</Register>
+
+**Anwendung** · Wiederkehrende **Rohrundichtigkeit**: im Versuch Temperatur, Druck, Schwingungen messen, analoge Verbindungen vergleichen; Flansch, Dichtung, Oberflächenbeschaffenheit und Schrauben funktional zerlegen, Einfluss auf die Dichtfunktion bewerten, Lösung im Ordnungsschema suchen. {cite(94)}
+
+</Blatt>
+
+### Messbarkeit · vom Messwert zum vollständigen Messergebnis
+
+Die **Messgröße** (ein Merkmal) wird mit einer **Vergleichsgröße** verglichen, Ergebnis ist der **Messwert**. Strom mit 1 Ampere vergleichen → Messwert z. B. 0,1 A. **Dimensionslos:** Winkel, Brechzahl. **Dimensionsbehaftet:** Dichte, Ladung, Geschwindigkeit. {cite(95)}
+
+**Messergebnis** = durch Messung gewonnener Wert mit Maßeinheit. Der **Istwert wird mit der Toleranz um den Nennwert** verglichen. {cite(96)}
+
+<Strang art="reihe">
+
+<Etappe marke="unberichtigt">kann schon **ein einzelner Messwert** sein</Etappe>
+<Etappe marke="berichtigt">um die **bekannte systematische Messabweichung** korrigiert</Etappe>
+<Etappe marke="vollständig">korrigierter Mittelwert **mit geschätzter Messunsicherheit** für die zufällige Abweichung</Etappe>
+
+</Strang>
+
+<Doppel breit="links">
+
+<Messabweichungen title={<>Systematische und zufällige Abweichung {cite(98)}</>} />
+
+<Tafel art="register">
+
+| Messabweichung {cite(97)} | Ursache laut Folie |
+|---|---|
+| **systematisch** | erfasst → korrigierbar |
+| **zufällig** | nicht erfasst → Streuung, Unsicherheit angeben |
+| **grob** | vermeidbar |
+
+</Tafel>
+
+</Doppel>
+
+Zeichnen: Abstand vom **wahren Wert x<sub>w</sub>** zum **gemessenen Mittelwert x̄** = systematische Abweichung; **s** als Standardabweichung um x̄ markieren. {cite(98)}
+
+<Formula title={<>Vollständiges Messergebnis {cite(99)}</>} expr="M=\bar{x}-u_s\pm u_x" legend={[
+  {sym:'\\bar{x}',desc:'Mittelwert der Einzelmessungen'},
+  {sym:'u_s',desc:'bekannte systematische Abweichung (mit Vorzeichen)'},
+  {sym:'u_x',desc:'geschätzte Messunsicherheit der zufälligen Abweichung'},
 ]} />
+
+**Vorgehen** · Einzelwerte mitteln → vorzeichenbehaftetes **u<sub>s</sub> abziehen** → **u<sub>x</sub> für Unter- und Obergrenze abziehen bzw. addieren** → Einheit mitführen. {cite(99)}
+
+<Blatt art="rechnung" marke="Rechenblatt" kopf="Musterrechnung (eigene Zahlen)">
+
+1. Messwerte 20,04 / 20,06 / 20,05 mm → x̄ = 20,05 mm.
+2. Bekannte Abweichung u<sub>s</sub> = +0,02 mm → berichtigt 20,03 mm.
+3. u<sub>x</sub> = 0,01 mm → **M = 20,03 ± 0,01 mm**, also 20,02 bis 20,04 mm.
+4. Bei Toleranz 20,00 ± 0,05 mm liegt das ganze Intervall innerhalb → i. O.
+
+<Abgeleitet />Die Formel korrigiert bekannte systematische Abweichungen, **grobe Fehler beseitigt sie nicht**.
+
+</Blatt>
+
+### Management
+
+**Management = Unternehmensführung.** Personell: **Top-, Upper-, Middle-, Lower-Management.** Funktional: Führung des Unternehmens und seiner Teilbereiche (Ressourcen-, Produkt-, Personal-, Qualitätsmanagement). {cite(100)} Für den Marktbestand Produkte und Dienstleistungen verbessern, Struktur und Abläufe optimieren, **umfassendes QM einführen**. {cite(101)}
+
+<Strang art="weg">
+
+<Etappe marke="oben">**normativ** definiert **Leitsätze**. {cite(102)}</Etappe>
+<Etappe marke="Mitte">**strategisch** (mittlere Ebene) entwickelt und verfeinert Teilkonzepte, Strategien und Pläne zur effektiven Zielerreichung: Zielplanung → Analyse → Strategieentwicklung → Bewertung und Auswahl → Implementierung → Kontrolle. {cite(102)} **Im QM:** QM-Beauftragter der Leitung baut mit Berater eine TQM-Abteilung auf, identifiziert Problemzonen, Defizite und Potenziale, startet Verbesserung mit Projektplänen. {cite(103)}</Etappe>
+<Etappe marke="unten">**operativ** (unterste Ebene) setzt um. **Im QM:** Abteilungsleitung initiiert **paritätische Prozessteams**; diese analysieren, restrukturieren und dokumentieren interne Prozesse eigenverantwortlich für höheren Wirkungsgrad. {cite(104)}</Etappe>
+
+</Strang>
+
+### Mitwelt
+
+**Mitwelt = charakteristische Konfiguration der Umgebungsfaktoren.** {cite(105)}
+
+<Register art="karten">
+
+<Eintrag>**Kommunikation** Infosystem, Technik, Normen, Gesetze, Verbesserungspotenzial</Eintrag>
+<Eintrag>**Umwelt** Luftverschmutzung, Umweltveränderungen, Umweltwissen, Emissionen</Eintrag>
+<Eintrag>**Messeinflüsse** Temperatur, Luftfeuchtigkeit, Lichteinfall, Schmutz, Schwingungen, EMV (elektromagnetische Verträglichkeit)</Eintrag>
+<Eintrag>**Arbeitsumgebung** Räumlichkeiten, Beleuchtung, Lüftung, Klima</Eintrag>
+<Eintrag>**Benchmark** Innovation, Korrektur-, Vorbeugungsmaßnahmen, Verbesserungspotenzial</Eintrag>
+<Eintrag>**Ökonomie** Verkehr, Rohstoffe, Energie, Infrastruktur, Recycling</Eintrag>
+
+</Register>
+
+<Blatt art="fall" marke="Fall" kopf="Eyjafjallajökull">
+
+Asche mit mineralischen Partikeln wie Silizium verbreitet sich rasch über Europa und gefährdet die **Sicherheit als zentrales Luftfahrtmerkmal** → weite Luftraumsperren. {cite(106)} Drei Wirkungen im Flugzeug:
+
+- Partikel auf Messwerterfassungen → **Navigationsinstrumente können ausfallen**
+- harte Partikel beschädigen Schaufeloberflächen → **Strömungsabriss → Leistungsverlust**
+- bis 2.000 °C in der Brennkammer → **Mineralien schmelzen und verkleben Turbinenteile** → Verbrennung gestört, Ausfall binnen Minuten möglich {cite(107)}
+
+</Blatt>
+
+</section>
+
+<section id="lieferantenbewertung" className="qmh-sec">
+
+<Auftakt>
+
+## 4 · Wie bewertet man Qualität mit Punkten? Lieferantenbewertung
+
+<Zeitbudget min={60} />
+
+Kriterien individuell festlegen, **Teilergebnisse gewichten, Gesamtpunkte bestimmen die Lieferanteneinstufung.** {cite(113)}
+
+</Auftakt>
+
+<Tafel art="formular">
+
+| Bewertungssegment {cite(111)} | Was wird bewertet? |
+|---|---|
+| **Produkt** | Teile messen und testen |
+| **Prozess** | Kennzahlen, Prozessfähigkeit, Wirkleistung |
+| **System** | QM-System und Unternehmensführung |
+| **Managementbewertung** | Wirksamkeit des QM-Systems |
+
+</Tafel>
+
+**Harte und weiche Merkmale gemeinsam bewerten** {cite(112)}
+
+<Raster min={16} art="linien">
 <div>
-**QFD übersetzt Kundenwünsche in technische Merkmale.** Reihenfolge · Wünsche sammeln und gewichten (WAS) → technische Merkmale (WIE) → Zielwerte (WIE VIEL) → Wechselwirkungen im Dach → Konkurrenzvergleich (WARUM) → Kennzahlen ableiten. {cite(250)} {cite(251)}
 
-<Card tone="accent" compact title="Priorität je Spalte">
+**Hart** · Länge 20 mm mit oberer Abweichung +1 mm, Ist 19 mm, also **19 mm unter 20 mm → nicht i. O.**, Fehleranteil bewerten.
 
-Je Wunsch **Gewicht × Beziehungsstärke**, dann addieren. {cite(252)} Maus, Kraftaufwand: <Formula inline expr="8\cdot9+5\cdot3=87" /> Punkte. {cite('252–253')}
-
-</Card>
 </div>
-</Columns>
-
-<Columns>
-<DataTable caption="4W der Merkmalsauswahl (nicht die Prüfplan-W!)" columns={[{key:'q',label:'Frage'},{key:'a',label:'Stift und Bohrung'}]} rows={[
-  {q:'Was?',a:<>Leicht verschiebbar {cite(157)}</>},
-  {q:'Wie?',a:'Spiel zwischen den Teilen'},
-  {q:'Womit?',a:'Stift dünner als Bohrung'},
-  {q:'Wie viel?',a:'Nennmaße und Toleranzen'},
-]} />
-<Callout type="pitfall" title="Taguchi · Verlust auch innerhalb der Toleranz">
-
-Jede Abweichung vom Sollwert erzeugt Verlust. {cite(261)} Robuste Prozesse reagieren wenig auf Störgrößen. {cite(262)}
-
-</Callout>
-</Columns>
-
-<Columns>
 <div>
-<DecisionTree root={{label:<>Qualitätsmerkmale {cite(54)} {cite(112)}</>,children:[
-  {label:'Harte Merkmale messen',detail:'Länge mit dem Sollwert vergleichen. Gefordert sind 20 mm, gemessen werden 19 mm.'},
-  {label:'Weiche Merkmale beurteilen',detail:'Das Aussehen eines Produkts auf einer Skala von 1 bis 10 bewerten.'},
-]}} />
-<DecisionTree root={{label:'Wie werden Merkmale erfasst?',children:[
-  {label:'Quantitativ · Zahlen',detail:<>Stetig → Länge. Diskret → Fehlerzahl. {cite(142)}</>},
-  {label:'Qualitativ · Kategorien',detail:<>Nominal → Farbe. Ordinal → Rangfolge, z. B. Noten. {cite(142)}</>},
-]}} />
+
+**Weich** · „gut aussehen“ über eine Skala von etwa 1–10 bewerten.
+
 </div>
 <div>
+
+**Zusammen** · **Beide Teilbewertungen gewichten** (z. B. prozentual), **Gesamtwert = Summe der gewichteten Bewertungen**.
+
+</div>
+</Raster>
+
+### Formeln der Lieferantenbewertung
+
+<Gewichtsfluss title={<>Vom Einzelwert zur Klasse {cite(113)} {cite(119)}</>} />
+
+<Formula title={<>Zwei Gewichtungsstufen {cite(113)} {cite(119)}</>} expr="\begin{aligned}Q&=0{,}5\,QZ_1+0{,}3\,QZ_2\\&\quad+0{,}1\,QZ_3+0{,}1\,QZ_4\\ G&=0{,}65\,Q+0{,}35\,L\end{aligned}" />
+
+<Blatt art="platte" marke="Gewicht 0,5" kopf="QZ1 · Anzahl Serie">
+
+<b>QZ1 = 100 − S × Anzahl Mängelrügen Serie / Anzahl Lieferungen gesamt</b>. {cite(114)}
+
+**Alle Fehler** einbeziehen, vom Lieferanten anerkannt und nicht anerkannt. Serienfaktor S firmenintern zur Differenzierung, **Standard 2.000**.
+
+</Blatt>
+
+<Blatt art="platte" marke="Gewicht 0,3" kopf="QZ2 · ppm Serie">
+
+ppm = beanstandete Liefermenge / Gesamtliefermenge desselben Bewertungszeitraums × 1.000.000 (parts per million = Millionstel). {cite(115)}
+
+<b>QZ2 = 100 − E × B × ppm / 1.000</b>. {cite(116)}
+
+**Nur berechtigte Beanstandungen**; Rückmeldungen der Lieferanten zu tatsächlichen Mengen i. d. R. binnen eines Monats berücksichtigen. **Entwicklungsfaktor E** standardmäßig 1, bestimmt Anforderungen an die Qualitätsfähigkeit, kann verschärft werden. **Branchenfaktor B** standardmäßig 4, berücksichtigt produktgruppenspezifische Qualitätsabweichungen.
+
+</Blatt>
+
+<Raster min={18}>
+
+<Blatt art="platte" marke="Gewicht 0,1" kopf="QZ3 · Zertifizierung">
+
+Dokumentiert über den QM-Systemstand die **Sicherheit der Zulieferteilproduktion** · Punkte laut Tabelle unten. {cite(117)}
+
+</Blatt>
+
+<Blatt art="platte" marke="Gewicht 0,1" kopf="QZ4 · Muster">
+
+Prüft die Serienvorbereitung (Prototypen und Erstmuster): <b>QZ4 = 100 − M × Anzahl Mängelrügen Muster / Anzahl Prüflose Muster gesamt</b>. Musterfaktor M zur stärkeren Differenzierung, **Standard 1.000**. {cite(118)}
+
+</Blatt>
+
+<Blatt art="platte" marke="Stufe 2 · Gewicht 0,35" kopf="L · Logistik">
+
+<b>L = rechtzeitig gelieferte Lieferpositionen / Lieferungen gesamt × 100</b> (Terminerfüllung). {cite(118)}
+
+</Blatt>
+
+</Raster>
+
+<Doppel>
+
+<Tafel art="formular">
+
+| QZ3-Punkte {cite(117)} | Nachweis laut Tabelle |
+|---|---|
+| 100 | ISO/TS 16949, VDA 6.1, AVSQ94 |
+| 90 | ISO 9000:2005 plus ISO 14001 oder EMAS |
+| 80 | ISO/TS 16949, VDA 6.1 |
+| 70 | ISO 9001:2008 |
+| 60 | Prozessaudit nach VDA 6.3 |
+| 30 | Kundenaudit |
+| 1 | kein QM-System oder Zertifikat abgelaufen |
+| 0 | nicht bewertet |
+
+</Tafel>
+
+<Tafel art="formular">
+
+| Gesamtpunktzahl G {cite(119)} {cite(120)} | Klasse | Folge |
+|---|---|---|
+| 90 ≤ G ≤ 100 | **A · grün** | A-Lieferanten zur Auftragsvergabe heranziehen |
+| 80 ≤ G unter 90 | **AB · gelb** | eigene Klasse, nicht A |
+| 60 ≤ G unter 80 | **B · rot** | – |
+| G unter 60 | **C · schwarz** | S. 119; das Formular S. 120 nennt nur 0 unter G unter 60 |
+
+</Tafel>
+
+</Doppel>
+
+<Blatt art="warnung" marke="Tabelle ≠ Fallvorgabe" kopf="QZ3 hat zwei Lesarten">
+
+Die QZ3-Tabelle ist ein **historisches Schema** (S. 117). Der Fall auf S. 120 setzt für **ISO 9001:2008 + ISO 14001** im Formular **90 Punkte** – die Tabelle nennt bei 90 aber **ISO 9000:2005** plus ISO 14001 oder EMAS, bei 70 ISO 9001:2008. **ISO/TS 16949 und VDA 6.1** stehen sowohl bei **100** als auch bei **80**, eine Auswahlregel fehlt. {cite(117)} {cite(120)}
+
+<Abgeleitet />**Für neue Fälle keine eigene Regel erfinden:** Ohne Formularvorgabe bei 9001:2008 + 14001 beide Lesarten nennen (**70 laut Zeile ISO 9001:2008 oder 90 wie im Formular**), bei isoliertem VDA-6.1-Nachweis **100 oder 80** – Unsicherheit ausweisen und ggf. G für beide Werte rechnen.
+
+</Blatt>
+
+### Musterrechnung Achslagerwerk GmbH bis zur Entscheidung
+
+**Gegeben** {cite(120)} · Liefermenge **100.867**, beanstandet **349**, **123** Serienrügen, **6** Musterrügen, **402** Musterprüflose, **464** pünktliche von **483** Lieferungen, Zertifikate ISO 9001:2008 und ISO 14001.
+
+<Bewertungsbogen kopf="Achslagerwerk GmbH · Formularwerte S. 120"
+  qz={[
+    {k:'QZ1',name:'Serie',calc:'Formular: 100 − 2.000 × 123 / 100.867 ≈ 97,56',punkte:'97,56',w:'0,5',out:'48,78'},
+    {k:'QZ2',name:'ppm',calc:'349 / 100.867 × 10⁶ ≈ 3.460 ppm → 100 − 1 × 4 × 3.460 / 1.000 = 86,16',punkte:'86,16',w:'0,3',out:'25,85'},
+    {k:'QZ3',name:'System',calc:'ISO 9001:2008 und ISO 14001 → Formular 90',punkte:'90',w:'0,1',out:'9,00'},
+    {k:'QZ4',name:'Muster',calc:'100 − 1.000 × 6 / 402 ≈ 85,07',punkte:'85,07',w:'0,1',out:'8,50*'},
+  ]}
+  q={{calc:'48,78 + 25,85 + 9,00 + 8,50 = 92,13',out:'92,13'}}
+  stufe2={[
+    {k:'Q',name:'Qualität',calc:'92,13 × 0,65',punkte:'92,13',w:'0,65',out:'59,88'},
+    {k:'L',name:'Logistik',calc:'464 / 483 × 100 ≈ 96,07 · Formular 96,06*',punkte:'96,06',w:'0,35',out:'33,62'},
+  ]}
+  g={{calc:'59,88 + 33,62 = 93,50 → Klasse A, grün',out:'93,50'}}
+  marke={93.5}
+  klassen={[
+    {k:'C',von:0,bis:60,farbe:'box-leer',text:'unter 60'},
+    {k:'B',von:60,bis:80,farbe:'box-err',text:'60 bis unter 80'},
+    {k:'AB',von:80,bis:90,farbe:'box-warn',text:'80 bis unter 90'},
+    {k:'A',von:90,bis:100,farbe:'box-ok',text:'90 bis 100'},
+  ]}
+  hinweis="* Das Formular schneidet ab statt zu runden: QZ4 gewichtet 8,507 → 8,50 (gerundet 8,51), L = 96,0663 → 96,06 (gerundet 96,07). Skala proportional zu den gedruckten Punktgrenzen."
+/>
+
+<Blatt art="merk" kopf="Entscheidung">
+
+G = 93,50 liegt in 90 ≤ G ≤ 100 → **Klasse A (grün)** → Lieferant für die **Auftragsvergabe heranziehen**. {cite(119)} Logistik fließt erst in **Stufe 2** ein, alle vier QZ zuerst in Q. Die Anteile 50/30/10/10 % gelten nur innerhalb von Q.
+
+</Blatt>
+
+<Blatt art="warnung" marke="Quellfehler QZ1" kopf="Nenner S. 114 gegen S. 120">
+
+<Raster min={16}>
+<div>
+
+**Gedruckte Formel** (S. 114): Nenner = **Anzahl Lieferungen gesamt** = 483 → 100 − 2.000 × 123 / 483 ≈ **−409,32**. {cite(114)}
+
+</div>
+<div>
+
+**Formular** (S. 120): Nenner = **Liefermenge 100.867** → 97,56. {cite(120)}
+
+</div>
+</Raster>
+
+Bei S = 2.000 sind beide Wege **nicht vereinbar**. **Auswirkung** · Mit der gedruckten Formel wäre Q negativ und der Lieferant fiele **nach S. 119** in C (S. 120 nennt C nur für 0 unter G unter 60, für G ≤ 0 also keine Klasse); mit dem Formularnenner ergibt sich A.
+
+**In der Klausur die gedruckte Formel nennen und den Nennerwechsel ausdrücklich ausweisen**, wenn das Formularbeispiel reproduziert wird. Keine Kappung auf null vorgegeben.
+
+</Blatt>
+
+<Abgeleitet />**Kontrolle ohne Zwischenrundung** (Formularnenner, QZ3 = 90): Q ≈ 92,136, L ≈ 96,066, **G ≈ 93,51** statt 93,50 – weiterhin **A**. **Grenzen** · An 60, 80 und 90 sind die Klassen eindeutig. Für G ≤ 0 widersprechen sich S. 119 (C unter 60) und S. 120 (nur über 0); über 100 fehlt eine Regel. {cite(119)} {cite(120)}
+
+<NurLesen title="Weitere Quellenhinweise zur Lieferantenbewertung">
+
+Musterprüflose und Lieferpositionen sind begrifflich von Lieferungen verschieden; das Beispiel erlaubt keine allgemeine Gleichsetzung. S. 112 zeigt ein hochgestelltes +1, kein ±1. {cite(112)} {cite(117)} {cite(120)}
+
+</NurLesen>
+
+</section>
+
+<section id="qm-prinzip" className="qmh-sec">
+
+<Auftakt>
+
+## 5 · Wie wird Qualität geplant, geprüft und gelenkt?
+
+<Zeitbudget min={135} />
+
+</Auftakt>
+
+<Blatt art="merk" marke="Leitsatz" kopf={<>Qualität in der Entstehung erzeugen {cite(123)}</>}>
+
+Die **Endprüfung erkennt nur vorhandene Abweichungen**. QM-**Elemente** sind u. a. Qualitätspolitik, Managementsystem und Normen. **Aufgaben: Planung, Prüfung, Lenkung, Sicherung.** **Ebenen: strategisch, operativ, methodisch, organisatorisch.** {cite(123)}
+
+</Blatt>
+
+<Kette label="Zielkette" steps={[
+  {k:'Führung',t:'Unternehmensziele',d:'Unternehmenspolitik umfasst zentrale Führungsfragen'},
+  {t:'Qualitätspolitik',d:'Teil der Unternehmenspolitik, verdeutlicht das Qualitätsverständnis'},
+  {t:'Strategische Qualitätsziele',d:'setzt die Führung'},
+  {t:'Qualitätsstrategie',d:'Weg zu den betrieblichen Qualitätszielen'},
+  {t:'QM',d:'setzt die Strategie um'},
+]} loop="Von QM führen Rückpfeile zu allen fünf übergeordneten Stufen" />
+
+{cite(124)} **QM** umfasst laut DIN ISO 9000 (Folie) **alle im QM-System verwendeten Prozesse**. **Umfassendes QM** bezieht die **gesamte Organisation** ein. QM **sichert, lenkt und entwickelt Konzept- und Ausführungsqualität** weiter und berücksichtigt **Wirtschaftlichkeit** und erforderliche Organisationseinheiten. {cite(125)}
+
+<FehlerKostenVersatz title={<>Fehler entstehen früh, Kosten entstehen spät {cite(126)}</>} phasen={['Definition','Entwicklung','Ablaufplanung','Fertigung','Prüfung','Einsatz']} />
+
+Skizze: x Definition → Entwicklung → Ablaufplanung → Fertigung → Prüfung → Einsatz, y kostenanteilige Fehlerquote in %. **Grüne Kurve Fehlerentstehung**: Maximum um 40 % in der Entwicklung, frühe Fläche = **Entstehung von 75 % der Fehler**. **Blaue Kurve Kostenentstehung**: steigt ab der Fertigung, **Maximum um 60 % bei der Prüfung**, späte Fläche = **Behebung von 80 % der Fehler**. {cite(126)} <Abgeleitet />Die 75 % beziehen sich auf den Entstehungsort, die 80 % auf den Behebungsort – verschiedene Bezugsgrößen, **nicht addieren**. Folgerung: Prävention in den frühen Phasen, wo die meisten Fehler entstehen, bevor sie spät teuer behoben werden.
+
+**6 M** im QM-Prinzip: **Mensch, Management, Methode, Maschine, Material, Messbarkeit** (ohne Mitwelt). Ihre Eignung wirkt laut Modell **gleichzeitig und voneinander unabhängig** auf die Qualität → Wirkung aller sechs **planen, prüfen und lenken**. {cite(127)}
+
+<Tafel art="register">
+
+| Sicht {cite(128)} | Inhalt |
+|---|---|
+| außerbetrieblich | Normung, Auditierung, Schule und Ausbildung |
+| intern · Hierarchie | Q → Q-Politik → Q-Management → Q-Planung und Q-Lenkung sowie Qualitätstechniken |
+| Phasen · Qualitätskreis | Marktforschung → Entwicklung/Konstruktion → Planung → Fertigung → Nutzung → Entsorgung |
+
+</Tafel>
+
+<Blatt art="fall" kopf={<>Qualitätspolitik am Beispiel Intersnack {cite(129)} {cite(130)}</>}>
+
+Verbraucherfokus auf Marktbedürfnisse, einwandfreie Produkte, Sicherheit, Legalität und Qualität. Das QMS soll einen hohen zuverlässigen Produktstandard sichern, die Geschäftsführung gewährleistet die Anforderungserfüllung, **alle Beschäftigten** sichern und verbessern Produkte, Prozesse und QMS durch ihr tägliches Handeln. „Hochwertig, köstlich, würzig, sicher“ wird übersetzt in **Zutatenqualität, Gewürzanteil, Farbe, Geruch, Teigbeschaffenheit und Lebensmittelvorschriften**. Ablauf: **1 planen → 2 während oder nach der Produktion prüfen → 3 ggf. an Vorgaben anpassen → 4 in allen Phasen laufend verbessern.**
+
+</Blatt>
+
+<Tafel art="register">
+
+| Fall | Problem | Lösung |
+|---|---|---|
+| Konformitätskosten {cite(131)} | Kostenstellenanalyse liefert zu viele voneinander abhängige Positionen für eine umsetzbare Strategie | **Prozesssicht und Prozesswirkungsgrad**; Pilot prüft Umsetzbarkeit und Wirkung vor Empfehlung an Leitung und Produktion |
+| 3D-Messmaschine {cite(132)} | Einzige Maschine überlastet, zweite Anschaffung erwogen | Prozessfähigkeitsanalyse mit c<sub>p</sub> und c<sub>pk</sub>: **über 30 % der Prozesse sehr sicher** → dort feste Stichprobenzahl durch **qualitätsabhängige Prüfhäufigkeit** ersetzen → freie Kapazität erspart die zweite Maschine |
+
+</Tafel>
+
+**Verantwortung** · Gestiegene Anforderungen lösen die **strenge Hierarchie vom Werker bis zum Geschäftsführer** ab; strategisches QM ist meist der Geschäftsleitung unterstellt. **Operative Bereiche tragen selbst die Verantwortung von der Planung bis zur Kontrolle.** {cite(133)}
+
+**Qualität, Termin und Kosten gemeinsam planen und bei der Realisierung lenken.** {cite(134)}
+
+<Kette label="Projektlebenslauf" steps={[
+  {t:'Produktforderung und Angebot',d:'zwischen Abnehmer und Lieferant'},
+  {t:'Planungsbeginn'},{t:'Realisierungsbeginn'},
+  {t:'Gefahrübergang und Zahlung'},
+  {t:'Nutzungsbeginn',d:'Gewährleistungsdauer liegt in der Nutzung'},
+]} loop="Nutzungserfahrung fließt in neue Forderungen zurück" />
+
+QM soll **Nachfrage erzeugen und erfüllen** und durchgängig **planen, prüfen, lenken und verbessern**. {cite(135)}
+
+### Qualitätsplanung
+
+<Blatt art="satz" marke="Definition" kopf="Qualitätsplanung (ISO 9000 laut Skript)">
+
+Legt **Qualitätsziele, die notwendigen Ausführungsprozesse und Ressourcen** zur Zielerreichung fest. Grundlage sind **Qualitätsforderungen**: jeweils die Gesamtheit der Einzelforderungen an die Beschaffenheit einer Einheit auf der betrachteten Konkretisierungsstufe. {cite(136)}
+
+</Blatt>
+
+**Verfahren** legt die Ausführung einer Tätigkeitsfolge fest, die **Verfahrensanweisung** hält es fest. Beispiel: schriftliche Auftragsvergabe = Verfahren, Dateneingabe = Tätigkeit, Vorgehensweise bei der Auftragsvergabe = **Prozess**, Lieferantenbeurteilung = **QM-Element** im Schnittbereich des QM-Systems. {cite(137)} Eine **qualitätsbezogene Tätigkeit** steht mit QM-Inhalten in Verbindung. {cite(138)} Fehlerschwerpunkte per Pareto: Fehler je Art zählen, **absteigend ordnen, Anteile kumulieren** (Abschnitt 9). Der Text nennt das erste Drittel mit ca. 75 % aller Fehler, das Bild zeigt drei von acht Arten mit 75,3 % auf der Kostenachse. {cite(138)}
+
+<Tafel art="register">
+
+| Bereich {cite(139)} | QM-Elemente |
+|---|---|
+| Entwicklung/Konstruktion | Leistungs- und Zuverlässigkeitsnachweis, Design Review |
+| Auftragsabwicklung | lenkt Produktion und Dienstleistungserbringung |
+| Beschaffung | Lieferantenbeurteilung, technische Lieferbedingungen, Prototypen-, Erstmuster- und Wareneingangsprüfung, aktuelle Serienbeurteilung |
+| Produktion | Prozessfähigkeit, Maschinenfähigkeit, SPC, Zuverlässigkeit |
+| Verkauf/Service | Produktbeobachtung, Reklamationen, Beschwerdemanagement, Kundenzufriedenheit |
+| übergreifend | Qualitätspolitik, Qualitätsziele, Qualitätshandbuch, Verfahrensanweisungen, Audits, Review |
+
+</Tafel>
+
+**Lastenheft** hält Kundenforderungen als Qualitätsmerkmale fest, der **Planungsprozess** regelt Vorgehen und Ablauf ihrer Ermittlung. Die **Messlehre** stellt den Istzustand fest, die **Fehlerbehandlung** führt zu Nachbesserung oder Entsorgung, **vorbeugende Maßnahmen** sollen das Auftreten verhindern. {cite(140)}
+
+<Blatt art="platte" kopf={<>Zuläufe zur Merkmalsplanung {cite(141)}</>}>
+
+Vertrieb/Kundendienst/Marketing: Auftragsanforderungen, Liefervorschriften, Kundenbeanstandungen, Marktanalyse · Entwicklung/Konstruktion: Pflichtenheft, Zuverlässigkeitsuntersuchung, Erprobungsbericht · Produktion: Kundenbeanstandungen, Prozessfähigkeit, Wartungsstatistiken · QM: Zukaufteilqualität, Qualitätshistorien, Prozesse, gesetzliche Vorschriften. Daraus **wesentliche Merkmale auswählen, klassifizieren, Sollwerte und Toleranzen festlegen, Merkmale gewichten**.
+
+</Blatt>
+
+### Merkmalsarten
+
+<Tafel art="register">
+
+| Art {cite(142)} | Skala | Beispiele |
+|---|---|---|
+| **quantitativ** | definierte Teilung, metrische bzw. Kardinalskala | **kontinuierlich:** Längenmaße, Temperatur, Druck, Wellenlänge · **diskret** (zählen): fehlerhafte Teile, Stichprobengröße |
+| **qualitativ** | keine definierte Teilung, topologische Skala | **ordinal** mit Rangfolge: Noten 1 bis 5, sehr gut/gut, unter UTG – im Toleranzbereich – über OTG · **nominal** ohne Rangfolge: Fehlerart Kratzer, i. O./n. i. O., Farbe blau/rot |
+
+</Tafel>
+
+Eine **Länge lässt sich in i. O./n. i. O. überführen**; aus dem Urteil allein ist der exakte Messwert nicht rekonstruierbar. {cite(142)} <Abgeleitet />Die Tabellenzelle der Folie verneint die Rangfolge ordinaler Merkmale; die Beispiele (Noten) zeigen eine Rangfolge – das Heft folgt den Beispielen.
+
+### Zuverlässigkeit
+
+**Lagerlebensdauer einer Wasserpumpe** als Zuverlässigkeitsmerkmal über **Betriebsstunden und zulässige Ausfallrate** spezifizieren. Nichterreichen = **Hauptfehler**, bei Kernkraftwerkskühlung = **kritischer Fehler**. Lebensdauer ins **Pflichtenheft**, Berechnungen, **Produkt- und Prozess-FMEA** und **Dauertests** einplanen. {cite(143)}
+
+<Tafel art="register">
+
+| Begriff {cite(144)} | Bedeutung |
+|---|---|
+| **Zuverlässigkeit** | ausfallfreie Funktion im Betrieb |
+| **Sicherheit** | Vermeidung sicherheitsgefährdender Zustände im Betrieb |
+| **Verfügbarkeit** | Zuverlässigkeit **plus Ausfalldauer und Standzeit für präventive Wartung** |
+| **Risiko** | Sicherheit **plus Ausmaß** gefährdender Ausfälle |
+| **Instandhaltbarkeit** | Eignung für Instandhaltung |
+| **Instandhaltung** | erhält durch **Wartung**, stellt durch **Instandsetzung** den Normalzustand wieder her |
+
+</Tafel>
+
+<Doppel>
+<div>
+
 <Formula title={<>Ausfallrate {cite(145)}</>} expr="\lambda(t)=\frac{f(t)}{1-F(t)}" legend={[
-  {sym:'f(t)',desc:'Ausfalldichte'},{sym:'F(t)',desc:'Ausfall bis t (kumuliert)'},
+  {sym:'f(t)',desc:'Dichte der Ausfallzeit'},
+  {sym:'F(t)',desc:'Verteilungsfunktion, Ausfallanteil bis t (Folie: Normalverteilung)'},
 ]} />
-**Zuverlässigkeit** = ausfallfreie Funktion. **Verfügbarkeit** berücksichtigt auch Stillstand und Wartung. **Risiko** = Gefahr + Schadensausmaß. {cite(144)}
+
+**Anwenden** · zuerst Überlebensanteil **1 − F(t)** bilden, nur bei positivem Nenner die Dichte dadurch teilen. {cite(145)} <Abgeleitet />Beispiel: f(t) = 0,02 je 1.000 h, F(t) = 0,20 → λ = 0,02 / 0,80 = **0,025 je 1.000 h**.
+
 </div>
-</Columns>
+<Badewanne title={<>Badewannenkurve {cite(145)}</>} />
+</Doppel>
+
+<Raster min={18} art="linien">
+<div>
+
+**Beschaffung im Ablauf** · Auftrag → Disposition → Beschaffung ↔ Zulieferer → Produktion → Absatz. {cite(146)}
+
+</div>
+<div>
+
+**Dokumentation** · Ein Triebwerkshersteller hält Musterprüfunterlagen je Baureihe samt QS-Maßnahmen sicherheitsrelevanter Bauteile über den Betrieb hinaus vor; bei einem Schaden muss der **Bauteillebenslauf mit allen QS-Daten** nachvollziehbar sein. {cite(147)}
+
+</div>
+</Raster>
+
+### Qualitätsprüfung
+
+**Prüfen** (DIN 1319-1 laut Folie) stellt fest, **inwieweit das Prüfobjekt eine Forderung erfüllt**. DIN EN ISO 9000: Konformität bewerten durch **Beobachten und Beurteilen**, ggf. Messen, Prüfen oder Vergleichen. Grundlage ist das **Prüfmerkmal**, quantitativ oder qualitativ. {cite(148)} Beispiel: unterer Grenzwert 100, oberer 105, Messwert 102 → <b>100 kleiner 102 kleiner 105 → i. O.</b>; qualitativ: unter oberem und über unterem Grenzwert jeweils ja → i. O. {cite(149)}
+
+<Tafel art="register">
+
+| Prüfart nach … {cite(150)} | Ausprägungen |
+|---|---|
+| **Zuständigkeit** | Selbst- oder Fremdprüfung |
+| Prüfort | Fertigung oder Labor |
+| Varietät | ein oder n Merkmale |
+| **Zyklität** | Lenkungs- oder Annahmeprüfung |
+| **Zerstörungscharakter** | zerstörend oder nicht zerstörend |
+| Prüfstrategie | teil- oder merkmalsbezogen |
+| **Umfang** | 0 % über Stichproben bis 100 % |
+| Prüfobjekt | Erstmuster, Material, Prozesse |
+
+</Tafel>
+
+**Subjektiv** = nichtmaßlich über die Sinne (Schmecken, Sehen, Fühlen, Riechen, Hören) → qualitatives Urteil. **Objektiv** = maßlich durch **Lehren, Messen oder Zählen**. **Lehren ergibt trotz objektiver Prüfung ein qualitatives Urteil**, Messen und Zählen ergeben quantitative Werte. {cite(152)}
+
+<Blatt art="uebung" marke="Übung">
+
+Als neue Logistikleitung eines großen Mittelständlers Planung und Prüfung einführen, Konzept zur nachhaltigen Verbesserung entwerfen, **Beschäftigte einbinden**, in der Gruppe diskutieren, visualisieren, präsentieren. {cite(151)}
+
+</Blatt>
+
+**Audits** · **Produktaudit** überprüft regelmäßig Produkte, **Prozessaudit** Prozesse, **Systemaudit** ein QM-System. Daneben intern/extern sowie Lieferanten- und Zertifizierungsaudit nach Ziel und Gegenstand unterscheiden. {cite(153)}
+
+<Blatt art="fall" marke="Fall">
+
+Turnusmäßiges internes Audit der Auftragsbearbeitung fragt nach der Erfassung kundenaktenbezogener Qualitätsaufzeichnungen gemäß 4.2. Vor-Ort-Stichprobe: fehlende Betriebsaufträge, Eskalationsfälle und -faxe, Zugriff ungesichert, Vertragsabwicklung ggf. gefährdet → **Abweichung im Auditprotokoll festhalten, Bereichsverantwortlicher zeichnet gegen, Protokoll dem Auditbericht beilegen**. {cite(154)}
+
+</Blatt>
+
+### Prüfplanung in vier Stufen
+
+<Kette label="Prüfkreis" steps={[
+  {t:'Q-Planung'},{t:'Prüfplanung'},{t:'Prüfplan',d:'Kopfdaten: Prüfplan- und Teilenummer · Anweisungen: Prüfmerkmal, Nennwert, Prüfmittel'},
+  {t:'Prüfdatenausführung'},{t:'Prüfergebnisse',d:'Istwerte, Messprotokolle, Fehlermeldungen, Fehlersammelkarten'},
+  {t:'Prüfdatenauswertung',d:'Fehlerschwerpunkte, -häufigkeit, -kosten, Prozess- und Maschinenfähigkeit'},
+  {t:'Q-Lenkung'},
+]} loop="zurück zur Planung" />
+
+{cite(155)}
+
+<Tafel art="formular">
+
+| Stufe {cite(156)} | Festlegen |
+|---|---|
+| **1** | Prüfauftrag analysieren, **Prüfmerkmal** festlegen |
+| **2** | **Prüfzeitpunkt, Prüfart, Prüfumfang** bestimmen |
+| **3** | **Prüfmittel, Prüfort, Prüfpersonal** bestimmen, Mittel überwachen |
+| **4** | **Prüftext, Prüfdokumentation, Prüfdatenverarbeitung** festlegen |
+
+</Tafel>
+
+<Blatt art="platte" kopf={<>Merkmal festlegen am Stift in der Bohrung {cite(157)}</>}>
+
+**Was erreichen?** Stift soll in der Bohrung leicht verschiebbar sein. **Wie?** Definiertes Spiel durch Spielpassung. **Womit?** Stiftdurchmesser stets kleiner als Bohrungsdurchmesser. **Wie viel?** Nennmaß, Lage und Toleranz beider Teile festlegen. Der **Konstrukteur** trägt die Festlegung in die technische Zeichnung ein, die **Prüfplanung übernimmt das Prüfmerkmal**.
+
+</Blatt>
+
+<Tafel art="gegenueber">
+
+| Prüfumfang {cite(158)} | Einsatz | Abwägung |
+|---|---|---|
+| **Vollprüfung 100 %** | kritische Serienteile, Einzelteile, Kleinserien | erfasst alle Teile; Folie: findet alle Fehler · hoher Aufwand |
+| **Stichprobe** | unkritische Serienteile, zerstörende Prüfung | geringere Kosten, kürzere Durchlaufzeiten gegen **statistisches Entscheidungsrisiko** |
+
+</Tafel>
+
+<Pruefdynamik title={<>Dynamisierung des Prüfumfangs {cite(159)}</>} stufen={['Vollprüfung','verschärft','normal','reduziert','Skip-Lot']} />
+
+**Dynamisierung** variiert den Prüfumfang **losbezogen nach Qualitätsniveau** und senkt den Aufwand; laut Folie ist Rechnereinsatz erforderlich. Regeln: **Start normal · nach drei guten Ergebnissen eine Stufe leichter · nach einem schlechten Ergebnis Rückstufung** (eingezeichnet von reduziert auf verschärft) · nach **drei Prüfungen im Skip-Lot direkt zurück auf normal**. {cite(159)}
+
+<Blatt art="platte" kopf={<>Prüfplanformular {cite(160)}</>}>
+
+Nr. 1 Durchmesser Ø 5,0<sup>+0,1</sup> dreimal, 2 Teile je Stunde mit Lehrdorn · Nr. 4 Sichtprüfung zu 100 % auf Gratfreiheit (Vorlage: „Gradfrei“) · Nr. 5 übrige Maße i. O., 3 × pro Schicht mit Schieblehre · stündliche Dokumentation auf Fehlersammelkarte FSK-024 · Erstellung, Prüfung und Freigabe ausweisen.
+
+</Blatt>
+
+<Blatt art="uebung" marke="Hausarbeit">
+
+Vierstufigen Prüfplan für ein frei gewähltes Produkt oder eine Dienstleistung mit stichhaltiger Begründung. {cite(166)}
+
+</Blatt>
+
+### Prüfmittel und Auswertung
+
+**Ungeeignete Prüf- und Messmittel verursachen Fehlentscheidungen**; verlässliche Ergebnisse erfordern Genauigkeit und Einsatzfähigkeit. **Instandhaltung, Kalibrierung, Justierung und Eichung überwachen.** {cite(161)}
+
+<Kette label="Prüfmittelkreislauf" steps={[
+  {t:'Beschaffung nach Forderungen'},
+  {t:'Eignungsprüfung',d:'Forderungsabgleich, Justierung'},
+  {t:'Lager ↔ Einsatz im Betrieb',d:'beide mit Überwachungsprüfung verbunden'},
+  {t:'Verwendungsentscheidung',d:'auch nach Ausfall'},
+]} loop="Instandhaltung oder Änderung → erneute Eignungsprüfung · Alternative: Ausmusterung" />
+
+{cite(162)} Die **Auswertung** soll **Qualitätsniveau, Fehlerarten, Häufigkeiten und Ursachen** zeigen, Prozess- und „Maschinenhäufigkeit“ (S. 164), konstruktiv bedingte Abweichungen und Lenkungsmaßnahmen untersuchen und **Lieferantenbewertung, Qualitätsanalyse, Effizienzanalyse von QM-Systemen und QM-Darlegung** unterstützen. {cite(164)} Beispiel: Die Zylindermessung am Motorgehäuse liefert Abmessungen und die Abweichung von der idealen Zylinderform. {cite(165)}
+
+**Statistik** verdichtet große Prüf- und Bewertungsdatenmengen zu Aussagen: {cite(167)}
+
+<Strang art="reihe">
+
+<Etappe marke="gestern">Beobachtung (Ergebnismenge, Fakten, Zahlen)</Etappe>
+<Etappe marke="heute">Auswertung im Modell</Etappe>
+<Etappe marke="morgen">Prognose (Vermutungen, Ereigniswahrscheinlichkeiten, Berechnungen, Annahmen)</Etappe>
+
+</Strang>
+
+### Qualitätslenkung
+
+<Lenkungsverlauf title={<>Relative Qualität ohne Lenkung, mit Lenkung, mit KVP und Innovation {cite(168)} {cite(169)}</>} />
+
+**Ohne Lenkung** fällt die relative Qualität vom Bezugswert 1 über die Zeit **beschleunigt** ab. **Mit Lenkung**: wiederholter Abfall bis zur Eingriffslinie und **Rückführung nahe 1**. {cite(168)} **Lenkung plus KVP** hebt das Niveau ausgehend von 1 **in kleinen Stufen** innerhalb eines steigenden Bandes; **Innovation** erzeugt zusätzlich einen **großen Niveausprung** über den bisherigen Trend. {cite(169)}
+
+<Tafel art="register">
+
+| Lenkung {cite(170)} | Wirkt auf | Mittel |
+|---|---|---|
+| **unmittelbar** | die **aktuell zu realisierende Beschaffenheit**, direkt zur Forderungserfüllung · **tätigkeitsbezogen** an Tätigkeiten einschließlich Prozessen, **produktbezogen** an deren Ergebnissen | korrigieren |
+| **mittelbar** | Voraussetzungen und **Fähigkeit für künftige Realisierungen** | **Vorbeugungs-, Korrekturmaßnahmen, Qualitätsförderung** |
+
+</Tafel>
+
+Ansatzpunkte: **produkt-, einrichtungs-, verfahrens- oder personenbezogen**. Personen durch **qualitätsbezogene Motivierung und QM-Wissensvermittlung** fördern. {cite(170)}
+
+<Raster min={18} art="linien">
+<div>
+
+**Werker-Regelkreis** · Werker bearbeitet das Werkstück, **prüft die Maße nach Plan**, arbeitet bei Toleranzverletzung nach → **Nacharbeit erneut prüfen**, bei i. O. dokumentieren und freigeben. {cite(171)}
+
+</div>
+<div>
+
+**Regelkreisebenen** · Führung → Planung → Steuerung → operative Ebene. **Ebeneninterner Kreis** verbindet Beteiligte derselben Ebene, **übergreifender Kreis** verschiedene Ebenen in beide Richtungen. Auf operativer Ebene: **maschineninterner Regelkreis** und maschinennaher Lenkungskreis. {cite(172)}
+
+</div>
+</Raster>
+
+<Blatt art="fall" kopf={<>A-Klasse als Lenkungsfall {cite(173)}</>}>
+
+Fehlerhaftes Fahrverhalten → Geschäftsleitung greift die Marktforderung nach Klärung und Beseitigung auf, Planung übernimmt → Berechnungen, Fahrversuche, konstruktive Änderungen lösen **Folgeänderungen in Einkauf, Produktionsplanung, Montage und Vertragswerkstätten** aus → vor, während und nach den Maßnahmen erhält die Leitung Änderungsstand und Kosten, **genehmigt oder lehnt ab und schließt den Regelkreis**.
+
+</Blatt>
 
 </section>
 
-<section id="prozesse">
+<section id="prozesse" className="qmh-sec">
 
-## 3 · Wer liefert was an wen?
+<Auftakt>
 
-<Zeitbudget min={25} />
+## 6 · Wie beschreibt, bewertet und regelt man Prozesse?
 
-<DefinitionBox term="Prozess">
+<Zeitbudget min={80} />
 
-Einzelne oder zusammengesetzte Tätigkeiten erzeugen ein Produkt nach den **Anforderungen des Kunden**. Merkmale · **messbarer Input und Output**, fügt **Werte** hinzu, **wiederholbar**, klare **Prozessgrenzen** zwischen Lieferant und Kunde. {cite(176)} Ein Verfahren beschreibt, wie die Arbeit abläuft. {cite(137)}
+**Prozessmanagement** = Prozesse **definieren, bewerten und lenken** als Basis der **Prozesskettenabsicherung**. {cite(175)}
 
-</DefinitionBox>
+</Auftakt>
 
-<Columns>
+<Blatt art="satz" marke="Definition" kopf="Prozess">
+
+Eine einzelne oder zusammengesetzte **Tätigkeit erzeugt ein materielles oder immaterielles Produkt**; das Ergebnis entspricht den **Anforderungen von Kunde oder Abnehmer**. Merkmale: **Input und Output sind messbar**, der Prozess **fügt Werte hinzu** und ist **wiederholbar**. Skizze: **Lieferant → Grenze → Input → Tätigkeit → Output → Grenze → Kunde**. {cite(176)}
+
+</Blatt>
+
+<Prozesskette title={<>Prozesskette: Lieferant bis Kunde {cite(176)}</>} />
+
+<ServiceFluss title={<>Kundenanfrage im Service {cite(177)}</>} />
+
+**Kundenanfrage im Service** {cite(177)} · Die Serviceabteilung vermittelt zwischen Kunde und Unternehmen bei Service und Wartung; der Prozess reicht von der **Annahme der Anfrage bis zur Personal- und Terminplanung** für den vergebenen Auftrag. Kundenanfrage und Auftragsvergabe führen beide zu Service/Wartung. Entscheidung „Konzept vorhanden?“ **Ja** → Auftrag eingeben → Personal und Termin planen → Durchführung. **Nein** → Konzept mit dem Kunden erstellen, ggf. Kundenbesuch → Angebot erstellen und versenden → Kunde.
+
+**Prozessmodell der ISO 9000:2005** (S. 178): Kundenanforderungen → Eingabe → Produktrealisierung → Produkt → Kunde; innen Leitung → Ressourcen → Realisierung → Messung, Analyse, Verbesserung → zurück zur Leitung. Skizze in Abschnitt 10. {cite(178)}
+
+**Organisation** · Geschäftsleitung und Abteilungen bilden die **Hierarchie, Prozesse laufen quer über die Zuständigkeiten**: Prozess 1 (durchgezogen) und 2 (gestrichelt) laufen durch die Abteilungen I–III mit drei gemeinsamen Knoten. {cite(179)} Das **Flussdiagramm** ordnet Tätigkeiten, Entscheidungen und Schleifen, **Schwimmbahnen ergänzen Rollen**. {cite(180)}
+
+<AuditFluss title={<>Ablauf Audit {cite(180)}</>} />
+
+**Auditwege lesen** {cite(180)}
+
+- **Gemeinsamer Weg:** Start planmäßig oder außerplanmäßig → Vorbereitung und Dokumentation → Durchführung → Auditbericht und Dokumentation.
+- **Defizite ja:** Maßnahmenplan → Wirksamkeit i. O.? Nein → zurück zum Plan, ja → Ende.
+- **Defizite nein:** Weitere Audits erforderlich? Nein → Ende, ja → Auditplan erstellen/ändern → Start.
+
+<Schwimmbahnen title={<>Schwimmbahnen Produktentstehung {cite(180)}</>} />
+
+**Schwimmbahnen Produktentstehung** {cite(180)} · Bahnen **Geschäftsleitung, Entwicklung und Konstruktion, Produktmanagement**; jeder Bahnwechsel = **Übergabe (Schnittstelle)**. Produktfindung ↔ Produktplanung → Entwicklungsvorschlag → Entscheidung unter Beteiligung der Leitung: **ja** → Produktentwicklung (Verbindung zur Planung), **nein** → zurück zur Produktfindung. Die Leitung wirkt an der **Freigabe** mit: ja → Freigabe, nein → zurück zur Entwicklung.
+
+### Fünf Phasen, sechs Ebenen, drei Prozessarten
+
+<Tafel art="register">
+
+| Phase {cite(181)} | Inhalt |
+|---|---|
+| **1** | Identifikation und Abgrenzung |
+| **2** | Ist-Prozesse analysieren (Turtle) |
+| **3** | Soll-Prozesse konzipieren (Detailfolie: „Prozesse bewerten“) |
+| **4** | Verbesserungspotenzial realisieren (Detailfolie: „Prozesse lenken und überwachen“) |
+| **5** | Ergebnisse validieren |
+
+</Tafel>
+
+Das **Ziel bestimmt den Detaillierungsgrad** zwischen Blackbox mit Ein- und Ausgang und vollständigem Ablaufnetz. {cite(182)} **Fünf Vorgehensphasen und sechs Darstellungsebenen beantworten verschiedene Fragen** – nicht verwechseln. {cite(183)}
+
+<Tafel art="register">
+
+| Ebene {cite(183)} | Darstellung | Zeigt |
+|---|---|---|
+| 1 | Pfeilkette | oberste Prozesslandschaft |
+| 2 | Pfeilkette | wertschöpfende Prozesse |
+| 3 | Schwimmbahnen A I–III | Verknüpfung, Zuständigkeit, Rollen, Lenkung |
+| 4 | Schwimmbahnen B I–III | dieselben Aspekte im Detail |
+| 5 | Flussdiagramm | Prozessablauf, operative Schritte |
+| 6 | Flussdiagramm | Teilprozess, operative Schritte, Verfahrensanweisungen |
+
+</Tafel>
+
+<Tafel art="register">
+
+| Prozessart {cite(184)} | Aufgabe | Beispiele der Landschaft |
+|---|---|---|
+| **Führungsprozesse** | geben **Richtung und Rahmen** vor | 11 Strategieprozess, 12 Personalplanung, 13 Finanzplanung, 14 operatives Führen, 15 Managementsystem |
+| **Kernprozesse** | schaffen **unmittelbar die Kundenleistung** | 21 Akquisition, 22 Bereitstellung Dienstleistung, 23 individuelle Kundenlösungen, 24 Produkt bereitstellen, 25 Produktentwicklung |
+| **Unterstützungsprozesse** | stellen **Voraussetzungen** bereit | 31 Logistik, 32 Personalmanagement, 33 Infrastruktur, 34 Rechnungswesen, 35 Finanzen und Controlling |
+| verbindend | – | 41 Zielvereinbarungsprozess, 42 Berichtswesen und Reviews, 43 Kommunikation und Informationsmanagement |
+
+</Tafel>
+
+<Blatt art="fall" kopf={<>Angebotsphase {cite(185)}</>}>
+
+Oben: Kundenlastenheft und Kundenanfragen → Angebot, Zielpreis, Prototyp, Serienauftrag. Zweite Ebene verknüpft Teilprozesse und Schnittstellen: Lastenheft analysieren und Machbarkeit prüfen → Konzept detaillieren → Detailkalkulation · **Qualitätsforderungen ermitteln und QM-Plan erstellen** · Prüfbarkeit der Muster sicherstellen, grobe Prüfplanung → Muster erstellen → Angebotsfreigabe · **FMEA starten und aktualisieren, Risikoanalyse**. Die Beiträge münden in Kalkulation bzw. Freigabe → Angebotsabgabe und Verhandlung → Kundenbeauftragung zur Serienentwicklung.
+
+</Blatt>
+
+### Phase 1 · Prozess abgrenzen (Arbeitsblatt Beschaffung)
+
+<Tafel art="formular">
+
+| Feld {cite('AB1')} | Beispiel „Beschaffung durchführen“ |
+|---|---|
+| Name | selbsterklärend aus **Substantiv und Verb** |
+| Zweck und Bedeutung | alle benötigten externen Produkte bzw. Dienstleistungen **rechtzeitig in geforderter Qualität** bereitstellen |
+| Hauptkunde | **Anforderer**: erwartet zeitgerechte, wirtschaftliche und vollständige Bereitstellung |
+| Auslöser je Durchlauf | **genehmigte Anforderung trifft ein** |
+| erste Tätigkeit | Anforderung kategorisieren (Lagerentnahme, Standardprodukt, Rahmenvertrag) |
+| letzte Tätigkeit | Ware oder Leistung an den Anforderer liefern |
+| Outcome je Durchlauf | **Ware oder Leistung liegt beim Anforderer vor** |
+| Vorgänger | stößt an bzw. liefert Input: Genehmigungsprozess |
+| Nachfolger | Installation und Rechnungslegung werden angestoßen bzw. erhalten Output als Input |
+| Ressourcen | Mensch: Einkäufer, Logistiker, Warenübernehmer · Information: Beschaffungsrichtlinien, Lieferantenbewertung, Standards, Rahmenverträge · Arbeitsumgebung/Infrastruktur: Beschaffungssystem |
+| Erfolgsfaktoren | **geeignete Lieferanten auswählen, Bestellungen zeitnah nachverfolgen** · zusätzlich fragen: Woran soll künftig Erfolg gemessen werden? |
+
+</Tafel>
+
+Das leere Raster (Arbeitsblatt S. 2) mit allen Feldern auf einen anderen Fall übertragen. {cite('AB2')} Weitere Arbeitsblätter:
+
+<Register art="spalten">
+
+<Eintrag>**Verantwortlichkeit** mit D, E, M, I getrennt neben Input → Ablauf → Output (Kürzel im Blatt nicht erklärt) {cite('AB3')}</Eintrag>
+<Eintrag>**FMEA je Prozessschritt**: Risiko „Was kann passieren?“ und Auswirkungen getrennt, Eintrittswahrscheinlichkeit, Auswirkung, Entdeckbarkeit **je 1–10**, Risikokennzahl und Maßnahmen getrennt dokumentieren (Formel in Abschnitt 8) {cite('AB4')}</Eintrag>
+<Eintrag>**7-M-Fischgräte** zur Ursachensuche: oben Material, Maschine, Mensch, unten Management, Meßbarkeit, Methode, links am Hauptstrich wahrscheinlich Mitwelt (unsichere Lesung) {cite('AB5')}</Eintrag>
+<Eintrag>**Schnittstellen** je Prozessschritt: von und zu welcher Stelle/Rolle, was wird in welcher Form übergeben (Mail, Formular, mündlich)? {cite('AB6')}</Eintrag>
+<Eintrag>**Verbesserungspotenziale**: Ansatzpunkt und Lösungsansatz getrennt, **Bedeutung für den Prozess und Aufwand zur Umsetzung je 1–4**. {cite('AB7')}</Eintrag>
+
+</Register>
+
+### Phase 2 · Ist-Prozess im Turtle-Modell
+
+<Turtle title={<>Turtle-Modell {cite(186)}</>}
+  mitte={['Prozess','Prozessrisiken','Prozessverantwortlicher']}
+  eingang={['Kunde → Input']}
+  ausgang={['Output → Kunde']}
+  ecken={[['Womit?','Ausrüstung, Einrichtung'],['Mit wem?',['Schulung, Wissen,','Fähigkeiten']],['Womit messen?','Leistungsindikatoren'],['Wie?',['Methoden, Verfahren,','Anweisungen']]]} />
+
+Phase 2 analysiert den Ist-Prozess im Turtle-Modell mit **Prozessrisiken und Prozessverantwortlichem im Zentrum**. Links: Was muss zu Beginn **in welcher Qualität** vorliegen? Rechts: Was benötigt der **interne oder externe Kunde** in welcher Qualität? {cite(186)}
+
+### Phase 3 · Prozesse bewerten
+
+<Tafel art="register">
+
+| Management {cite(187)} | Ergebnisse {cite(187)} |
+|---|---|
+| Prozessführung, Prozessgestaltung, Prozessabstimmung, Prozessmessung, Qualitätsnachweis | Prozessgeschwindigkeit, -flexibilität, Kundenzufriedenheit, Prozesskosten, -qualität, -stabilität, -effizienz |
+
+</Tafel>
+
+<Blatt art="fall" kopf="Beispiel Prozessführung">
+
+Neues Produkt mit neuer Produktionstechnologie → Verantwortliche **rechtzeitig über geänderte Prozessforderungen informieren** → Investition und Installation um **Weiterbildung der Beschäftigten** ergänzen → Art und Weise der Maßnahme unter Prozessführung bewerten. {cite(188)}
+
+</Blatt>
+
+### Phase 4 · Lenken und überwachen
+
+<Kette label="Prozesslenkung" steps={[
+  {t:'Kunde → Prozessdefinition',d:'Mengengerüst zur Planung'},
+  {t:'Planung',d:'Soll an Ausführung und Kontrolle'},
+  {t:'Ausführung → Abschluss → Kunde',d:'liefert Ist der Prozessparameter'},
+  {t:'Kontrolle',d:'Verantwortlicher vergleicht Ist mit Soll auf Basis der Bewertung'},
+  {t:'Steuerung',d:'Abweichungen → Lösungen suchen, bewerten, entscheiden'},
+]} loop="Maßnahmen wirken auf die Ausführung, Änderungen gehen zurück zur Planung" />
+
+{cite(189)}
+
+<Doppel breit="links">
+<Eingriffszeitpunkt title={<>Eingriffszeitpunkt und Verzögerung {cite(190)}</>} />
 <div>
-<SchematicFigure title={<>Turtle · Einen Prozess abgrenzen {cite(186)}</>} width={304} height={246} minWidth={0} elements={[
-  {kind:'line',x1:77,y1:61,x2:110,y2:92,tone:'muted'},
-  {kind:'line',x1:227,y1:61,x2:194,y2:92,tone:'muted'},
-  {kind:'line',x1:77,y1:185,x2:110,y2:154,tone:'muted'},
-  {kind:'line',x1:227,y1:185,x2:194,y2:154,tone:'muted'},
-  {kind:'rect',x:92,y:83,width:120,height:80,tone:'purple',fill:true,opacity:0.11},
-  {kind:'text',x:152,y:104,anchor:'middle',text:'Prozess',tone:'purple',weight:700},
-  {kind:'text',x:152,y:126,anchor:'middle',text:'Risiken und\nVerantwortung'},
-  {kind:'text',x:43,y:114,anchor:'middle',text:'Eingabe',tone:'accent',weight:600},
-  {kind:'text',x:261,y:114,anchor:'middle',text:'Ergebnis',tone:'accent',weight:600},
-  {kind:'line',x1:8,y1:124,x2:86,y2:124,tone:'accent',arrowEnd:true},
-  {kind:'line',x1:218,y1:124,x2:296,y2:124,tone:'accent',arrowEnd:true},
-  {kind:'text',x:43,y:145,anchor:'middle',text:'Kunde'},
-  {kind:'text',x:261,y:145,anchor:'middle',text:'Kunde'},
-  {kind:'text',x:70,y:18,anchor:'middle',text:'Womit?',weight:700},
-  {kind:'text',x:70,y:39,anchor:'middle',text:'Ausrüstung\nEinrichtung'},
-  {kind:'text',x:234,y:18,anchor:'middle',text:'Mit wem?',weight:700},
-  {kind:'text',x:234,y:39,anchor:'middle',text:'Schulung, Wissen\nFähigkeiten'},
-  {kind:'text',x:70,y:203,anchor:'middle',text:'Womit messen?',weight:700},
-  {kind:'text',x:70,y:224,anchor:'middle',text:'Kennzahlen'},
-  {kind:'text',x:234,y:203,anchor:'middle',text:'Wie?',weight:700},
-  {kind:'text',x:234,y:224,anchor:'middle',text:'Methoden und\nAnweisungen'},
-]} />
-**Swimlane** · Eine Bahn je Zuständigkeit. Jeder Bahnwechsel = Übergabe, also Schnittstelle. {cite(180)}
-</div>
-<div>
-<Timeline events={[
-  {title:<>Abgrenzen {cite(181)}</>,text:<>Start und Ende festlegen, z. B. Bedarf einordnen bis Lieferung an den Anforderer. {cite('AB1')}</>},
-  {title:'Ist analysieren',text:<>Turtle ausfüllen. {cite(186)}</>},
-  {title:'Soll entwerfen',text:<>Sollwerte für die Kontrolle festlegen. {cite(189)}</>},
-  {title:'Verbesserung umsetzen'},
-  {title:'Ergebnis validieren',text:<>Ist mit Soll vergleichen. {cite(189)}</>},
-]} />
-**5 Phasen** = Vorgehen. **6 Detailebenen** = von der Prozesslandschaft bis zum Einzelschritt. Nicht verwechseln! {cite(183)}
-</div>
-</Columns>
 
-<CompareCard items={[
-  {title:'Führungsprozess',accent:'purple',subtitle:cite(184),points:['Gibt die Richtung vor']},
-  {title:'Kernprozess',accent:'accent',subtitle:cite(184),points:['Erzeugt direkt Kundennutzen, z. B. Produkterstellung']},
-  {title:'Unterstützungsprozess',accent:'positive',subtitle:cite(184),points:['Stellt Personal und Arbeitsmittel bereit']},
-]} />
+Kontrollgröße über die Phasen mit **100-%-Linie**, **Soll grün gestrichelt**, **Ist rot**. **Zwischen dem Erkennen der Planabweichung und ihrer Wirkung liegt eine Verzögerungszeit.** Zwei Erkennungszeitpunkte mit jeweils nachgelagerter Wirkung: **1 früh eingreifen → Annäherung an 100 %**, **2 spät → darüber**, **3 unkontrolliert → höchste Überschreitung**. {cite(190)}
+
+</div>
+</Doppel>
+
+### Überwachen oder regeln?
+
+<Tafel art="matrix">
+
+| | Stichprobe | 100 % |
+|---|---|---|
+| **Regelung** (Rückkopplung auf den Prozess) | **SPC** · statistische Prozessregelung | **KPR** · kontinuierliche Prozessregelung |
+| **Überwachung** (nur Gut-/Schlecht-Ausgang) | **SQÜ** · statistische Prozessüberwachung | **KQÜ** · kontinuierliche Prozessüberwachung (Prüfautomat) |
+
+</Tafel>
+
+**Der Prüfumfang (Stichprobe oder 100 %) ist unabhängig davon, ob zurückgekoppelt oder nur gut/schlecht getrennt wird.** {cite(191)}
+
+<Regelkreis title={<>SPC als Regelkreis {cite(192)}</>}
+  soll={['Prüfplan','Führungsgröße = Sollwert']}
+  regler={['Regler',['Regelkarte führen → analysieren →','Stellgröße ermitteln']]}
+  stell={['Stellgröße','Vorschub · Drehzahl · Kühlung']}
+  strecke={['Regelstrecke','= Prozess']}
+  stoer={['Störgrößen','Material · Vorschub · Drehzahl']}
+  regelgroesse={['Regelgröße am Produkt','Durchmesser, Rauhtiefe']}
+  mess={['Maßsystem','erfasst die Regelgröße']} />
+
+**Regelstrecke ist der Prozess**, das **Maßsystem erfasst die Regelgröße am Produkt**. Der **Prüfplan gibt die Führungsgröße (Sollwert)** vor, am Vergleichspunkt trifft sie auf die Messrückführung. Der **Regler reagiert auf den Vergleich und führt die Stellgröße zur Regelstrecke zurück**. Vorschub und Drehzahl sind Stell- und zugleich Störgrößen. Reglerdetail von rechts nach links lesen. {cite(192)}
+
+<Blatt art="fall" kopf="Beispiel Werkzeugverschleiß">
+
+Momentane Stichproben auf der Qualitätsregelkarte verfolgen: **insgesamt sinkende Mittelwerte mit Zwischenanstiegen** → **Werkzeug rechtzeitig wechseln, um Ausschuss zu verhindern**. {cite(193)}
+
+</Blatt>
 
 </section>
 
-<section id="risiken">
+<section id="optimierung" className="qmh-sec">
 
-## 4 · Wie verhindern wir Fehler?
+<Auftakt>
 
-<Zeitbudget min={35} />
+## 7 · Wie verbessert man Qualität und Prozesse?
 
-<Callout type="examfocus" title={<>Leitsatz · Qualität nicht erprüfen, sondern erzeugen {cite(123)}</>}>
+<Zeitbudget min={115} />
 
-Qualität entsteht in allen Prozessen. <Abgeleitet />Die Endprüfung findet Fehler erst, wenn sie schon entstanden sind.
+**Zwei Betrachtungsebenen** · den **Gesamtprozess gestalten** oder **prozessintern verbessern**. {cite(196)} Gesamtfokus: **KVP, Six Sigma, Prozesswirkungsgrad, Just in Time**. Interner Fokus: **Q7, 3Mu, 5S, Qualitätszirkel**. {cite(197)}
 
-</Callout>
+</Auftakt>
 
-<DataTable caption={<>Aufgaben des QM {cite(123)}</>} columns={[{key:'a',label:'Aufgabe'},{key:'b',label:'Kern'}]} rows={[
-  {a:'Qualitätsplanung',b:<>Qualitätsziele sowie nötige Prozesse und Ressourcen festlegen {cite(136)}</>},
-  {a:'Qualitätsprüfung',b:<>Feststellen, inwieweit ein Prüfobjekt eine Forderung erfüllt {cite(148)}</>},
-  {a:'Qualitätslenkung',b:<><strong>Unmittelbar</strong> · laufende Tätigkeit oder Produkt korrigieren. <strong>Mittelbar</strong> · Fähigkeit für künftige Abläufe verbessern (Vorbeugung, Korrektur, Förderung) {cite(170)}</>},
-  {a:'Qualitätssicherung',b:'Vierte Aufgabe im QM-Prinzip'},
+**Abhängigkeiten** · Forderungen von **Kunde, Allgemeinheit und Hersteller/Anbieter**, die **6 M** (Mensch, Maschine, Material, Management, Methode, Messbarkeit), Produkt- und Prozessqualität hängen **paarweise in beide Richtungen** zusammen. {cite(198)}
+
+### KVP, Standard und Arbeitsumfeld
+
+**KVP** = kontinuierlicher Verbesserungsprozess, verbunden mit **Eigenverantwortung**. {cite(199)} **Standardisierung** legt eine Methode oder einen Ablauf **zeitlich befristet** fest: die **derzeit beste und einfachste Methode** wird verbindlich. {cite(200)}
+
+<PdcaSdca title={<>PDCA verbessert, SDCA sichert {cite(200)}</>} pfeil="Sicherung"
+  pdca={[['P','Planung'],['D','Tätigkeit'],['C','Kontrolle'],['A','Verbesserung']]}
+  sdca={[['S','Standardisieren'],['D','Do · ausführen'],['C','Check · überprüfen'],['A','Act · festschreiben']]} />
+
+**PDCA** (Planung, Tätigkeit, Kontrolle, Verbesserung) geht **zur Sicherung in SDCA** über: **Standardisieren und Ablauf festlegen → Do ausführen → Check überprüfen → Act festschreiben → erneut standardisieren.** {cite(200)}
+
+<Doppel>
+<div>
+
+**3Mu** {cite(201)}
+
+<Tafel art="register">
+
+| | Bedeutung |
+|---|---|
+| **Muda** | Verschwendung (Verweis auf sieben Verschwendungsarten) |
+| **Muri** | Überlastung von Mitarbeitern oder Maschinen |
+| **Mura** | Unregelmäßigkeit bzw. Abweichung im Prozess |
+
+</Tafel>
+
+</div>
+<div>
+
+**5S** beseitigt Verschwendung durch **Ordnung am Arbeitsplatz im Kreislauf** {cite(202)}
+
+<Tafel art="register">
+
+| S | Tun |
+|---|---|
+| Sortieren (seiri) | selten Benutztes markieren (z. B. rot) und entfernen |
+| Ordnungsliebe (seiton) | Plätze organisieren und beschriften |
+| Sauberkeit (Folie: seido) | regelmäßig reinigen |
+| Standardisieren (seiketsu) | Regeln für die ersten drei S |
+| Disziplin (shitsuke) | Einhaltung regelmäßig prüfen |
+
+</Tafel>
+
+</div>
+</Doppel>
+
+**Rüstvorgang analysieren** {cite(203)} · Zeitanteile nach **wertschöpfend (WS)** und **nicht wertschöpfend (NWS)** trennen.
+
+<Ruestband title={<>Rüstvorgang als Zeitband {cite(203)}</>} />
+
+<Tafel art="register">
+
+| Schritt | Art | Anteil | Maßnahme |
+|---|---|---|---|
+| 3 Werkzeuge bereitstellen | NWS | 11 % | Kanban |
+| 5 Rüsten | WS | 15 % | – |
+| 6 Werkzeugwechsel | WS | 9 % | – |
+| 8 Prüfplan besorgen | NWS | 8 % | ortsnahe Bereitstellung |
+| 9 Prüfen (100-%-Kontrolle) | NWS | 10 % | Vorrichtung zur Selbstjustierung |
+| 10 Nachjustieren (geometrische Abweichungen) | NWS | 5 % | entfällt |
+| 11 Zweite Prüfung (100-%-Kontrolle) | NWS | 8 % | entfällt |
+| weitere Wege, Auftrag lesen, Wegräumen | NWS | Rest | räumlich verkürzen |
+
+</Tafel>
+
+<Abgeleitet />**15 + 9 = 24 % WS, Rest 76 % NWS.** Die Selbstjustierung spart mit Schritt 10 und 11 zusammen **13 Prozentpunkte** der Ausgangszeit.
+
+**Checklisten** · Die **7 M** (vier ausgeführte Faktoren plus Management, Messbarkeit, Mitwelt) prüfen {cite(204)}:
+
+<Register art="spalten">
+
+<Eintrag>**Mensch** – Standards, Arbeitseffizienz, Problem- und Verantwortungsbewusstsein, Qualifikation, Erfahrung, Arbeitsplatzeignung, Verbesserungspotenzial, soziales Umfeld, Gesundheit</Eintrag>
+<Eintrag>**Maschine** – Produktions- und Prozessforderungen, Schmierung, Inspektion/Wartung, Anzahl, Reihenfolge, Stillstandsgründe, Standort, Genauigkeit, Geräusche</Eintrag>
+<Eintrag>**Material** – Verschwendung, Qualitätsabweichungen, Qualitätsstandard, Umlaufmenge, Art, Lagerung, Transport</Eintrag>
+<Eintrag>**Methode** – Standards und Änderungen, Sicherheit, Effizienz, Schrittfolge und -zahl, Temperatur, Druck, Beleuchtung, Belüftung, Schnittstellen.</Eintrag>
+
+</Register>
+
+**6W** · Wer? Was? Wo? Wann? Warum? Wie? – jeweils mit **3Mu** verbinden – plus siebte Frage **„Wieso wird es nicht anders gemacht?“** {cite(205)}
+
+### Six Sigma und DMAIC
+
+**Six Sigma** gliedert Projekte in **Define, Measure, Analyze, Improve, Control**. {cite(206)} Ziel: **Streuung der 6M-Lenkungs- und Störfaktoren vermindern, damit die Ergebnisstreuung sinkt.** Elemente: Kunde, DMAIC, Statistik (6σ), Toolbox, Qualifizierung und Rollen. {cite(207)}
+
+<Kette label="DMAIC" steps={[
+  {k:'D',t:'Define',d:'Problem und Kundenforderung festlegen'},
+  {k:'M',t:'Measure',d:'Istzustand messen'},
+  {k:'A',t:'Analyze',d:'Ursachen untersuchen'},
+  {k:'I',t:'Improve',d:'Verbesserungen umsetzen'},
+  {k:'C',t:'Control',d:'Ergebnis kontrollieren und sichern'},
+]} loop="Rücklauf von Control zu Define" />
+
+**Systematisches Projektmanagement mit eigenständiger Messphase und Rücklauf von Control zu Define.** {cite(208)} <Abgeleitet />**Abgrenzung** · PDCA = allgemeiner Verbesserungskreis, SDCA = Sicherung des Standards, DMAIC = Projektablauf mit eigener Messphase zur Streuungsreduktion.
+
+<SixSigma title={<>6σ und Langzeitverschiebung {cite(209)}</>} />
+
+<Raster min={18} art="linien">
+<div>
+
+**Kurzfristig** Normalverteilung um den **Sollwert 0**, Grenzen bei **−6σ und +6σ**. **Langfristige Modellannahme:** Mittelwertverschiebung um **±1,5σ**. {cite(209)} <Abgeleitet />Zur näheren Grenze bleiben **6σ − 1,5σ = 4,5σ**, zur anderen **7,5σ**. Je Verschiebungsrichtung **3,4 ppm** im Grenzfall; die Randbeschriftungen nicht addieren. {cite(209)}
+
+</div>
+<div>
+
+Der **Sigma-Level** bewertet die Prozessqualität: höher = weniger Fehler je Million, mehr fehlerfreie Einheiten. {cite(210)} **6σ = 3,4 je Million** = 3,4 / 10.000 = **0,00034 % Fehler, 99,99966 % fehlerfrei**. {cite(210)} Deutschlandvergleich: **3,8σ ≈ 1 %** Fehler. {cite(211)}
+
+</div>
+</Raster>
+
+<Tafel art="matrix">
+
+| Sigma-Level {cite(210)} | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| Fehler je Mio. | 691.462 | 308.538 | 66.807 | 6.210 | 233 | 3,4 | 0,019 |
+| fehlerfrei in % | 30,85 | 69,15 | 93,32 | 99,38 | 99,977 | 99,99966 | 99,9999981 |
+
+</Tafel>
+
+**Measure konkret · CTQ-Baum** {cite(212)}
+
+<Kette label="CTQ" steps={[
+  {t:'Kundenforderung'},{t:'Treiber'},{t:'CTQ-Merkmal',d:'Critical to Quality'},{t:'Messgröße'},{t:'Ziel'},
 ]} />
 
-### FMEA · Risiko vor und nach der Maßnahme
+Beispiele: aktuelle Prozesssteuerung → Echtzeiterfassung und Auswertung von Qualitätsdaten → nachträgliche, nicht kontinuierliche Dokumentation → Messgröße Zeit → Ziel Daten- bzw. Informationsgewinn · systemorientierte Qualitätsdatenerfassung → unvollständige Informationen → Anzahl eingehender Daten → Daten- bzw. Informationsgewinn. Keine numerischen Zielwerte angegeben. {cite(212)}
 
-Fehlermöglichkeiten **vorbeugend** untersuchen: System-, Konstruktions- oder Prozess-FMEA. {cite(245)} Fehler, Folge, Ursache → Risiko bewerten → Maßnahme → neu bewerten. {cite('240–241')} {cite(246)}
+<Blatt art="fall" kopf={<>Analyze am Lötprozess {cite(213)}</>}>
 
-<Columns>
-<div>
-<Formula title={<>Risikoprioritätszahl {cite(241)}</>} expr="\mathrm{RPZ}=B\cdot A\cdot E\qquad(1\ldots10\ \text{je Faktor})" />
-<DataTable caption="Beispiel · Einfallstelle an der Stoßstange" columns={[{key:'f',label:'Faktor'},{key:'a',label:'Vorher',align:'right'},{key:'b',label:'Nachher',align:'right'}]} rows={[
-  {f:<>B · Bedeutung für den Kunden {cite(246)}</>,a:6,b:6},
-  {f:'A · Auftreten',a:10,b:1},
-  {f:'E · Entdeckung',a:10,b:10},
-  {f:'RPZ',a:600,b:60},
-]} highlight={row=>row.a!==row.b} />
-Geänderte Wandstärke senkt nur das Auftreten. {cite(246)}
-</div>
-<div>
-<Card compact tone="purple" title="So liest du die RPZ">
+Die **Prozesslandkarte je Schritt auf Lenkungs- und Störgrößen** untersuchen. **Fehlermöglichkeiten, geprüfte Einheiten und nachgewiesene Fehler getrennt zählen.** Mögliche Ursachen im **Ursache-Wirkungs-Diagramm** identifizieren, Streuung mit Messdaten oder Bewertungen erfassen. Legende: blau WS, weiß NWS, Quadrat Material, Kreis Prozessparameter, Pfeil Störgröße, Stern Arbeitsanweisung. Lötpastendruck (WS): Leiterplatte, Lötpaste, Arbeitsanweisung; Störungen LP-Marken, Schablone, Temperatur → **Regelkarte**; Ziel **150**, obere Grenze **180**, untere **120**, also ±30 (ohne Einheit). SPC-Prüfung (NWS) mit Regelkreisinfo, Kontrollfolie, Prüfanweisung → Prüfergebnis, **Rückmeldung an den SMD-Siebdruck, ggf. Linienstopp**. Fischgräte: Wirkung **zu geringe Ausbeute der Leiterplattenproduktion** rechts, fünf Ursachengruppen links, u. a. Methode (Hand oder automatisch, Löten per Schwall oder Reflow) und Material (fehlende oder falsche Bauelemente, Leiterplatten). {cite(214)}
 
-**1 = gut, 10 = schlecht.** Hohe Entdeckungswahrscheinlichkeit → niedriges E. **E = 10** heißt: nicht prüfbar. {cite(244)}
+</Blatt>
 
-Ab einer RPZ von **100–150** Maßnahmen einleiten. {cite(244)}
+### Prozesswirkungsgrad
 
-<Abgeleitet />Die RPZ ordnet Risiken, sie ist keine Wahrscheinlichkeit. Auch 60 ist nicht null: B und E bleiben unverändert.
+Qualität und Prozesse beeinflussen einander; **Nutzen und Aufwand wegen Gewinn und Kosten monetär bewerten**. Technisches Vorbild: **η = abgeführte / zugeführte Leistung**. {cite(216)} **Geplante Leistungen optimieren, ungeplante nicht werterhöhende Leistungen vermeiden.** {cite(217)}
 
-</Card>
-<Card compact tone="accent" title={<>Poka Yoke {cite(258)}</>}>
+<Tafel art="register">
 
-**Unbeabsichtigte Fehlhandlungen vermeiden**, z. B. technisch durch einen codierten Stecker. {cite(259)} Geeignet, wenn der Fehler auf einen **menschlichen Irrtum** zurückgeht, **nur durch 100-%-Prüfung** vermeidbar ist und **plötzlich** auftritt. {cite(258)}
+| Leistung {cite(218)} | geplant? | werterhöhend? | Beispiele | Ziel |
+|---|---|---|---|---|
+| **N · Nutzleistung** | ja | ja | Fräsen, Montieren, Bestellung aufnehmen | optimieren |
+| **S · Stützleistung** | ja | nein, aber notwendig | Entspanen, Ausrichten, Ablage | optimieren |
+| **B · Blindleistung** | nein | nein | stehende Maschine, verkehrte Tätigkeit | vermeiden |
+| **F · Fehlleistung** | nein | nein | Kosten für Nacharbeit, Ausschuss, Rückrufaktionen, Reklamation | vermeiden |
 
-</Card>
-</div>
-</Columns>
+</Tafel>
 
-### Prüfplan · Vom Auftrag zum Messwert
-
-<Columns>
-<div>
-<DataTable columns={[{key:'n',label:'Schritt'},{key:'p',label:'Festlegen'}]} rows={[
-  {n:'1 · Was?',p:<>Auftrag und Prüfmerkmal {cite(156)}</>},
-  {n:'2 · Wann?',p:'Zeitpunkt, Art, Umfang'},
-  {n:'3 · Wer?',p:'Personal, Ort, Prüfmittel'},
-  {n:'4 · Wie?',p:'Anweisung, Dokumentation, Auswertung'},
+<Formula title={<>Bewertung in Euro und Wirkungsgrade {cite(218)} {cite(219)}</>} expr="\begin{aligned}L_N&=t_N\cdot K_N,\quad L_S=t_S\cdot K_S,\quad L_B=t_B\cdot K_B\\ \eta_{\text{Prozess}}&=\frac{N}{S+F+B+N}\\ \eta_{\text{Maschine}}&=\frac{\sum\text{produzierte Einheiten}}{\text{Produktionszeit}\cdot\text{Taktzahl}}\\ \eta_{P_i}&=\eta_i\cdot\eta_{\text{Maschine}},\qquad \eta_{P_{ges}}=\eta_{P_1}\cdot\eta_{P_2}\cdot\eta_{P_3}\cdots\end{aligned}" legend={[
+  {sym:'t',desc:'Zeit in h (Minuten vorher durch 60 teilen)'},
+  {sym:'K',desc:'Kostensatz in €/h; F direkt als Fehlerkosten in €'},
+  {sym:'\\text{Taktzahl}',desc:'Einheiten je passender Zeiteinheit'},
 ]} />
-**Eigen- oder Fremdprüfung** = wer prüft. {cite(150)} **Vollprüfung** erfasst jedes Teil, **Stichprobe** spart Aufwand. {cite(158)}
-</div>
-<div>
-<Card title="Dynamische Prüfung · Beispiel" tone="accent" compact>
 
-Voll → verschärft → **normal (Start)** → reduziert → Skip-Lot. Drei gute Ergebnisse → eine Stufe leichter. Ein schlechtes bei reduziert → verschärft. Nach drei Skip-Lot-Prüfungen → normal. {cite(159)}
+<Blatt art="merk">
 
-</Card>
-<Formula title={<>Vollständiges Messergebnis {cite(99)}</>} expr="M=\bar{x}-u_s\pm u_x" />
-**Messabweichungen unterscheiden** {cite('97–98')}
+**Prozente vor dem Multiplizieren in Dezimalzahlen umwandeln. Teilwirkungsgrade multiplizieren, nicht addieren.** {cite(219)}
 
-- **Systematisch** · Die Ursache ist erfasst. Bekannte Abweichung <Formula inline expr="u_s" /> vom Mittelwert abziehen.
-- **Zufällig** · Nicht erfasste Einflüsse lassen Messwerte streuen. Messunsicherheit <Formula inline expr="u_x" /> angeben.
-- **Grob** · Die Ursache ist vermeidbar.
+</Blatt>
 
-Prüfmittel überwachen und kalibrieren. {cite(161)}
-</div>
-</Columns>
+**Fall Babynahrung** · Hohe Anforderungen treiben die Qualitätskosten; sie sollen **ohne Qualitätseinbußen** sinken. Eine Gesamtkostenanalyse ist wegen komplexer Abhängigkeiten unbefriedigend → **Prozesslandkarte schrittweise erfassen und auswerten**. {cite(220)}
+
+<Tafel art="rechnung">
+
+| Abfüllprozess {cite(220)} | Minuten | Anteil an 34.500 min | € |
+|---|---|---|---|
+| N · Abfüllung | 23.104 | 66,97 % | 38.988,00 |
+| S · Summe | 4.516 | 13,09 % | 7.480,14 |
+| B · Summe | 3.830 | 11,10 % | 6.463,13 |
+| F · technische Störung | 2.180 (71,48 % von F) | 6,32 % | 3.678,75 |
+| F · Stillstand | 870 (28,52 % von F) | 2,52 % | 1.468,13 |
+| F · Summe | 3.050 | 8,84 % | 5.146,88 |
+| **Gesamt** | **34.500** | **100 %** | **58.078,15** |
+
+</Tafel>
+
+„Leistung (%)“ bezieht sich auf die Minuten der jeweiligen Leistungsart, „Ges. (%)“ auf **34.500 min**. {cite(220)}
+
+<Leistungsband title={<>Leistungsanteile Abfüllprozess, η<sub>p</sub> = 0,67 {cite(221)}</>} anteile={[
+  {k:'N',v:66.97,text:'66,97 %'},{k:'S',v:13.09,text:'13,09 %'},{k:'B',v:11.10,text:'11,10 %'},{k:'F',v:8.84,text:'8,84 %'},
+]} />
+
+<Blatt art="rechnung" marke="Rechenblatt">
+
+<Abgeleitet />**Musterrechnung bis zur Entscheidung**
+
+1. **Zeitbasis:** η = 23.104 / 34.500 ≈ **66,97 %**. **Kostenbasis:** 38.988 / 58.078,15 ≈ **67,13 %**. Beide η ≈ **0,67** – Bezugsbasis immer nennen. {cite(221)}
+2. **Kostensatz** aus N: 38.988,00 € / (23.104 min / 60) = **101,25 €/h** (1,6875 €/min). Probe B: 3.830 / 60 × 101,25 = **6.463,13 €** ✓.
+3. **Wo ansetzen?** Störungskosten absteigend: **Transnova** vor Kartonierer, Pagomat, Rovema {cite(222)}; Prozessfolge Rovema → Kartonierer → Transnova → Pagomat. {cite(223)} Transnova gesamt **1.140 min / 1.926,60 €**, davon **Abzug 820 min / 1.385,80 €** ≈ 72 % der Transnova-Kosten. {cite(223)} Achtung: Die Detailkosten der technischen Störungen ergeben **3.684,20 € gegenüber 3.678,75 €** in der Übersicht, beide für 2.180 min. {cite(220)} {cite(223)}
+4. **Ursachen des Abzugs:** schlechte **Positionierung des Kartons in der Führung** und **unsaubere Stanzung**. {cite(224)}
+5. **Entscheidung:** Monetär **vermiedene Abzugsfehler gegen den Mehrpreis exakt gestanzter Kartons** abwägen. {cite(224)} Lohnt nur, wenn der Mehrpreis im selben Zeitraum unter den vermiedenen Kosten liegt; 1.385,80 € sind eine Obergrenze, **keine zugesicherte Einsparung**.
+
+</Blatt>
+
+<Abgeleitet />**Kette (eigene Zahlen)** · 5.400 Teile in 8 h bei Taktzahl 750 Teile/h → η<sub>Maschine</sub> = 5.400 / (8 × 750) = 0,90. Mit η<sub>1</sub> = 0,67 → η<sub>P1</sub> = 0,603. Mit η<sub>P2</sub> = 0,80 → **η<sub>ges</sub> = 0,603 × 0,80 ≈ 0,48**: das schwächste Glied begrenzt die Kette.
+
+**Benchmark der Teilprozesse** · Neun Teilprozesse 2000–2003, η<sub>Pi</sub> in %, Achse 35 bis 80: Hesser 4 steigt deutlich, Rovema A+B nicht durchgehend. {cite(225)} **Kleinserien** · Viele Umstellungen erhöhen den **Stützanteil** gegenüber Großserien und **senken den Gesamtwirkungsgrad** → Kleinserienaufträge **kombinieren**, um Umstellungen zu reduzieren; der Gesamtwirkungsgrad schätzt die Komplexitätswirkung auftragsbezogener Kleinserien gegenüber wirtschaftlichen Losgrößen ab. {cite(226)}
+
+<Raster min={18}>
+
+<Blatt art="platte" kopf={<>Warum Wirkungsgrad? {cite(227)}</>}>
+
+**Alle Einflussfaktoren** berücksichtigen · **leistungsabhängige Kennzahl statt isolierter Ergebnisgröße** (Durchlaufzeit, Ausstoß) · Einflüsse **monetär per Prozesskostenanalyse** bewerten, Teilprozesse über **gleiche Größe** vergleichen · Abhängigkeiten bei Veränderungen in Prozessketten darstellen · **Transparenz ermöglicht eigenverantwortliches Handeln der Prozesseigner**.
+
+</Blatt>
+
+<Blatt art="platte" kopf={<>Einführen {cite(228)}</>}>
+
+Vorhaben **zielorientiert kommunizieren**, um Misstrauen abzubauen · Beteiligte eng zusammenarbeiten lassen · dezentrale Datenerfassung bindet Kapazität · Erfassung darf **möglichst wenig stören** · **Prozessschnittstellen einbeziehen**.
+
+</Blatt>
+
+</Raster>
+
+### Steuerungsprinzipien und Entwicklungszeit
+
+Weitere Strategien: **Just-in-time (JIT), Lean Management, Kanban, Simultaneous Engineering**. {cite(229)}
+
+<PpsKanban title={<>PPS gegen Kanban {cite(230)} {cite(231)}</>} stufen={['Roh- material','Roh- bearbeitung','Fein- bearbeitung','Vor- montage','End- montage','Fertig- lager']} />
+
+**Klassische PPS** (Produktionsplanung und -steuerung): **planbezogen mit zentralen Eingriffen**, Material und Information gleichgerichtet; zentrale Vorgaben bis zur Endmontage, Rückmeldungen der Stufen und des Fertiglagers nach oben. Stufen: Rohmaterial → Rohbearbeitung → Feinbearbeitung → Vormontage → Endmontage → Fertiglager mit vier Zwischenpuffern. {cite(230)} **Kanban**: **kundenauftragsbezogen und selbststeuernd, Information entgegen dem Materialfluss**; vier lokale Rückmeldeschleifen vom Puffer zur Vorstufe, zentrale Vorgabe nur an die Endmontage, Rückmeldung vom Fertiglager bleibt. {cite(231)}
+
+<SimultaneousEngineering title={<>Konventionell gegen Simultaneous Engineering {cite(232)}</>} />
+
+**Konventionell** nacheinander: 1 Produktfindung → 2 Produktplanung → 3 Produktentwicklung → 4 Produktionsplanung und Produktion → 5 Marketing- und Vertriebsplanung, mit **späten Korrekturschleifen** aus der letzten Phase zu den ersten vier. **Simultaneous Engineering** überlappt die fünf Phasen mit **frühem wechselseitigem Abgleich** benachbarter Phasen: gleicher Projektstart, **frühere Markteinführung**, Abstand der Endpunkte = Zeitgewinn. {cite(232)}
+
+<Raster min={20}>
+
+<Blatt art="uebung" marke="Gruppenarbeit">
+
+Als PM/QM-Leitung eines großen mittelständischen Produktionsunternehmens eine **nachhaltige Verbesserung** zur Sicherung des Unternehmenserfolgs konzipieren, Vorgehen für **alle technischen und kaufmännischen Bereiche mit Integration der Mitarbeiter** entwickeln, diskutieren, visualisieren, präsentieren. {cite(233)}
+
+<Abgeleitet />Skizze: Abläufe mit Beteiligten aufnehmen → Kundenanforderung und Ausgangskennzahl festlegen → Pilot wählen → Wirkung messen → funktionierenden Ablauf standardisieren (SDCA) → Prozesseigner einbinden.
+
+</Blatt>
+
+<Blatt art="uebung" marke="Hausarbeit 4">
+
+Systeme und Methoden der Prozess- und Qualitätsoptimierung, japanische Konzepte, Lean Management: **Wann welchen Ansatz wählen und warum?** {cite(234)}
+
+<Abgeleitet />Suchwege → 5S · wiederkehrende Streuung → DMAIC · unklare Kostentreiber → Wirkungsgradanalyse · verbrauchsabhängiger Nachschub → Kanban · lange Entwicklungsphasen → Simultaneous Engineering.
+
+</Blatt>
+
+</Raster>
 
 </section>
 
-<section id="regelung">
+<section id="techniken" className="qmh-sec">
 
-## 5 · Wann muss ich eingreifen?
+<Auftakt>
 
-<Zeitbudget min={35} />
+## 8 · Welche Qualitätstechnik für welche Aufgabe?
 
-<Columns>
-<div>
-<DataTable columns={[{key:'p',label:'Prüfung'},{key:'u',label:'Überwachen'},{key:'r',label:'Regeln'}]} rows={[
-  {p:'Stichprobe',u:'SQÜ',r:<>SPC {cite(191)}</>},
-  {p:'100 %',u:'KQÜ',r:'KPR'},
-]} />
-**Kernunterschied = Rückkopplung.** Überwachung erkennt nur Abweichungen (gut/schlecht). {cite(191)} Regelung vergleicht Soll und Ist und greift in den Prozess ein → erneut messen. {cite(189)} {cite(192)}
+<Zeitbudget min={110} />
 
-**Beispiel** · Werkzeugverschleiß zeigt sich in den Stichproben als Trend auf der Regelkarte → Werkzeug rechtzeitig wechseln, bevor Ausschuss entsteht. {cite(193)}
-</div>
-<DecisionTree root={{label:<>Stichprobe ziehen → Kennwert eintragen {cite(280)}</>,children:[
-  {label:'Ungewöhnliches Muster?',detail:'Run (Folge auf einer Seite) oder Trend → Ursache prüfen, ggf. eingreifen.'},
-  {label:'Sonst nach Lage entscheiden',children:[
-    {label:'Innerhalb der Warngrenzen',detail:'Freigeben, regulär weiterprüfen.'},
-    {label:'Zwischen Warn- und Eingriffsgrenze',detail:<>Freigeben, sofort nachprüfen. {cite(281)}</>},
-    {label:'Jenseits der Eingriffsgrenze',detail:'Eingreifen, Teile vollständig prüfen.'},
-  ]},
-]}} />
-</Columns>
+</Auftakt>
 
-<Columns>
-<DataTable caption={<>Normalverteilung · Anteil innerhalb {cite(274)} {cite(278)}</>} columns={[{key:'b',label:'Bereich'},{key:'s',label:'Anteil',align:'right'},{key:'g',label:'Grenze'}]} rows={[
-  {b:'μ ± 1σ',s:'68,28 %',g:'–'},
-  {b:'μ ± 1,96σ',s:'95,00 %',g:'– (nicht WG!)'},
-  {b:'μ ± 2σ',s:'95,45 %',g:'Warngrenzen UWG / OWG'},
-  {b:'μ ± 3σ',s:'99,73 %',g:'Eingriffsgrenzen UEG / OEG'},
-]} highlight={row=>row.g.startsWith('Warn')||row.g.startsWith('Eingriff')} />
-<div>
-**Toleranzgrenzen** UTG / OTG = Vorgabe für das **Produkt**. Warn- und Eingriffsgrenzen = Streuung des **Prozesses**. {cite('275–276')}
+<Tafel art="register">
 
-**Kartenwahl** · 3–5 Teile → Mittelwert und Spannweite R (bei 3 oder 5 alternativ Median und R). Über 10 Teile → Mittelwert und Standardabweichung s. {cite(279)}
-</div>
-</Columns>
+| Aufgabe {cite(238)} {cite(239)} | Technik und Zweck |
+|---|---|
+| **Qualität definieren** | **QFD** setzt Kundenanforderungen um · **Benchmarking** vergleicht Wettbewerber · **FMEA** und Prototypen vermeiden Fehler bereits in der Planung |
+| **Qualität erzeugen** | **Taguchi** für optimale Prozessführung · **Poka Yoke** gegen Montagefehler · Wiederholung durch **Abstellen der Ursache** verhindern |
+| **Qualität kontrollieren** | **Balanced Scorecard** |
+| **Fehler erkennen, Ursachen analysieren** | Design-/Prozess-FMEA identifiziert kritische Fehler · Managementwerkzeuge führen direkt oder über KVP und Zahlenanalyse zur Steigerung des Qualitätsniveaus |
 
-### Q7 · die sieben Qualitätswerkzeuge {cite(266)}
+</Tafel>
 
-<DataTable columns={[{key:'q',label:'Frage'},{key:'a',label:'Werkzeug und Ergebnis'}]} rows={[
-  {q:'Was tritt auf?',a:<>① <strong>Fehlersammelliste</strong> zählt je Fehlerart. {cite(271)} ② <strong>Histogramm</strong> zeigt Häufigkeiten je Klasse (relativ = Anzahl je Klasse / Gesamtzahl). {cite('272–273')}</>},
-  {q:'Wann?',a:<>③ <strong>Regelkarte</strong> verfolgt Kennwerte über die Zeit. {cite(275)}</>},
-  {q:'Was zuerst?',a:<>④ <strong>Pareto</strong> sortiert absteigend. Bei Kosten: Anzahl × Kosten je Fehler. {cite(282)} <Abgeleitet />Der häufigste Fehler ist nicht unbedingt der teuerste.</>},
-  {q:'Warum?',a:<>⑤ <strong>Brainstorming</strong> sammelt Ideen. {cite(286)} ⑥ <strong>Ishikawa</strong> ordnet Ursachen einer Wirkung als Fischgräte zu, Gräten = 7M. {cite('283–284')}</>},
-  {q:'Bezug?',a:<>⑦ <strong>Korrelationsdiagramm</strong> zeigt Zusammenhänge. {cite(270)} <Abgeleitet />Korrelation belegt keine Ursache.</>},
+<Abgeleitet />**Kombination für einen Produktionsprozess** · QFD bestimmt das Merkmal → Prozess-FMEA priorisiert Montagefehler → Poka Yoke verhindert Verwechslung → Fehlersammelliste und Pareto prüfen verbleibende Schwerpunkte. {cite(239)} {cite(267)}
+
+### FMEA · Risiken vor der Entstehung bewerten
+
+Die **Fehlermöglichkeits- und Einflussanalyse** erkennt **potenzielle Fehler an Produkt, Prozess oder System vor ihrer Entstehung** und vermeidet sie durch Maßnahmen. {cite(240)} Die 7M dienen als Ursachenhinweise (Umgebungseinfluss, Material, Mitarbeiter); Möglichkeit, Auswirkung, Auftreten und Entdeckung werden zur Risikoanalyse verbunden. {cite(240)}
+
+<Formula title={<>Risikoprioritätszahl {cite(241)}</>} expr="\mathrm{RPZ}=B\cdot A\cdot E\qquad B,A,E\in\{1,\dots,10\}\;\Rightarrow\;\mathrm{RPZ}\in[1;1000]" legend={[
+  {sym:'B',desc:'Bedeutung der Fehlerfolge für den Kunden'},
+  {sym:'A',desc:'Auftreten des Fehlers'},
+  {sym:'E',desc:'Entdeckung vor Auslieferung: bessere Entdeckung = kleinere Ziffer'},
 ]} />
 
-</section>
+1 bis 1.000 = laut Skript kein bis sehr hohes Risiko; **Bewertungsprodukt ohne Prozentdimension**. {cite(241)} **Optimierung ab einer RPZ im Bereich 100–150** empfohlen. {cite(244)}
 
-<section id="verbesserung">
+<Tafel art="register">
 
-## 6 · Verbessern und den Erfolg sichern
+| B · Bedeutung {cite(242)} | A · Auftreten {cite(243)} | E · Entdeckung {cite(244)} |
+|---|---|---|
+| **1** spürbarer Funktionsverlust und Entdeckung durch Kunden unwahrscheinlich | **1** · 0 · unwahrscheinlich, ähnliche Konstruktionen bisher fehlerfrei | **1** · hoch, über 99,99 % · funktioneller Fehler fällt bei Folgearbeiten auf |
+| **2–3** unbedeutend, geringe Belästigung und Funktionseinbuße | **2** · 1/20000 · **3** · 1/10000 · sehr gering, wenige Meldungen | **2–5** · mäßig, über 99,70 % · offensichtlicher Fehler, einfaches Merkmal |
+| **4–6** mittelschwer, einige Kunden unzufrieden, Funktion beeinträchtigt | **4** · 1/2000 · **5** · 1/1000 · **6** · 1/200 · gering, gelegentliche Fehler | **6–8** · gering, ≥ 98 % · laut Text leicht zu entdeckendes Merkmal |
+| **7–8** schwer, Kunde verärgert, Sicherheit und Gesetz unberührt | **7** · 1/100 · **8** · 1/20 · mäßig, wiederholt problematisch | **9** · sehr gering, ≥ 90 % · Merkmal schwer zu entdecken |
+| **9–10** äußerst schwer, starke Verärgerung und/oder mögliche Sicherheits- oder Gesetzesrelevanz | **9** · 1/10 · **10** · 1/2 · hoch, Fehler in größerem Umfang fast sicher | **10** · unwahrscheinlich, unter 90 % · ungeprüft oder nicht prüfbar |
 
-<Zeitbudget min={35} />
+</Tafel>
 
-<Columns>
-<div>
-<Diagram title={<>SDCA · Den besten Ablauf sichern {cite(200)}</>} height={320} chart={'flowchart TB\n S(["Standardisieren<br/>Ablauf festlegen"]) --> D(["Do · Ausführen"])\n D --> C(["Check · Überprüfen"])\n C --> A(["Act · Festschreiben"])\n A --> S'} />
-**PDCA** beginnt mit Planen. Im **SDCA** ersetzt der Standard den Plan, **bis eine bessere Methode gefunden ist**. {cite(200)} **KVP** verbessert in kleinen Schritten, **Innovation** verändert sprunghaft. {cite(169)}
-</div>
-<div>
-<Card title="KVP · Werkzeuge" tone="positive" compact>
+<Abgeleitet />**Leseregel E** · Schwellen von oben prüfen: genau 99,99 % fällt in E 2–5, genau 99,70 % in E 6–8. Keine feinere Ziffer ohne Angabe.
 
-**3Mu** · Muda = Verschwendung, Muri = Überlastung, Mura = Unregelmäßigkeit. {cite(201)}
+<Tafel art="register">
 
-**6W** · Wer? Was? Wo? Wann? Warum? Wie? + Wieso nicht anders? {cite(205)}
+| FMEA-Art {cite(245)} | Objekt | Grundlage | Wann, durch wen |
+|---|---|---|---|
+| **System-FMEA** | übergeordnetes Produkt/System, z. B. Fahrzeug | Produktkonzept | nach dessen Fertigstellung, Entwicklung |
+| **Konstruktions-FMEA** | Bauteil, z. B. Achse | Konstruktionsunterlagen | nach deren Fertigstellung, Konstruktion |
+| **Prozess-FMEA** | Produktionsschritt, z. B. Schleifen | Produktionsplan | nach dessen Fertigstellung, Produktionsplanung |
 
-**5S** · Sortieren → ordnen → reinigen → standardisieren → Disziplin halten. {cite(202)}
+</Tafel>
 
-</Card>
-<Card title={<>Six Sigma · Streuung senken {cite(207)}</>} tone="accent" compact>
+**Formblatt** {cite(247)} · Merkmal/Funktion/Anforderung → Fehler → Folge / **B** → Klassifizierung (leer) → Ursache / **A** → Ist-Überwachung / **E** → **RPZ** → Empfehlung → Verantwortlicher/Termin (V/T) → ergriffene Maßnahme → **B, A, E und RPZ erneut eintragen**.
 
-Kundenwunsch → messbares kritisches Merkmal (**CTQ**). {cite(212)}
+**Musterrechnung Stoßstange · Einfallstelle** {cite(246)} {cite(247)}
 
-**DMAIC** · Define (Problem) → Measure (Ist) → Analyze (Ursachen) → Improve (Einflussfaktoren) → Control (überwachen). {cite(208)}
+<Tafel art="formular">
 
-6σ mit langfristiger Verschiebung um 1,5σ → **3,4 Fehler je Million**. {cite('209–210')}
+| | B | A | E | RPZ | Begründung |
+|---|---|---|---|---|---|
+| vorher | 6 | 10 | 10 | **600** | schlechte Optik, Imageverlust, Unzufriedenheit (B) · ungünstiges Wanddickenverhältnis (A) · nur durch Zersägen kontrollierbar, keine laufende Überwachung (E) |
+| nachher | 6 | 1 | 10 | **60** | kunststoffgerechte Wandstärke in die Zeichnung übernommen → nur A sinkt |
+| 2. Ursache | 6 | 3 | 8 | **144** | falsche Materialspezifikation, Laborprüfung → im Empfehlungsbereich; Erprobung mit Versuchsteilen empfohlen, Laborergebnis abwarten, neue Bewertung offen |
 
-</Card>
-</div>
-</Columns>
+</Tafel>
 
-<Columns>
-<div>
-### Benchmarking · Von wem lernen? {cite(255)}
-
-<DataTable columns={[{key:'a',label:'Art'},{key:'v',label:'+'},{key:'n',label:'−'}]} rows={[
-  {a:'Intern',v:'Daten leicht erhebbar',n:<>enger Blick {cite(256)}</>},
-  {a:'Konkurrenz',v:'klare Marktposition',n:'Daten schwer zugänglich'},
-  {a:'Funktional',v:'Ideen von Nichtkonkurrenten',n:'Übertragung schwierig'},
-  {a:'Allgemein',v:'ähnliche Abläufe direkt nutzbar',n:'Partner schwer zu finden'},
+<RpzSkala title={<>Risikoprioritätszahlen · Stoßstange Einfallstelle {cite(246)} {cite(247)}</>} faelle={[
+  {name:'vorher',b:6,a:10,e:10},
+  {name:'nachher',b:6,a:1,e:10},
+  {name:'2. Ursache',b:6,a:3,e:8},
 ]} />
-</div>
+
+<Abgeleitet />600 liegt **oberhalb des Maßnahmenbereichs** → handeln. Nach der Maßnahme 540 Punkte bzw. **90 % weniger RPZ**. Die RPZ ordnet Risiken, sie ist keine Wahrscheinlichkeit: **Restrisiko bleibt** trotz „fast gegen null“, B und E sind unverändert.
+
+<Tafel art="register">
+
+| Nutzen {cite(248)} | Grenzen {cite(248)} |
+|---|---|
+| **methodisch**: systematisch, universell anwendbar, einheitliche einfache Dokumentation · **technisch**: besseres Objekt, höhere Produktivität, geringere Kosten, optimierte Verfahrensabläufe · **psychologisch-organisatorisch**: Austausch zwischen Abteilungen, Qualitätsbewusstsein, Image durch bessere Produkte, Zeitgewinn nach Einarbeitung | **hoher Aufwand** für Schulung, Personal, Datenbereitstellung, Dokumentation, Softwarepflege · **Nutzen schwer quantifizierbar**, da Kosten vermiedener Fehler schwer bestimmbar · **Routine** kann halbherzige Durchführung und wenig Verbesserung bewirken |
+
+</Tafel>
+
+### QFD · Kundenwunsch → technisches Merkmal
+
+<Doppel breit="links">
+<QfdHaus title={<>House of Quality {cite(249)}</>} />
 <div>
-### M7 · die sieben Managementwerkzeuge {cite(285)}
 
-<DecisionTree nodes={[
-  {label:'Ordnen',detail:<>① <strong>Affinität</strong> gruppiert Ideen. {cite(287)} ② <strong>Relation</strong> verbindet sie: viele Pfeile hinaus → Ursache, hinein → Wirkung. {cite(288)}</>},
-  {label:'Auswählen',detail:<>③ <strong>Portfolio</strong> vergleicht auf zwei Achsen. {cite(289)} ④ <strong>Matrix</strong> zeigt Beziehungen. {cite(290)} ⑤ <strong>Baum</strong> gliedert in Ursachen und Unterursachen. {cite(292)}</>},
-  {label:'Realisieren',detail:<>⑥ <strong>Netzplan</strong> verbindet Vorgänger und Dauer. {cite('294–295')} ⑦ <strong>Problementscheidungsplan</strong> ordnet Störungen Gegenmaßnahmen zu. {cite(296)}</>},
-]} />
+**Quality Function Deployment** übersetzt **Kundenforderungen in technische Qualitätsmerkmale und Zielwerte**. {cite(249)} Links **WAS** mit Gewicht, oben **WIE**, Mitte **Unterstützungsgrad WIE für WAS**, Dach **Korrelationen der WIE untereinander**, rechts **WARUM** verbessern, unten **WIE VIEL** erreichen, links unten WIEVIEL/WIEGUT. **Markt horizontal** vom Eingang zum Ausgang, **Technik vertikal** zu den Zielwerten. {cite(249)}
+
+1. Kundenwünsche ermitteln, kategorisieren, nach Bedeutung gewichten {cite(250)}
+2. Qualitätsmerkmale festlegen, technische Spezifikation ableiten
+3. Zielwerte zuordnen, **Optimierungsrichtung** (z. B. kleiner ist besser) und **Realisierungsschwierigkeit** bestimmen
+4. Forderung–Merkmal und Merkmal–Merkmal prüfen, Ansatz weiterverfolgen oder wechseln {cite(251)}
+5. Geplantes Produkt aus Kunden- und technischer Sicht **mit der Konkurrenz vergleichen**
+6. **Review** des ganzen Hauses, Zielwerte und weitere Kennzahlen ableiten
+
 </div>
-</Columns>
+</Doppel>
 
-<Callout type="examfocus" title={<>Netzplan · Der kritische Pfad bestimmt die Gesamtdauer {cite(295)}</>}>
+<Blatt art="platte" kopf={<>Symbole {cite(253)}</>}>
 
-<Formula inline expr="\mathrm{FAZ}=\mathrm{FEZ}-d" /> und <Formula inline expr="\mathrm{SAZ}=\mathrm{SEZ}-d" /> mit Dauer d. {cite(294)}
+WAS–WIE: ⊙ stark = **9**, ○ mittel = **3**, △ schwach = **1**, leer = **0** · Änderung: ↓ minimieren, ↑ maximieren, ○ Vorgabeziel · Dach: ⊕ stark positiv, + positiv, − negativ, ⊖ stark negativ · Wettbewerb 1 schlechter bis 6 besser (△ eigene Maus, × Systec, ○ Comtec), rechts je WAS, unten je WIE.
 
-</Callout>
+</Blatt>
 
-<NurLesen title="Produktionssteuerung">
+**Musterrechnung Computermaus** {cite(252)} {cite(253)} {cite(254)} · Umfrage zur Handhabung, Kunden gewichten **1 unwichtig bis 10 sehr wichtig**. **Absolute Bedeutung je WIE = Summe der Produkte aus WAS-Gewicht und Beziehungsstärke**; die Gesamtbewertung priorisiert die Erfüllung. **Relative Bedeutung** = Spaltenpunkte / Summe aller Spaltenpunkte · 100 % (Herleitung).
 
-Klassische PPS steuert zentral nach Plan. {cite(230)} Kanban zieht Nachschub nach Bedarf, entgegen dem Materialfluss. {cite(231)} Simultaneous Engineering überlappt Entwicklungsschritte. {cite(232)} 5S: Griffbereite Werkzeuge verkürzen Rüstwege. {cite(203)}
+<Tafel art="matrix">
+
+| WAS (Gewicht) {cite(253)} {cite(254)} | Kraftaufwand ↓ | Tastendruck ↓ | zerlegbar ○ | Ergonomie ○ | Abmessung ↓ | verriegelter Ball ○ |
+|---|---|---|---|---|---|---|
+| leicht beweglich (8) | ⊙ 9 | | | | | ○ 3 |
+| klemmt nicht (5) | ○ 3 | | | | | |
+| leicht zu klicken (4) | | ⊙ 9 | | △ 1 | | |
+| liegt gut in der Hand (4) | | | | ⊙ 9 | ⊙ 9 | |
+| leicht zu reinigen (2) | | | ⊙ 9 | | | |
+
+</Tafel>
+
+Spaltensumme = Σ Gewicht × Stärke:
+
+<Tafel art="rechnung">
+
+| WIE (Richtung) | Rechnung | Punkte | gedruckt |
+|---|---|---|---|
+| Kraftaufwand ↓ | leicht beweglich 8 · 9 = 72, klemmt nicht 5 · 3 = 15 | **87** | 87 · Text 31 %, Haus 49 % |
+| Tastendruck ↓ | leicht zu klicken 4 · 9 | 36 | 36 · 14 % |
+| zerlegbar ○ | leicht zu reinigen 2 · 9 | 18 | 18 · 7 % |
+| Ergonomie ○ | klicken 4 · 1 + Hand 4 · 9 | 40 | 40 · 16 % |
+| Abmessung ↓ | liegt gut in der Hand 4 · 9 | 36 | 36 · 14 % |
+| verriegelter Ball ○ | leicht beweglich 8 · 3 | 24 | 24 · 10 % |
+| **Summe** | 87 + 36 + 18 + 40 + 36 + 24 | **241** | Prozentzeile: 110 % |
+
+</Tafel>
+
+<Blatt art="warnung" marke="Quellenkonflikt">
+
+<Abgeleitet />**Kraftaufwand = 87 / 241 ≈ 36,1 %** und damit wichtigstes WIE. Die gedruckten Punkte **87/36/18/40/36/24** folgen aus der Matrix. {cite(253)} {cite(254)} **Quellenkonflikt nur bei den Prozenten**: Text **31 %**, Haus **49 %**, die gedruckte Prozentzeile addiert **110 %**. {cite(252)} {cite(253)} In der Klausur den Rechenweg zeigen.
+
+</Blatt>
+
+### Benchmarking
+
+**Benchmarking vergleicht Leistungsfähigkeit**, hier den identischen Prozess in vier Werken. Vorgehen: **alle Vorgänge nach Prozesswirkungsgrad in N, S, B und F gliedern** → **je Leistungsart den Bestwert zum Best-Practice-Profil verbinden**, der Abstand zeigt das Verbesserungspotenzial → Leistungselemente detailliert vergleichen, um **Verschwendungsursachen** zu finden. {cite(255)}
+
+<Werkprofile title={<>Leistungsprofile der Werke · Bildablesung ca. {cite(255)}</>} />
+
+Achsen: x Leistungsarten, y Leistung **−50 bis +50 %** in Zehnerschritten; Nutzleistung positiv, übrige negativ – **bei negativen Werten ist näher an null besser**. {cite(255)} <Abgeleitet />Werk 3: Blindleistung etwa −30 %, Referenz −11 % → Abstand **rund 19 Prozentpunkte**.
+
+<Tafel art="gegenueber">
+
+| Art {cite(256)} | Vergleicht | Vorteil | Nachteil |
+|---|---|---|---|
+| **intern** | eigene Vorgehensweisen und Kennzahlen | einfache Datenerfassung | begrenzter Blickwinkel |
+| **wettbewerbsorientiert** | Produkte, Dienstleistungen, Geschäftsabläufe | eindeutige Wettbewerbsposition | schwierige Datenerfassung |
+| **funktional** | Prozesse und Unternehmen ohne Wettbewerb | breiteres Ideenspektrum | schwierige Transformation |
+| **allgemein** | gleiche Prozesse/Geschäftsbereiche über Branchen hinweg | direkte Übertragung möglich | Durchführung schwierig |
+
+</Tafel>
+
+### Poka Yoke
+
+**Poka Yoke** dient der **Vermeidung unbeabsichtigter Fehlhandlungen**. {cite(257)} Matrix Fehlhandlung × Ursache: **0 starke, X gewisse Beziehung**, · leer. Hervorgehoben sind **Vergesslichkeit und Unaufmerksamkeit** – in jeder Zeile belegt; „Vorsatz“ als Spalte beweist keine Eignung. {cite(257)}
+
+**Musterzeile mit Spaltenköpfen** (Ursachen in Druckreihenfolge 1–10): {cite(257)}
+
+<Tafel art="matrix">
+
+| Fehlhandlung | 1 Fahrlässigkeit | 2 Missverständnis | **3 Vergesslichkeit** | 4 Falscherkennung | 5 Erfahrungsdefizit | 6 Vorsatz | **7 Unaufmerksamkeit** | 8 Langsamkeit | 9 Ablenkung | 10 Überraschungseffekt |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 ausgelassene Arbeitsgänge | 0 | X | **0** | X | X | X | **0** | X | X | · |
+
+</Tafel>
+
+Lesen: Position 3 (Vergesslichkeit) und 7 (Unaufmerksamkeit) tragen hier je eine **starke Beziehung 0** – genau diese beiden Spalten sind in jeder Zeile belegt.
+
+<NurLesen title="Poka-Yoke-Matrix · Zeilen 2–10">
+
+Spalten 1–10 wie in der Musterzeile oben. Zeilen 2–10: Bearbeitungsfehler 0 0 X X 0 0 0 0 0 · · Einlegefehler X X 0 X X · 0 X X · · fehlende Teile 0 X X · X X 0 · X · · falsche Teile 0 0 0 0 0 0 0 · 0 · · Bearbeitung falscher Werkstücke X 0 0 X X 0 0 · X · · Falschhandlung · · X · · · X · X 0 · Einstellfehler X X X 0 X 0 X X X X · Einrichtefehler · · X · · · 0 · · 0 · falsche Werkzeuge · · X · · · 0 · · X. {cite(257)}
 
 </NurLesen>
 
-</section>
+<Kette label="Poka-Yoke-Eignung" steps={[
+  {t:'Fehler bestimmen, Ursache festlegen'},
+  {k:'1',t:'Menschlicher Irrtum als Ursache?'},
+  {k:'2',t:'Nur durch 100-%-Prüfung verhinderbar?'},
+  {k:'3',t:'Plötzliches Auftreten?'},
+  {t:'Drei Ja → Poka-Yoke-fähig, Irrtum beschreiben',d:'jedes Nein → andere Fehlervermeidung wählen'},
+]} />
 
-<section id="kennzahlen">
+{cite(258)} Beispiel: **formcodierte N- und F-Telefonstecker** sichern die Funktion durch passende Geometrie. {cite(259)}
 
-## 7 · Wo geht Leistung verloren?
+### Taguchi und robuste Prozesse
 
-<Zeitbudget min={30} />
+<TaguchiVerlust title={<>Verlust als Stufe und als Parabel {cite(260)} {cite(261)}</>} />
 
-<DataTable caption={<>Leistungsarten {cite(217)} {cite(218)}</>} columns={[{key:'a',label:'Leistung'},{key:'g',label:'geplant?'},{key:'w',label:'werterhöhend?'},{key:'b',label:'Beispiel'},{key:'z',label:'Ziel'}]} rows={[
-  {a:'N · Nutzleistung',g:'ja',w:'ja',b:'Montage',z:'optimieren'},
-  {a:'S · Stützleistung',g:'ja',w:'nein',b:'Einspannen (notwendig)',z:'optimieren'},
-  {a:'B · Blindleistung',g:'nein',w:'nein',b:'ungeplanter Stillstand',z:'vermeiden'},
-  {a:'F · Fehlleistung',g:'nein',w:'nein',b:'Nacharbeit, Ausschuss',z:'vermeiden'},
-]} highlight={row=>row.a.startsWith('N')} />
+Nach **Genichi Taguchi** verhält sich **Qualität umgekehrt proportional zum nach Auslieferung verursachten Verlust**. {cite(260)} Beide Skizzen {cite(50)} {cite(261)} mit x = Qualitätsmerkmal, y = Verlust und ausgerichteten **unterem Grenzwert, Zielwert, oberem Grenzwert**: **bisher Stufe** – innerhalb verlustfrei, außerhalb sprunghaft gleich hoher Verlust · **Taguchi U-förmig** mit **Minimum null am Ziel**, Verlust steigt **beidseitig schon innerhalb der Grenzen**. {cite(260)} **Gleiche Streubreite**, A links verschoben, B zielzentriert → **A verursacht größeren Verlust**. {cite(261)}
 
-<Columns>
+<Doppel breit="links">
+<RobustFigur title={<>Robuster Arbeitspunkt {cite(262)}</>} />
 <div>
-<Formula title={<>Prozesswirkungsgrad {cite(219)}</>} expr="\eta=\frac{N}{N+S+B+F}" />
-Beispiel Abfüllprozess · N = 66,97 % → η ≈ 0,67. {cite(221)} Bewertung in Euro = **Stunden × Kostensatz je Stunde**. {cite(218)}
+
+**Robust** = geringe Streuung der Zielgröße bei schwankendem Prozessparameter. Kennlinie x = Prozessparameter, y = Zielgröße, steigend und abflachend: **gleiche Eingangsbreite** erzeugt im **steilen (roten) Bereich eine breite**, im **flachen (grünen) Bereich eine schmale Ausgangsverteilung**. {cite(262)} <Abgeleitet />Den Arbeitspunkt daher in den flachen Bereich legen.
+
 </div>
-<div>
-<Formula title={<>Von der Maschine zum Gesamtprozess {cite(219)}</>} expr="\begin{aligned}\eta_M&=\frac{n}{t\cdot r}\\\eta_{Pi}&=\eta_i\cdot\eta_M\\\eta_{ges}&=\eta_{P1}\cdot\eta_{P2}\cdots\end{aligned}" />
-n = Stückzahl, t = Produktionszeit, r = Taktzahl. **Teilwirkungsgrade multiplizieren, nicht addieren.**
-</div>
-</Columns>
+</Doppel>
 
-**Wo zuerst ansetzen?** · Beim größten Kostenblock (im Beispiel die Anlage Transnova). Vermeidungskosten gegen Einsparung abwägen. {cite(222)} {cite(224)} <Abgeleitet />Zeitanteile und Kostenanteile können voneinander abweichen.
+### Balanced Scorecard
 
-<NurLesen title="Zahlen des Fallbeispiels">
+**Vision und Strategie zentral**, vier Perspektiven mit wechselseitigen Verbindungen zwischen Nachbarn; **je Perspektive Ziel → Kennzahl → Vorgabe → Maßnahme**. {cite(263)}
 
-<DataChart type="bar" title={<>Technische Störungen · Kosten in € {cite(222)}</>} height={220} xKey="anlage" yAxisWidth={37}
-  yDomain={[0,2500]} yTicks={[0,500,1000,1500,2000,2500].map(value=>({value,label:value.toLocaleString('de-DE')}))}
-  valueLabels data={[
-    {anlage:'Transnova',kosten:1926.6},{anlage:'Kartonierer',kosten:997.1},{anlage:'Pagomat',kosten:709.8},{anlage:'Rovema',kosten:50.7},
-  ]} series={[{key:'kosten',name:'Kosten (€)',color:'var(--color-module-purple)'}]} />
+<Doppel breit="links">
+<ScorecardKreuz title={<>Balanced Scorecard · vier Perspektiven {cite(263)}</>} />
+<Tafel art="register">
 
-Leistungsanteile Abfüllprozess: N 66,97 % · S 13,09 % · B 11,10 % · F 8,84 %. {cite(221)}
+| Perspektive {cite(263)} | Leitfrage |
+|---|---|
+| oben **Finanzen** | Wie gegenüber Teilhabern auftreten, um finanziell erfolgreich zu sein? |
+| links **Kunden** | Wie gegenüber Kunden auftreten, um die Vision zu verwirklichen? (Vorlage nennt auch hier „Teilhaber“) |
+| rechts **interne Geschäftsprozesse** | Worin führend sein, um Teilhaber und Kunden zufriedenzustellen? |
+| unten **Lernen und Entwicklung** | Wie Veränderungs- und Wachstumspotenziale zur Verwirklichung der Vision fördern? |
 
-</NurLesen>
+</Tafel>
+</Doppel>
 
-### Lieferanten bewerten · Beispiel
+<Blatt art="platte">
 
-<DataTable columns={[{key:'q',label:'QZ'},{key:'v',label:'Bewertung'},{key:'g',label:<>Anteil {cite(113)}</>,align:'right'}]} rows={[
-  {q:'QZ1 · Serie',v:<>100 − 2000 × <strong>alle</strong> Serienrügen / Lieferungen {cite(114)}</>,g:'50 %'},
-  {q:'QZ2 · ppm',v:<>100 − E × B × ppm / 1000, mit E = 1, B = 4 {cite(116)}</>,g:'30 %'},
-  {q:'QZ3 · System',v:<>Zertifizierung {cite(117)}</>,g:'10 %'},
-  {q:'QZ4 · Muster',v:<>100 − 1000 × Musterrügen / Musterprüflose {cite(118)}</>,g:'10 %'},
-]} />
+<Abgeleitet />**Eigene Anwendung · interne Prozesse** · Ziel: Einfallstellen senken → Kennzahl: Anteil betroffener Stoßfänger → Vorgabe: unter dem Ausgangswert bleiben → Maßnahme: Wandstärken anpassen.
 
-**ppm** = **berechtigt** beanstandete Menge / Gesamtmenge × 1 Mio. QZ1 zählt dagegen alle Rügen je Lieferung. {cite('115–116')} Logistik separat = pünktliche Lieferpositionen / Lieferungen × 100. {cite(118)}
-
-<DataTable caption={<>Achslagerwerk GmbH · Rechenweg mit den Formularwerten {cite(120)} <Abgeleitet /></>} columns={[{key:'schritt',label:'Schritt'},{key:'rechnung',label:'Rechnung'},{key:'punkte',label:'Gewichtet',align:'right'}]} rows={[
-  {schritt:'QZ1',rechnung:'100 − 2.000 × 123 / 100.867 ≈ 97,56',punkte:'× 0,5 → 48,78'},
-  {schritt:'ppm',rechnung:'349 / 100.867 × 1 Mio. ≈ 3.460',punkte:'–'},
-  {schritt:'QZ2',rechnung:'100 − 1 × 4 × 3.460 / 1.000 = 86,16',punkte:'× 0,3 → 25,85'},
-  {schritt:'QZ3',rechnung:'Zertifizierung laut Formular · 90',punkte:'× 0,1 → 9,00'},
-  {schritt:'QZ4',rechnung:'100 − 1.000 × 6 / 402 ≈ 85,07',punkte:'× 0,1 → 8,50*'},
-  {schritt:'Qualität',rechnung:'48,78 + 25,85 + 9,00 + 8,50 = 92,13',punkte:'× 0,65 → 59,88'},
-  {schritt:'Logistik',rechnung:'464 / 483 × 100 → 96,06*',punkte:'× 0,35 → 33,62'},
-  {schritt:'Gesamt',rechnung:'59,88 + 33,62 = 93,50',punkte:'A · Grün'},
-]} />
-
-<Callout type="warn" title="Warum weicht die Kontrollrechnung ab?">
-
-**QZ1** ergibt laut Formel mit 483 Lieferungen −409,32 Punkte. Die gedruckten 97,56 ergeben sich mit der Liefermenge von 100.867 Stück. {cite(114)} {cite(120)}
-
-<Abgeleitet /> **Rundung** · Das Formular kürzt die beiden mit Stern markierten Werte. Auf zwei Stellen gerundet ergeben sich bei QZ4 **8,51** und bei der Logistik **96,07**. Die Klasse bleibt **A**.
-
-</Callout>
-
-<DataTable caption={<>Gesamtpunktzahl · 65 % Qualität und 35 % Logistik {cite(119)} {cite(120)}</>} columns={[{key:'bereich',label:'Punkte'},{key:'klasse',label:'Lieferantenklasse'}]} rows={[
-  {bereich:'90 bis 100',klasse:'A · Grün'},
-  {bereich:'80 bis unter 90',klasse:'AB · Gelb'},
-  {bereich:'60 bis unter 80',klasse:'B · Rot'},
-  {bereich:'Über 0 bis unter 60',klasse:'C · Schwarz'},
-]} />
-
-Für Aufträge berücksichtigt das Beispiel **A-Lieferanten**. {cite(119)} Das Formular lässt 0 Punkte offen. {cite(120)}
-
-<Card compact tone="accent" title={<>Balanced Scorecard {cite(263)}</>}>
-
-Übersetzt die Strategie je Perspektive in **Ziele, Kennzahlen, Vorgaben und Maßnahmen**. Vier Perspektiven · Finanzen, Kunden, interne Prozesse, Lernen und Entwicklung.
-
-</Card>
+</Blatt>
 
 </section>
 
-<section id="system">
+<section id="werkzeuge" className="qmh-sec">
 
-## 8 · Wie wird Qualität verbindlich?
+<Auftakt>
 
-<Zeitbudget min={30} />
+## 9 · Mit welchen Werkzeugen erfasst und analysiert man Fehler?
 
-**Normung** vereinheitlicht. Eine **Norm** hält den anerkannten Konsens fest {cite(301)} und kann Begriffe, Verfahren oder Produkte betreffen. {cite(303)} Branchenregeln ergänzen allgemeine Normen. {cite(306)}
+<Zeitbudget min={145} />
 
-<Columns>
+**Rahmen** · elementare **Qualitätswerkzeuge Q7**, sieben **Managementwerkzeuge M7** und ihr Zusammenwirken mit den **Qualitätstechniken QT**. {cite(265)} Werkzeuge helfen, **Ursachen zu erfassen, zu analysieren und zu visualisieren**. {cite(269)}
+
+</Auftakt>
+
+<Tafel art="register">
+
+| | Werkzeuge |
+|---|---|
+| **Q7** {cite(266)} | Strichliste (Fehlersammelliste), Histogramm, Qualitätsregelkarte (QRK), Pareto, Korrelation, Brainstorming, Ursache-Wirkungs-Diagramm |
+| **M7** {cite(268)} | Affinitätsdiagramm, Relationsdiagramm, Portfolio, Matrixdiagramm, Baumdiagramm (Folie: „Baudiagramm“), Netzplan, Problementscheidungsplan |
+
+</Tafel>
+
+<Doppel breit="links">
 <div>
-<DataTable columns={[{key:'n',label:'ISO'},{key:'q',label:'Wofür?'}]} rows={[
-  {n:'9000',q:<>Begriffe und Grundlagen {cite(314)}</>},
-  {n:'9001',q:'Anforderungen an das QM-System'},
-  {n:'9004',q:'Leistung verbessern'},
-  {n:'19011',q:'Audits durchführen'},
-]} highlight={row=>row.n==='9001'} />
-**QM-System** verbindet Qualitätspolitik, Zuständigkeiten, Abläufe und Ressourcen. {cite(311)} Integriert = z. B. Qualität + Umwelt. {cite(309)}
+
+**Erfassen:** Fehlersammelliste für **Fehlerarten**, Histogramm für **Verteilungen**, QRK für den **Zeitverlauf** der Kennwerte. **Analysieren:** Pareto **priorisiert**, Korrelation zeigt **Zusammenhänge**, Brainstorming **sammelt Ideen**, Ursache-Wirkung **strukturiert Hypothesen**. {cite(270)} **Korrelationsdiagramm** · zusammengehörige x/y-Werte als Punkte eintragen; eine steigende Punktwolke mit ansteigender Linie als **positiven Zusammenhang** lesen. {cite(270)} <Abgeleitet />Korrelation belegt keine Ursache.
+
 </div>
-<Timeline events={[
-  {label:'1–3',title:'Vorbereiten',text:<>Projekt vorbereiten → Ziele setzen → Ist aufnehmen. {cite(312)}</>},
-  {label:'4–6',title:'Aufbauen',text:'Lücken analysieren → System festlegen → Maßnahmen umsetzen.'},
-  {label:'7–9',title:'Nachweisen',text:'Wirksamkeit prüfen → Zertifizierung vorbereiten → zertifizieren.'},
+<Korrelation title={<>Korrelationsdiagramm {cite(270)}</>} />
+</Doppel>
+
+<Blatt art="uebung" marke="Auftrag" kopf="Shortpaper 5">
+
+Als QM-Manager eines neu gegründeten Produktionsbereichs eine **ganzheitliche QM-Konzeption** für den Produktionsprozess entwerfen; **Auswahl und Zusammenstellung** von Techniken und Werkzeugen begründen. {cite(267)}
+
+<Abgeleitet />Skizze: FMEA grenzt Risiken vorab ein → Strichliste erfasst das Auftreten ausgewählter Fehler → mit Nacharbeitskosten Pareto → für den Kostenschwerpunkt Hypothesen per Brainstorming, mit Ishikawa ordnen → Einflussfaktoren prüfen, Maßnahmen und Zuständigkeiten in einer Matrix, Umsetzung per Netzplan, Störungen per Problementscheidungsplan → passende QRK verfolgt den Prozesskennwert.
+
+</Blatt>
+
+### Fehlersammelliste und Histogramm
+
+**Fehlersammelliste** erfasst Fehler **nach Art und Anzahl** für die spätere Analyse. Raster: Kopf mit **Produkt, Bezeichnung, Prüfort, Prüfart**; **Fehlerarten nummeriert in Zeilen, Datum in Spalten**; pro Befund ein Strich, **Fünfergruppen** zählen. {cite(271)} <Abgeleitet />Zeile 1 Plattenränder: 15/10/10/10/15 → **60**.
+
+<Doppel breit="rechts">
+<div>
+
+Das **Histogramm** ist die grafische **Häufigkeitsverteilung von Messdaten** aus einem bestimmten Zeitraum. Strichliste in eine Verteilungstabelle überführen; jeden Wert der Klasse i näherungsweise durch die **Klassenmitte x̃<sub>i</sub>** ersetzen (i = 1, …, k). {cite(272)}
+
+<Tafel art="rechnung">
+
+| Kl. {cite(273)} | Bereich mm | x̃<sub>i</sub> | n<sub>i</sub> | h<sub>i</sub> |
+|---|---|---|---|---|
+| 1 | 4,65–4,75 | 4,7 | 1 | 0,04 |
+| 2 | 4,75–4,85 | 4,8 | 3 | 0,12 |
+| 3 | 4,85–4,95 | 4,9 | 6 | 0,24 |
+| 4 | 4,95–5,05 | 5,0 | 9 | 0,36 |
+| 5 | 5,05–5,15 | 5,1 | 4 | 0,16 |
+| 6 | 5,15–5,25 | 5,2 | 2 | 0,08 |
+| Σ | | | **25** | **1** |
+
+</Tafel>
+
+</div>
+<div>
+
+<Histogramm title={<>Histogramm der Durchmesser {cite(273)}</>} klassen={[{m:'4,7',n:1},{m:'4,8',n:3},{m:'4,9',n:6},{m:'5,0',n:9},{m:'5,1',n:4},{m:'5,2',n:2}]} />
+
+<Formula expr="h_i=\frac{n_i}{n},\quad n=\sum n_i,\qquad F(x)=\sum_{\tilde{x}_i\le x} f(\tilde{x}_i)" />
+
+**k = 6, Δx = 0,1 mm**, Mitte = Mittel beider Grenzen. n<sub>i</sub> absolut, h<sub>i</sub> relativ, f(x) = h<sub>i</sub> für x = x̃<sub>i</sub>. <Abgeleitet />z. B. **F(4,9) = 0,04 + 0,12 + 0,24 = 0,40**. {cite(272)} Zeichnen: Klassenmitten waagerecht, **aneinanderliegende Balken** mit absoluten Höhen 1/3/6/9/4/2, **untere und obere Toleranzgrenze und Zielwert** einzeichnen. {cite(273)} Die Vorlage nennt dafür **keine Werte** → UTG, Ziel und OTG nur qualitativ als senkrechte Linien setzen (UTG links, OTG rechts, Ziel dazwischen). <Abgeleitet />**Randregel (eigene Konvention):** Klassen links offen, rechts geschlossen, also K1 = (4,65; 4,75], …, K6 = (5,15; 5,25]. Damit gehört **4,75 genau zu K1** und **5,25 genau zu K6**.
+
+</div>
+</Doppel>
+
+### Normalverteilung und Qualitätsregelkarte
+
+Verteilungsform beachten. Bei **Normalverteilung** symmetrische Glocke um **μ**, Stichprobenmittel **x̄** als Lagewert, **σ** für die Streuung. {cite(274)}
+
+<Tafel art="register">
+
+| Bereich {cite(274)} {cite(278)} | Anteil innen | Verwendung |
+|---|---|---|
+| μ ± 1σ | 68,28 % (Folienwert) | – |
+| μ ± 1,96σ | 95,00 % | nicht die Warngrenze |
+| **M ± 2σ** | **95,45 %** | **Warngrenzen** UWG = M − 2σ, OWG = M + 2σ |
+| μ ± 2,58σ | 99,01 % | – |
+| **M ± 3σ** | **99,73 %** | **Eingriffsgrenzen** UEG = M − 3σ, OEG = M + 3σ |
+
+</Tafel>
+
+Bei Normalverteilung **Mittelwert und σ der dargestellten Stichprobenkenngröße** einsetzen. Zentral liegt 1 − α, **außen insgesamt α, je Seite α/2**. {cite(278)} <Abgeleitet />±3σ: **0,27 % gesamt, 0,135 % je Seite** · ±2σ: **4,55 % und 2,275 %**.
+
+<UrwertKarte title={<>Aufbau der QRK: Urwerte und Mittelwerte {cite(275)}</>} />
+
+**Aufbau (S. 275)** · x = Stichprobe bzw. Zeitpunkt, y = Wert der Stichprobenfunktion, Werte in Reihenfolge verbinden. Mittellinie **M = Vorlaufmittelwert x̄** (Mean). Grüne **Einzelwerte (Urwerte) streuen breiter als blaue Mittelwerte**; rechts **zwei Verteilungskurven** (breit = Urwerte, schmal = Mittelwerte); ein Urwert jenseits der Toleranz ist als **Ausschuss** markiert. {cite(275)} <Abgeleitet />Darum kann **ein einzelnes Teil Ausschuss sein, obwohl der Stichprobenmittelwert unauffällig bei M liegt**: Der Mittelwert glättet die Streuung, die Toleranz gilt aber für jedes Teil.
+
+<Regelkarte title={<>Qualitätsregelkarte: Grenzen und Entscheidungen {cite(276)} {cite(280)} {cite(281)}</>} />
+
+**Entscheidungskarte** · Hier markieren die Farben **Zonen und Entscheidungen** (grün unter Kontrolle, gelb Warnbereich, rot Eingriff bzw. Toleranz) – nicht Urwerte und Mittelwerte wie in der vorherigen Urwertkarte. {cite(276)}
+
+<Tafel art="register">
+
+| Kürzel {cite(276)} | Englisch (S. 276) | Bedeutung |
+|---|---|---|
+| OTG | USL = upper specification limit | obere Toleranzgrenze, Vorgabe für das **Produkt** |
+| OEG | UCL = upper control limit | obere Eingriffsgrenze (Prozess) |
+| OWG | UWL = upper warning limit | obere Warngrenze (Prozess) |
+| x̄ | Mean | Mittelwert |
+| UWG | LWL = lower warning limit | untere Warngrenze (Prozess) |
+| UEG | LCL = lower control limit | untere Eingriffsgrenze (Prozess) |
+| UTG | LSL = lower specification limit | untere Toleranzgrenze, Vorgabe für das **Produkt** |
+
+</Tafel>
+
+Reihenfolge von oben: **OTG, OEG, OWG, M, UWG, UEG, UTG**. {cite(276)}
+
+**Kartentyp wählen** {cite(277)} {cite(279)} · **Zählmerkmale** (fehlerhafte Einheiten bzw. Fehler je Prüfeinheit) gegenüber **kontinuierlichen Messmerkmalen** (variabel, durchgehende Skala: Länge, Zeit, Kosten, Temperatur). Kontinuierlich und **sollwertorientiert → Shewhart-Karte**: Lage über x̄ oder X̃, Streuung mit x, R, s. Kontinuierlich und **toleranzorientiert → Annahme-QRK** zur Lageüberwachung mit x̄ oder X̃.
+
+<Tafel art="register">
+
+| Stichprobe {cite(279)} | Karte |
+|---|---|
+| klein, normalerweise **3 bis 5** Teile | **x̄/R** (Mittelwert und Spannweite) |
+| klein, **3 oder 5** Teile, Median | **X̃/R** (Median und Spannweite) |
+| groß, **mehr als 10** Teile | **x̄/s** (Mittelwert und Standardabweichung) |
+
+</Tafel>
+
+**Auswerten** {cite(280)} {cite(281)} · Stichprobe entnehmen, Kennwerte bestimmen, **zuerst ungewöhnliche Anordnung prüfen**, ggf. eingreifen:
+
+<Tafel art="register">
+
+| Lage | Bedeutung | Handlung |
+|---|---|---|
+| ① **Run/Folge** mehrerer Punkte auf derselben Seite von M · **Trend** fortlaufend fallend (analog steigend) | ungewöhnliche Anordnung | Ursache prüfen, ggf. eingreifen |
+| ② innerhalb der Warngrenzen, unauffällig | **unter Kontrolle** | Teile freigeben, zyklisch nächste Stichprobe |
+| ③ zwischen Warn- und Eingriffsgrenze | **Achtung** | Teile freigeben, **sogleich nächste Stichprobe** |
+| ③ starkes Pendeln bis an die Warngrenzen | **Instabilität** | Ursache prüfen |
+| ④ außerhalb der Eingriffsgrenze | **eingreifen** | **Teile zu 100 % prüfen**, nach dem Eingriff erneut beproben |
+
+</Tafel>
+
+### Pareto · zuerst den teuersten Fehler
+
+**Fehlerarten nach absteigenden Gesamtkosten priorisieren** – hier Nacharbeit bei der Endkontrolle von Audio-Bedienblenden für Pkw-Armaturentafeln. {cite(282)} <Abgeleitet />Rechnung: **K<sub>i</sub> = Anzahl × Bearbeitungskosten je Fehler**, Anteil = 100 · K<sub>i</sub> / ΣK<sub>i</sub>, kumulierter Anteil H<sub>i</sub> = laufende Summe.
+
+<Tafel art="rechnung">
+
+| Nr. {cite(282)} | Fehlerart | Anzahl × €/Fehler | Kosten Druck | Druck % / kum. | Kontrolle % / kum. |
+|---|---|---|---|---|---|
+| 1 | Kratzer auf Zierblende | 26 × 26,98 (= 701,48) | 701,40 € | 33,4 / 33,4 | 33,3 / 33,3 |
+| 2 | Montagefehler | 25 × 19,99 (= 499,75) | 499,80 € | 23,8 / 57,2 | 23,8 / 57,1 |
+| 3 | Drehknopf schwergängig | 21 × 18,10 | 380,10 € | 18,1 / **75,3** | 18,1 / **75,2** |
+| 4 | Taste klemmt | 23 × 7,94 (= 182,62) | 182,70 € | 8,7 / 84,0 | 8,7 / 83,8 |
+| 5 | Klebstoffreste | 18 × 7,35 | 132,30 € | 6,3 / 90,3 | 6,3 / 90,1 |
+| 6 | Verschmutzung | 32 × 2,82 (= 90,24) | 90,30 € | 4,3 / **94,6** | 4,3 / **94,4** |
+| 7 | Verschraubung locker | 14 × 4,50 | 63,00 € | 3,0 / 97,6 | 3,0 / 97,4 |
+| 8 | Sonstige | 16 × 3,40 | 54,40 € | 2,4 / 100 | **2,6** / 100 |
+| Σ | | 2.103,89 | **2.104,00 €** | | |
+
+</Tafel>
+
+**Druck %** = gedruckte Anteile und Summenkurve der Folie (Originalreihe, so im Diagramm). <Abgeleitet />**Kontrolle %** = eigene Rechnung 100 · K<sub>i</sub> / 2.104,00 mit den **gedruckten Kosten**, z. B. Sonstige 54,40 / 2.104 = **2,6 %**, nach Rang 3 (701,40 + 499,80 + 380,10) / 2.104 = **75,2 %**. Die Druckreihe lässt sich daraus nicht exakt reproduzieren; auch einzelne Produkte weichen ab (26 × 26,98 = 701,48 statt 701,40). Rangfolge und ABC-Grenzen bleiben gleich.
+
+<Pareto title={<>Paretodiagramm Fehlerkosten · Druckwerte {cite(282)}</>} daten={[
+  {k:'1',p:33.4,c:33.4},{k:'2',p:23.8,c:57.2},{k:'3',p:18.1,c:75.3},{k:'4',p:8.7,c:84},{k:'5',p:6.3,c:90.3},{k:'6',p:4.3,c:94.6},{k:'7',p:3,c:97.6},{k:'8',p:2.4,c:100},
 ]} />
-</Columns>
 
-**Dokumentation vom Allgemeinen zum Detail** · QM-Handbuch → Prozess- und Verfahrensanweisungen → Arbeits- und Prüfanweisungen. {cite(316)}
+Zeichnen: x Fehlerarten, y **Fehlerkosten in %**, **fallende Anteilsbalken und ansteigende Summenlinie bis 100 %**. Im Bild **A** = erste drei bis **75,3 %**, **B** = nächste drei bis **94,6 %**, **C** = letzte zwei bis 100 %. {cite(282)} Die **Verschmutzung ist die häufigste Fehlerart (32), aber nur Rang 6** der Kosten. Diese ABC-Bereiche sind Kostenränge, nicht die Lieferantenklassen aus Abschnitt 4.
 
-### Audit · Erfüllen wir die Anforderungen? {cite(317)}
+### Ursache-Wirkungs-Diagramm (Ishikawa)
 
-<CompareCard items={[
-  {title:'Was wird geprüft?',accent:'accent',subtitle:cite(318),points:['Produkt, Prozess oder gesamtes System']},
-  {title:'Wer prüft?',accent:'purple',subtitle:cite(319),points:['1st Party · eigene Organisation','2nd Party · beim Lieferanten','3rd Party · Zertifizierungsstelle']},
-  {title:'Wie?',accent:'positive',subtitle:cite(320),points:['Planen → Nachweise sammeln → besprechen → Bericht → Maßnahmen verfolgen']},
+<Ishikawa title={<>Ursache-Wirkungs-Diagramm {cite(283)}</>} wirkung={['Wirkung','(Problem)']} oben={['Messung','Methode','Material']} unten={['Management','Mitwelt','Mensch','Maschine']} />
+
+Nach **Ishikawa Kaoru**, auch **Fischgräten- oder Fishbone-Diagramm**. **Wirkung rechts**, Hauptpfeil dorthin, **Kategorien (7M) als Gräten**, Einzelursachen an den Gräten, **Nebenursachen daran verzweigen**. Kategorien im Bild oben Messung, Methode, Material, unten Management, Mitwelt, Mensch, Maschine. {cite(283)}
+
+<Blatt art="fall" kopf={<>Anwendung Trennschleifen von Naturstein {cite(284)}</>}>
+
+Problem **unbefriedigender Schnittverlauf** mit rotierenden Werkzeugen → **Brainstorming → Ishikawa mit fünf passenden Ästen → einzelne Faktoren untersuchen**. Nur passende Äste wählen, z. B. **Material**: Natursteinart, „Quartzgehalt“, Risse, Inhomogenitäten, Werkstückaufspannung · **Methode**: Schnittgeschwindigkeit, Vorschub, Anschnitt, Werkzeugeigenschaften, Gleichlauf/Gegenlauf.
+
+</Blatt>
+
+### M7 · die Managementwerkzeuge
+
+<Tafel art="register">
+
+| Phase {cite(285)} | Werkzeuge |
+|---|---|
+| **Datenanalyse** | Affinität gruppiert, Relation verknüpft gerichtet |
+| **Lösungsfindung** | Portfolio, Matrixdiagramm, Baumdiagramm |
+| **Realisierung** | Netzplan, Problementscheidungsplan |
+
+</Tafel>
+
+<Blatt art="fall" kopf="Fall Marktanteil">
+
+Ein Halbjahresreport prognostiziert für den Jahresrest **9 % Marktanteilsrückgang**; Abteilungsleiter sammeln **15 mögliche Ursachen per Brainstorming**. {cite(286)} Im **Affinitätsdiagramm** ordnet das Team verwandte Einzelideen zu **benannten Clustern** und bewertet sie: Kunden (Reklamationen nehmen zu, Stammkundenquote sinkt, Debitoren nehmen zu) · Fertigung (Maschinenausfälle, schleppende Instandhaltung, zunehmende Maschinenunterbrechungen, steigender Ausschuss, sehr komplexe Fertigungsprozesse, problematischer Produktionsanlauf) u. a. – vier Cluster mit farbigen Punkten; laut Team sind **vor allem die Fertigungsprozesse für den Verlust relevant**. {cite(287)}
+
+</Blatt>
+
+**Relationsdiagramm** · Einflussfaktoren als Knoten, **Pfeile vom Treiber zur Wirkung**, je Knoten **hin/weg zählen** (erste Zahl = eingehend). Fall: neue Software soll die Mitarbeiterdisposition im Service systematisieren – Hindernisse und wirksame Hebel bestimmen. **B Initiierung durch die Geschäftsleitung 0/5** → Weiterbildung, Bedenken, Ziele, Team, Software = **Treiber**. **A Einführung neuer Service-Software 6/0** = **Wirkung**. {cite(288)}
+
+<Relationsnetz title={<>Relationsdiagramm · Service-Software {cite(288)}</>} />
+
+<Doppel>
+<div>
+
+<Portfolio title={<>Portfolio · 1 Ist → 2 Soll {cite(289)}</>} />
+
+**Portfolio lesen** · Oben links Questionmarks, oben rechts Stars, unten links Poor Dogs, unten rechts Cash Cows. Ziel für das eigene Produkt: von 1 Ist bei den Questionmarks zu 2 Soll bei den Cash Cows, also höherer Anteil, niedrigeres Wachstum, größerer Umsatzkreis. {cite(289)}
+
+</div>
+<div>
+
+**Portfolio** · neue Produkte mit ungewisser Entwicklung **gegen Konkurrenzprodukte positionieren**. x **Marktanteil** nach rechts zunehmend, y **Marktwachstum** nach oben zunehmend. Eigenes Produkt grün, übrige Konkurrenz, **Kreisgröße = Umsatz**. {cite(289)}
+
+**Matrixdiagramm** · Beziehungen zwischen zwei oder mehr Informationsgruppen analysieren und bewerten; Grundraster verbindet zwei Dimensionen: A als Spalten a1…a4, B als Zeilen b1…b3, **Symbol je Schnittpunkt**. Rollen: Raute Beteiligung, Dreieck Durchführung, I Information, dicker Ring Verantwortung. {cite(290)} Vorgehen: Problemdimensionen bestimmen → Merkmale per Brainstorming gewinnen oder aus dem Affinitätsdiagramm übernehmen → **pro Zelle Wechselbeziehung, Verantwortlichkeiten und Handlungsanweisungen** ermitteln. {cite(291)}
+
+</div>
+</Doppel>
+
+**Baumdiagramm** · verwandtschaftliche oder hierarchische Abhängigkeiten grafisch darstellen: **Ereignis/Problem → Ursachen 1 und 2 → Unterursachen 1.1–1.3 und 2.1–2.2 → Anlässe**. {cite(292)} Beispiel aus der Ausbildung zum Kommunikationselektroniker: **Telefonausfall → Gerät oder Netz**; Gerät: Hörer nicht aufgelegt, Anschlussleitung, Gabelschalter defekt oder Apparat defekt; Anschlussleitung → Stecker gezogen oder Kabel unterbrochen. {cite(293)}
+
+<Fehlerbaum title={<>Baumdiagramm · Telefonausfall {cite(293)}</>} />
+
+### Netzplan
+
+Der **Netzplan** plant, analysiert und steuert **variables Ablaufgeschehen** grafisch. Vorgehen: **Vorgänge listen → Dauern schätzen → Abhängigkeiten analysieren → Ablaufstruktur erstellen → Listendaten in Knoten übertragen.** Knoten: oben Nummer/Beschreibung, Mitte Dauer, links **FAZ/SAZ**, rechts **FEZ/SEZ**. {cite(294)}
+
+<Tafel art="register">
+
+| Kürzel {cite(294)} | Bedeutung |
+|---|---|
+| **FAZ** | frühester Anfangszeitpunkt |
+| **FEZ** | frühester Endzeitpunkt |
+| **SAZ** | spätester Anfangszeitpunkt |
+| **SEZ** | spätester Endzeitpunkt |
+| **D** | Dauer des Vorgangs |
+| **GP** | Gesamtpuffer = SAZ − FAZ (<Abgeleitet /> nicht auf der Folie) |
+
+</Tafel>
+
+<Abgeleitet />Beispiel Vorgang 2 im eigenen Rechenmodell unten: **FAZ 0, FEZ 14, SAZ 4, SEZ 18**, D = 14, GP = 4.
+
+<Formula title={<>Zeiten im Knoten {cite(294)}</>} expr="\begin{aligned}\mathrm{FAZ}&=\mathrm{FEZ}-D\;\Leftrightarrow\;\mathrm{FEZ}=\mathrm{FAZ}+D\\ \mathrm{SAZ}&=\mathrm{SEZ}-D\\ GP&=\mathrm{SAZ}-\mathrm{FAZ}\end{aligned}" />
+
+<Netzplan title={<>Audit-Projekt mit kritischem Pfad {cite(295)}</>} knoten={[
+  {nr:'1',name:'Start',d:0,faz:0,fez:0,saz:0,sez:0,krit:true},
+  {nr:'2',name:'Doku sichten',d:14,faz:0,fez:14,saz:4,sez:18},
+  {nr:'3',name:'Vor-Ort',d:18,faz:0,fez:18,saz:0,sez:18,krit:true},
+  {nr:'4',name:'Prüfbericht',d:7,faz:18,fez:25,saz:18,sez:25,krit:true},
+  {nr:'5',name:'Ende',d:0,faz:25,fez:25,saz:25,sez:25,krit:true},
 ]} />
 
-Zertifizierung → Überwachung → nach drei Jahren Wiederholungsaudit. {cite(322)} <Abgeleitet />Zertifiziertes System ≠ fehlerfreie Produkte.
+<Tafel art="formular">
 
-### TQM · Alle tragen zum langfristigen Erfolg bei
+| Nr. {cite(295)} | Vorgang | Vorgänger → Nachfolger | Dauer | gedruckt FAZ/FEZ · SAZ/SEZ |
+|---|---|---|---|---|
+| 1 | Projektstart Plausibilitätsprüfung | – → 2, 3 | 0 | 1/1 · 2/2 |
+| 2 | Dokumentation sichten | 1 → 4 | 14 | 2/16 · 3/17 |
+| 3 | Vorort-Kontrolle | 1 → 4 | 18 | 2/20 · 3/21 |
+| 4 | Prüfbericht erstellen | 2, 3 → 5 | 7 | 21/28 · 22/29 |
+| 5 | Projektende Verifizierung | 4 → – | 0 | 29/29 · 30/30 |
 
-Ziele sind Kundenzufriedenheit und gesellschaftlicher Nutzen. {cite(323)}
+</Tafel>
 
-<Columns>
-<Card compact tone="accent" title={<>EFQM 2014 · Befähiger 50 % {cite(325)}</>}>
+**Kritischer Pfad** (blau): **1 → 3 → 4 → 5**, normaler Pfad über 2. <Abgeleitet />Ohne Zusatzabstände **18 + 7 = 25** gegenüber 14 + 7 = 21. Vorwärts das **späteste Vorgängerende**, rückwärts den **frühesten Nachfolgerstart** nehmen. Bei festem frühestmöglichem Projektende: **GP = SAZ − FAZ = SEZ − FEZ**, für Vorgang 2 **vier Einheiten**, kritisch **null**. Die gedruckten Knoten haben zusätzliche Schritte und SAZ jeweils um eins über FAZ – daraus allein lässt sich der kritische Pfad nicht per Nullpuffer bestimmen. {cite(295)}
 
-Je **10 %** · Führung · Mitarbeiter · Strategie · Partnerschaften und Ressourcen · Prozesse, Produkte und Dienstleistungen.
+**Problementscheidungsplan** · sammelt **Störungen bereits in der Planungsphase** und entwickelt **Gegenmaßnahmen**: Ziel → Prozessschritte → mögliche Störungen je Schritt → mehrere Gegenmaßnahmen je Störung. Kreuz = verworfen, Haken = ausgewählt, gestrichelt = weitere Zweige; im ausgeführten Ast zwei verworfen, eine gewählt. {cite(296)}
 
-</Card>
-<Card compact tone="positive" title="Ergebnisse 50 %">
+<Entscheidungsplan title={<>Problementscheidungsplan {cite(296)}</>} />
 
-Je **10 %** · Mitarbeiter · Gesellschaft. Je **15 %** · Kunden · Schlüsselergebnisse.
-
-</Card>
-</Columns>
-
-**RADAR** · Ergebnisse festlegen → Vorgehen planen → umsetzen → bewerten und überprüfen. {cite(326)}
+**Zusammenspiel** {cite(297)} · **7Q** mit Fehlererfassung und Fehleranalyse führt zu **7M**, dort Affinität und Relation → beide münden ins **Baumdiagramm** → Verzweigung in Matrix-Daten-Analyse und Matrixdiagramm → vom Matrixdiagramm zu Entscheidungsbaum und **Netzplan**.
 
 </section>
 
-<section id="quellen">
+<section id="systeme" className="qmh-sec">
+
+<Auftakt>
+
+## 10 · Wie wird QM normiert, auditiert und zertifiziert?
+
+<Zeitbudget min={105} />
+
+**Normen und Richtlinien standardisieren und stellen Forderungen.** Vier Fragen getrennt stellen – welche Ebene, welche Branche, welcher Inhalt, welche Art? **Branchenneutral oder branchenspezifisch.** {cite(300)}
+
+</Auftakt>
+
+<Blatt art="satz" marke="Definition" kopf="Normung und Norm (S. 301)">
+
+**Normung** ist planmäßige gemeinschaftliche Vereinheitlichung durch interessierte Kreise, für materielle und immaterielle Gegenstände zum Nutzen der Allgemeinheit (DIN 820-1:2009-05). Eine **Norm** ist ein im Konsens erstelltes, von anerkannter Institution angenommenes Dokument (DIN EN 45020:2007-03, ISO/IEC Guide 2:2004) mit Regeln, Leitlinien oder Merkmalen für Tätigkeiten oder Ergebnisse zur allgemeinen wiederholten Anwendung, Ziel optimaler Ordnungsgrad im jeweiligen Kontext. {cite(301)}
+
+</Blatt>
+
+Interessierte Parteien erarbeiten Normen, Normung schafft Ordnung und informiert im Fachgebiet. **National, regional und international unterscheiden.** {cite(301)} {cite(303)} Normen stellen laut Folie den **Stand der Technik** dar. {cite(302)}
+
+<Tafel art="register">
+
+| Ebene {cite(302)} | Institution | Wirkung |
+|---|---|---|
+| national | **DIN** Deutsches Institut für Normung e. V. | laut Folie allein für Herausgabe Deutscher Normen zuständig |
+| europäisch | **EN** durch CEN und CENELEC | ISO und EN bauen Handelshemmnisse ab und fördern Welthandel |
+| international | **ISO** (International Organization for Standardization) | |
+
+</Tafel>
+
+<Tafel art="register">
+
+| Normart {cite(303)} | regelt |
+|---|---|
+| **Verständigungsnormen** | legen Begriffe, Zeichen und Systeme fest |
+| **Verfahrensnormen** | regeln Abläufe, Merkmale und Merkmalswerte von Tätigkeiten, Verfahren und Prozessen |
+| **Produktnormen** | regeln Merkmale und Werte materieller und immaterieller Produkte einschließlich Dienstleistungen |
+
+</Tafel>
+
+**Zweite Einteilung · Grundnormung in QM, Statistik und Nachbargebieten** {cite(304)} · Begriffsnormen · Normen über statistische Verfahren · Normen zu QM-Verfahren und QM-Systemen · Normen in verwandten Gebieten · Normen über Zertifizierungsgrundlagen. Nicht mit den drei Normarten oben verwechseln: dort nach Regelungsinhalt (Verständigung, Verfahren, Produkt), hier nach Fachgebiet der Grundnormung.
+
+<Abgeleitet />Herleitung – Begriff einer Dienstleistung → Verständigung, Ablauf ihrer Erbringung → Verfahren, geforderte Ergebnismerkmale → Produkt. {cite(303)}
+
+### Normenfamilie und Branchen
+
+<Tafel art="register">
+
+| Norm {cite(305)} {cite(308)} {cite(314)} | Inhalt |
+|---|---|
+| **DIN EN ISO 9000:2005** | liefert Grundlagen und Begriffe |
+| **DIN EN ISO 9001:2008** | stellt Anforderungen |
+| **DIN EN ISO 9004:2009** | dient Leistungsverbesserung |
+| DIN EN ISO 14001:2009 | stellt Anforderungen an Umweltmanagementsysteme |
+| **EN ISO 19011:2011** | als Auditleitfaden für QM- und/oder Umweltmanagementsysteme |
+
+</Tafel>
+
+Im Familienbild richten sich alle vier Beiträge auf das QMS. Für einen Anforderungsnachweis 9001 wählen, für Auditmethodik 19011. {cite(314)} **Branchenergänzungen** zur ISO 9000 ff. konkretisieren die neutrale Basis, daneben listet F. 359 eigene Regelwerke: Automobilindustrie **VDA 6.1** für QM-Systemaudit · **DIN EN ISO 13485** für regulatorische Anforderungen an Medizinprodukte-QMS · **GMP** – Good Manufacturing Practice, gute Herstellungspraktik in der Rubrik Medizin. {cite(306)} {cite(307)}
+
+### Vom QM-System zum integrierten Managementsystem
+
+Im **integrierten Managementsystem** stehen QM, Facility-, Risiko- und Umweltmanagement unter einem Dach. Normforderungen (Bild nennt ISO 9000), Business Excellence mit Qualitätspreisen und EFQM sowie TQM-Philosophie wirken auf das QMS. {cite(309)}
+
+<Kette label="Entwicklungsstufen" steps={[
+  {t:'Qualitätskontrolle'},{t:'Qualitätssicherung'},{t:'Qualitätssicherungssysteme'},{t:'QM-Systeme'},{t:'TQM'},{t:'integrierte Managementsysteme'},
+]} />
+
+Umwelt-, Arbeitsschutz- und Risikomanagement sowie Prozessorientierung als weitere Entwicklungen einordnen. {cite(310)}
+
+<Doppel breit="links">
+<QmsHaus title={<>QM-System als Haus {cite(311)}</>} dach={['Qualitätspolitik','Dach über den Rahmenbedingungen']} links={['Aufbauorganisation','Stellen und Zuständigkeiten','Organigramm GL und QM']} rechts={['Ablauforganisation','Prozessfolgen und','Entscheidungen (Flussbild)']} basis={['Mittel und Ressourcen','Personal, Finanzen, Infrastruktur, Arbeitsumgebung']} />
+<div>
+
+**Qualitätspolitik** bildet das Dach über den Rahmenbedingungen. **Aufbauorganisation** ordnet Stellen und Zuständigkeiten (Organigramm GL und QM). **Ablauforganisation** ordnet Prozessfolgen und Entscheidungen (Flussbild). **Mittel und Ressourcen** tragen beide – Personal, Finanzen, Infrastruktur, Arbeitsumgebung. {cite(311)}
+
+</div>
+</Doppel>
+
+**QMS in neun Schritten einführen** {cite(312)}
+
+<Tafel art="register">
+
+| Nr. | Schritt | Inhalt |
+|---|---|---|
+| 1 | Vorbereitung | Projekt abgrenzen, Zuständigkeit, Termine, Kapazität und Kosten planen |
+| 2 | Ziele definieren | Qualitätspolitik und Ziele bestimmen, kommunizieren, Einführungsveranstaltung für Mitarbeiter |
+| 3 | Istaufnahme | betriebliche Abläufe, Prozesse, Q- und P-Merkmale, Fehler und Kosten beschreiben |
+| 4 | Abweichungsanalyse | Soll/Ist vergleichen, Schwachstellen, Optimierung und Normen berücksichtigen |
+| 5 | QM-System festlegen | Handbuch, Prozesse und Anweisungen beschreiben |
+| 6 | Maßnahmen umsetzen | die im QMS festgelegt wurden |
+| 7 | Validierung | Wirksamkeit mit internen Audits und Reports prüfen |
+| 8 | Zertifizierung vorbereiten | Zertifizierer, Mitarbeiter, Dokumentation und Korrekturmaßnahmen koordinieren |
+| 9 | Zertifizierung | QM-System auditieren lassen |
+
+</Tafel>
+
+### Prozessmodell und Normabschnitte
+
+<Prozessmodell title={<>Prozessorientiertes QM-Modell {cite(178)} {cite(313)}</>} l={{
+  parteien:['Kunden /','interessierte','Parteien'], forderungen:['Forderungen'], zufriedenheit:['Zufrieden-','heit'],
+  leitung:'Verantwortung der Leitung', ressourcen:['Ressourcen-','management'], messung:['Messung, Analyse,','Verbesserung'],
+  realisierung:'Produktrealisierung', mitte:['Ständige Verbesserung','des QMS'], eingabe:'Eingabe', ergebnis:'Produkt',
+}} />
+
+Interessierte Parteien stellen Forderungen, die als Eingabe in die Produktrealisierung eingehen. Das Ergebnis Produkt geht an die Parteien. Innen: Verantwortung der Leitung → Ressourcenmanagement → Produktrealisierung → Messen, Analyse, Verbesserung → zurück zur Leitung. {cite(313)} Gestrichelte Information verbindet Kunden mit Leitung sowie Kundenzufriedenheit mit Messung und Analyse. {cite(178)} Ständige Verbesserung des QMS als übergeordnetes Ziel – aus Rückmeldungen über die Leitung Ressourcen und Realisierung anpassen (Anwendung). {cite(313)}
+
+<Tafel art="register">
+
+| ISO 9001 {cite(315)} | Inhalt |
+|---|---|
+| **Abschnitt 4 QMS** | allgemeine und dokumentierte Anforderungen, QM-Handbuch, Lenkung von Dokumenten und Aufzeichnungen |
+| **Abschnitt 5** | Verantwortung der Leitung |
+| **Abschnitt 6** | Management von Ressourcen |
+| **Abschnitt 7** | Produktrealisierung |
+| **Abschnitt 8** | Messung, Analyse und Verbesserung |
+
+</Tafel>
+
+Bei Zertifizierung Umsetzung der konkreten Forderungen aus 4–8 im Unternehmen nachweisen (neun Abschnitte 0–8 im Skriptstand). {cite(315)} <Abgeleitet />Abschnitte 5–8 entsprechen den vier Kästen des Prozessmodells.
+
+<Doppel breit="links">
+<DokuPyramide title={<>Dokumentationspyramide {cite(316)}</>} dach="Qualitätspolitik und Qualitätsziele" ebenen={[
+  ['QM-Handbuch','gesamte Organisation'],
+  ['Prozess- und Verfahrensanweisungen','Abteilung oder Teilbereiche'],
+  ['Arbeits- und Prüfanweisungen','einzelne Tätigkeiten'],
+]} />
+<div>
+
+**Qualitätspolitik und Qualitätsziele** stehen über der Dokumentationspyramide. **Spitze** – QM-Handbuch für gesamte Organisation. **Mitte** – Prozess- und Verfahrensanweisungen für Abteilung oder Teilbereiche. **Basis** – vorgangsbezogene Arbeits- und Prüfanweisungen für einzelne Tätigkeiten. Nach unten steigt der Detaillierungsgrad, nach oben die Eignung zur externen Verteilung. {cite(316)}
+
+</div>
+</Doppel>
+
+### Audit und Zertifizierung
+
+<Blatt art="satz" marke="Definition" kopf="Audit (DIN EN ISO 9000:2005, S. 317)">
+
+Systematischer, unabhängiger und dokumentierter Prozess, um **Auditnachweise zu gewinnen und objektiv auszuwerten**, um den **Erfüllungsgrad der Auditkriterien** zu bestimmen. {cite(317)}
+
+</Blatt>
+
+Audits dienen der kontinuierlichen Verbesserung und sind Forderung der DIN EN ISO 9001:2008. {cite(317)}
+
+<Doppel>
+<Tafel art="register">
+
+| Auditart {cite(318)} | Gegenstand |
+|---|---|
+| **Prozess- bzw. Verfahrensaudit** | Funktionsweise eines Ablaufs, etwa einer Produktionsstraße, meist intern |
+| **Produktaudit** | untersucht das Produkt, etwa durch eine Materialprüfstelle |
+| **Systemaudit** | prüft vorrangig Funktionsfähigkeit des gesamten QMS, typisches QM-Audit |
+
+</Tafel>
+<Tafel art="register">
+
+| Partei {cite(319)} | Wer prüft wen? |
+|---|---|
+| **First Party** intern | Unternehmensleitung initiiert, eigene interne Auditoren führen durch |
+| **Second Party** extern | Audit in der Lieferantenorganisation |
+| **Third Party** extern | Zertifizierungsstelle prüft im Auftrag der Geschäftsleitung zum Zertifikatserwerb |
+
+</Tafel>
+</Doppel>
+
+<Abgeleitet />Herleitung – prüft die Zertifizierungsstelle das gesamte QMS, ist es zugleich **Systemaudit und Third Party**. Ein Kunde kann beim Lieferanten einen Prozess prüfen (**Second Party**). {cite(318)} {cite(319)}
+
+**Auditablauf** in drei Phasen mit je zwei Schritten {cite(320)}
+
+<Kette label="Auditablauf (S. 320)" steps={[
+  {k:'Vorbereitung',t:'Planen',d:'1 – Auditplan erstellen und freigeben lassen · 2 – zu auditierende Bereiche informieren und Auditfrageliste erstellen'},
+  {k:'Durchführung',t:'Prüfen',d:'1 – Einführungsgespräch führen, Nachweise sammeln · 2 – Konsens finden und Abschlussgespräch führen'},
+  {k:'Nachbereitung',t:'Verbessern',d:'1 – Auditbericht erstellen · 2 – KVP-Maßnahmen verabschieden und überwachen'},
+]} loop="Bei Bedarf Nachaudit durchführen, gestrichelter Rückweg zur Planung" />
+
+<Blatt art="platte" kopf={<>Zertifizierungsablauf {cite(321)}</>}>
+
+**Erstinformation über Zertifizierer** – Leistungsspektrum, Angebot kalkulieren, Auftrag oder Vertrag → **Systemanalyse** – QMS vorab beurteilen, Dokumentation prüfen und bewerten, Schwachstellen erläutern → Zeitplan des Zertifizierungsaudits erstellen und abstimmen, über Weiterführung entscheiden → **Voraudit** (laut direktem Umgehungspfeil optional; gemeinsam festgelegte Bereiche oder Prozesse beurteilen; Kurzbericht des Voraudits zeigt Handlungsbedarf und Verbesserungspotenziale) → **Zertifizierungsaudit** prüft und bewertet das QMS umfassend, Auditbericht hält Abweichungen fest → Unternehmen führt Korrekturmaßnahmen durch. Zertifikat erst nach positiver Entscheidung erteilen.
+
+</Blatt>
+
+<AuditZeitachse title={<>Audit-Zeitplan im Beispiel {cite(322)}</>} intern={['1','2','3','4']} extern={['07/2007 · Zertifizierung','07/2008 · 1. Überwachung','07/2009 · 2. Überwachung','07/2010 · Wiederholung']} />
+
+Gezeigte **Zertifikatsgültigkeit drei Jahre** ab Zertifizierung. Zwei externe Überwachungen, dann Wiederholungsaudit für neues Zertifikat. Beispiel – intern First Party 1 bis 4 jeweils im Januar 2007, 2008, 2009, 2010. Erstes internes Audit vor Zertifizierung. Extern Third Party 07/2007 Zertifizierung, 07/2008 erste und 07/2009 zweite Überwachung, 07/2010 Wiederholung. {cite(322)}
+
+### TQM und Excellence
+
+**Total Quality Management (TQM)** ist umfassendes QM, das laut ISO 9000 die gesamte Organisation einschließt. Ursprüngliche Führungsmethode nach HeWa95 – alle Mitglieder wirken mit, Qualität steht im Mittelpunkt. Kundenzufriedenheit soll langfristigen Geschäftserfolg und Nutzen für Organisationsmitglieder und Gesellschaft ermöglichen. {cite(323)}
+
+TQM weist den Weg zu Business Excellence. EFQM bündelt **acht Leitgedanken** (LEP 2010): {cite(324)} Ausgewogene Ergebnisse erzielen · Nutzen für Kunden schaffen · Mit Vision, Inspiration und Integrität führen · Mit Prozessen managen · Durch Mitarbeiterinnen und Mitarbeiter erfolgreich sein · Innovation und Kreativität fördern · Partnerschaften aufbauen · Verantwortung für eine nachhaltige Zukunft übernehmen.
+
+<Efqm title={<>EFQM-Modell für Excellence 2014 {cite(325)}</>} befaehiger={[
+  {n:1,t:'Führung',w:10},{n:2,t:'Mitarbeiterinnen und Mitarbeiter',w:10},{n:3,t:'Strategie',w:10},{n:4,t:'Partnerschaften und Ressourcen',w:10},{n:5,t:'Prozesse, Produkte, Dienstl.',w:10},
+]} ergebnisse={[
+  {n:6,t:'Mitarbeiterbezogene Ergebnisse',w:10},{n:7,t:'Kundenbezogene Ergebnisse',w:15},{n:8,t:'Gesellschaftsbez. Ergebnisse',w:10},{n:9,t:'Schlüsselergebnisse',w:15},
+]} rueck="Lernen, Kreativität, Innovation und Agilität" />
+
+European Quality Award (EQA) als Preiskontext, EFQM-Modell für Excellence (LEP 2014) mit **fünf Befähigern und vier Ergebniskriterien**; Kriterien und Gewichte stehen in der Grafik (dort gekürzt: 5 = Prozesse, Produkte und Dienstleistungen, 8 = Gesellschaftsbezogene Ergebnisse). Lesen: vorwärts von Befähigern zu Ergebnissen, zurück über Lernen, Kreativität, Innovation und Agilität. {cite(325)} <Abgeleitet />Herleitung – Befähiger 5 × 10 % = 50 %, Ergebnisse 10 + 15 + 10 + 15 = 50 Prozentpunkte, zusammen 100 %.
+
+<Tafel art="register">
+
+| RADAR (EFQM99) {cite(326)} | Leitfrage |
+|---|---|
+| **Results** | konkretes Ziel der Aktivität festlegen, finanzielle und operative Leistungen sowie Wahrnehmung durch Interessengruppen berücksichtigen |
+| **Approach** | fundiertes Vorgehen mit Zielvereinbarungen für heutige und künftige Ergebnisse planen. Welche Methode realisiert das Ziel? |
+| **Deployment** | Vorgehen systematisch und vollständig in der Organisation umsetzen. Wie erreichen die Pläne alle betroffenen und beteiligten Bereiche? |
+| **Assessment & Review** | Leistung des Vorgehens messen. Woran erkennt man Erfolg oder Misserfolg und was wurde gelernt? |
+
+</Tafel>
+
+Vier Blöcke, letzter verbindet Bewertung und Überprüfung. {cite(326)} <Abgeleitet />Abgeleiteter Fall – Fehler im Ablauf senken, Prüfanweisung planen, in allen betroffenen Bereichen einsetzen, Fehler vor und nach Einführung vergleichen und Anweisung nachsteuern.
+
+<Tafel art="register">
+
+| Qualitätspreis {cite(327)} | Land · Kern |
+|---|---|
+| **Ludwig-Erhard-Preis** | Deutschland · Deutscher Ludwig-Erhard-Preis nutzt das EFQM-Modell für Excellence als Referenz |
+| **Deming Application Prize** | Japan, erstmals 1951, laut Folie Beginn der Verbreitung umfassender Qualität |
+| **Malcolm Baldrige National Quality Award** | USA, Förderung des Qualitätsbewusstseins amerikanischer Unternehmen |
+
+</Tafel>
+
+</section>
+
+<section id="quellen" className="qmh-sec">
 
 <NurLesen title="Quellen und Hinweise zum Skriptstand">
 
@@ -593,14 +2293,21 @@ Je **10 %** · Mitarbeiter · Gesellschaft. Je **15 %** · Kunden · Schlüssele
 
 **AB 1** · „202411 HDBW WS2425 Vorlesung Qualitätsmanagement – Gesamte Unterlagen Prozessmanagement (1).pdf“, Seite 1 von 7, Prozessidentifikation und -abgrenzung „Beschaffung durchführen“. {cite('AB1')}
 
-- **Zehnerregel und Kano** · Die Verbindung der gedruckten Faktoren ist schematisch, die Kano-Kurven sind qualitativ. {cite(41)} {cite(58)}
-- **Ordinale Merkmale** · Die Folie verneint die Rangfolge ordinaler Merkmale. Der Hefteintrag folgt dem Notenbeispiel. {cite(142)}
-- **Prozessphasen** · Der Ablauf folgt der Übersicht. {cite(181)} Die Detailfolien benennen Phase 3 und 4 anders. {cite(187)} Im Turtle-Modell steht zweimal „Womit?“; unten links sind Kennzahlen gemeint. {cite(186)}
-- **Qualitätssicherung** · Das Skript nennt sie als vierte QM-Aufgabe, definiert sie im Ausschnitt aber nicht eigens. {cite(123)}
-- **Störungskosten** · Für 2.180 Minuten nennt die Übersicht 3.678,75 €. {cite(220)} Die Detailkosten ergeben **abgeleitet** 3.684,20 €. {cite('222–223')}
-- **QFD** · Der Text nennt 31 % für den Kraftaufwand. {cite(252)} Die Tabellen zeigen 49 %, die Prozentzeile ergibt **abgeleitet** 110 %. {cite('253–254')}
-- **Statistik** · Die Intervallanteile sind gedruckt. {cite(274)} Der Ausschnitt nennt Korrelation und Brainstorming als Q7. {cite(266)} Die Folien 316–327 und 331–334 fehlen. {cite(279)} {cite(282)}
-- **Modellstand** · Die ISO-Zuordnung folgt der dargestellten Normenfamilie. {cite(314)} Die Gewichte gehören zum EFQM-Modell von 2014. {cite(325)}
+<Register>
+
+<Eintrag>**Zehnerregel und Kano** · Die Verbindung der gedruckten Faktoren ist schematisch, die Kano-Kurven sind qualitativ. {cite(41)} {cite(58)}</Eintrag>
+<Eintrag>**Ordinale Merkmale** · Die Folie verneint die Rangfolge ordinaler Merkmale. Der Hefteintrag folgt dem Notenbeispiel. {cite(142)}</Eintrag>
+<Eintrag>**Prozessphasen** · Der Ablauf folgt der Übersicht. {cite(181)} Die Detailfolien benennen Phase 3 und 4 anders. {cite(187)} Im Turtle-Modell steht zweimal „Womit?“; unten links sind Kennzahlen gemeint. {cite(186)}</Eintrag>
+<Eintrag>**Qualitätssicherung** · Das Skript nennt sie als vierte QM-Aufgabe, definiert sie im Ausschnitt aber nicht eigens. {cite(123)}</Eintrag>
+<Eintrag>**Störungskosten** · Für 2.180 Minuten nennt die Übersicht 3.678,75 €. {cite(220)} Die Detailkosten ergeben **abgeleitet** 3.684,20 €. {cite(222)} {cite(223)}</Eintrag>
+<Eintrag>**Wirkungsgrad-Tabelle** · Die Zeile S Qualitätsprüfung (750 min → 1.125,00 €) entspricht 1,50 €/min, die übrigen Zeilen **abgeleitet** 1,6875 €/min (101,25 €/h). Die S-Summe 7.480,14 € passt zu den gedruckten Zeilen. {cite(220)}</Eintrag>
+<Eintrag>**QFD** · Der Text nennt 31 % für den Kraftaufwand. {cite(252)} Die Tabellen zeigen 49 %, die Prozentzeile ergibt **abgeleitet** 110 %. Die absoluten Spaltenwerte passen zur Matrix, **abgeleitet** Summe 241 und Kraftaufwand 87 / 241 ≈ 36,1 %. {cite(253)} {cite(254)}</Eintrag>
+<Eintrag>**Statistik** · Die Intervallanteile sind gedruckt. {cite(274)} Der Ausschnitt nennt Korrelation und Brainstorming als Q7. {cite(266)} Die Folien 316–327 und 331–334 fehlen. {cite(279)} {cite(282)}</Eintrag>
+<Eintrag>**Modellstand** · Die ISO-Zuordnung folgt der dargestellten Normenfamilie. {cite(314)} Die Gewichte gehören zum EFQM-Modell von 2014. {cite(325)}</Eintrag>
+<Eintrag>**Lieferantenbewertung QZ1** · Die gedruckte Rechnung führt auf −409,32, der Bogen weist 97,56 aus; der Hefteintrag rechnet mit dem Bogenwert weiter (Abschnitt 4). {cite(114)} {cite(120)}</Eintrag>
+<Eintrag>**Pareto und Netzplan** · Einzelprodukte (701,48 statt 701,40 €) und Druckanteile (2,4 statt 2,6 %, kumuliert 75,3 statt 75,2 %) weichen von der Kontrollrechnung ab; die gedruckten Knoten des Netzplans tragen zusätzliche Abstände (Abschnitt 9). {cite(282)} {cite(295)}</Eintrag>
+
+</Register>
 
 </NurLesen>
 

@@ -1,0 +1,52 @@
+/* Studio QM 2 · gemeinsame Grundlagen der Kapitel 3, 4, 6 und 7.
+   Zeichnungsbeschriftung in einer DIN-Schrift (Systemschrift), Lesetext in
+   der Schrift der Lernansicht. Nur Klassen mit Präfix v2-qm2. */
+
+.v2-qm2-fig { margin: 0; min-width: 0; --v2-qm2-din: 'Bahnschrift', 'DIN Alternate', 'DIN Next LT Pro', var(--font-family); }
+.v2-qm2-draw { min-width: 0; }
+.v2-qm2-draw > svg { display: block; width: 100%; height: auto; }
+.v2-qm2-draw text { font-family: var(--v2-qm2-din); }
+.v2-qm2-cap { margin-top: 0.75rem; max-width: 86ch; font-size: 0.8rem; line-height: 1.55; color: var(--color-text-muted); }
+.v2-qm2-cap i { font-style: italic; }
+
+/* Teilstück eines Abschnitts: richtet Überschrift und Zeichnung an derselben
+   Kante aus und öffnet nach oben Raum. */
+.v2-qm2-teil { display: flex; flex-direction: column; gap: 1.15rem; min-width: 0; margin-top: 1.6rem; }
+.v2-qm2-teil > h4 { font-size: 1.28rem; letter-spacing: -0.018em; }
+.v2-qm2-teil > p, .v2-qm2-text { max-width: 74ch; font-size: 0.97rem; line-height: 1.68; color: var(--color-text-secondary); }
+.v2-qm2-text b, .v2-qm2-satz b { font-weight: 650; color: var(--color-text-primary); }
+
+/* Erläuterungen, die per Marke auf eine Stelle der Zeichnung zeigen. */
+.v2-qm2-marken { display: grid; gap: 0.9rem 2rem; list-style: none; margin: 0; padding: 0; font-size: 0.93rem; line-height: 1.58; color: var(--color-text-secondary); }
+.v2-qm2-marken li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0.6rem; }
+.v2-qm2-marken li > b { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--color-text-primary); color: var(--learning-sheet-bg); font-size: 0.82rem; }
+.v2-qm2-marken strong { font-weight: 650; color: var(--color-text-primary); }
+@media (min-width: 860px) { .v2-qm2-marken { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); } }
+
+.v2-qm2-zwei { display: grid; gap: 1.5rem 2.75rem; min-width: 0; }
+.v2-qm2-zwei > * { min-width: 0; }
+@media (min-width: 860px) {
+  .v2-qm2-zwei { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .v2-qm2-zwei--links { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  .v2-qm2-zwei--rechts { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); }
+}
+
+.v2-qm2-satz { max-width: 48ch; font-size: clamp(1.12rem, 1rem + 0.55vw, 1.42rem); font-weight: 520; line-height: 1.38; letter-spacing: -0.012em; color: var(--color-text-primary); text-wrap: pretty; }
+.v2-qm2-satz em { font-style: normal; color: color-mix(in srgb, var(--color-module-teal) 70%, var(--color-text-primary)); }
+
+.v2-qm2-def { display: grid; gap: 0.35rem 2rem; padding-block: 0.4rem; }
+.v2-qm2-def dfn { font-style: normal; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.15rem); font-weight: 720; line-height: 1.08; letter-spacing: -0.03em; color: color-mix(in srgb, var(--color-module-teal) 70%, var(--color-text-primary)); overflow-wrap: break-word; hyphens: auto; }
+.v2-qm2-def p { max-width: 66ch; font-size: 1.05rem; line-height: 1.6; color: var(--color-text-primary); }
+.v2-qm2-def p b { font-weight: 680; }
+.v2-qm2-def .v2-qm2-def__folge { margin-top: 0.55rem; font-size: 0.95rem; color: var(--color-text-secondary); }
+.v2-qm2-def cite { display: block; margin-top: 0.45rem; font-size: 0.78rem; color: var(--color-text-muted); }
+@media (min-width: 860px) { .v2-qm2-def { grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); align-items: baseline; } }
+
+.v2-qm2-befund { display: grid; gap: 0.3rem 2rem; padding-top: 0.85rem; border-top: 1px dashed color-mix(in srgb, var(--color-warning) 60%, var(--color-border)); font-size: 0.86rem; line-height: 1.6; color: var(--color-text-secondary); }
+.v2-qm2-befund > strong { font-weight: 650; color: var(--color-on-warning-subtle); }
+.v2-qm2-befund b { font-weight: 650; color: var(--color-text-primary); }
+@media (min-width: 860px) { .v2-qm2-befund { grid-template-columns: minmax(0, 0.3fr) minmax(0, 1fr); } }
+
+@media print {
+  .v2-qm2-befund, .v2-qm2-def { break-inside: avoid; }
+}

@@ -1,3 +1,4 @@
+import { ReadingWindow } from './ReadingWindow.jsx';
 import { useMemo } from 'react';
 import katex from 'katex';
 
@@ -22,7 +23,9 @@ export function Formula({ expr, children, display = true, title, legend, inline 
           {title}
         </figcaption>
       )}
-      <div className="overflow-x-auto px-4 py-5 text-center text-foreground" dangerouslySetInnerHTML={{ __html: html }} />
+      <ReadingWindow className="overflow-x-auto px-4 py-5 text-center text-foreground">
+        <div dangerouslySetInnerHTML={{ __html: html }} />
+      </ReadingWindow>
       {legend?.length > 0 && (
         <dl className="grid grid-cols-1 gap-x-6 gap-y-1.5 border-t border-border px-4 py-3 text-sm sm:grid-cols-2">
           {legend.map((item, i) => (

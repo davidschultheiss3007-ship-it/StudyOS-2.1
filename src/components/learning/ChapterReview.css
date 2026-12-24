@@ -1,0 +1,43 @@
+.chapter-review {
+  --ink: color-mix(in srgb, var(--subject) 48%, var(--color-text-primary));
+  margin-block: 4rem 1rem;
+  border-block-start: 3px solid var(--ink);
+  color: var(--color-text-primary);
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+.chapter-review h3 { font-weight: 650; letter-spacing: -.025em; font-size: 1.24rem; line-height: 1.25; }
+.chapter-review__summary, .chapter-review__spread { display: grid; gap: 1.25rem; padding-block: 1.8rem; }
+.chapter-review__summary { border-bottom: 1px solid var(--learning-sheet-border); }
+.chapter-review__summary h3 { color: var(--ink); font: 500 clamp(1.7rem, 4cqi, 2.45rem)/1.1 Georgia, serif; }
+.chapter-review__summary ol { counter-reset: insight; }
+.chapter-review__summary li { display: grid; grid-template-columns: 2rem 1fr; line-height: 1.65; }
+.chapter-review__summary li + li { margin-top: .9rem; }
+.chapter-review__summary li::before {
+  counter-increment: insight;
+  content: counter(insight, decimal-leading-zero);
+  color: var(--ink);
+  font: 600 .78rem/2 var(--font-mono, monospace);
+}
+.chapter-review__spread { color: var(--color-text-secondary); font-size: .92rem; line-height: 1.6; }
+.chapter-review__spread h3 { color: var(--color-text-primary); }
+.chapter-review__help { padding-block: .72rem; font-size: .9rem; }
+.chapter-review button { display: flex; align-items: baseline; gap: .65rem; padding-block: .72rem; text-align: left; width: 100%; }
+.chapter-review button svg { flex: none; align-self: flex-start; margin-top: .22rem; color: var(--ink); }
+.chapter-review button:hover, .chapter-review button[aria-pressed=true] { color: var(--ink); }
+.chapter-review__spread li { border-block-end: 1px solid var(--learning-sheet-border); }
+.chapter-review__filter { font-size: .9rem; color: var(--ink); font-weight: 600; }
+.chapter-review__pitfalls h3 { color: var(--learning-warning-text); }
+.chapter-review__pitfalls li { padding: .8rem 0 .8rem 1.15rem; position: relative; }
+.chapter-review__pitfalls li::before { content: '×'; position: absolute; left: 0; color: var(--learning-warning-text); }
+@container (min-width: 42rem) {
+  .chapter-review__summary { grid-template-columns: 1fr 2.5fr; }
+  .chapter-review__spread:has(> div + div) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; }
+}
+@media screen { .chapter-review .is-filtered { display: none; } }
+@media print {
+  .chapter-review { container-type: normal; margin-top: 1rem; }
+  .chapter-review .chapter-review__filter, .chapter-review__help, .chapter-review button svg { display: none; }
+  .chapter-review li { break-inside: avoid; }
+  .chapter-review h3 { break-after: avoid; }
+}

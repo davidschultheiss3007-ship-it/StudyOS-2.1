@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { useLocation, useParams } from 'react-router-dom';
+import { Suspense, useEffect, useState } from 'react';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { Check, FileText, Clock } from 'lucide-react';
 import { getTopicById, getModuleById } from '@/data/moduleRegistry.js';
 import { getSemesterById } from '@/data/semesters.js';
@@ -11,7 +11,17 @@ import { Badge } from '@/components/ui/Badge.jsx';
 import { PageShell, PageError } from '@/components/layout/PageShell.jsx';
 import { markTopicDone, unmarkTopicDone, isTopicDone, setLastTopic } from '@/app/storage.js';
 
+// Mount the scroll spy and deep-link effect only after the MDX is in the DOM.
 export function Topic() {
+  const { moduleId, topicId } = useParams();
+  return (
+    <Suspense key={`${moduleId}/${topicId}`} fallback={<PageShell><p role="status" className="mt-12">Thema wird geladen …</p></PageShell>}>
+      <TopicPage />
+    </Suspense>
+  );
+}
+
+function TopicPage() {
   const { moduleId, topicId } = useParams();
   const { hash } = useLocation();
   const [doneState, setDoneState] = useState(() => ({ topicId, value: isTopicDone(topicId) }));
@@ -21,6 +31,10 @@ export function Topic() {
   const topicMeta = mod?.topics?.find(t => t.id === topicId) ?? null;
   const topic = topicContent ?? topicMeta;
   const done = doneState.topicId === topicId ? doneState.value : isTopicDone(topicId);
+
+  useEffect(() => {
+    if (mod?.semesterId === 'semester-5' && topicContent) setLastTopic(moduleId, topicId);
+  }, [mod, moduleId, topicId, topicContent]);
 
   useEffect(() => {
     const id = hash.slice(1);
@@ -49,6 +63,7 @@ export function Topic() {
 
   if (!mod || !topic) return <PageError message="Topic nicht gefunden." />;
 
+  const fifth = mod.semesterId === 'semester-5';
   const hasContent = topicContent !== null && (topicContent?.sections?.length ?? 0) > 0;
   const semester = getSemesterById(mod.semesterId);
   const allTopics = mod.topics ?? [];
@@ -70,10 +85,10 @@ export function Topic() {
 
   return (
     <>
-      <TopicEdgeNavigation moduleId={moduleId} prevTopic={prevTopic} nextTopic={nextTopic} />
+      {!fifth && <TopicEdgeNavigation moduleId={moduleId} prevTopic={prevTopic} nextTopic={nextTopic} />}
       {/* pt clears the fixed menu button (top-left, ~58px) so it never overlaps the heading */}
       <PageShell wide className="pt-16 lg:px-12">
-        <div className="mx-auto max-w-[var(--reading-max-width)]">
+        <div className={fifth ? 's5-reader' : 'mx-auto max-w-[var(--reading-max-width)]'} style={fifth ? { '--subject': mod.accent } : undefined}>
           <Breadcrumbs items={[
             { label: 'Startseite', to: '/' },
             { label: semester?.title ?? mod.semesterId, to: `/semester/${mod.semesterId}` },
@@ -81,13 +96,20 @@ export function Topic() {
             { label: topic.title },
           ]} />
 
+          {fifth && <div className="s5-position">
+            {allTopics.map((item, index) => (
+              <Link key={item.id} to={`/topic/${moduleId}/${item.id}`} aria-current={index === currentIdx ? 'page' : undefined}
+                title={item.title} aria-label={item.title} />
+            ))}
+            <span>Thema {currentIdx + 1} von {allTopics.length}</span>
+          </div>}
           <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
             <h1 className="min-w-0 text-2xl font-bold leading-tight tracking-[-0.02em] text-foreground [overflow-wrap:break-word] max-sm:hyphens-auto max-sm:[hyphenate-limit-chars:20_8_8]">{topic.title}</h1>
-            <Button variant={done && hasContent ? 'success' : 'secondary'} onClick={toggleDone} disabled={!hasContent}>
+            {(!fifth || !hasContent) && <Button variant={done && hasContent ? 'success' : 'secondary'} onClick={toggleDone} disabled={!hasContent}>
               {done && hasContent ? (
                 <><Check className="size-4" strokeWidth={2.5} /> Erledigt</>
               ) : hasContent ? 'Als erledigt markieren' : 'Noch kein Inhalt verfügbar'}
-            </Button>
+            </Button>}
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
@@ -96,13 +118,13 @@ export function Topic() {
             {done && hasContent && <Badge variant="success" size="sm">Abgeschlossen</Badge>}
           </div>
 
-          {hasContent && (
+          {hasContent && !fifth && (
             <div className="my-6"><TopicNavigation moduleId={moduleId} prevTopic={prevTopic} nextTopic={nextTopic} position="top" /></div>
           )}
 
           <div className="mt-8">
             {hasContent ? (
-              <FullContentView key={`${moduleId}-${topicId}`} topic={topic} />
+              <FullContentView key={`${moduleId}-${topicId}`} topic={topic} showPosition={fifth} />
             ) : (
               <div className="flex min-h-[clamp(20rem,46vh,28rem)] flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border p-12 text-center text-muted-foreground">
                 <span className="flex size-14 items-center justify-center rounded-full bg-muted text-muted-foreground" aria-hidden="true">
@@ -114,7 +136,15 @@ export function Topic() {
             )}
           </div>
 
-          <div className="mt-12"><TopicNavigation moduleId={moduleId} prevTopic={prevTopic} nextTopic={nextTopic} /></div>
+          {fifth && hasContent && (
+            <div className="s5-end">
+              <Link to={`/module/${moduleId}`} className="text-sm underline underline-offset-4">Zum Inhaltsverzeichnis</Link>
+              <Button variant={done ? 'success' : 'primary'} onClick={toggleDone}>
+                <Check className="size-4" />{done ? 'Erledigt' : 'Als erledigt markieren'}
+              </Button>
+            </div>
+          )}
+          <div className={fifth ? 'mt-12 print:hidden' : 'mt-12'}><TopicNavigation moduleId={moduleId} prevTopic={prevTopic} nextTopic={nextTopic} subjectLabels={fifth} /></div>
         </div>
       </PageShell>
     </>

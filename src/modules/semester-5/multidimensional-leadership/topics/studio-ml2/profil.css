@@ -1,0 +1,33 @@
+.v2-ml2-sprung { margin:1rem; color:var(--color-text-secondary) }
+.v2-ml2-sprung > div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,4.5rem),1fr)); gap:.45rem; margin-top:.7rem }
+.v2-ml2-sprung button { text-align:left; color:var(--learning-purple-text); font-weight:650; font-size:.86rem; padding:.45rem; cursor:pointer }
+.v2-ml2-sprung > div button { background:var(--learning-inset-bg); position:relative; font-variant-numeric:tabular-nums }
+.v2-ml2-sprung button:hover { text-decoration:underline }
+.v2-ml2-sprung button:disabled { cursor:default; color:var(--color-text-secondary) }
+.v2-ml2-sprung button span { display:block; font-size:.8rem; font-weight:450; color:var(--color-text-secondary) }
+.v2-ml2-sprung button i { position:absolute; inset:auto auto 0 0; height:3px; background:var(--color-module-teal) }
+.v2-ml2-testblock h5 { border-block:1px solid var(--learning-sheet-border); background:var(--learning-inset-bg); color:var(--color-text-primary); font-size:.95rem; font-weight:600; padding:.65rem 1rem; margin:0; break-after:avoid }
+.v2-ml2-testblock .mlv-item { border-inline-start:3px solid transparent; break-inside:avoid }
+.v2-ml2-testblock .mlv-item[data-done="true"] { border-inline-start-color:var(--color-module-teal) }
+.v2-ml2-testblock .mlv-item:focus-within { background:color-mix(in srgb,var(--color-module-purple) 8%,transparent) }
+.v2-ml2-schluessel > div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); align-items:center; gap:.65rem; padding:.6rem 0; border-top:1px solid var(--learning-sheet-border) }
+.v2-ml2-schluessel dd { margin:0; display:grid; gap:.25rem; grid-template-columns:repeat(10,minmax(0,1fr)); text-align:center; font-size:.78rem; font-variant-numeric:tabular-nums }
+.v2-ml2-schluessel span { background:var(--learning-inset-bg); padding:.3rem 0 }
+.v2-ml2-schluessel a,.v2-ml2-typen nav a { color:var(--learning-purple-text); text-underline-offset:.2em; text-decoration:underline }
+.v2-ml2-typen nav { display:grid; gap:.65rem 1.2rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); margin-bottom:1.75rem; font-size:.93rem }
+.v2-ml2-typen article { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.4fr); gap:1.4rem; border-top:1px solid var(--v-line); padding:1.25rem 0; align-items:start }
+.v2-ml2-typen header { color:var(--v-sec); font-size:.84rem }
+.v2-ml2-typen h4 { color:var(--v-tone-text); font:600 1.4rem/1.26 var(--v-serif); margin:0 0 .45rem; scroll-margin-top:8rem }
+.v2-ml2-typen article > div { max-width:68ch; color:var(--v-ink); line-height:1.68 }
+.v2-ml2-typen article > div p + p { margin-top:.8rem }
+@media (max-width:760px) {
+  .v2-ml2-typen article { grid-template-columns:1fr; gap:.5rem }
+  .v2-ml2-schluessel dd { grid-template-columns:repeat(5,minmax(0,1fr)) }
+}
+@media print {
+ .v2-ml2-sprung,.v2-ml2-typen nav { display:none }
+ .v2-ml2-typen article { display:block }
+ .v2-ml2-typen header { break-after:avoid }
+}
+.v2-ml2-lesepfad { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.35rem 1rem; margin:.8rem 0; line-height:1.55; color:var(--color-text-secondary) }
+.v2-ml2-lesepfad a { color:var(--learning-purple-text); text-decoration:underline; text-underline-offset:.2em }

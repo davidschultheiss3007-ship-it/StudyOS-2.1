@@ -1,4 +1,4 @@
-// Selbst erstellte Wissenschecks zu Topics 01–09 (keine Fragen der Dozentur).
+// Selbst erstellte Wissenschecks zu Topics 01–12 (keine Fragen der Dozentur).
 // Fachaussagen und Zahlen stammen aus den Topics; eigene Zahlen sind im Fragetext
 // ausdrücklich als „Übungsbeispiel, nicht aus dem Skript“ gekennzeichnet.
 export const questions = [
@@ -601,5 +601,381 @@ export const questions = [
     ],
     correctAnswer: 3,
     explanation: 'ZBB legt Leistungsniveaus fest, ordnet Entscheidungspakete nach Nutzen-Kosten-Verhältnis und realisiert die Wunschliste im Budgetschnitt, soweit Mittel verfügbar sind.',
+  },
+  {
+    id: 'ml-q41',
+    topicId: 'ml-rechenwege-und-formeluebersicht',
+    source: 'Topic 10 · Wertorientierung · Skript 1 S 23–25',
+    type: 'single',
+    question: 'Der operative Gewinn nach Steuern ist positiv, deckt aber die Kapitalkosten der Periode nicht. Wie ist der EVA zu beurteilen?',
+    options: [
+      'Positiv, weil der operative Gewinn positiv ist.',
+      'Negativ, weil der NOPAT unter dem Kapitalkostenbetrag liegt.',
+      'Null, weil Kapitalkosten im NOPAT bereits vollständig abgezogen sind.',
+      'Ohne die zukünftigen EVA lässt sich der heutige EVA nicht bestimmen.'
+    ],
+    correctAnswer: 1,
+    explanation: 'EVA = NOPAT − WACC · Kapital. Erst ein Gewinn oberhalb der Kapitalverzinsung ergibt einen positiven EVA.'
+  },
+  {
+    id: 'ml-q42',
+    topicId: 'ml-rechenwege-und-formeluebersicht',
+    source: 'Topic 10 · Engpassplanung · Weber/Schäffer 2016, S. 326–328',
+    type: 'single',
+    question: 'Eine einzige knappe Maschinenkapazität begrenzt das Produktionsprogramm. Nach welcher Größe priorisierst du Produkte mit positivem Deckungsbeitrag?',
+    options: [
+      'Nach dem höchsten Stückumsatz',
+      'Nach dem höchsten Deckungsbeitrag pro Stück',
+      'Nach der kürzesten Bearbeitungszeit pro Stück',
+      'Nach dem höchsten Deckungsbeitrag je Einheit der knappen Kapazität'
+    ],
+    correctAnswer: 3,
+    explanation: 'Der spezifische Deckungsbeitrag setzt den Stückdeckungsbeitrag ins Verhältnis zum beanspruchten Engpass. Hohe Stückbeiträge können durch eine lange Maschinenbelegung an Attraktivität verlieren.'
+  },
+  {
+    id: 'ml-q43',
+    topicId: 'ml-rechenwege-und-formeluebersicht',
+    source: 'Topic 10 · Mini-Case Bäckerei Hoffmann & Sohn · Übungsfälle, PDF-Seite 2',
+    type: 'single',
+    question: 'Welcher Arbeitsauftrag gehört im Bäckerei-Kurzfall zu Szenario A „Digitalisierung & Vertrauen“?',
+    options: [
+      'Ausschließlich die Kosten des KI-Tools berechnen.',
+      'Die Entscheidung zur Einführung dem Anbieter überlassen.',
+      'Akteure, Interessen und Spannungsfelder analysieren und eine begründete Entscheidung zum KI-Tool treffen.',
+      'Nur die bestehende Organisationsstruktur beschreiben.'
+    ],
+    correctAnswer: 2,
+    explanation: 'Die Geschäftsführung soll die Lage einschließlich der finanziellen Situation einschätzen und entscheiden, ob und wie das Tool eingeführt wird.'
+  },
+  {
+    id: 'ml-q44',
+    topicId: 'ml-pruefungs-playbook',
+    source: 'Topic 11 · Case-Teaser, S. 2 · Stand 01.12.2026',
+    type: 'single',
+    question: 'Welcher Ablauf entspricht dem schriftlichen Live-Case laut Case-Teaser?',
+    options: [
+      '30 Minuten einlesen, dann 60 Minuten ein Szenario bearbeiten.',
+      '60 Minuten einlesen, dann 30 Minuten ein Szenario bearbeiten.',
+      '30 Minuten einlesen, dann alle drei Szenarien in 60 Minuten lösen.',
+      '90 Minuten für jedes der drei Szenarien einplanen.'
+    ],
+    correctAnswer: 0,
+    explanation: 'Auf das Einlesen folgt die Bearbeitung genau eines der drei Szenarien A bis C. Die beiden Abschnitte dauern zusammen 90 Minuten.'
+  },
+  {
+    id: 'ml-q45',
+    topicId: 'ml-pruefungs-playbook',
+    source: 'Topic 11 · Gesamtprüfung, S. 2 · Stand 01.12.2026',
+    type: 'single',
+    question: 'Du strukturierst deine Fallanalyse mit KI. Was gehört anschließend in die Bearbeitung?',
+    options: [
+      'Nur den unbearbeiteten KI-Text übernehmen.',
+      'Die Nutzung nur bei einem nachgewiesenen Fehler erwähnen.',
+      'Einsatz und Grenzen der KI transparent reflektieren und die eigene Entscheidung begründen.',
+      'Die Entscheidung vollständig an die KI delegieren.'
+    ],
+    correctAnswer: 2,
+    explanation: 'Die Unterlagen erlauben den Einsatz von KI und verlangen eine Reflexion. Für die Schlussfolgerung bleibt die bearbeitende Person verantwortlich.'
+  },
+  {
+    id: 'ml-q46',
+    topicId: 'ml-pruefungs-playbook',
+    source: 'Topic 11 · Case-Teaser und Gesamtprüfung, jeweils S. 2 · Stand 01.12.2026',
+    type: 'single',
+    question: 'Was lässt sich aus den beiden Bewertungsübersichten zur schriftlichen Prüfung sicher ableiten?',
+    options: [
+      'Für jedes der fünf Kriterien sind genau zehn Punkte festgelegt.',
+      'Die KI-Reflexion fließt ausschließlich in die mündliche Prüfung ein.',
+      'Die Unterlagen nennen identische Einzelkriterien und deren genaue Gewichte.',
+      'Beide nennen insgesamt 50 Punkte, aber keine feste Verteilung auf die einzelnen Kriterien.'
+    ],
+    correctAnswer: 3,
+    explanation: 'Der Case-Teaser nennt unter anderem die Entscheidung, die Gesamtprüfung die Argumentation. Eine konkrete Aufteilung in einem Übungsfall ist deshalb eine Trainingsannahme.'
+  },
+  {
+    id: 'ml-q47',
+    topicId: 'ml-muendliche-pruefung',
+    source: 'Topic 12 · Gesamtprüfung, S. 2 · Stand 01.12.2026',
+    type: 'single',
+    question: 'Wie viel Zeit ist für Vortrag und anschließende Diskussion vorgesehen?',
+    options: [
+      '30 Minuten Vortrag ohne Diskussion',
+      '20 Minuten Vortrag und 10 Minuten Diskussion und Fragen',
+      '10 Minuten Vortrag und 20 Minuten Diskussion',
+      '20 Minuten einschließlich aller Fragen'
+    ],
+    correctAnswer: 1,
+    explanation: 'Für die Präsentation sind 20 Minuten angesetzt. Die Diskussion erhält weitere zehn Minuten.'
+  },
+  {
+    id: 'ml-q48',
+    topicId: 'ml-muendliche-pruefung',
+    source: 'Topic 12 · Prüfungsleistungen, S 3, PDF-Seite 4 · Stand 16.10.2026',
+    type: 'single',
+    question: 'Welcher Entwurf erfüllt die Anforderungen an Fundierung, Medien und Praxistransfer der Präsentation?',
+    options: [
+      'Literaturgestützte Einführung, Folien und Umfrage sowie Anwendung auf den schriftlichen Case.',
+      'Literaturgestützte Einführung und Case-Bezug mit ausschließlich einem Medium.',
+      'Folien und Interview mit Theorie, aber ohne Bezug zum schriftlichen Case.',
+      'Zwei Medien und Case-Bezug ohne theoretische Fundierung oder Literatur.'
+    ],
+    correctAnswer: 0,
+    explanation: 'Gefordert sind theoretische Fundierung und Literatur, mindestens zwei Medien sowie ein Praxistransfer zum Fall der schriftlichen Prüfung.'
+  },
+  {
+    id: 'ml-q49',
+    topicId: 'ml-muendliche-pruefung',
+    source: 'Topic 12 · Gesamtprüfung, S. 2 · Stand 01.12.2026',
+    type: 'single',
+    question: 'Welche Kriterien nennt die Gesamtprüfung für die Bewertung der Präsentation?',
+    options: [
+      'Analyse, Werte, Controlling, Argumentation und KI-Reflexion',
+      'Länge, Anzahl der Folien, Literaturmenge, Teamgröße und Kosten',
+      'Inhalt, Haltung, Struktur, Wirkung und Medienkompetenz',
+      'Kontrollrechnung, Kapitaleinsatz, Rentabilität, Deckungsbeitrag und Absatzmenge'
+    ],
+    correctAnswer: 2,
+    explanation: 'Die Präsentation wird anhand dieser fünf Kriterien beurteilt. Analyse, Werte, Controlling, Argumentation und KI-Reflexion ordnet dieselbe Übersicht dem schriftlichen Live-Case zu.'
+  },
+  // Ergänzung Kapitel 13–16: selbst erstellte Prüffragen (ml-extra-*), keine Fragen der Dozentur.
+  {
+    id: 'ml-extra-01',
+    topicId: 'ml-koordinationsbasiertes-controlling',
+    source: 'Topic 13 · Horváth/Gleich/Seiter 2015, Buch S. 43–45 (Lit1.pdf)',
+    type: 'single',
+    question: 'Wann entsteht nach Horváth/Gleich/Seiter ein Koordinationsproblem?',
+    options: [
+      'Wenn mehrere Entscheidungen voneinander abhängen und auf ein gemeinsames Ziel abgestimmt werden müssen.',
+      'Sobald ein Unternehmen mehr als eine Hierarchieebene besitzt, unabhängig von den Entscheidungen.',
+      'Nur wenn Soll-Ist-Abweichungen im Reporting größer als 50 % sind.',
+      'Ausschließlich bei Konflikten zwischen Controller und Geschäftsführung.'
+    ],
+    correctAnswer: 0,
+    explanation: 'Koordination heißt, einzelne Entscheidungen auf ein gemeinsames Ziel abzustimmen. Das Problem entsteht bei interdependenten Entscheidungen.'
+  },
+  {
+    id: 'ml-extra-02',
+    topicId: 'ml-koordinationsbasiertes-controlling',
+    source: 'Topic 13 · Horváth/Gleich/Seiter 2015, Buch S. 46–48 (Lit1.pdf)',
+    type: 'single',
+    question: 'Welche Aussage beschreibt systembildende im Unterschied zu systemkoppelnder Koordination?',
+    options: [
+      'Systembildende Koordination reagiert laufend auf Störungen innerhalb einer gegebenen Struktur.',
+      'Systembildende Koordination schafft abgestimmte Gebilde- und Prozessstrukturen, systemkoppelnde stimmt innerhalb dieser Struktur ab.',
+      'Systembildende Koordination betrifft nur das Ausführungssystem, systemkoppelnde nur die Führung.',
+      'Beide Begriffe sind Synonyme für Koordination durch persönliche Weisung.'
+    ],
+    correctAnswer: 1,
+    explanation: 'Systembildend heißt, eine Struktur wie das PK-System zu gestalten. Systemkoppelnd heißt, innerhalb dieser Struktur abzustimmen und auf Störungen zu reagieren.'
+  },
+  {
+    id: 'ml-extra-03',
+    topicId: 'ml-koordinationsbasiertes-controlling',
+    source: 'Topic 13 · Horváth/Gleich/Seiter 2015, Buch S. 46–48 (Lit1.pdf)',
+    type: 'single',
+    question: 'Warum reicht systemkoppelnde Koordination laut Quelle bei einem Nachfrageanstieg um 50 % kaum aus?',
+    options: [
+      'Weil systemkoppelnde Koordination grundsätzlich nur im Rechnungswesen wirkt.',
+      'Weil eine so große Abweichung eine Anpassung ohne strukturelle Änderungen kaum möglich macht.',
+      'Weil Nachfrageänderungen nicht zu den Aufgaben des Controllings gehören.',
+      'Weil das Ergebnisziel bei Nachfrageänderungen seine Priorität verliert.'
+    ],
+    correctAnswer: 1,
+    explanation: 'Bei großen Störungen muss die Struktur selbst angepasst werden, also systembildend koordiniert werden.'
+  },
+  {
+    id: 'ml-extra-04',
+    topicId: 'ml-koordinationsbasiertes-controlling',
+    source: 'Topic 13 · Horváth/Gleich/Seiter 2015, Buch S. 46–48 (Lit1.pdf)',
+    type: 'single',
+    question: 'Wie verteilen sich Primär- und Sekundärkoordination zwischen Führung und Controlling?',
+    options: [
+      'Das Controlling koordiniert primär das Ausführungssystem, die Führung sekundär das Controlling.',
+      'Die Führung koordiniert primär das Ausführungssystem; das Controlling leistet sekundäre Koordination innerhalb der Führung.',
+      'Primär- und Sekundärkoordination liegen vollständig beim Controller.',
+      'Sekundärkoordination bezeichnet die Abstimmung mit externen Kapitalgebern.'
+    ],
+    correctAnswer: 1,
+    explanation: 'Die Führung koordiniert das Ausführungssystem (primär). Das Controlling koordiniert innerhalb des Führungssystems (sekundär).'
+  },
+  {
+    id: 'ml-extra-05',
+    topicId: 'ml-koordinationsbasiertes-controlling',
+    source: 'Topic 13 · Horváth/Gleich/Seiter 2015, Buch S. 50–54 (Lit1.pdf)',
+    type: 'single',
+    question: 'Welche Rolle spielt das Ergebnisziel im Zielsystem privater Unternehmen nach Horváth/Gleich/Seiter?',
+    options: [
+      'Es ist gleichrangig mit allen sozialen und ökologischen Zielen.',
+      'Es bleibt oberste Priorität; soziale und ökologische Ziele treten üblicherweise als Nebenbedingungen hinzu.',
+      'Es wird vollständig durch Nachhaltigkeitsziele ersetzt.',
+      'Es spielt für das Controlling keine Rolle, weil Koordination zielneutral ist.'
+    ],
+    correctAnswer: 1,
+    explanation: 'Laut Quelle ist „Koordination immer zielbezogen!“. Das Ergebnisziel hat Vorrang, weitere Ziele wirken meist als Nebenbedingungen.'
+  },
+  {
+    id: 'ml-extra-06',
+    topicId: 'ml-koordinationsbasiertes-controlling',
+    source: 'Topic 13 · Horváth/Gleich/Seiter 2015, Buch S. 54–56 (Lit1.pdf)',
+    type: 'single',
+    question: 'Welche Verzerrung liegt vor, wenn Kapitalwertberechnungen der Vorjahre als Ausgangswert dienen und veränderte Umweltbedingungen zu wenig berücksichtigt werden?',
+    options: [
+      'Bestätigungsfehler',
+      'Ankerungseffekt',
+      'Principal-Agent-Problem',
+      'Systemkoppelnde Koordination'
+    ],
+    correctAnswer: 1,
+    explanation: 'Beim Ankerungseffekt (Anchor Bias) sucht man bei unsicheren Werten einen Ausgangswert. Gegenmaßnahme laut Quelle ist kritisches Hinterfragen bei der Datenbeschaffung.'
+  },
+  {
+    id: 'ml-extra-07',
+    topicId: 'ml-koordinationsbasiertes-controlling',
+    source: 'Topic 13 · Horváth/Gleich/Seiter 2015, Buch S. 59–60 (Lit1.pdf)',
+    type: 'single',
+    question: 'Wie ordnen Horváth/Gleich/Seiter den rationalitätssichernden Ansatz von Weber/Schäffer ein?',
+    options: [
+      'Als Gegenmodell, das Koordination als Controllingaufgabe ablehnt.',
+      'Als konvergierenden Ansatz: Koordinationsbasierte Konzepte sind per definitionem rationalitätssichernd.',
+      'Als rein instrumentellen Ansatz ohne Führungsbezug.',
+      'Als Konzept, das nur für öffentliche Verwaltungen gilt.'
+    ],
+    correctAnswer: 1,
+    explanation: 'Die Quelle sieht eine Konvergenz der Ansätze von Horváth, Küpper, Weber/Schäffer und Reichmann zu umfassender, zielorientierter und rationalitätssichernder Koordination.'
+  },
+  {
+    id: 'ml-extra-08',
+    topicId: 'ml-controllingorganisation-in-der-praxis',
+    source: 'Topic 14 · Horváth/Gleich/Seiter 2015, Buch S. 48 (Lit1.pdf)',
+    type: 'single',
+    question: 'Was bedeutet das dotted-line-Prinzip im Controlling von Volkswagen?',
+    options: [
+      'Die dezentralen Controller berichten fachlich und disziplinarisch nur an die Zentrale.',
+      'Die Zentrale hat die generelle fachliche Zuständigkeit, disziplinarisch gehören die dezentralen Controllingbereiche zur Leitung ihrer Einheit.',
+      'Jede Einheit entwickelt eigene, nicht abgestimmte Controllingstandards.',
+      'Controlling wird vollständig an externe Dienstleister ausgelagert.'
+    ],
+    correctAnswer: 1,
+    explanation: 'Fachlich zentral und disziplinarisch dezentral: Daraus entsteht eine Art Matrixstruktur.'
+  },
+  {
+    id: 'ml-extra-09',
+    topicId: 'ml-controllingorganisation-in-der-praxis',
+    source: 'Topic 14 · Horváth/Gleich/Seiter 2015, Buch S. 60–62 (Lit1.pdf)',
+    type: 'single',
+    question: 'Womit bewältigt das Bosch-Controlling laut Quelle die Komplexität der Globalisierung, und welche Spitzenkennzahl nutzt es?',
+    options: [
+      'Mit dezentral frei wählbaren Tools; Spitzenkennzahl ist der Umsatz.',
+      'Mit weltweit standardisierten Konzepten, Prozessen, Tools und IT-Systemen; Spitzenkennzahl ist der Operative Wertbeitrag (OVC).',
+      'Mit dem dotted-line-Prinzip; Spitzenkennzahl ist der Return on Investment.',
+      'Mit einem einzigen zentralen Controller; Spitzenkennzahl ist der Cashflow.'
+    ],
+    correctAnswer: 1,
+    explanation: 'Bosch setzt auf weltweite Standardisierung. Die Residual-Gewinngröße „Operativer Wertbeitrag“ (OVC) steuert die Geschäfts- und Produktbereiche.'
+  },
+  {
+    id: 'ml-extra-10',
+    topicId: 'ml-controllingorganisation-in-der-praxis',
+    source: 'Topic 14 · Horváth/Gleich/Seiter 2015, Buch S. 62–63 (Lit1.pdf)',
+    type: 'single',
+    question: 'Wie ist das Controlling bei der Finanzagentur organisiert?',
+    options: [
+      'Ein einziger Controllingbereich trägt die gesamte Verantwortung.',
+      'Mehrere Stellen (Zentrale Steuerung, Finanzen, Risikocontrolling, Human Resources) teilen sich die Aufgabe, alle direkt an der obersten Führungsebene.',
+      'Controlling ist vollständig in den Handelsabteilungen angesiedelt.',
+      'Es gibt kein Controlling, weil die Organisation zu klein ist.'
+    ],
+    correctAnswer: 1,
+    explanation: 'Die Verantwortung liegt laut Quelle nicht bei einem Bereich allein. Das Beispiel zeigt, dass auch kleinere Organisationen durch organisatorische Fokussierung wirksam koordinieren können.'
+  },
+  {
+    id: 'ml-extra-11',
+    topicId: 'ml-teamarbeiten',
+    source: 'Topic 15 · TA-Teamarbeiten-Leadership, S 1–5',
+    type: 'single',
+    question: 'Für welche Teamarbeit fehlt der zugehörige Lesetext im Quellordner?',
+    options: [
+      'Team-Arbeit I (Horváth, Koordination)',
+      'Team-Arbeit II (Weber/Schäffer, Planung und Kontrolle)',
+      'Team-Arbeit III (Weber/Schäffer, Berichtswesen)',
+      'Team-Arbeit IV (Reichmann/Kißler/Baumöl, Kennzahlen)'
+    ],
+    correctAnswer: 3,
+    explanation: 'Der Reichmann-Text S. 81–162 liegt nicht vor. Teilantworten sind nur aus Topic 02 und 13 belegbar; Kennzahlenlisten dürfen nicht erfunden werden.'
+  },
+  {
+    id: 'ml-extra-12',
+    topicId: 'ml-teamarbeiten',
+    source: 'Topic 15 · TA-Teamarbeiten-Leadership, S 2 · Horváth/Gleich/Seiter 2015, Buch S. 43–64',
+    type: 'single',
+    question: 'Was steht auf den in Team-Arbeit I angegebenen Seiten „Horvath, S. 63f.“?',
+    options: [
+      'Die ausführliche Herleitung des Koordinationsbegriffs.',
+      'Nur die Zusammenfassung und die Wiederholungsfragen; die Inhalte zu den Leitfragen stehen auf S. 43–62.',
+      'Die Kennzahlensysteme nach Reichmann.',
+      'Das Bosch-Fallbeispiel vollständig.'
+    ],
+    correctAnswer: 1,
+    explanation: 'Die Seitenangabe deckt nur das Kapitelende ab. Für die Leitfragen muss der Hauptteil des Kapitels gelesen werden.'
+  },
+  {
+    id: 'ml-extra-13',
+    topicId: 'ml-motivations-und-arbeitsstil',
+    source: 'Topic 16 · EM-Test-Handout, S. 2, 11, 21, 31',
+    type: 'single',
+    question: 'Was sagt das EM-Test-Handout über die Aussagekraft seiner Ergebnisse?',
+    options: [
+      'Eine hohe Gesamtpunktzahl belegt die Eignung zur Führungskraft.',
+      'Der Test sagt nichts über die Eignung zur Führungskraft aus und kennt kein „gutes“ oder „schlechtes“ Ergebnis.',
+      'Nur Ergebnisse über 30 Punkte je Kategorie sind aussagekräftig.',
+      'Der Test ist ein normierter Eignungstest für Personalberater.'
+    ],
+    correctAnswer: 1,
+    explanation: 'Das Handout dient der Selbstreflexion. Entscheidend ist laut S. 31, was man als Führungskraft aus seinen Neigungen macht.'
+  },
+  {
+    id: 'ml-extra-14',
+    topicId: 'ml-motivations-und-arbeitsstil',
+    source: 'Topic 16 · EM-Test-Handout, S. 2, 8–9, 21, 27–29',
+    type: 'single',
+    question: 'Wie ist der Punktebereich je Motivationsrichtung bzw. Arbeitsstiltyp?',
+    options: [
+      '0 bis 10 Punkte, weil jede Aussage nur ja oder nein zulässt.',
+      '0 bis 40 Punkte: zehn Aussagen je Kategorie mit je 0 bis 4 Punkten.',
+      '0 bis 80 Punkte, weil alle Aussagen in jede Kategorie eingehen.',
+      '1 bis 5 Punkte als Durchschnittswert.'
+    ],
+    correctAnswer: 1,
+    explanation: 'Jeder Test hat 80 Aussagen auf acht Kategorien mit je zehn Aussagen, bewertet mit 0 bis 4 Punkten.'
+  },
+  {
+    id: 'ml-extra-15',
+    topicId: 'ml-motivations-und-arbeitsstil',
+    source: 'Topic 16 · EM-Test-Handout, S. 27',
+    type: 'single',
+    question: 'Wie deutet das Handout ein Arbeitsstilprofil mit etwa gleicher Punktzahl in allen Kategorien?',
+    options: [
+      'Als ungültiges Testergebnis.',
+      'Als breites Verhaltensspektrum, das vorteilhaft sein kann, aber die Gefahr birgt, als „Allrounder“ nirgends Spitzenleistungen zu erreichen.',
+      'Als eindeutiges Zeichen für den Typ Verwalter.',
+      'Als Hinweis, dass die Motivationsrichtungen falsch summiert wurden.'
+    ],
+    correctAnswer: 1,
+    explanation: 'Normalerweise prägen die zwei oder drei höchsten Typen das Arbeitsverhalten. Bei Gleichverteilung nennt das Handout Vorteil und Gefahr.'
+  },
+  {
+    id: 'ml-extra-16',
+    topicId: 'ml-motivations-und-arbeitsstil',
+    source: 'Topic 16 · EM-Test-Handout, S. 36–37',
+    type: 'single',
+    question: 'Welche Fehlentwicklung beschreibt das Handout für den Arbeitsstiltyp Experte?',
+    options: [
+      'Er wird zum „Chaoten“, der ständig Neues beginnt.',
+      'Er löst sich nicht von der Sacharbeit, vernachlässigt die Führungsverantwortung und wird zum „Edelsachbearbeiter“.',
+      'Er bildet einen „Club der Versager“ aus demotivierten Mitarbeitern.',
+      'Er duldet keine zweite starke Persönlichkeit neben sich.'
+    ],
+    correctAnswer: 1,
+    explanation: 'Der Experte arbeitet mit seinen Mitarbeitern „um die Wette“, statt sie zu Top-Leistungen zu führen. Die übrigen Optionen gehören zu Erfinder, Patriarch und Machtstratege.'
   },
 ];

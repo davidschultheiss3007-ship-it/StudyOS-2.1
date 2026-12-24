@@ -1,0 +1,201 @@
+/* Industrieökonomik, Teil 4. Alle Regeln sind über .io-k4 begrenzt. */
+
+.io-k4 {
+  --k4-ink: var(--color-text-primary);
+  --k4-text: var(--color-text-secondary);
+  --k4-leise: var(--color-text-muted);
+  --k4-linie: var(--color-border-strong);
+  --k4-blatt: var(--learning-sheet-bg);
+  --k4-preis: var(--color-on-accent-subtle);
+  --k4-kosten: var(--color-on-error-subtle);
+  --k4-gewinn: var(--color-on-warning-subtle);
+  --k4-serif: Georgia, 'Times New Roman', serif;
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  color: var(--k4-ink);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+.io-k4 * { min-width: 0; }
+.io-k4-studie { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2.2rem, 5cqi, 3.6rem); }
+.io-k4-studie > h4 { font: 400 clamp(1.5rem, 3.4cqi, 2.15rem)/1.2 var(--k4-serif); letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+.io-k4 :where(p, ul, ol, figure) { margin: 0; }
+.io-k4 ul { gap: .7rem; }
+.io-k4 ul > li { padding-left: 0; }
+.io-k4 ul > li::before { display: none; }
+
+/* Originalgrafiken und Formeln stehen ohne Karte direkt auf dem Blatt. */
+.io-k4 figure:not(.io-k4-bild) { margin: 0; border: 0; border-radius: 0; background: none; }
+.io-k4 figure:not(.io-k4-bild) > figcaption { padding: 0 0 .3rem; border: 0; font-size: 1rem; font-weight: 600; }
+.io-k4 figure:not(.io-k4-bild) > .overflow-x-auto { padding: .5rem 0; }
+.io-k4 figure:not(.io-k4-bild) > p { padding: .3rem 0 0; border: 0; }
+.io-k4 figure:not(.io-k4-bild) > dl { padding: .4rem 0 0; border: 0; }
+
+.io-k4-bild { width: 100%; }
+.io-k4-bild > svg { display: block; width: 100%; height: auto; }
+.io-k4-bild > figcaption { margin-top: .5rem; font-size: .8rem; line-height: 1.45; color: var(--k4-leise); }
+.io-k4 svg text { font-family: var(--font-family); }
+.io-k4 svg .io-k4-ziffer { font-family: var(--k4-serif); }
+
+/* Tragende Aussagen */
+.io-k4-satz > strong { display: block; font-size: 1rem; font-weight: 650; color: var(--k4-preis); margin-bottom: .6rem; }
+.io-k4-satz > p { font: 400 clamp(1.22rem, 2.75cqi, 1.75rem)/1.42 var(--k4-serif); letter-spacing: -.012em; color: var(--k4-ink); max-width: 46em; text-wrap: pretty; }
+.io-k4-satz > p strong { font-weight: 400; text-decoration: underline; text-decoration-color: var(--k4-gewinn); text-decoration-thickness: .12em; text-underline-offset: .18em; }
+.io-k4-satz > cite { display: block; margin-top: .6rem; font-size: .8rem; color: var(--k4-leise); }
+.io-k4-notiz { font-size: .84rem; color: var(--k4-leise); }
+.io-k4-notiz p { color: inherit; max-width: 82ch; }
+
+/* Grafik mit Randspalte: 742 px lassen die Originale unverkleinert. */
+.io-k4-rand { display: grid; gap: 1.8rem 2.5rem; align-items: center; }
+.io-k4-rand > aside { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.8rem 2.5rem; align-items: center; }
+.io-k4-rand > aside > div > strong, .io-k4-seiten > div > strong { display: block; font: 400 1.4rem/1.25 var(--k4-serif); margin-bottom: .7rem; hyphens: auto; }
+@container (min-width: 980px) {
+  .io-k4-rand { grid-template-columns: minmax(0, 1fr) 16rem; }
+  .io-k4-rand.is-links { grid-template-columns: 16rem minmax(0, 1fr); }
+  .io-k4-rand.is-links > :first-child { order: 2; }
+}
+.io-k4-seiten { display: grid; gap: 2rem 4rem; }
+@container (min-width: 700px) { .io-k4-seiten { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 1 · Markt und Preisleitern */
+.io-k4-markt { display: grid; gap: 2rem 2.6rem; align-items: center; }
+.io-k4-markt > div > strong { display: block; font-size: 1.05rem; margin-bottom: .6rem; }
+.io-k4-markt ul { gap: 0; }
+.io-k4-markt li { padding-block: .7rem; border-top: 1px solid var(--k4-linie); }
+.io-k4-marktbild { max-width: 24rem; justify-self: center; }
+.io-k4-faelle { display: grid; gap: 3.5rem; }
+.io-k4-faelle > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; align-content: start; }
+.io-k4-faelle > div > strong { font: 400 1.5rem/1.2 var(--k4-serif); }
+.io-k4-leiter { max-width: 25rem; }
+@container (min-width: 700px) {
+  .io-k4-faelle { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); gap: 0 4rem; }
+  .io-k4-faelle > div { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 1.1rem; }
+}
+@container (min-width: 860px) { .io-k4-markt { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); } }
+
+/* 2 · Kosten */
+.io-k4-kosten { display: grid; gap: 2rem 3rem; align-items: center; }
+.io-k4-kurven { display: grid; gap: 2rem; }
+.io-k4-kurven > div > strong { display: block; margin-bottom: .6rem; font-size: 1.1rem; }
+.io-k4-kurven > div > strong::before { content: ''; display: block; width: 4.5rem; height: 4px; margin-bottom: .7rem; background: var(--ton); print-color-adjust: exact; }
+.io-k4-umlage { max-width: 32rem; margin-top: 1.4rem; }
+.io-k4 .io-k4-verlauf { list-style: none; padding: 0; display: grid; }
+.io-k4-verlauf svg { display: block; width: 100%; height: 5.5rem; overflow: visible; }
+.io-k4-verlauf > li { display: grid; gap: .8rem; padding-bottom: 1.4rem; }
+.io-k4-verlauf p { margin-top: .35rem; color: var(--k4-text); }
+@container (min-width: 700px) {
+  .io-k4-verlauf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .io-k4-verlauf svg { height: 7.5rem; }
+  .io-k4-verlauf > li { align-content: start; padding-bottom: 0; }
+  .io-k4-verlauf > li > div { padding-right: 2rem; }
+}
+@container (min-width: 980px) {
+  .io-k4-kosten { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+  .io-k4-kosten.is-links { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+}
+
+/* GewinnSpur: Rechteckhöhen im Verhältnis der Folien 101–103 (42,8 : 12,2 : 0). */
+.io-k4 .markt-spur { list-style: none; padding: 0; display: grid; gap: 1.1rem; }
+.io-k4 .markt-spur > li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: 1.1rem; align-content: start; color: var(--k4-text); --hoehe: 43px; --ton: color-mix(in srgb, var(--k4-gewinn) 38%, var(--k4-blatt)); }
+.io-k4 .markt-spur > li:nth-child(2) { --hoehe: 12px; }
+.io-k4 .markt-spur > li:nth-child(3) { --hoehe: 0px; }
+.io-k4 .markt-spur > li::before { content: ''; grid-row: 1 / span 3; height: 48px; border-bottom: 3px solid var(--k4-ink); background: linear-gradient(var(--ton), var(--ton)) no-repeat left bottom / 100% var(--hoehe); print-color-adjust: exact; }
+.io-k4 .markt-spur > li > * { grid-column: 2; }
+.io-k4 .markt-spur b { display: block; font: 400 1.35rem/1.45 var(--k4-serif); }
+.io-k4 .markt-spur span { display: block; margin-top: .3rem; font-size: .95rem; color: var(--k4-ink); }
+.io-k4 .markt-spur > li[aria-current] { color: var(--k4-ink); font-weight: 600; --ton: var(--k4-gewinn); }
+.io-k4 .markt-spur > li[aria-current] span { font-weight: 400; }
+@container (min-width: 700px) {
+  .io-k4 .markt-spur { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  .io-k4 .markt-spur > li { grid-template-columns: minmax(0, 1fr); }
+  .io-k4 .markt-spur > li::before { grid-row: auto; margin-bottom: .7rem; background-size: 62% var(--hoehe); }
+  .io-k4 .markt-spur > li > * { grid-column: 1; padding-right: 1.5rem; }
+  .io-k4 .markt-spur > li[aria-current] b { font-size: 1.8rem; line-height: 1.3; }
+}
+
+/* 3 · Ablesen als fortlaufender Satz */
+.io-k4 .io-k4-ablesung { list-style: none; padding: 0; display: grid; gap: 1.8rem; }
+.io-k4-ablesung svg { display: block; width: 100%; max-width: 21rem; height: auto; }
+.io-k4-ablesung p { margin-top: .7rem; font-size: 1rem; line-height: 1.5; }
+@container (min-width: 560px) { .io-k4-ablesung { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 900px) { .io-k4-ablesung { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.io-k4-formel { text-align: center; }
+.io-k4-formel > strong { display: block; font-weight: 600; }
+.io-k4-formel .katex { font-size: clamp(1.15rem, 3.2cqi, 1.9rem); }
+.io-k4-formel dl { justify-content: center; text-align: left; }
+.io-k4-formel dl .katex { font-size: 1.05rem; }
+@container (min-width: 700px) { .io-k4 .io-k4-formel figure:not(.io-k4-bild) > dl { display: flex; flex-wrap: wrap; gap: .4rem 2rem; } }
+
+/* 4 · Eintritt als absteigende Folge */
+.io-k4-kette > strong { display: block; font: 400 1.5rem/1.25 var(--k4-serif); margin-bottom: 1.2rem; }
+.io-k4-kette ol { list-style: none; padding: 0; display: grid; }
+.io-k4-kette li { margin-left: calc(var(--i) * .7rem); padding: .55rem 0 1rem .8rem; border-top: 3px solid var(--k4-preis); border-left: 3px solid var(--k4-preis); line-height: 1.4; }
+.io-k4-kette li:last-child { font-weight: 600; border-color: var(--k4-gewinn); }
+@container (min-width: 760px) {
+  .io-k4-kette ol { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .io-k4-kette li { margin: calc(var(--i) * 1.7rem) 0 0; padding-right: .7rem; }
+}
+.io-k4-teilung { max-width: 32rem; }
+.io-k4-waage { display: grid; gap: 1.8rem 4rem; align-items: center; }
+@container (min-width: 700px) { .io-k4-waage { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 5 und 6 · Berührpunkt, Q und Vergleich */
+.io-k4-lupe, .io-k4-abstand { max-width: 20rem; justify-self: center; }
+.io-k4-geltung { display: grid; gap: .5rem 3rem; padding-block: 1.3rem; border-block: 1px solid var(--k4-linie); }
+.io-k4-geltung > strong { font: 400 1.3rem/1.3 var(--k4-serif); color: var(--k4-gewinn); }
+@container (min-width: 700px) { .io-k4-geltung { grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); } }
+.io-k4-vergleich { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; font-size: .94rem; line-height: 1.5; }
+.io-k4-vergleich caption { caption-side: bottom; padding-top: 1rem; text-align: left; font-size: .8rem; color: var(--k4-leise); }
+.io-k4-vergleich :is(th, td) { vertical-align: top; padding: 1rem 1.6rem 1rem 0; }
+.io-k4-vergleich thead th { padding-top: 0; vertical-align: bottom; font-weight: 600; hyphens: auto; }
+.io-k4-vergleich th:first-child { width: 17%; }
+.io-k4-vergleich tbody th { font: 400 1.4rem/1.2 var(--k4-serif); }
+.io-k4-vergleich tbody tr { border-top: 1px solid var(--k4-linie); break-inside: avoid; }
+.io-k4-vergleich td svg { display: block; width: 3.75rem; height: auto; margin-bottom: .7rem; }
+.io-k4-vergleich td span { color: var(--k4-text); }
+@container (max-width: 699px) {
+  .io-k4-vergleich thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .io-k4-vergleich :is(tbody, tr, caption), .io-k4-vergleich tbody th { display: block; width: auto; }
+  .io-k4-vergleich caption { width: 100%; }
+  .io-k4-vergleich tbody tr { padding-block: 1.2rem; }
+  .io-k4-vergleich tbody th { padding: 0 0 .5rem; }
+  .io-k4-vergleich td { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); column-gap: 1rem; padding: .6rem 0; }
+  .io-k4-vergleich td::before { content: attr(data-form); grid-column: 2; font-weight: 600; }
+  .io-k4-vergleich td svg { grid-column: 1; grid-row: 1 / span 2; width: 3.2rem; margin: 0; }
+  .io-k4-vergleich td span { grid-column: 2; }
+}
+
+/* 7 · Oligopol */
+.io-k4-oligopol { display: grid; gap: 2.2rem 4rem; align-items: center; }
+.io-k4-netz { max-width: 33rem; justify-self: center; }
+.io-k4-annahmen > strong, .io-k4-branchen > strong { display: block; margin-bottom: .7rem; font-size: 1.05rem; }
+.io-k4-branchen ul { display: flex; flex-flow: row wrap; gap: .4rem 2.2rem; }
+.io-k4-branchen li { font: 400 clamp(1.25rem, 2.7cqi, 1.7rem)/1.35 var(--k4-serif); color: var(--k4-ink); }
+@container (min-width: 760px) { .io-k4-oligopol { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+
+/* 8 · Arbeitsblatt: Fragen ohne Kartenstapel, Lösungen weiter aufklappbar */
+.io-k4-blatt { display: grid; }
+.io-k4-gruppe { display: grid; gap: 1.2rem 3rem; padding-block: 1.8rem; border-top: 2px solid var(--k4-ink); }
+.io-k4-gruppe > strong { font: 400 1.4rem/1.25 var(--k4-serif); }
+.io-k4-gruppe > div { display: grid; gap: 1.8rem 2.5rem; align-items: start; }
+.io-k4-gruppe .rounded-xl { margin: 0; border: 0; border-radius: 0; background: none; }
+.io-k4-gruppe .rounded-xl > :is(div, button) { padding-inline: 0; }
+.io-k4-gruppe .rounded-xl > div:first-child { padding-top: 0; }
+.io-k4-gruppe .rounded-xl > div:nth-child(2) { font-size: 1.06rem; padding-block: .45rem .7rem; }
+.io-k4-gruppe .rounded-xl > button { border: 0; padding-block: .6rem; color: var(--k4-preis); }
+.io-k4-gruppe .rounded-xl > div:last-child { background: none; padding-block: .8rem; }
+.io-k4-gruppe .rounded-xl ol { margin-top: 1.2rem; gap: 1rem 2rem; }
+.io-k4-gruppe .rounded-xl ol > li { padding: .8rem 0 0; border: 0; border-top: 1px solid var(--k4-linie); border-radius: 0; background: none; }
+.io-k4-zeichnen { max-width: 30rem; }
+@container (min-width: 860px) {
+  .io-k4-gruppe { grid-template-columns: 13rem minmax(0, 1fr); }
+  .io-k4-gruppe > .is-paar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .io-k4-gruppe .rounded-xl ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media print {
+  .io-k4-bild, .io-k4-verlauf > li, .io-k4-ablesung > li, .io-k4-geltung, .io-k4-gruppe .rounded-xl { break-inside: avoid; }
+  .io-k4-studie { gap: 1.6rem; }
+  .io-k4-bild > svg { max-height: 95mm; }
+}

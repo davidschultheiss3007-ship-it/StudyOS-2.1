@@ -13,18 +13,24 @@
 
 | Modul | Topic-Verzeichnis | Fragen | Prüfungen | Status |
 | --- | --- | --- | --- | --- |
-| Analyse von Finanzdaten & Data Science | `src/modules/semester-5/data-science/topics/` | `questions.js` (67 Lernchecks) | `exams.js` (leer; Hausarbeit und Präsentation) | Kapitel 1–7 (11 Topics); Kapitel 8 ohne Quelle; Quellen/Inventar: `docs/DS_KAPITEL_6_7_SOURCE_MAP.md` |
-| Corporate Financial Management | `src/modules/semester-5/corporate-financial-management/topics/` | `questions.js` (86 Fragen) | `exams.js` (4 Trainings) | 14 Topics bis Kapitel 5 Finanzierungspolitik; Kapitel 6 Risikomanagement ohne Quelle, Status in-progress; siehe `docs/CFM_KAPITEL_5_BUILD_REPORT.md` |
-| Industrieökonomik | `src/modules/semester-5/industrieoekonomik/topics/` | `questions.js` (32 Fragen) | `exams.js` (leer; Prüfungsform nicht belegt) | Acht Vorlesungsteile bis Folie 223; Vertiefungen Teil 1–7, ab Teil 8 nicht vorhanden; Quellen und Abbildungsinventare unter `docs/IOEK_SOURCE_MAP.md` |
+| Analyse von Finanzdaten & Data Science | `src/modules/semester-5/data-science/topics/` | 75 | Hausarbeit und Präsentation | 11 Topics, Kapitel 1–7. Zu Kapitel 8 fehlt die Quelle. Siehe `docs/DS_KAPITEL_6_7_SOURCE_MAP.md`. |
+| Corporate Financial Management | `src/modules/semester-5/corporate-financial-management/topics/` | 98 | 4 Trainings | 15 Topics bis Kapitel 6 einschließlich Risikomanagement. Siehe `docs/CFM_SOURCE_MAP.md`. |
+| Industrieökonomik | `src/modules/semester-5/industrieoekonomik/topics/` | 38 | Prüfungsform nicht belegt | 9 Vorlesungsteile bis Folie 239, Vertiefungen 1–8. Siehe `docs/IOEK_SOURCE_MAP.md`. |
+| Multidimensional Leadership | `src/modules/semester-5/multidimensional-leadership/topics/` | 65 | 3 Probe-Cases | 16 Topics mit Prüfungsvorbereitung, Controllingvertiefungen, Teamarbeiten und Selbsttest |
+| Qualitätsmanagement | `src/modules/semester-5/qualitaetsmanagement/topics/` | 61 | 2 Trainings | 7 Kapitel plus Gesamtansicht und eigener Hefteintrag ohne Fortschritts-ID |
+| Wirtschaftsrecht | `src/modules/semester-5/wirtschaftsrecht/topics/` | 105 | 2 Trainings | 9 Vorlesungen, Gesetzessammlung mit Suche und Gesamtansicht |
 
-Multidimensional Leadership ist unter `src/modules/semester-5/multidimensional-leadership/topics/`
-registriert: neun Topics (68 Sections) aus sieben Fach-PDFs – zwei Skripte, drei
-Weber/Schäffer-Auszüge (Topics 05–09), zwei Presseartikel (Ergänzung Topic 04); siehe
-`docs/ML_SOURCE_MAP.md`. Prüfung: schriftlicher Live-Case am 18.12.2026 und
+Der Bestand umfasst 70 Topics, 442 Lernfragen und 11 Trainings. Je Modul stehen die Fragen in `questions.js` und die Trainings in `exams.js`. Die Bestandsprüfung ist in `docs/SEMESTER_5_AUDIT.md` dokumentiert.
+
+### Multidimensional Leadership
+
+Die ersten neun Topics behandeln die zwei Skripte, drei Weber/Schäffer-Auszüge und zwei Presseartikel (Ergänzung Topic 04). Die Quellenzuordnung steht in `docs/ML_SOURCE_MAP.md`. Topics 13 und 14 erschließen den Scan Lit1.pdf, Topic 15 die Teamarbeiten und Topic 16 den EM-Test. Der in Teamarbeit IV erwähnte Text von Reichmann liegt nicht vor.
+
+Prüfung: schriftlicher Live-Case am 18.12.2026 und
 Präsentationen im Januar 2027 (50/50 Punkte laut Stand 01.12.2026; Widerspruch zum
-älteren Stand 60 Punkte dort benannt). Quiz: `questions.js` (40 selbst erstellte Lernchecks mit Quellenbezug);
+älteren Stand 60 Punkte dort benannt). Quiz: `questions.js` (65 selbst erstellte Lernchecks mit Quellenbezug);
 `exams.js`: drei selbst erstellte Probe-Cases (Szenarien A–C, je 50 Punkte, kein Original der Dozentur).
-Originalübungen stehen in den Topics. Controlling-Skript 2 liegt nicht vor, Lit1.pdf braucht OCR.
+Originalübungen stehen in den Topics. Controlling-Skript 2 liegt nicht vor.
 
 Prüfungs-Playbook für den Live-Case: Topic 11 `ml-pruefungs-playbook`; Prompt-Vorlagen zum Ausdrucken in `docs/ML_PRUEFUNG_PROMPTS.md`, Bauhinweise in `docs/ML_PLAYBOOK_BUILD_NOTES.md`.
 

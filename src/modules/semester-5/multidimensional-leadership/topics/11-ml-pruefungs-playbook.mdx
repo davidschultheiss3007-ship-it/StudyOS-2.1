@@ -1,48 +1,44 @@
+import { meta } from './11-ml-pruefungs-playbook.js';
+import { MlTopic } from '../design/MlTopic.jsx';
+import { Notiz } from './studio-ml2/kit.jsx';
+import { Pruefungskarte, Fallprofil, Minutenplan, Szenarienwahl, Empfehlung, Antwortbogen, Werkzeugwand, Rechenzettel, Fokuskreuz, Wirkkette, Begruendung, Werteprobe, Grenzlinie, KiProtokoll, StattBesser, Countdown, Standvergleich } from './studio-ml2/k11.jsx';
+
+<MlTopic meta={meta}>
+
 <section id="ml-pb-rahmen">
 
 ## Prüfungsrahmen auf einen Blick
 
-<Callout type="info" title="Was dieses Kapitel ist">
-Ein **Arbeits-Playbook für den Live-Case am 18.12.2026**. Fakten zur Prüfung stammen wörtlich aus den Prüfungsunterlagen und dem Moodle-Kurs; Fachinhalte nur als Verweis auf Topics 01–09. Alles, was als **eigener Vorschlag** markiert ist (Minutenplan, Auswahlkriterien, Punkte-Übungsraster), steht so **nicht** in den Unterlagen. Die Prompt-Vorlagen zum Ausdrucken liegen als Textdatei unter `docs/ML_PRUEFUNG_PROMPTS.md`.
-</Callout>
-
-<KpiGrid columns={4} items={[
-  { value: '18.12.', label: 'Live-Case im Hörsaal · Case-Teaser S. 1', accent: 'accent' },
-  { value: '30 + 60', label: 'Minuten Einlesen + Bearbeitung · Case-Teaser S. 2' },
-  { value: '1 aus 3', label: 'Szenario A, B oder C bearbeiten · Case-Teaser S. 2' },
-  { value: '50', label: 'Punkte schriftlich von 100 gesamt · Stand 01.12.2026', accent: 'accent' },
-]} />
-
-<Columns count={2}>
-<Card title="Der Fall (Case-Teaser S. 1)" tone="accent">
-
-- Mittelständisches **Familienunternehmen** steht 2025 vor einem **Generations- und Transformationsprozess**.
-- Digitale Innovation, Nachhaltigkeit und wertebasierte Führung treffen auf ökonomischen Druck und kulturellen Wandel.
-- Rolle: ein **Leadership-Team, das unter Unsicherheit entscheiden muss**.
-- Der Fall selbst bleibt bis zur Prüfung vertraulich.
-
-</Card>
-<Card title="Zentraler Fokus (Case-Teaser S. 2)" tone="purple">
-
-- Führung · Ethik · Kommunikation · Controlling
-- KI als Werkzeug – Chancen & Grenzen
-- Verantwortung und Haltung im Entscheidungsprozess
-- Themenbereich laut Stand 16.10.2026: **Wertorientierte Unternehmensführung/Controlling**
-
-</Card>
-</Columns>
-
-<DataTable caption="Rahmen der schriftlichen Prüfung · Case-Teaser S. 2, Punkt 3" columns={[{ key: 'k', label: 'Punkt' }, { key: 'v', label: 'Wortlaut der Unterlage' }]} rows={[
+<Pruefungskarte caption="Rahmen der schriftlichen Prüfung · Case-Teaser S. 2, Punkt 3, im Wortlaut der Unterlage" tag={{ value: '18.12.', label: 'Live-Case im Hörsaal · Case-Teaser S. 1' }} zeit={{ value: '30 + 60', label: 'Minuten Einlesen + Bearbeitung · Case-Teaser S. 2' }} wahl={{ value: '1 aus 3', label: 'Szenario A, B oder C bearbeiten · Case-Teaser S. 2' }} punkte={{ value: '50', label: 'Punkte schriftlich von 100 gesamt · Stand 01.12.2026' }} rahmen={[
   { k: '1 · Einlesen', v: '30 Minuten (Papierfassung des Falls)' },
   { k: '2 · Bearbeitung', v: '60 Minuten – eine von drei Szenarien (A–C)' },
   { k: '3 · Hilfsmittel', v: 'eigene Notizen; KI-Tools erlaubt, jedoch reflektiert einzusetzen' },
   { k: '4 · Abgabe', v: 'handschriftlich vor Ort zum Bearbeitungsschluss' },
-  { k: 'Bewertung', v: '50 Punkte – Analyse · Entscheidung · Werte · Controlling · KI-Reflexion' },
-]} />
+]} bewertung="50 Punkte – Analyse · Entscheidung · Werte · Controlling · KI-Reflexion" />
 
-<Callout type="examfocus" title="Kompetenzziele · Case-Teaser S. 2, Punkt 4">
-**Analyse:** Strukturen, Akteure und Interessen erkennen · **Entscheidung:** unter Unsicherheit argumentieren · **Verantwortung:** Werte und Ethik begründet einbeziehen · **Medienkompetenz:** KI-Einsatz transparent reflektieren · **Selbstführung:** eigene Haltung sichtbar machen.
-</Callout>
+<Fallprofil fall={{ title: 'Der Fall (Case-Teaser S. 1)', points: [
+  'Mittelständisches **Familienunternehmen** steht 2025 vor einem **Generations- und Transformationsprozess**.',
+  'Digitale Innovation, Nachhaltigkeit und wertebasierte Führung treffen auf ökonomischen Druck und kulturellen Wandel.',
+  'Rolle: ein **Leadership-Team, das unter Unsicherheit entscheiden muss**.',
+  'Der Fall selbst bleibt bis zur Prüfung vertraulich.',
+] }} fokus={{ title: 'Zentraler Fokus (Case-Teaser S. 2)', points: [
+  'Führung · Ethik · Kommunikation · Controlling',
+  'KI als Werkzeug – Chancen & Grenzen',
+  'Verantwortung und Haltung im Entscheidungsprozess',
+  'Themenbereich laut Stand 16.10.2026: **Wertorientierte Unternehmensführung/Controlling**',
+] }} ziele={{ title: 'Kompetenzziele · Case-Teaser S. 2, Punkt 4', items: [
+  ['Analyse', 'Strukturen, Akteure und Interessen erkennen'],
+  ['Entscheidung', 'unter Unsicherheit argumentieren'],
+  ['Verantwortung', 'Werte und Ethik begründet einbeziehen'],
+  ['Medienkompetenz', 'KI-Einsatz transparent reflektieren'],
+  ['Selbstführung', 'eigene Haltung sichtbar machen'],
+] }} />
+
+<Notiz title="Was dieses Kapitel ist">
+
+Ein **Arbeits-Playbook für den Live-Case am 18.12.2026**. Fakten zur Prüfung stammen wörtlich aus den Prüfungsunterlagen und dem Moodle-Kurs; Fachinhalte nur als Verweis auf Topics 01–09. Alles, was als **eigener Vorschlag** markiert ist (Minutenplan, Auswahlkriterien, Punkte-Übungsraster), steht so **nicht** in den Unterlagen. Die Prompt-Vorlagen zum Ausdrucken liegen als Textdatei unter `docs/ML_PRUEFUNG_PROMPTS.md`.
+
+</Notiz>
 
 <SourceNote>Case-Teaser schriftliche Prüfung S. 1–2 · Gesamtprüfung S. 1–2 (Stand 01.12.2026) · Prüfungsleistungen S 1 (Stand 16.10.2026)</SourceNote>
 </section>
@@ -51,41 +47,31 @@ Ein **Arbeits-Playbook für den Live-Case am 18.12.2026**. Fakten zur Prüfung s
 
 ## Zeitplan: 30 Minuten Einlesen, 60 Minuten Bearbeitung
 
-<Callout type="warn" title="Eigener Vorschlag, nicht aus den Unterlagen">
-Belegt sind nur die Blöcke **30 Minuten Einlesen** und **60 Minuten Bearbeitung**. Die Minutenaufteilung darunter ist ein Planungsvorschlag. Offen ist außerdem, ob die drei Szenarien schon in der Einlesezeit vorliegen: Laut Moodle-Hinweis wird zuerst der Case veröffentlicht, „im Anschluss“ Aufgabenstellung und Szenarien.
-</Callout>
+Belegt sind nur die Blöcke **30 Minuten Einlesen** und **60 Minuten Bearbeitung**. Die Minutenaufteilung darunter ist ein Planungsvorschlag, **nicht aus den Unterlagen**. Rechts steht jeweils, was danach auf dem Blatt stehen soll.
 
-### Einlesen · 30 Minuten (Papierfassung)
-
-<Timeline events={[
-  { label: '0–10', title: 'Fall einmal komplett lesen', text: 'Ohne Notizen durchlesen; nur Unternehmen, Ausgangslage und Entscheidungsdruck erfassen.' },
-  { label: '10–20', title: 'Markieren und notieren', text: 'Akteure und ihre Interessen, Spannungsfelder (z. B. Generationen, Tradition und Transformation), alle Zahlen mit Einheit und Fundstelle.' },
-  { label: '20–30', title: 'Vorstrukturieren', text: 'Gliederung Analyse → Entscheidung → Werte → Controlling → Argumentation → KI-Reflexion als Gerüst auf das Notizblatt; passende Topics und Kennzahlen vormerken; Prompt-Vorlagen bereitlegen.' },
+<Minutenplan foot="Zeilenhöhe nach Dauer (Mindesthöhe), Prozentanteile je Block gerundet · eigener Vorschlag. Eine Aufteilung der 60 Minuten nennen die Unterlagen nicht." bloecke={[
+  { title: 'Einlesen · 30 Minuten', minuten: 30, sub: 'Papierfassung', rows: [
+    { t: '0–10', min: 10, a: 'Fall einmal komplett lesen', o: 'Ohne Notizen durchlesen; nur Unternehmen, Ausgangslage und Entscheidungsdruck erfassen.' },
+    { t: '10–20', min: 10, a: 'Markieren und notieren', o: 'Akteure und ihre Interessen, Spannungsfelder (z. B. Generationen, Tradition und Transformation), alle Zahlen mit Einheit und Fundstelle.' },
+    { t: '20–30', min: 10, a: 'Vorstrukturieren', o: 'Gliederung Analyse → Entscheidung → Werte → Controlling → Argumentation → KI-Reflexion als Gerüst auf das Notizblatt; passende Topics und Kennzahlen vormerken; Prompt-Vorlagen bereitlegen.' },
+  ] },
+  { title: 'Bearbeitung · 60 Minuten', minuten: 60, sub: 'ein Szenario aus A–C · handschriftliche Abgabe', rows: [
+    { t: '0–5', min: 5, a: 'Szenario wählen', o: 'Ein Satz: „Ich bearbeite Szenario … , weil …“' },
+    { t: '5–15', min: 10, a: 'Analyse', o: 'Akteure, Interessen, Spannungsfelder, Zahlenlage in Stichpunkten' },
+    { t: '15–23', min: 8, a: 'Optionen und Entscheidung', o: '2–3 Optionen mit Pro/Contra, eine klar gewählte Option' },
+    { t: '23–31', min: 8, a: 'Werte und Ethik', o: 'Welche Werte stützen, welche stehen im Konflikt; Umgang mit Betroffenen' },
+    { t: '31–43', min: 12, a: 'Controlling', o: 'Passende Kennzahl, Rechenweg, Steuerung und Kontrolle der Umsetzung' },
+    { t: '43–49', min: 6, a: 'Argumentation und Kommunikation', o: 'Botschaft zuerst, Begründung, Gegenargument entkräften' },
+    { t: '49–55', min: 6, a: 'KI-Reflexion', o: 'Prompts, Ergebnis, Verworfenes, Grenzen der KI' },
+    { t: '55–60', min: 5, a: 'Abschluss: Schlusssatz und Kontrolle', o: '„Ich entscheide mich für … weil …“; Lesbarkeit und Vollständigkeit prüfen' },
+  ] },
 ]} />
 
-### Bearbeitung · 60 Minuten
+<Notiz ton="warn" title="Wann liegen die Szenarien vor?">
 
-<ProportionBar caption="Vorgeschlagene Minutenverteilung der 60 Minuten (eigener Vorschlag)" segments={[
-  { label: 'Szenario wählen', value: 5, sub: '5 Min', color: 'var(--color-text-secondary)' },
-  { label: 'Analyse', value: 10, sub: '10 Min', color: 'var(--color-module-blue)' },
-  { label: 'Entscheidung', value: 8, sub: '8 Min', color: 'var(--color-module-purple)' },
-  { label: 'Werte und Ethik', value: 8, sub: '8 Min', color: 'var(--color-module-teal)' },
-  { label: 'Controlling', value: 12, sub: '12 Min', color: 'var(--color-module-orange)' },
-  { label: 'Argumentation', value: 6, sub: '6 Min', color: 'var(--color-module-pink)' },
-  { label: 'KI-Reflexion', value: 6, sub: '6 Min', color: 'var(--color-module-green)' },
-  { label: 'Schlusssatz und Kontrolle', value: 5, sub: '5 Min', color: 'var(--color-text-muted)' },
-]} />
+Offen ist, ob die drei Szenarien schon in der Einlesezeit vorliegen: Laut Moodle-Hinweis wird zuerst der Case veröffentlicht, „im Anschluss“ Aufgabenstellung und Szenarien.
 
-<DataTable caption="Minutenplan zum Abhaken (eigener Vorschlag)" columns={[{ key: 't', label: 'Minute' }, { key: 'a', label: 'Schritt' }, { key: 'o', label: 'Ergebnis auf dem Blatt' }]} rows={[
-  { t: '0–5', a: 'Szenario wählen', o: 'Ein Satz: „Ich bearbeite Szenario … , weil …“' },
-  { t: '5–15', a: 'Analyse', o: 'Akteure, Interessen, Spannungsfelder, Zahlenlage in Stichpunkten' },
-  { t: '15–23', a: 'Optionen und Entscheidung', o: '2–3 Optionen mit Pro/Contra, eine klar gewählte Option' },
-  { t: '23–31', a: 'Werte und Ethik', o: 'Welche Werte stützen, welche stehen im Konflikt; Umgang mit Betroffenen' },
-  { t: '31–43', a: 'Controlling', o: 'Passende Kennzahl, Rechenweg, Steuerung und Kontrolle der Umsetzung' },
-  { t: '43–49', a: 'Argumentation und Kommunikation', o: 'Botschaft zuerst, Begründung, Gegenargument entkräften' },
-  { t: '49–55', a: 'KI-Reflexion', o: 'Prompts, Ergebnis, Verworfenes, Grenzen der KI' },
-  { t: '55–60', a: 'Abschluss', o: '„Ich entscheide mich für … weil …“; Lesbarkeit und Vollständigkeit prüfen' },
-]} />
+</Notiz>
 
 <SourceNote>Blocklängen: Case-Teaser S. 2, Punkt 3, und Prüfungsleistungen S 2 · Reihenfolge der Veröffentlichung: Moodle-Hinweis „Prüfungsleistung am 18.12.2026“ · Minutenplan: eigener Vorschlag</SourceNote>
 </section>
@@ -94,37 +80,15 @@ Belegt sind nur die Blöcke **30 Minuten Einlesen** und **60 Minuten Bearbeitung
 
 ## Szenario A, B oder C wählen
 
-<Callout type="warn" title="Eigene Auswahlkriterien">
-Die Unterlagen sagen nur: **eine von drei Szenarien (A–C)**. Inhalte der Szenarien sind vorab nicht bekannt. Die Fragen unten sind eine Entscheidungshilfe, keine Vorgabe des Dozenten.
-</Callout>
+Die Unterlagen sagen nur: **eine von drei Szenarien (A–C)**. Inhalte der Szenarien sind vorab nicht bekannt. Die Fragen unten sind **eigene Auswahlkriterien**, also eine Entscheidungshilfe und keine Vorgabe des Dozenten.
 
-<DecisionTree nodes={[
-  { label: 'Gibt es eine klare Entscheidungsfrage?', detail: 'Lassen sich mindestens zwei echte Handlungsoptionen formulieren? Ohne Optionen keine Entscheidung – und die Prüfung fordert eine echte Führungsentscheidung.', children: [
-    { label: 'Liefert der Case die Zahlen für das Controlling?', detail: 'Kosten, Erlöse, Mengen, Budgets oder Kapitalgrößen, mit denen eine Kennzahl aus Topics 02, 05–09 rechenbar ist. Fehlen sie, nur qualitativ steuern (Ziele, Berichte, Kontrolle) und das offen sagen.', children: [
-      { label: 'Ist ein Werte- oder Stakeholderkonflikt sichtbar?', detail: 'Etwa Generationen, Tradition gegen Transformation, Nachhaltigkeit gegen ökonomischen Druck, Mitarbeitende gegen Technologie. Er trägt den Teil Werte und Ethik.', children: [
-        { label: 'Kann ich KI hier sinnvoll einsetzen und reflektieren?', detail: 'Zum Beispiel für Stakeholder-Sammlung, Pro/Contra oder Gegenargumente – mit klar benennbaren Grenzen.' },
-        { label: 'Passt das Szenario zu meinem stärksten Stoff?', detail: 'Wo kenne ich die Rechenwege und Modelle sicher? Lieber ein Szenario solide als ein spannendes oberflächlich.' },
-      ] },
-    ] },
-  ] },
-]} />
-
-<Columns count={2}>
-<Card title="Gute Zeichen" tone="positive">
-
-- Zahlen im Text, die sich direkt einer Kennzahl zuordnen lassen.
-- Benannte Akteure mit erkennbar unterschiedlichen Interessen.
-- Klare Zeitachse oder Budgetgrenze.
-
-</Card>
-<Card title="Warnzeichen" tone="warning">
-
-- Nur Stimmungsbeschreibung, keine Entscheidungsfrage.
-- Rechnung nur mit geschätzten Zahlen möglich.
-- Thema, zu dem im Modulstoff kein Instrument vorliegt.
-
-</Card>
-</Columns>
+<Szenarienwahl hinweis="Von oben nach unten prüfen. Scheitert Frage 1, trägt das Szenario keine Entscheidung." fragen={[
+  { label: 'Gibt es eine klare Entscheidungsfrage?', detail: 'Lassen sich mindestens zwei echte Handlungsoptionen formulieren? Ohne Optionen keine Entscheidung – und die Prüfung fordert eine echte Führungsentscheidung.' },
+  { label: 'Liefert der Case die Zahlen für das Controlling?', detail: 'Kosten, Erlöse, Mengen, Budgets oder Kapitalgrößen, mit denen eine Kennzahl aus Topics 02, 05–09 rechenbar ist. Fehlen sie, nur qualitativ steuern (Ziele, Berichte, Kontrolle) und das offen sagen.' },
+  { label: 'Ist ein Werte- oder Stakeholderkonflikt sichtbar?', detail: 'Etwa Generationen, Tradition gegen Transformation, Nachhaltigkeit gegen ökonomischen Druck, Mitarbeitende gegen Technologie. Er trägt den Teil Werte und Ethik.' },
+  { label: 'Kann ich KI hier sinnvoll einsetzen und reflektieren?', detail: 'Zum Beispiel für Stakeholder-Sammlung, Pro/Contra oder Gegenargumente – mit klar benennbaren Grenzen.' },
+  { label: 'Passt das Szenario zu meinem stärksten Stoff?', detail: 'Wo kenne ich die Rechenwege und Modelle sicher? Lieber ein Szenario solide als ein spannendes oberflächlich.' },
+]} gut={{ title: 'Gute Zeichen', points: ['Zahlen im Text, die sich direkt einer Kennzahl zuordnen lassen.', 'Benannte Akteure mit erkennbar unterschiedlichen Interessen.', 'Klare Zeitachse oder Budgetgrenze.'] }} warnung={{ title: 'Warnzeichen', points: ['Nur Stimmungsbeschreibung, keine Entscheidungsfrage.', 'Rechnung nur mit geschätzten Zahlen möglich.', 'Thema, zu dem im Modulstoff kein Instrument vorliegt.'] }} />
 
 <SourceNote>Case-Teaser S. 1–2 (Fall und Szenarien A–C) · Prüfungsleistungen S 2 („echte Führungsentscheidung“) · Kriterien: eigener Vorschlag</SourceNote>
 </section>
@@ -133,50 +97,29 @@ Die Unterlagen sagen nur: **eine von drei Szenarien (A–C)**. Inhalte der Szena
 
 ## Antwortstruktur und Bewertungskriterien
 
-<Callout type="examfocus" title="Empfehlung des Dozenten · Case-Teaser S. 2, Punkt 6">
-- KI dürfen Sie nutzen – aber immer offenlegen und kritisch bewerten.
-- Strukturieren Sie Ihre Antwort klar **(Analyse → Entscheidung → Werte → Reflexion)**.
-- Denken Sie laut und mutig – nicht perfekt, sondern verantwortlich.
-- Schließen Sie Ihre Antwort mit einem persönlichen Satz: **„Ich entscheide mich für … weil …“**
-</Callout>
-
-<Diagram title="Arbeitsgliederung: Teaser-Struktur plus die Bewertungskriterien Controlling und Argumentation" height={760} source="Struktur: Case-Teaser S. 2, Punkt 6 · ergänzt um Controlling (Case-Teaser S. 2, Bewertung) und Argumentation (Gesamtprüfung S. 2)" chart={'flowchart TB\nA["1 · Analyse<br/>Akteure, Interessen,<br/>Spannungsfelder, Zahlen"] --> E["2 · Entscheidung<br/>Optionen abwägen,<br/>eine wählen"]\nE --> W["3 · Werte<br/>Ethik, Verantwortung,<br/>Haltung"]\nW --> C["4 · Controlling<br/>Kennzahl, Rechenweg,<br/>Steuerung"]\nC --> G["5 · Argumentation<br/>Botschaft, Gründe,<br/>Gegenargumente"]\nG --> R["6 · KI-Reflexion<br/>Prompts, Grenzen,<br/>Verworfenes"]\nR --> S["Schlusssatz<br/>Ich entscheide mich für …<br/>weil …"]'} />
-
-### Bewertungskriterien und Punkte
-
-<DataTable caption="Kriterien laut beiden Unterlagen · Punkte nur als Übungsraster" columns={[{ key: 'k', label: 'Kriterium' }, { key: 't', label: 'Case-Teaser S. 2' }, { key: 'g', label: 'Gesamtprüfung S. 2' }, { key: 'p', label: 'Übungsraster Probe-Cases (eigene Annahme)' }]} rows={[
-  { k: 'Analyse', t: 'ja', g: 'ja', p: '10' },
-  { k: 'Entscheidung', t: 'ja', g: '–', p: '8' },
-  { k: 'Werte', t: 'ja', g: 'ja', p: '8' },
-  { k: 'Controlling', t: 'ja', g: 'ja', p: '12' },
-  { k: 'Argumentation', t: '–', g: 'ja', p: '6 (Argumentation und Kommunikation)' },
-  { k: 'KI-Reflexion', t: 'ja', g: 'ja', p: '6' },
-  { k: 'Summe', t: '50 Punkte', g: '50 Punkte', p: '50' },
+<Empfehlung title="Empfehlung des Dozenten · Case-Teaser S. 2, Punkt 6" items={[
+  'KI dürfen Sie nutzen – aber immer offenlegen und kritisch bewerten.',
+  'Strukturieren Sie Ihre Antwort klar **(Analyse → Entscheidung → Werte → Reflexion)**.',
+  'Denken Sie laut und mutig – nicht perfekt, sondern verantwortlich.',
+  'Schließen Sie Ihre Antwort mit einem persönlichen Satz: **„Ich entscheide mich für … weil …“**',
 ]} />
 
-<Callout type="warn" title="Keine offizielle Punkteverteilung">
+### Bewertungskriterien, Punkte und Formulierungsbausteine
+
+<Antwortbogen caption="Arbeitsgliederung: Teaser-Struktur plus die Bewertungskriterien Controlling und Argumentation · Punkte nur als Übungsraster" quelle="Struktur: Case-Teaser S. 2, Punkt 6 · ergänzt um Controlling (Case-Teaser S. 2, Bewertung) und Argumentation (Gesamtprüfung S. 2) · Übungsraster: Probe-Cases, eigene Annahme" zeilen={[
+  { k: 'Analyse', was: 'Akteure, Interessen, Spannungsfelder, Zahlen', satz: '„Zentrale Akteure sind … ; ihre Interessen stehen im Spannungsfeld …“', t: 'ja', g: 'ja', p: '10' },
+  { k: 'Entscheidung', was: 'Optionen abwägen, eine wählen', satz: '„Zur Wahl stehen A, B, C. Ich wähle … , weil …“', t: 'ja', g: '–', p: '8' },
+  { k: 'Werte', was: 'Ethik, Verantwortung, Haltung', satz: '„Diese Entscheidung stützt sich auf … ; im Konflikt steht … ; ich begegne dem durch …“', t: 'ja', g: 'ja', p: '8' },
+  { k: 'Controlling', was: 'Kennzahl, Rechenweg, Steuerung', satz: '„Den Erfolg messe ich mit … ; Rechenweg: …“', t: 'ja', g: 'ja', p: '12' },
+  { k: 'Argumentation', was: 'Botschaft, Gründe, Gegenargumente · im Übungsraster mit Kommunikation', satz: '', t: '–', g: 'ja', p: '6' },
+  { k: 'KI-Reflexion', was: 'Prompts, Grenzen, Verworfenes', satz: '„Ich habe KI für … genutzt (Prompt: …). Übernommen habe ich … , verworfen … , weil … Grenze: …“', t: 'ja', g: 'ja', p: '6' },
+]} summe={{ t: '50 Punkte', g: '50 Punkte', p: '50' }} schluss={{ satz: 'Pflichtsatz: „Ich entscheide mich für … , weil …“', hinweis: 'Den Satz persönlich formulieren – die Unterlage verlangt einen **persönlichen** Satz.' }} />
+
+<Notiz ton="warn" title="Keine offizielle Punkteverteilung">
+
 Beide Unterlagen nennen **50 Punkte** und die Kriterien, aber **keine Punkte je Kriterium**. Die rechte Spalte ist **kein Quellwert**, sondern das selbst gesetzte Übungsraster der Probe-Cases in diesem Modul (Analyse 10 · Controlling 12 · Entscheidung 8 · Werte 8 · Argumentation 6 · KI-Reflexion 6). Es dient nur dem Üben und der Zeitplanung; der Minutenplan oben folgt denselben Gewichten. Die Listen weichen voneinander ab (Entscheidung vs. Argumentation); sicherheitshalber beide abdecken. Ältere Angabe vom 16.10.2026: 60 Punkte.
-</Callout>
 
-### Formulierungsbausteine
-
-<Columns count={2}>
-<Card title="Einstieg je Teil" tone="accent">
-
-- **Analyse:** „Zentrale Akteure sind … ; ihre Interessen stehen im Spannungsfeld …“
-- **Entscheidung:** „Zur Wahl stehen A, B, C. Ich wähle … , weil …“
-- **Werte:** „Diese Entscheidung stützt sich auf … ; im Konflikt steht … ; ich begegne dem durch …“
-- **Controlling:** „Den Erfolg messe ich mit … ; Rechenweg: …“
-
-</Card>
-<Card title="Abschluss" tone="purple" exam>
-
-- **KI-Reflexion:** „Ich habe KI für … genutzt (Prompt: …). Übernommen habe ich … , verworfen … , weil … Grenze: …“
-- **Pflichtsatz:** „Ich entscheide mich für … , weil …“
-- Den Satz persönlich formulieren – die Unterlage verlangt einen **persönlichen** Satz.
-
-</Card>
-</Columns>
+</Notiz>
 
 <SourceNote>Case-Teaser schriftliche Prüfung S. 2, Punkte 3 und 6 · Gesamtprüfung S. 2, Punkt 3 · Prüfungsleistungen S 1 (60 Punkte, älterer Stand) · Formulierungsbausteine: eigener Vorschlag · Punktespalte: Übungsraster der Probe-Cases in exams.js, keine Quellangabe</SourceNote>
 </section>
@@ -185,50 +128,53 @@ Beide Unterlagen nennen **50 Punkte** und die Kriterien, aber **keine Punkte je 
 
 ## Checkliste Controlling-Anteil
 
-<Callout type="info" title="Nur belegte Kennzahlen">
-Die Tabelle verweist ausschließlich auf Kennzahlen und Verfahren, die in den Topics mit Quelle stehen. Formeln dort nachschlagen; im Case nur Zahlen aus dem Fall verwenden und den Rechenweg aufschreiben.
-</Callout>
+<Rechenzettel title="Rechenweg-Schema für das Blatt" schritte={[
+  'Kennzahl benennen und Topic nennen.',
+  'Formel allgemein hinschreiben.',
+  'Werte **aus dem Case** mit Einheit und Fundstelle einsetzen.',
+  'Ergebnis mit Einheit, gerundet und als Rundung gekennzeichnet.',
+  'Ein Satz Interpretation: Was heißt das für die Entscheidung?',
+  'Grenze nennen: welche Annahme trägt die Zahl?',
+]} steuern={{ title: 'Steuern statt nur rechnen', items: [
+  ['Ziele', 'Sach-, Erfolgs- und Liquiditätsziele unterscheiden (Topic 03 · Sachziele, Erfolgsziele und Liquiditätsziele).'],
+  ['Regelkreis', 'Planung → Kontrolle → Steuerung als Umsetzungslogik (Topic 03 · Die allgemeinen Controlling-Regelkreise).'],
+  ['Lücke', 'operative und strategische Lücke (Topic 01 · Controlling-Ebenen und Gap-Analyse).'],
+  ['Rolle', 'Controller als kritischer Hinterfrager und Rationalitätssicherer (Topic 01 · Rationalitätssicherung).'],
+] }} />
 
-<DataTable caption="Welche Frage im Case → welches Instrument → wo im Modul" columns={[{ key: 'f', label: 'Frage im Case' }, { key: 'i', label: 'Instrument / Kennzahl' }, { key: 'w', label: 'Topic · Section' }]} rows={[
-  { f: 'Wie erfolgreich ist das Unternehmen heute?', i: 'Jahresüberschuss, ROS, ROE, ROA, EBIT, EBITDA, ROCE; immer branchenabhängig bewerten', w: '02 · Traditionelle Kennzahlen und Branchenvergleich' },
-  { f: 'Messe ich das Richtige?', i: 'Drei Prüffragen: richtige Dinge, richtig gemessen, richtige Wirkung (dysfunktionale Verhaltenswirkungen)', w: '02 · Die richtigen Kennzahlen auswählen' },
-  { f: 'Schafft das Unternehmen Wert über die Kapitalkosten hinaus?', i: 'EVA = NOPAT − WACC · GK; MVA als Barwert der EVA; Spread', w: '02 · Wertorientierte Systeme, EVA und MVA · 05 · EVA: Spread und Economic Reality' },
-  { f: 'Welche Kapitalkosten setze ich an?', i: 'WACC; CAPM mit Beta', w: '05 · Kapitalkosten: WACC, CAPM und Beta' },
-  { f: 'Was ist eine Investition oder das Unternehmen wert?', i: 'DCF: Free Cashflow, Planungsperiode, Restwert', w: '05 · DCF: Zahlungsströme, Planung und Restwert' },
-  { f: 'Wie kommuniziere ich Zahlen an Entscheider?', i: 'Berichtstypen, Vergleichsbezug, Botschaft zuerst, sieben Regeln', w: '06 · Berichtstypen · Informationsstruktur · Sieben Regeln' },
-  { f: 'Wie plane ich die Umsetzung finanziell?', i: 'Master-Budget, Bestandsbrücke, Gegenstromverfahren; Better und Beyond Budgeting', w: '07 · Master-Budget und X-presso · Gegenstromverfahren · Better und Beyond Budgeting' },
-  { f: 'Selbst machen oder zukaufen?', i: 'Kostenvergleich mit entscheidungsrelevanten Kosten', w: '08 · Kostenvergleich' },
-  { f: 'Welche Produkte oder Bereiche fördern?', i: 'Gestufte Deckungsbeiträge; Engpass: spezifischer Deckungsbeitrag', w: '08 · Gestufte Deckungsbeiträge · Engpassplanung' },
-  { f: 'Wie vergleiche ich Optionen mit nicht-monetären Zielen?', i: 'Nutzwertanalyse: Zielsystem, Gewichte, Nutzwert N = Σ g · u', w: '08 · Nutzwertanalyse: Ziele und Gewichte · Bewertung und Alternativenauswahl' },
-  { f: 'Ab welcher Menge lohnt es sich?', i: 'Break-even x = F / (p − v); Prämissen und Simulation', w: '08 · Nutzschwellen und Break-even · Prämissen und Simulation' },
-  { f: 'Wie budgetiere ich neu oder flexibel?', i: 'Zero-Base Budgeting, Activity-based Budgeting, Rolling Forecast', w: '09 · Zero-Base · Activity-based · Rolling Forecasts' },
-  { f: 'Wie kontrolliere ich die Umsetzung?', i: 'Plan-, Soll-, Ist-Kosten; Abweichung in Preis, Verbrauch und Überschneidung', w: '09 · Plan-, Soll- und Ist-Kosten · Preis, Verbrauch und Überschneidungen' },
-]} />
+<Notiz ton="warn" title="Keine erfundenen Zahlen">
 
-<Columns count={2}>
-<Card title="Rechenweg-Schema für das Blatt" tone="accent">
-
-1. Kennzahl benennen und Topic nennen.
-2. Formel allgemein hinschreiben.
-3. Werte **aus dem Case** mit Einheit und Fundstelle einsetzen.
-4. Ergebnis mit Einheit, gerundet und als Rundung gekennzeichnet.
-5. Ein Satz Interpretation: Was heißt das für die Entscheidung?
-6. Grenze nennen: welche Annahme trägt die Zahl?
-
-</Card>
-<Card title="Steuern statt nur rechnen" tone="teal">
-
-- **Ziele:** Sach-, Erfolgs- und Liquiditätsziele unterscheiden (Topic 03 · Sachziele, Erfolgsziele und Liquiditätsziele).
-- **Regelkreis:** Planung → Kontrolle → Steuerung als Umsetzungslogik (Topic 03 · Die allgemeinen Controlling-Regelkreise).
-- **Lücke:** operative und strategische Lücke (Topic 01 · Controlling-Ebenen und Gap-Analyse).
-- **Rolle:** Controller als kritischer Hinterfrager und Rationalitätssicherer (Topic 01 · Rationalitätssicherung).
-
-</Card>
-</Columns>
-
-<Callout type="pitfall" title="Keine erfundenen Zahlen">
 Fehlt im Case eine Zahl, **nicht schätzen**. Stattdessen die Kennzahl als Steuerungsgröße vorschlagen („Ich würde … mit … messen; Datenbasis: …“) und die Datenlücke offen benennen. Auch KI-Rechnungen mit eigenem Rechenweg nachprüfen.
-</Callout>
+
+</Notiz>
+
+### Vom Fall zum Instrument
+
+Die Übersicht verweist ausschließlich auf Kennzahlen und Verfahren, die in den Topics mit Quelle stehen: **nur belegte Kennzahlen**. Formeln dort nachschlagen; im Case nur Zahlen aus dem Fall verwenden und den Rechenweg aufschreiben.
+
+<Werkzeugwand caption="Welche Frage im Case → welches Instrument → wo im Modul" gruppen={[
+  { g: 'Lage und Wert', rows: [
+    { f: 'Wie erfolgreich ist das Unternehmen heute?', i: 'Jahresüberschuss, ROS, ROE, ROA, EBIT, EBITDA, ROCE; immer branchenabhängig bewerten', w: '02 · Traditionelle Kennzahlen und Branchenvergleich' },
+    { f: 'Messe ich das Richtige?', i: 'Drei Prüffragen: richtige Dinge, richtig gemessen, richtige Wirkung (dysfunktionale Verhaltenswirkungen)', w: '02 · Die richtigen Kennzahlen auswählen' },
+    { f: 'Schafft das Unternehmen Wert über die Kapitalkosten hinaus?', i: 'EVA = NOPAT − WACC · GK; MVA als Barwert der EVA; Spread', w: '02 · Wertorientierte Systeme, EVA und MVA · 05 · EVA: Spread und Economic Reality' },
+    { f: 'Welche Kapitalkosten setze ich an?', i: 'WACC; CAPM mit Beta', w: '05 · Kapitalkosten: WACC, CAPM und Beta' },
+    { f: 'Was ist eine Investition oder das Unternehmen wert?', i: 'DCF: Free Cashflow, Planungsperiode, Restwert', w: '05 · DCF: Zahlungsströme, Planung und Restwert' },
+  ] },
+  { g: 'Berichten und planen', rows: [
+    { f: 'Wie kommuniziere ich Zahlen an Entscheider?', i: 'Berichtstypen, Vergleichsbezug, Botschaft zuerst, sieben Regeln', w: '06 · Berichtstypen · Informationsstruktur · Sieben Regeln' },
+    { f: 'Wie plane ich die Umsetzung finanziell?', i: 'Master-Budget, Bestandsbrücke, Gegenstromverfahren; Better und Beyond Budgeting', w: '07 · Master-Budget und X-presso · Gegenstromverfahren · Better und Beyond Budgeting' },
+  ] },
+  { g: 'Optionen vergleichen', rows: [
+    { f: 'Selbst machen oder zukaufen?', i: 'Kostenvergleich mit entscheidungsrelevanten Kosten', w: '08 · Kostenvergleich' },
+    { f: 'Welche Produkte oder Bereiche fördern?', i: 'Gestufte Deckungsbeiträge; Engpass: spezifischer Deckungsbeitrag', w: '08 · Gestufte Deckungsbeiträge · Engpassplanung' },
+    { f: 'Wie vergleiche ich Optionen mit nicht-monetären Zielen?', i: 'Nutzwertanalyse: Zielsystem, Gewichte, Nutzwert N = Σ g · u', w: '08 · Nutzwertanalyse: Ziele und Gewichte · Bewertung und Alternativenauswahl' },
+    { f: 'Ab welcher Menge lohnt es sich?', i: 'Break-even x = F / (p − v); Prämissen und Simulation', w: '08 · Nutzschwellen und Break-even · Prämissen und Simulation' },
+  ] },
+  { g: 'Budgetieren und kontrollieren', rows: [
+    { f: 'Wie budgetiere ich neu oder flexibel?', i: 'Zero-Base Budgeting, Activity-based Budgeting, Rolling Forecast', w: '09 · Zero-Base · Activity-based · Rolling Forecasts' },
+    { f: 'Wie kontrolliere ich die Umsetzung?', i: 'Plan-, Soll-, Ist-Kosten; Abweichung in Preis, Verbrauch und Überschneidung', w: '09 · Plan-, Soll- und Ist-Kosten · Preis, Verbrauch und Überschneidungen' },
+  ] },
+]} />
 
 <SourceNote>Querverweise auf Topics 01–03 (Skript 1 Grundlagen Controlling), 05 (Weber/Schäffer S. 183–195), 06 (S. 237–255), 07–09 (S. 302–343) · Themenbereich Wertorientierte Unternehmensführung/Controlling: Prüfungsleistungen S 1</SourceNote>
 </section>
@@ -237,76 +183,37 @@ Fehlt im Case eine Zahl, **nicht schätzen**. Stattdessen die Kennzahl als Steue
 
 ## Bausteine für Führung, Werte und Ethik
 
-<Callout type="info" title="Woraus der Werte-Teil besteht">
 Die Prüfungsunterlagen verlangen, Werte und Ethik **begründet einzubeziehen** und die eigene Haltung sichtbar zu machen. Die fachlichen Begründungsbausteine liefern vor allem Topic 04 (Führungspersönlichkeit) und Topic 03 (Zielsystem).
-</Callout>
 
 ### Analyse-Raster aus Topic 04
 
-<Columns count={2}>
-<Card title="Vier Fokusse des Leaders" tone="accent">
+<Fokuskreuz title="Vier Fokusse des Leaders" intro="Als Stakeholder-Raster für die Analyse nutzen:" felder={['Mein Personal', 'Das Unternehmen', 'Mein Umfeld', 'Ich selbst']} quelle="Topic 04 · Führung als Verantwortung (Folie 8)" />
 
-Als Stakeholder-Raster für die Analyse nutzen:
-
-- **Mein Personal**
-- **Das Unternehmen**
-- **Mein Umfeld**
-- **Ich selbst**
-
-Topic 04 · Führung als Verantwortung (Folie 8)
-
-</Card>
-<Card title="Bedingungen des Führungserfolgs" tone="purple">
-
-- Führungssituation und Person des Führenden wirken auf das **Führungsverhalten**, dieses auf den **Führungserfolg**.
-- Erfolg zeigt sich beim **Geführtenverhalten** (z. B. Arbeitszufriedenheit, Commitment) und **aggregiert** (z. B. Gewinn, Umsatz) – verbindet Werte und Controlling.
-
-Topic 04 · Bedingungen des Führungserfolgs (Folie 23)
-
-</Card>
-</Columns>
+<Wirkkette title="Bedingungen des Führungserfolgs" stationen={['Führungssituation', 'Person des Führenden', 'Führungsverhalten', 'Führungserfolg']} enden={['**Geführtenverhalten** (z. B. Arbeitszufriedenheit, Commitment)', '**aggregiert** (z. B. Gewinn, Umsatz)']} text="Führungssituation und Person des Führenden wirken auf das **Führungsverhalten**, dieses auf den **Führungserfolg**. Erfolg zeigt sich beim Geführtenverhalten und aggregiert – verbindet Werte und Controlling." quelle="Topic 04 · Bedingungen des Führungserfolgs (Folie 23)" />
 
 ### Entscheidung begründen
 
-<CompareCard items={[
-  { tag: 'Topic 04', title: 'Verantwortung übernehmen', accent: 'accent', points: ['Führung übernimmt Verantwortung, trifft Entscheidungen und erfordert Training und Reflexion.', 'Leitsatz Folie 7: als Leader für alles zuständig, verantwortlich und letztendlich haftbar (zugespitzt, keine Rechtsregel).'] },
-  { tag: 'Topic 04', title: 'Echte Führungsentscheidung', accent: 'purple', points: ['Gutenberg: u. a. Unternehmenspolitik auf längere Sicht festlegen, außergewöhnliche Störungen beseitigen, Führungspositionen besetzen.', 'Im Case begründen, warum die Frage eine Führungsentscheidung ist.'] },
-  { tag: 'Topic 04', title: 'Führungsverhalten wählen', accent: 'positive', points: ['Autoritär vs. kooperativ, transaktional und transformational, Vorbildverhalten, symbolische Führung.', 'Artikel (FAZ laut Dateiname): Führung wird über soziale Anerkennung legitimiert, nicht allein über Titel.'] },
+<Begruendung items={[
+  { tag: 'Topic 04', title: 'Verantwortung übernehmen', points: ['Führung übernimmt Verantwortung, trifft Entscheidungen und erfordert Training und Reflexion.', 'Leitsatz Folie 7: als Leader für alles zuständig, verantwortlich und letztendlich haftbar (zugespitzt, keine Rechtsregel).'] },
+  { tag: 'Topic 04', title: 'Echte Führungsentscheidung', points: ['Gutenberg: u. a. Unternehmenspolitik auf längere Sicht festlegen, außergewöhnliche Störungen beseitigen, Führungspositionen besetzen.', 'Im Case begründen, warum die Frage eine Führungsentscheidung ist.'] },
+  { tag: 'Topic 04', title: 'Führungsverhalten wählen', points: ['Autoritär vs. kooperativ, transaktional und transformational, Vorbildverhalten, symbolische Führung.', 'Artikel (FAZ laut Dateiname): Führung wird über soziale Anerkennung legitimiert, nicht allein über Titel.'] },
 ]} />
 
 ### Werte prüfen
 
-<Columns count={3}>
-<Card title="Zielsystem (Topic 03)" tone="teal">
+<Werteprobe items={[
+  { t: 'Zielsystem (Topic 03)', p: 'Ökologische und soziale Ziele stehen im Quellschema als **Nebenbedingungen** neben den Leistungszielen; daneben Erfolgs- und Liquiditätsziele.', q: 'Topic 03 · Sachziele, Erfolgsziele und Liquiditätsziele' },
+  { t: 'Kennzahlenwirkung (Topic 02)', p: 'Dysfunktionale Verhaltenswirkungen prüfen; Verantwortliche in die Definition einbinden; Kennzahlen nachvollziehbar halten.', q: 'Topic 02 · Die richtigen Kennzahlen auswählen' },
+  { t: 'Selbstreflexion (Topic 04)', p: '„Blinde Flecken“ erkennen, Verhalten–Konsequenz aufzeigen, Achtsamkeit schärfen – Grundlage für „Haltung sichtbar machen“.', q: 'Topic 04 · Selbstreflexion und Weiterentwicklung' },
+]} />
 
-Ökologische und soziale Ziele stehen im Quellschema als **Nebenbedingungen** neben den Leistungszielen; daneben Erfolgs- und Liquiditätsziele.
-
-Topic 03 · Sachziele, Erfolgsziele und Liquiditätsziele
-
-</Card>
-<Card title="Kennzahlenwirkung (Topic 02)" tone="warning">
-
-Dysfunktionale Verhaltenswirkungen prüfen; Verantwortliche in die Definition einbinden; Kennzahlen nachvollziehbar halten.
-
-Topic 02 · Die richtigen Kennzahlen auswählen
-
-</Card>
-<Card title="Selbstreflexion (Topic 04)" tone="neutral">
-
-„Blinde Flecken“ erkennen, Verhalten–Konsequenz aufzeigen, Achtsamkeit schärfen – Grundlage für „Haltung sichtbar machen“.
-
-Topic 04 · Selbstreflexion und Weiterentwicklung
-
-</Card>
-</Columns>
-
-<Card title="Argumentation und Kommunikation" tone="accent">
+<Notiz ton="kern" title="Argumentation und Kommunikation">
 
 - **Botschaft am Anfang**, dann Begründung (Topic 06 · Sieben Regeln der visuellen Berichtsgestaltung).
 - Kommunikations- und Überzeugungsfähigkeit gehören zu den hervorgehobenen Controllerfähigkeiten (Topic 01 · Rationalitätssicherung).
 - Personenabhängigkeit und Arbeitsbedingungen als Führungsrisiko: historischer Fall Musk (Topic 04 · Elon Musk, Stand 2021).
 
-</Card>
+</Notiz>
 
 <SourceNote>Querverweise: Topic 04 Führungspersönlichkeit (Folien 1–10, 21, 23, 27–30; FAZ- und SPIEGEL-Auszug) · Topic 03 (Skript 1, S 35) · Topic 02 (S 21–22) · Topic 06 · Topic 01 · Prüfungsbezug: Case-Teaser S. 2, Punkt 4</SourceNote>
 </section>
@@ -315,39 +222,20 @@ Topic 04 · Selbstreflexion und Weiterentwicklung
 
 ## KI richtig einsetzen und reflektieren
 
-<CompareCard items={[
-  { tag: 'Erlaubt und erwünscht', title: 'KI darf helfen', accent: 'positive', points: ['KI kann und soll vor und während der Prüfung genutzt werden (Prüfungsleistungen S 2).', 'Zur Ideensammlung, Strukturierung und Formulierung (Prüfungsleistungen S 2).', 'Zur Strukturierung, Ideenfindung oder Visualisierung (Gesamtprüfung S. 2).'] },
-  { tag: 'Ausgeschlossen', title: 'KI darf nicht denken', accent: 'negative', points: ['Keine Vollautomatisation (Prüfungsleistungen S 2).', '„KI darf dabei helfen, aber nicht denken. Ersetzt keine Werte, sie fordert Reflexion.“ (S 2)', '„KI darf unterstützen, aber nicht ersetzen.“ (Gesamtprüfung S. 3)'] },
+<Grenzlinie ja={{ tag: 'Erlaubt und erwünscht', title: 'KI darf helfen', points: ['KI kann und soll vor und während der Prüfung genutzt werden (Prüfungsleistungen S 2).', 'Zur Ideensammlung, Strukturierung und Formulierung (Prüfungsleistungen S 2).', 'Zur Strukturierung, Ideenfindung oder Visualisierung (Gesamtprüfung S. 2).'] }} nein={{ tag: 'Ausgeschlossen', title: 'KI darf nicht denken', points: ['Keine Vollautomatisation (Prüfungsleistungen S 2).', '„KI darf dabei helfen, aber nicht denken. Ersetzt keine Werte, sie fordert Reflexion.“ (S 2)', '„KI darf unterstützen, aber nicht ersetzen.“ (Gesamtprüfung S. 3)'] }} pflicht={{ title: 'Reflexion ist Pflicht', text: '„KI muss reflektiert werden: Welche Prompts? Welche Grenzen?“ (Prüfungsleistungen S 2). KI-Tools „müssen aber transparent reflektiert und kritisch bewertet werden. Bewertet wird nicht die Technik, sondern die Haltung im Umgang damit.“ (Gesamtprüfung S. 2)' }} />
+
+<StattBesser links="Stolperfallen" rechts="Gute Reflexion" paare={[
+  ['KI-Text abschreiben statt selbst entscheiden.', 'Klarstellen: **Die Entscheidung trifft der Mensch.**'],
+  ['KI-Zahlen oder -Formeln übernehmen, die nicht im Skript oder Case stehen.', 'Zeigen, was geprüft, verworfen oder korrigiert wurde.'],
+  ['KI-Nutzung verschweigen oder nur „ich habe ChatGPT benutzt“ schreiben.', 'Konkrete Prompts mit Zweck benennen. Grenzen benennen: Faktenfehler, fehlender Kontext, keine Verantwortung, keine Werte.'],
+  ['Lange KI-Texte, die sich handschriftlich nicht in der Zeit übertragen lassen.', 'Das KI-Protokoll unten hält Prompt, Ergebnis, Änderung und Grenze in Stichworten fest.'],
 ]} />
 
-<Callout type="examfocus" title="Reflexion ist Pflicht">
-„KI muss reflektiert werden: Welche Prompts? Welche Grenzen?“ (Prüfungsleistungen S 2). KI-Tools „müssen aber transparent reflektiert und kritisch bewertet werden. Bewertet wird nicht die Technik, sondern die Haltung im Umgang damit.“ (Gesamtprüfung S. 2)
-</Callout>
-
-<DataTable caption="KI-Protokoll für den Reflexionsteil (Vorlage, eigene Struktur)" columns={[{ key: 'n', label: 'Nr.' }, { key: 'p', label: 'Welcher Prompt?' }, { key: 'e', label: 'Was kam?' }, { key: 'v', label: 'Was verworfen / geändert, warum?' }, { key: 'g', label: 'Grenze' }]} rows={[
+<KiProtokoll caption="KI-Protokoll für den Reflexionsteil (Vorlage, eigene Struktur)" columns={[{ key: 'p', label: 'Welcher Prompt?' }, { key: 'e', label: 'Was kam?' }, { key: 'v', label: 'Was verworfen / geändert, warum?' }, { key: 'g', label: 'Grenze' }]} rows={[
   { n: '1', p: 'Kurz notieren', e: 'Kernaussage in Stichworten', v: 'Mit Case und Skript abgeglichen', g: 'z. B. kennt den Case nicht vollständig' },
   { n: '2', p: '…', e: '…', v: '…', g: '…' },
   { n: '3', p: '…', e: '…', v: '…', g: '…' },
 ]} />
-
-<Columns count={2}>
-<Card title="Stolperfallen" tone="negative">
-
-- KI-Text abschreiben statt selbst entscheiden.
-- KI-Zahlen oder -Formeln übernehmen, die nicht im Skript oder Case stehen.
-- KI-Nutzung verschweigen oder nur „ich habe ChatGPT benutzt“ schreiben.
-- Lange KI-Texte, die sich handschriftlich nicht in der Zeit übertragen lassen.
-
-</Card>
-<Card title="Gute Reflexion" tone="positive">
-
-- Konkrete Prompts mit Zweck benennen.
-- Zeigen, was geprüft, verworfen oder korrigiert wurde.
-- Grenzen benennen: Faktenfehler, fehlender Kontext, keine Verantwortung, keine Werte.
-- Klarstellen: **Die Entscheidung trifft der Mensch.**
-
-</Card>
-</Columns>
 
 <SourceNote>Prüfungsleistungen S 2 (Stand 16.10.2026) · Gesamtprüfung S. 2, Punkt 4, und S. 3, Punkt 6 · Case-Teaser S. 2, Punkte 6 und 7 · Protokollvorlage: eigene Struktur, ausführlich in docs/ML_PRUEFUNG_PROMPTS.md</SourceNote>
 </section>
@@ -356,41 +244,39 @@ Topic 04 · Selbstreflexion und Weiterentwicklung
 
 ## Organisation, Widersprüche und Rückfragen
 
-<Callout type="pitfall" title="Vorher erledigen: Moodle-Anmeldung">
-Abstimmung „Anmeldung zur Teilnahme an der Prüfung "Leadership", Case-Bearbeitung am 18.12.2026“: **„Ich nehme teil“ ankreuzen und „Meine Auswahl speichern“.** Wortlaut: „Erst danach können Sie die Prüfungsleistung ablegen.“ Beobachteter Stand am 13.12.2026: noch nicht gespeichert.
-</Callout>
-
-<Timeline events={[
+<Countdown zuerst={{ title: 'Vorher erledigen: Moodle-Anmeldung', text: 'Abstimmung „Anmeldung zur Teilnahme an der Prüfung "Leadership", Case-Bearbeitung am 18.12.2026“: **„Ich nehme teil“ ankreuzen und „Meine Auswahl speichern“.** Wortlaut: „Erst danach können Sie die Prüfungsleistung ablegen.“ Beobachteter Stand am 13.12.2026: noch nicht gespeichert.' }} events={[
   { label: 'bis 17.12.', title: 'Anmelden und klären', text: 'Moodle-Abstimmung speichern; Rückfragen unten an den Dozenten; Prompt-Datei ausdrucken (Papier gilt sicher) und – falls Endgeräte im Hörsaal zugelassen sind – zusätzlich offline auf dem Laptop ablegen.' },
   { label: '18.12. · 13:00', title: 'Freigabe in Moodle', text: 'Laut Moodle-Hinweis wird zuerst der Case zum Einlesen veröffentlicht, im Anschluss die Aufgabenstellung und die drei Szenarien.' },
   { label: '+30 Min', title: 'Einlesen', text: 'Papierfassung des Falls laut Case-Teaser.' },
   { label: '+60 Min', title: 'Bearbeitung und Abgabe', text: 'Ein Szenario; handschriftliche Abgabe vor Ort zum Bearbeitungsschluss.' },
 ]} />
 
-<DataTable caption="Widersprüche zwischen den Ständen – nicht still aufgelöst" columns={[{ key: 'p', label: 'Punkt' }, { key: 'a', label: 'Stand 16.10.2026' }, { key: 'n', label: 'Stand 01.12.2026 / Moodle' }]} rows={[
-  { p: 'Punkte schriftlich', a: '60 Minuten / 60 Punkte', n: '50 Punkte von 100' },
-  { p: 'Umfang', a: '2 bis max. 3 Seiten', n: 'keine Seitenangabe' },
+### Was die Unterlagen offenlassen
+
+<Standvergleich caption="Widersprüche zwischen den Ständen – nicht still aufgelöst" rows={[
+  { p: 'Punkte schriftlich', a: '60 Minuten / 60 Punkte', n: '50 Punkte von 100', r: '1' },
+  { p: 'Umfang', a: '2 bis max. 3 Seiten', n: 'keine Seitenangabe', r: '1' },
   { p: 'Zeitraum', a: '18.12.2026 im Hörsaal', n: 'Tabelle Gesamtprüfung: „Mitte des Semesters“; Teaser: 18.12.2026' },
-  { p: 'Bereitstellung', a: '–', n: 'PDF: Papierfassung; Moodle: Veröffentlichung um 13:00 Uhr in Moodle' },
-  { p: 'Abgabe', a: '–', n: 'handschriftlich vor Ort; KI-Nutzung zugleich erlaubt' },
+  { p: 'Bereitstellung', a: '–', n: 'PDF: Papierfassung; Moodle: Veröffentlichung um 13:00 Uhr in Moodle', r: '3' },
+  { p: 'Abgabe', a: '–', n: 'handschriftlich vor Ort; KI-Nutzung zugleich erlaubt', r: '4' },
+]} fragenTitel="Rückfragen an den Dozenten" fragen={[
+  'Gilt **50 Punkte** (Stand 01.12.2026) – und gibt es noch eine **Seitenvorgabe** (früher 2 bis max. 3 Seiten)?',
+  'Gibt es eine **Punkteverteilung** auf Analyse, Entscheidung, Werte, Controlling, Argumentation und KI-Reflexion?',
+  'Liegt der Fall auf **Papier, in Moodle oder beides** vor? Kommen die Szenarien erst nach der Einlesezeit?',
+  'Ist die Abgabe **ausschließlich handschriftlich** auf Papier? Wird Papier gestellt?',
+  'Welche **KI-Tools und Endgeräte** sind zugelassen? Gibt es **WLAN** und **Steckdosen** im Hörsaal?',
+  'Darf KI schon in der **Einlesezeit** genutzt werden?',
+  'In welcher **Form** soll die KI-Nutzung offengelegt werden (Prompt-Liste, Protokoll, Fließtext)?',
+  'Sind **eigene Notizen** in beliebigem Umfang erlaubt, auch ausgedruckte Skripte und Prompt-Vorlagen?',
 ]} />
 
-<Card title="Rückfragen an den Dozenten" tone="accent" exam>
+<Notiz ton="warn" title="Nichts voraussetzen">
 
-1. Gilt **50 Punkte** (Stand 01.12.2026) – und gibt es noch eine **Seitenvorgabe** (früher 2 bis max. 3 Seiten)?
-2. Gibt es eine **Punkteverteilung** auf Analyse, Entscheidung, Werte, Controlling, Argumentation und KI-Reflexion?
-3. Liegt der Fall auf **Papier, in Moodle oder beides** vor? Kommen die Szenarien erst nach der Einlesezeit?
-4. Ist die Abgabe **ausschließlich handschriftlich** auf Papier? Wird Papier gestellt?
-5. Welche **KI-Tools und Endgeräte** sind zugelassen? Gibt es **WLAN** und **Steckdosen** im Hörsaal?
-6. Darf KI schon in der **Einlesezeit** genutzt werden?
-7. In welcher **Form** soll die KI-Nutzung offengelegt werden (Prompt-Liste, Protokoll, Fließtext)?
-8. Sind **eigene Notizen** in beliebigem Umfang erlaubt, auch ausgedruckte Skripte und Prompt-Vorlagen?
-
-</Card>
-
-<Callout type="warn" title="Nichts voraussetzen">
 Ob WLAN, Strom und bestimmte KI-Dienste im Hörsaal verfügbar und zugelassen sind, regeln die Unterlagen **nicht**. Deshalb Prompt-Vorlagen und Kennzahlen-Checkliste zusätzlich **ausgedruckt** mitnehmen und mit einem Plan B ohne KI rechnen.
-</Callout>
+
+</Notiz>
 
 <SourceNote>Moodle-Abschnitt „Prüfungsleistung am 18.12.2026“ und Teilnahmeabstimmung (Moodle-Bericht 13.12.2026) · Case-Teaser S. 1–2 · Gesamtprüfung S. 1 · Prüfungsleistungen S 1–2 · offene Punkte laut Moodle-Bericht §7</SourceNote>
 </section>
+
+</MlTopic>

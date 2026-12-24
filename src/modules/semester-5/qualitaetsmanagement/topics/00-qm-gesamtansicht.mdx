@@ -12,10 +12,14 @@ import Kapitel6 from "./06-qm-qualitaetswerkzeuge.mdx";
 import { meta as kapitel6 } from "./06-qm-qualitaetswerkzeuge.js";
 import Kapitel7 from "./07-qm-normen-und-qm-systeme.mdx";
 import { meta as kapitel7 } from "./07-qm-normen-und-qm-systeme.js";
-import { proseComponents } from "@/components/learning/visuals/prose.jsx";
+import { meta } from './00-qm-gesamtansicht.js';
+import { QmTopic, QmOverviewScope } from './design/QmTopic.jsx';
+import { Kapitelweg, Kapitelbilanz } from './studio-qm1/kitb.jsx';
 
-export const List = proseComponents.ul;
-export const Item = proseComponents.li;
+<QmTopic meta={meta}>
+<QmOverviewScope>
+
+<Kapitelweg kapitel={[kapitel1, kapitel2, kapitel3, kapitel4, kapitel5, kapitel6, kapitel7]} />
 
 <section id="qm-gesamt-kapitel-1">
 
@@ -25,11 +29,7 @@ export const Item = proseComponents.li;
 
 ### Lernanker und Prüfungsschwerpunkte
 
-<Card title="Kernaussagen" tone="accent">
-<List>{kapitel1.keyTakeaways.map((text, index) => <Item key={index}>{text}</Item>)}</List>
-</Card>
-
-<ExamFocusBox examFocus={kapitel1.examFocus} pitfalls={kapitel1.pitfalls} />
+<Kapitelbilanz kapitel={kapitel1} i={0} />
 
 </section>
 
@@ -41,11 +41,7 @@ export const Item = proseComponents.li;
 
 ### Lernanker und Prüfungsschwerpunkte
 
-<Card title="Kernaussagen" tone="accent">
-<List>{kapitel2.keyTakeaways.map((text, index) => <Item key={index}>{text}</Item>)}</List>
-</Card>
-
-<ExamFocusBox examFocus={kapitel2.examFocus} pitfalls={kapitel2.pitfalls} />
+<Kapitelbilanz kapitel={kapitel2} i={1} />
 
 </section>
 
@@ -57,11 +53,7 @@ export const Item = proseComponents.li;
 
 ### Lernanker und Prüfungsschwerpunkte
 
-<Card title="Kernaussagen" tone="accent">
-<List>{kapitel3.keyTakeaways.map((text, index) => <Item key={index}>{text}</Item>)}</List>
-</Card>
-
-<ExamFocusBox examFocus={kapitel3.examFocus} pitfalls={kapitel3.pitfalls} />
+<Kapitelbilanz kapitel={kapitel3} i={2} />
 
 </section>
 
@@ -73,11 +65,7 @@ export const Item = proseComponents.li;
 
 ### Lernanker und Prüfungsschwerpunkte
 
-<Card title="Kernaussagen" tone="accent">
-<List>{kapitel4.keyTakeaways.map((text, index) => <Item key={index}>{text}</Item>)}</List>
-</Card>
-
-<ExamFocusBox examFocus={kapitel4.examFocus} pitfalls={kapitel4.pitfalls} />
+<Kapitelbilanz kapitel={kapitel4} i={3} />
 
 </section>
 
@@ -89,11 +77,7 @@ export const Item = proseComponents.li;
 
 ### Lernanker und Prüfungsschwerpunkte
 
-<Card title="Kernaussagen" tone="accent">
-<List>{kapitel5.keyTakeaways.map((text, index) => <Item key={index}>{text}</Item>)}</List>
-</Card>
-
-<ExamFocusBox examFocus={kapitel5.examFocus} pitfalls={kapitel5.pitfalls} />
+<Kapitelbilanz kapitel={kapitel5} i={4} />
 
 </section>
 
@@ -105,11 +89,7 @@ export const Item = proseComponents.li;
 
 ### Lernanker und Prüfungsschwerpunkte
 
-<Card title="Kernaussagen" tone="accent">
-<List>{kapitel6.keyTakeaways.map((text, index) => <Item key={index}>{text}</Item>)}</List>
-</Card>
-
-<ExamFocusBox examFocus={kapitel6.examFocus} pitfalls={kapitel6.pitfalls} />
+<Kapitelbilanz kapitel={kapitel6} i={5} />
 
 </section>
 
@@ -121,10 +101,9 @@ export const Item = proseComponents.li;
 
 ### Lernanker und Prüfungsschwerpunkte
 
-<Card title="Kernaussagen" tone="accent">
-<List>{kapitel7.keyTakeaways.map((text, index) => <Item key={index}>{text}</Item>)}</List>
-</Card>
-
-<ExamFocusBox examFocus={kapitel7.examFocus} pitfalls={kapitel7.pitfalls} />
+<Kapitelbilanz kapitel={kapitel7} i={6} />
 
 </section>
+
+</QmOverviewScope>
+</QmTopic>

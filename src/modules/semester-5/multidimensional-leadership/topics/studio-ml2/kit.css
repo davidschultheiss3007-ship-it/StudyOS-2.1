@@ -1,0 +1,49 @@
+/* Gemeinsamer Satz der Kapitel 09–16. Farben nur aus tokens.css, Präfix v2-ml2. */
+.v2-ml2 {
+  --v-ink: var(--color-text-primary);
+  --v-sec: var(--color-text-secondary);
+  --v-mut: var(--color-text-muted);
+  --v-line: var(--color-border-strong);
+  --v-hair: var(--learning-sheet-border);
+  --v-paper: var(--learning-sheet-bg);
+  --v-sunk: var(--learning-inset-bg);
+  --v-tone: var(--color-module-purple);
+  --v-tone-text: var(--learning-purple-text);
+  --v-wash: color-mix(in srgb, var(--color-module-purple) 10%, transparent);
+  --v-teal: var(--color-module-teal);
+  --v-teal-wash: color-mix(in srgb, var(--color-module-teal) 12%, transparent);
+  --v-warn: var(--color-warning);
+  --v-warn-text: var(--learning-warning-text);
+  --v-warn-wash: var(--learning-warning-surface);
+  --v-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  --v-narrow: 'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue', var(--font-family);
+  min-width: 0;
+  margin-block: 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.58;
+  color: var(--v-sec);
+  overflow-wrap: break-word;
+}
+.v2-ml2 strong { font-weight: 650; color: var(--v-ink); }
+.v2-ml2-code { font: 0.86em/1.4 var(--font-mono); overflow-wrap: anywhere; color: var(--v-ink); }
+.v2-ml2 figcaption, .v2-ml2-cap { margin: 0 0 0.9rem; font-size: 0.92rem; font-weight: 620; line-height: 1.4; color: var(--v-ink); }
+.v2-ml2-quelle { margin: 0.9rem 0 0; font-size: 0.78rem; line-height: 1.5; color: var(--v-mut); }
+.v2-ml2-liste { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.v2-ml2-liste > li { position: relative; padding-left: 1.1rem; }
+.v2-ml2-liste > li::before { content: ''; position: absolute; left: 0; top: 0.78em; width: 0.6rem; height: 1px; background: var(--v-line); }
+.v2-ml2-svg { display: block; width: 100%; height: auto; }
+.v2-ml2-svg text { font-family: var(--font-family); fill: var(--v-ink); }
+.v2-ml2-svg .s { fill: var(--v-sec); }
+.v2-ml2-svg .m { fill: var(--v-mut); }
+
+.v2-ml2-notiz { display: grid; gap: 0.35rem 2rem; padding-block: 1rem; border-block: 1px solid var(--v-hair); }
+.v2-ml2-notiz__t { margin: 0; font-weight: 650; line-height: 1.4; color: var(--v-ink); }
+.v2-ml2-notiz[data-ton='warn'] { border-top: 2px solid var(--v-warn); }
+.v2-ml2-notiz[data-ton='warn'] .v2-ml2-notiz__t { color: var(--v-warn-text); }
+.v2-ml2-notiz[data-ton='kern'] { border-top: 2px solid var(--v-tone); }
+.v2-ml2-notiz[data-ton='kern'] .v2-ml2-notiz__t { color: var(--v-tone-text); }
+.v2-ml2-notiz__b { display: grid; gap: 0.6rem; min-width: 0; }
+.v2-ml2-notiz__b p { margin: 0; }
+@media (min-width: 760px) { .v2-ml2-notiz { grid-template-columns: 13rem minmax(0, 1fr); } }
+
+@media print { .v2-ml2 { break-inside: auto; } .v2-ml2 li, .v2-ml2-notiz { break-inside: avoid; } }

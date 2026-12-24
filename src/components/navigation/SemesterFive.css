@@ -1,0 +1,189 @@
+.s5-opening, .s5-module, .s5-reader, .s5-shelf {
+  --book-face: Georgia, 'Times New Roman', serif;
+  overflow-wrap: anywhere;
+}
+.s5-opening {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding: clamp(1.75rem,4vw,3rem) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.s5-opening h1, .s5-jacket h1, .s5-reader h1 {
+  font: normal clamp(2.1rem, 3.8vw, 3.5rem)/1.07 var(--book-face);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  hyphens: auto;
+}
+.s5-opening h1 { font-size: clamp(3rem, 6vw, 4.75rem); }
+.s5-opening p, .s5-caption p {
+  color: var(--color-text-secondary);
+  margin-top: .5rem;
+  font-size: .9rem;
+}
+.s5-resume {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: .35rem 1rem;
+  max-width: 27rem;
+  padding: 1.15rem 1.4rem;
+  border-radius: 1rem;
+  color: var(--color-text-primary);
+  background: color-mix(in srgb,var(--color-accent) 14%,var(--color-bg-card));
+  transition: background 160ms;
+}
+.s5-resume:hover { background: color-mix(in srgb,var(--color-accent) 21%,var(--color-bg-card)); }
+.s5-resume span { font-size: .8rem; color: var(--color-text-secondary); }
+.s5-resume svg { grid-area: 1 / 2 / 3; }
+.s5-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr));
+  gap: 1.25rem;
+}
+.s5-subject {
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+  display: flex;
+  flex-direction: column;
+  border-radius: 1rem;
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: border-color .16s, box-shadow .16s;
+}
+.s5-subject:hover { border-color: var(--subject); box-shadow: var(--shadow-md); }
+.s5-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb,var(--subject) 10%,var(--color-bg-card));
+  padding: 1.25rem;
+}
+.s5-cover > svg:last-child { position: absolute; top: 1rem; right: 1rem; }
+.s5-art { width: 10rem; max-width: 100%; color: color-mix(in srgb, var(--subject) 76%,var(--color-text-primary)); }
+.s5-caption { padding: 1.25rem; display: flex; flex: 1; flex-direction: column; }
+.s5-caption h2 { font-size: 1.25rem; line-height: 1.2; letter-spacing: -.025em; padding-bottom: .35rem; margin-bottom: auto; }
+.s5-jacket {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 24%;
+  column-gap: 2rem;
+  row-gap: 1.6rem;
+  padding: clamp(1.2rem,4vw,2.4rem);
+  margin-top: 1.5rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--color-border);
+  background: linear-gradient(110deg,var(--color-bg-card) 32%,color-mix(in srgb,var(--subject) 12%,var(--color-bg-card)));
+}
+.s5-jacket > .s5-art { grid-column: 2; grid-row: 1; width: 100%; align-self: center; }
+.s5-jacket > div:first-of-type { gap: 1.3rem; }
+.s5-jacket > div:last-of-type { grid-column: 1/-1; }
+.s5-jacket h1 { font-size: clamp(2rem,4.2vw,3.3rem); }
+.s5-jacket h1 + span { margin-block: .3rem; }
+.s5-index { background: var(--color-bg-card); padding: 0 1.15rem; border-radius: 1rem; border: 1px solid var(--color-border); }
+.s5-index > div > a { border: 0; border-radius: 0; box-shadow: none; padding: 1.2rem 0; }
+.s5-index > div + div { border-top: 1px solid var(--color-border); }
+.s5-index > div > a span { white-space: normal; overflow-wrap: anywhere; }
+.s5-index > div > a > span:last-child:not(:first-child) { max-width: 5rem; }
+.s5-sources { min-width: 0; }
+.s5-sources li > div { background: none; padding: .8rem 0; border: 0; border-radius: 0; border-bottom: 1px solid var(--color-border); }
+.s5-reader { max-width: var(--reading-max-width); margin-inline: auto; }
+.s5-position { display: flex; align-items: center; margin: 1.7rem 0 1rem; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.s5-position a { flex: 1; padding: .65rem .13rem; }
+.s5-position a::after { content: ''; display: block; height: .3rem; border-radius: .2rem; background: var(--color-border-strong); }
+.s5-position a[aria-current]::after, .s5-position a:hover::after { background: var(--subject); }
+.s5-position a[aria-current] { flex: 2; }
+.s5-position span { margin-left: .85rem; }
+.s5-reader article { counter-reset: chapter; }
+.s5-reader .topic-prose > section[id] { counter-increment: chapter; min-width: 0; }
+.s5-reader .topic-prose > section[id] > h3:first-child::before {
+  content: counter(chapter, decimal-leading-zero);
+  display: block;
+  font: 500 .85rem/1.5 var(--font-family);
+  color: color-mix(in srgb,var(--subject) 48%,var(--color-text-primary));
+  margin-bottom: .55rem;
+  letter-spacing: .07em;
+}
+.s5-reader .topic-prose > section[id] > h3:first-child {
+  text-wrap: balance;
+  line-height: 1.2;
+  hyphens: auto;
+}
+.s5-reader .topic-prose > section[id] > p { line-height: 1.8; }
+.s5-reader .topic-prose > section + section { margin-top: 2.8rem; }
+@media (max-width: 760px) {
+  .s5-jacket { grid-template-columns: minmax(0,1fr); gap: 1.1rem; }
+  .s5-jacket > .s5-art { grid-column: 1; width: 6rem; }
+  .s5-reader article { padding-inline: 1rem; }
+  .s5-reader h1 { font-size: 1.95rem; }
+  .s5-index { padding-inline: .8rem; }
+  .s5-index > div > a { gap: .55rem; }
+  .s5-position { margin-block: 1rem; flex-wrap: wrap; }
+  .s5-position span { order: -1; width: 100%; margin: 0; }
+  .s5-subject { flex-direction: row; }
+  .s5-cover { width: 26%; padding: .5rem; }
+  .s5-cover > svg:last-child { display: none; }
+  .s5-caption { padding: .9rem; min-width: 0; }
+  .s5-caption h2 { font-size: 1.05rem; }
+  .s5-caption p { font-size: .8rem; }
+  .s5-shelf { grid-template-columns: 1fr; gap: .8rem; }
+  .s5-jacket > .s5-art { width: 4.2rem; }
+  .s5-jacket h1 { font-size: 1.85rem; }
+  .s5-position a { min-width: 0; padding-block: .9rem; }
+}
+
+.s5-index h3 { font-size: .83rem; color: var(--color-text-secondary); padding: 1.25rem 0 0; }
+.s5-index ul { padding: 0 0 1rem 2.2rem; }
+.s5-index li a { display: block; padding-block: .45rem; font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; }
+.s5-reader nav .truncate { white-space: normal; overflow-wrap: anywhere; }
+.s5-reader nav[aria-label^="Topic-Navigation"] > a { min-width: 0; }
+.s5-reader .s5-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-top: 2rem; }
+.s5-reader [data-fit] > :is(svg,div) { min-width: 0 !important; }
+@media print {
+  .app-layout:has(.s5-reader) { display: block; }
+  .app-layout:has(.s5-reader) > :not(main),
+  .app-layout__main:has(.s5-reader) > nav,
+  .s5-position, .s5-resume, .s5-reader .s5-end, .s5-reader nav,
+  .s5-reader .toc-toggle, .s5-reader .toc-backdrop { display: none; }
+  .app-layout__main:has(.s5-reader), .s5-reader article { background: white; margin: 0; padding: 0; border: 0; box-shadow: none; }
+  .s5-reader .topic-prose > section[id] > h3 { break-after: avoid; }
+  .app-layout__main:has(.s5-reader) > div { padding-block: 0; }
+  .s5-reader figure { break-inside: avoid; }
+  .s5-reader figure svg[viewBox] { max-height: 205mm; }
+  .s5-reader figure .overflow-x-auto { overflow: visible; }
+  .s5-reader figure .overflow-x-auto > svg,
+  .s5-reader figure .overflow-x-auto > div { min-width: 0 !important; }
+  .s5-reader pre, .s5-reader pre code { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+  .s5-reader figure table { table-layout: fixed; overflow-wrap: anywhere; }
+}
+
+@media screen {
+  /* Keep the notebook section picker attached to the viewport. */
+  .app-layout__main:has(.s5-notebook-nav) { overflow-x: clip; }
+  /* Let the table scroll inside its own viewport before splitting words or numbers. */
+  .s5-reader .overflow-x-auto > table :is(th, td) {
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: manual;
+    min-width: 7ch;
+    padding-inline: clamp(.45rem, 2vw, .75rem);
+  }
+  .s5-reader .overflow-x-auto > table code { white-space: nowrap; }
+  :root:not([data-theme="dark"]) .sidebar--fifth ~ main :is(button:enabled, a).bg-primary {
+    background-color: var(--color-accent-hover);
+  }
+  :root:not([data-theme="dark"]) .sidebar--fifth ~ main :is(button:enabled, a).bg-primary:hover {
+    background-color: var(--color-accent-pressed);
+  }
+}
+
+
+@media (max-width: 640px) {
+  .s5-reader .topic-prose section[id] > :is(h2,h3) {
+    font-size: clamp(1.32rem, 5.9vw, 1.65rem);
+    hyphenate-limit-chars: 8 3 3;
+    hyphens: auto;
+  }
+}

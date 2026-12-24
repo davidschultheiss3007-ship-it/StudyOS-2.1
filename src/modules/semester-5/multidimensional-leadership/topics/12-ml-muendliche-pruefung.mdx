@@ -1,8 +1,19 @@
+import { Arbeitsdaten, Massstab, Gegenueber, Ablauf, Spalten, Lesestueck } from './studio-ml2/Seminar.jsx';
+import { Notiz } from './studio-ml2/kit.jsx';
+import { meta } from './12-ml-muendliche-pruefung.js';
+import { MlTopic } from '../design/MlTopic.jsx';
+import { MlStageFormat } from '../design/figures.jsx';
+
+<MlTopic meta={meta}>
+
 <section id="ml-mp-format">
 
 ## Format der Präsentations&shy;prüfung
 
-<KpiGrid columns={3} items={[
+<MlStageFormat />
+
+
+<Massstab items={[
   { value: '50 %', label: 'der Gesamtnote · 50 von 100 Punkten', accent: 'accent' },
   { value: '2er', label: 'Gruppen (Teams)' },
   { value: '20 + 10 Min.', label: 'Präsentation plus anschließende Diskussion' },
@@ -11,19 +22,23 @@
   { value: '08.01. · 15.01. · 22.01.', label: 'Termine 2027' },
 ]} />
 
+<div className="v2-ml2 v2-ml2-pruefung">
+
 <DataChart type="pie" xKey="teil" yKey="anteil" pieLabelKey="beschriftung" height={260} data={[
   { teil: 'Co', anteil: 50, beschriftung: '50%', color: 'var(--color-module-blue)' },
   { teil: 'Le', anteil: 50, beschriftung: '50%', color: 'var(--color-module-pink)' },
 ]} />
 
-<Callout type="info" title="Abbildung S 1 · Gewichtung der beiden Prüfungsteile">
+<Notiz ton="info" title="Abbildung S 1 · Gewichtung der beiden Prüfungsteile">
 Nachbau des Kreisdiagramms der Prüfungsleistungen S 1 mit den gedruckten Werten 50 % / 50 % und den Original-Kürzeln **„Co“** und **„Le“**. Die Kürzel sind in der Quelle nicht ausgeschrieben; die Folie ordnet der schriftlichen Prüfung den Themenbereich Wertorientierte Unternehmensführung/Controlling und der mündlichen den Themenbereich Leadership – Kommunikation Soft Skills zu. Der rote Stempel der Folie lautet: „Planung zu beiden Prüfungsleistungen in der nächsten Vorlesung!“
-</Callout>
+</Notiz>
+
+</div>
 
 ### Was die Quellen festlegen
 
-<Columns count={2}>
-<Card title="Prüfungsleistungen · Stand 16.10.2026" tone="accent" exam>
+<Spalten variant="mp-format">
+<Lesestueck title="Prüfungsleistungen · Stand 16.10.2026" tone="accent" exam>
 
 - **Themenbereich:** Leadership – Kommunikation Soft Skills (S 1).
 - **Präsentation** zuzüglich <Exam>Beteiligung an den anderen Präsentationen</Exam> (S 1).
@@ -34,8 +49,8 @@ Nachbau des Kreisdiagramms der Prüfungsleistungen S 1 mit den gedruckten Werten
 - Einsatz von **mind. zwei Medien zwingend**: Folien, Visuals, digitales Tool zur Veranschaulichung (Video, Interview, Umfrage etc.) (S 3).
 - Situation: **Fachkonferenz/Tagungssituation** (S 3).
 
-</Card>
-<Card title="Gesamtprüfung · Stand 01.12.2026" tone="purple">
+</Lesestueck>
+<Lesestueck title="Gesamtprüfung · Stand 01.12.2026" tone="purple">
 
 - Teil 2 „Präsentation“: Themenpräsentation & Transfer in 2er-Teams, **50 Punkte**, Zeitraum „Ende des Semesters“ (S. 1).
 - Themenwahl aus dem Leadership-Raster, z. B. **Werte, Change, KI, Nachhaltigkeit, Kommunikation** (S. 2).
@@ -44,12 +59,12 @@ Nachbau des Kreisdiagramms der Prüfungsleistungen S 1 mit den gedruckten Werten
 - Leitgedanke: „Der Live-Case prüft Führung im Moment, die Präsentation prüft Führung in Reflexion.“ (S. 1)
 - Empfehlung: „Beide Prüfungsteile sind gleichwertig; beginnen Sie früh mit der Themenwahl.“ (S. 3)
 
-</Card>
-</Columns>
+</Lesestueck>
+</Spalten>
 
-<Callout type="warn" title="Quellstand und Lücken">
+<Notiz ton="warn" title="Quellstand und Lücken">
 Die Fußzeilen der Prüfungsleistungen nennen WS 2025/2026, Deckblatt und Termine WS 2026/27. Die Gesamtprüfung verweist auf S. 3 auf eigene Handouts „zur konkreten Durchführung und Ablauf“; ein Handout zur mündlichen Prüfung liegt laut Moodle-Bericht (13.12.2026) **nicht** in Moodle. Abgabeform und -zeitpunkt des Handouts, Raum, Technik sowie die Frage, ob beide Teammitglieder gleich lange sprechen, sind **nicht angegeben**.
-</Callout>
+</Notiz>
 
 <SourceNote>Prüfungsleistungen · Stand 16.10.2026 · S 1, S 3 (PDF-Seiten 2, 4); Gesamtprüfung · Stand 01.12.2026 · S. 1–3; Moodle-Bericht 13.12.2026 §3, §7</SourceNote>
 </section>
@@ -58,39 +73,39 @@ Die Fußzeilen der Prüfungsleistungen nennen WS 2025/2026, Deckblatt und Termin
 
 ## Themen-Cluster und passende Quellen im Modul
 
-<Callout type="examfocus" title="Hinweise zur Themenwahl · wörtlich S 4">
+<Notiz ton="examfocus" title="Hinweise zur Themenwahl · wörtlich S 4">
 - „Jede Gruppe wählt ein Thema (Konkrete Themen & Vergabe folgen)“
 - „Ausarbeitung und Präsentation müssen zu Leadership und Case haben“ – so in der Quelle; das Bezugswort fehlt, gemeint ist erkennbar ein Bezug zu Leadership und Case.
 - „Ziel: Erkenntnisse für die Praxis und Inspiration für die Gruppe“
-</Callout>
+</Notiz>
 
 Die **Cluster-Namen** stammen aus S 4. Die **Zuordnung zu Topics und Quellen** ist eine Arbeitshilfe dieses Topics: Sie zeigt, wo im Modul belegbares Material liegt. Sie ist keine Themenliste des Dozenten.
 
-<DataTable caption={"Cluster (S 4) → vorhandenes Material im Modul (Zuordnung = Arbeitshilfe)"} columns={[{ key: 'c', label: 'Cluster' }, { key: 't', label: 'Topics und Sections' }, { key: 'q', label: 'Quellen-PDFs' }]} rows={[
+<Arbeitsdaten layout="atlas" caption={"Cluster (S 4) → vorhandenes Material im Modul (Zuordnung = Arbeitshilfe)"} columns={[{ key: 'c', label: 'Cluster' }, { key: 't', label: 'Topics und Sections' }, { key: 'q', label: 'Quellen-PDFs' }]} rows={[
   { c: '1 · Führung & Persönlichkeit', t: 'Topic 04: Führung als Verantwortung, Passung, Hierarchie und Führungsentscheidungen, Profil einer Führungskraft, Bedingungen des Führungserfolgs, Körpersprache und Verhaltenskomponenten, Selbstreflexion; Musk-Fall (2021)', q: 'SK-Führungspersönlichkeit (30 S.); SPIEGEL-Auszug Musk; EM-Test-Handout Teil Arbeitsstil (8 Typen)' },
   { c: '2 · Motivation & Kommunikation', t: 'Topic 04: Warum Führung neu gelernt werden muss (Motive, soziale Anerkennung), Körpersprache; Topic 06: Berichtswesen als Informationsweg an Empfänger; Topic 01: Manager und Controller', q: 'FAZ-Beitrag (2 S.); Weber/Schäffer Berichtswesen; EM-Test-Handout Teil Motivationsstil (8 Motivationsrichtungen)' },
   { c: '3 · Controlling & Verantwortung', t: 'Topic 01: Rationalitätssicherung, Ergänzen/Entlasten/Begrenzen; Topic 02: Werthebel, Nutzen und Grenzen; Topic 03: Regelkreise und Controllingorganisation; Topic 05: Wertorientierung konstruktiv-kritisch; Topic 07: Controlleraufgaben und Unabhängigkeit; Topic 08: Grenzen monetärer Kalküle, Nutzwertanalyse; Topic 09: Kontrollanalysen', q: 'SK1 Controlling (48 S.); Weber/Schäffer: Cashflow/EVA, Berichtswesen, Operative Planung; Lit1 (Horváth, Scan ohne Textlayer); Teamarbeiten I–IV' },
   { c: '4 · Leadership & Zukunft', t: 'Topic 04: Warum Führung neu gelernt werden muss (Digitalisierung, Remote Work), Musk-Fall; Topic 07: Better und Beyond Budgeting; Topic 09: Rolling Forecasts', q: 'FAZ-Beitrag; SPIEGEL-Auszug; Weber/Schäffer Operative Planung. Zu KI und Nachhaltigkeit: im Modul keine Fachquelle vorhanden' },
 ]} />
 
-<Columns count={2}>
-<Card title="EM-Test-Handout · Nutzung für Cluster 2" tone="teal">
+<Spalten variant="mp-cluster">
+<Lesestueck title="EM-Test-Handout · Nutzung für Cluster 2" tone="teal">
 
 - „Arbeitsblatt Motivations- & Arbeitsstil als Führungsperson“, 40 PDF-Seiten, WS 2025/2026, © Prof. Dr. Jeanine von Stehlik, MBA & Frank Armbruster M.A.
 - **Motivationsstil:** 80 Aussagen, Punkte 0–4, Auswertung in **acht Motivationsrichtungen** (Wettbewerb, Macht, strategische Ausrichtung, Selbstdarstellung, Leistung, Fachorientierung, harmonische Beziehungen, Beständigkeit) und im Motivationsquadrat.
 - **Arbeitsstil:** 80 Aussagen, acht Typen (Verwalter, Erfinder/Kreativer, Stratege/Visionär, Pionier/Gründer, Machtstratege, Experte, Detaillist, Patriarch).
 - Möglicher Einsatz: als **Selbstreflexions-Baustein** oder als **Umfrage-/Interaktionsmedium** in einer Präsentation zu Cluster 2 (oder 1). Das ist ein Vorschlag, keine Vorgabe.
 
-</Card>
-<Card title="Grenzen des Handouts" tone="warning">
+</Lesestueck>
+<Lesestueck title="Grenzen des Handouts" tone="warning">
 
 - Der Bogen sagt laut S. 2 „nichts über Ihre Eignung zur Führungskraft aus“; laut S. 31 gibt es kein „gutes“ oder „schlechtes“ Ergebnis.
 - Er ist ein Selbsttest, **keine** Fachliteratur zu Motivationstheorien; Theorie dazu enthält das Modul nicht.
 - Ob er der in Topic 04 (Folie 28) angekündigte Selbstcheck-Fragebogen ist, ist **nicht belegt**.
 - Die Fußzeilen wechseln zwischen „Leadership“ und „Kommunikationswerkstatt“.
 
-</Card>
-</Columns>
+</Lesestueck>
+</Spalten>
 
 <SourceNote>Prüfungsleistungen · S 4 (PDF-Seite 5); Gesamtprüfung · S. 2; EM-Test-Handout · S. 1–2, 10, 27–31; Topics 01–09 des Moduls</SourceNote>
 </section>
@@ -99,12 +114,12 @@ Die **Cluster-Namen** stammen aus S 4. Die **Zuordnung zu Topics und Quellen** i
 
 ## Bewertung und Kompetenzmodell
 
-<CompareCard items={[
+<Gegenueber variant="mp-bewertung" items={[
   { tag: 'Teil 2 · 50 Punkte', title: 'Bewertungskriterien der Präsentation', accent: 'accent', points: ['**Inhalt**', '**Haltung**', '**Struktur**', '**Wirkung**', '**Medienkompetenz**', 'Gewichtung je Kriterium: nicht angegeben', 'Bewertungsraster oder Punkteaufteilung: nicht angegeben'] },
   { tag: 'zum Vergleich · Teil 1', title: 'Live-Case (schriftlich), 50 Punkte', accent: 'neutral', points: ['Gesamtprüfung S. 2: Analyse, Werte, Controlling, Argumentation, KI-Reflexion', 'Case-Teaser S. 2: Analyse, Entscheidung, Werte, Controlling, KI-Reflexion'] },
 ]} />
 
-<DataTable caption={"Kompetenzmodell · Gesamtprüfung S. 1"} columns={[{ key: 'k', label: 'Kompetenzbereich' }, { key: 'p', label: 'Prüfungsteil' }, { key: 'b', label: 'Beschreibung' }]} rows={[
+<Arbeitsdaten layout="kompetenz" caption={"Kompetenzmodell · Gesamtprüfung S. 1"} columns={[{ key: 'k', label: 'Kompetenzbereich' }, { key: 'p', label: 'Prüfungsteil' }, { key: 'b', label: 'Beschreibung' }]} rows={[
   { k: 'Analysekompetenz', p: 'Live-Case', b: 'Komplexe Situationen erfassen, Akteure & Interessen erkennen' },
   { k: 'Wertekompetenz', p: 'Live-Case & Präsentation', b: 'Entscheidungen begründen, ethisch verantworten' },
   { k: 'Methodenkompetenz', p: 'beide', b: 'Controlling-, Kommunikations- & Organisationswerkzeuge anwenden' },
@@ -112,23 +127,23 @@ Die **Cluster-Namen** stammen aus S 4. Die **Zuordnung zu Topics und Quellen** i
   { k: 'Reflexionskompetenz', p: 'Präsentation', b: 'Selbst- & Fremdwahrnehmung kritisch beleuchten' },
 ]} highlight={(row) => row.p !== 'Live-Case'} />
 
-<Columns count={2}>
-<Card title="KI in der Präsentation · Gesamtprüfung S. 2" tone="purple" exam>
+<Spalten variant="mp-bewertung">
+<Lesestueck title="KI in der Präsentation · Gesamtprüfung S. 2" tone="purple" exam>
 
 - KI-Tools dürfen zur **Strukturierung, Ideenfindung oder Visualisierung** eingesetzt werden.
 - Sie müssen **transparent reflektiert und kritisch bewertet** werden.
 - „Bewertet wird nicht die Technik, sondern die Haltung im Umgang damit.“
 
-</Card>
-<Card title="Leitmotive der Gesamtprüfung" tone="neutral">
+</Lesestueck>
+<Lesestueck title="Leitmotive der Gesamtprüfung" tone="neutral">
 
 - „Führung beginnt dort, wo Wissen endet – und Verantwortung beginnt.“ (S. 2)
 - Leadership als Entwicklung: „reflektiert, kommunikativ, zukunftsgerichtet“ (S. 2).
 - „Die Präsentation zeigt, wie Sie nachhaltig reflektieren.“ (S. 3)
 - „Leadership ist kein Titel. Leadership ist Verhalten – unter Druck, mit Haltung, im Dialog.“ (S. 3)
 
-</Card>
-</Columns>
+</Lesestueck>
+</Spalten>
 
 <SourceNote>Gesamtprüfung · Stand 01.12.2026 · S. 1–3; Case-Teaser · S. 2</SourceNote>
 </section>
@@ -137,11 +152,11 @@ Die **Cluster-Namen** stammen aus S 4. Die **Zuordnung zu Topics und Quellen** i
 
 ## Phasenplan rückwärts von den Terminen
 
-<Callout type="info" title="Planungsvorschlag, nicht aus der Quelle">
+<Notiz ton="info" title="Planungsvorschlag, nicht aus der Quelle">
 Belegt sind nur die drei Termine (S 1) und der Zeitpunkt des Live-Case am 18.12.2026. Alle Zwischenschritte und T-minus-Abstände sind ein **Vorschlag** dieses Topics. Die Wochentage sind aus dem Kalender abgeleitet: Alle drei Termine und der 18.12.2026 sind Freitage.
-</Callout>
+</Notiz>
 
-<Timeline events={[
+<Ablauf variant="mp-phasenplan" events={[
   { label: 'bis 18.12.', title: 'Schriftliche Prüfung hat Vorrang', text: 'Parallel nur klären: Thema, Teampartner, Termin, Handout-Abgabe (Rückfragen siehe letzte Section).' },
   { label: '18.12.', title: 'Case-Notiz direkt nach der Klausur', text: 'Gewähltes Szenario, eigene Entscheidung, Werteargumente, Controlling-Bezug und KI-Prompts sofort notieren: Der Case bleibt bis zur Prüfung vertraulich; ob er danach verfügbar ist, ist nicht angegeben.' },
   { label: 'T − 14', title: 'Kernaussage und Gliederung', text: 'Thema im Cluster schärfen, Literatur aus dem Modul zuordnen, 20-Minuten-Gliederung, Rollen und die zwei Medien festlegen.' },
@@ -152,7 +167,7 @@ Belegt sind nur die drei Termine (S 1) und der Zeitpunkt des Live-Case am 18.12.
   { label: 'T', title: 'Präsentation', text: 'Zusätzlich an den anderen Terminen teilnehmen und sich beteiligen (S 1).' },
 ]} />
 
-<DataTable caption={"T-minus-Schritte als Kalenderdaten je möglichem Termin (abgeleitet)"} columns={[{ key: 's', label: 'Schritt' }, { key: 'a', label: 'Termin 08.01.2027' }, { key: 'b', label: 'Termin 15.01.2027' }, { key: 'c', label: 'Termin 22.01.2027' }]} rows={[
+<Arbeitsdaten layout="kalender" caption={"T-minus-Schritte als Kalenderdaten je möglichem Termin (abgeleitet)"} columns={[{ key: 's', label: 'Schritt' }, { key: 'a', label: 'Termin 08.01.2027' }, { key: 'b', label: 'Termin 15.01.2027' }, { key: 'c', label: 'Termin 22.01.2027' }]} rows={[
   { s: 'T − 21 · Thema und Literatur stehen', a: '18.12.2026 (Klausurtag)', b: '25.12.2026', c: '01.01.2027' },
   { s: 'T − 14 · Gliederung, Rollen, Medien', a: '25.12.2026', b: '01.01.2027', c: '08.01.2027' },
   { s: 'T − 10 · Rohfassung Folien', a: '29.12.2026', b: '05.01.2027', c: '12.01.2027' },
@@ -163,9 +178,9 @@ Belegt sind nur die drei Termine (S 1) und der Zeitpunkt des Live-Case am 18.12.
   { s: 'Teilnahme andere Termine', a: '15.01. und 22.01.', b: '08.01. und 22.01.', c: '08.01. und 15.01.' },
 ]} />
 
-<Callout type="pitfall" title="Termin 08.01. ist der engste">
+<Notiz ton="pitfall" title="Termin 08.01. ist der engste">
 Beim ersten Termin fällt T − 21 auf den Klausurtag, und mehrere Schritte liegen auf den Feiertagen 25.12. und 01.01. Wer diesen Termin bekommt, sollte Thema und Literatur schon vor dem 18.12. festlegen und den Praxistransfer gleich nach der Klausur anschließen.
-</Callout>
+</Notiz>
 
 <SourceNote>Termine: Prüfungsleistungen · S 1 (PDF-Seite 2); Live-Case: Case-Teaser · S. 1–2; Phasen und Abstände: Planungsvorschlag dieses Topics</SourceNote>
 </section>
@@ -174,43 +189,43 @@ Beim ersten Termin fällt T − 21 auf den Klausurtag, und mehrere Schritte lieg
 
 ## Checklisten: Handout, Medien, Q&A
 
-<Callout type="info" title="Arbeitshilfe">
+<Notiz ton="info" title="Arbeitshilfe">
 Jeder Punkt leitet sich aus einer Anforderung der Quellen ab (in Klammern). Formale Vorgaben wie Layout, Zitierstil oder Abgabeweg sind **nicht angegeben** und daher nicht enthalten.
-</Callout>
+</Notiz>
 
-<Columns count={3}>
-<Card title="Handout · 3 bis max. 5 Seiten" tone="accent">
+<Spalten variant="mp-checklisten">
+<Lesestueck title="Handout · 3 bis max. 5 Seiten" tone="accent">
 
-- Umfang 3–5 Seiten eingehalten (S 1).
-- Theoretische Einführung und Fundierung (S 3).
-- Literatur genutzt und angegeben (S 3), vorrangig Modulquellen.
-- Praxistransfer zum Case der schriftlichen Prüfung (S 3).
-- Bezug zu Leadership erkennbar (S 4).
-- Erkenntnisse für die Praxis formuliert (S 4).
-- KI-Einsatz offengelegt (Gesamtprüfung S. 2).
-- Abgabeform und -frist: **nicht angegeben**, klären.
+<label><input type="checkbox" /><span>Umfang 3–5 Seiten eingehalten (S 1).</span></label>
+<label><input type="checkbox" /><span>Theoretische Einführung und Fundierung (S 3).</span></label>
+<label><input type="checkbox" /><span>Literatur genutzt und angegeben (S 3), vorrangig Modulquellen.</span></label>
+<label><input type="checkbox" /><span>Praxistransfer zum Case der schriftlichen Prüfung (S 3).</span></label>
+<label><input type="checkbox" /><span>Bezug zu Leadership erkennbar (S 4).</span></label>
+<label><input type="checkbox" /><span>Erkenntnisse für die Praxis formuliert (S 4).</span></label>
+<label><input type="checkbox" /><span>KI-Einsatz offengelegt (Gesamtprüfung S. 2).</span></label>
+<label><input type="checkbox" /><span>Abgabeform und -frist: **nicht angegeben**, klären.</span></label>
 
-</Card>
-<Card title="Medien · mind. zwei" tone="teal">
+</Lesestueck>
+<Lesestueck title="Medien · mind. zwei" tone="teal">
 
-- Mindestens zwei Medien, z. B. Folien plus Video, Interview, Umfrage (S 3) oder Audio, Visual Map (Gesamtprüfung S. 2).
-- Jedes Medium hat eine Aufgabe in der Argumentation, nicht nur Dekoration (Bewertungskriterium Medienkompetenz).
-- Fachkonferenz-Situation: Publikum einbinden (S 3).
-- KI-generierte Visuals als solche kennzeichnen und kritisch einordnen (Gesamtprüfung S. 2).
-- Technik am Vortragsort: **nicht angegeben**; Offline-Backup bereithalten.
+<label><input type="checkbox" /><span>Mindestens zwei Medien, z. B. Folien plus Video, Interview, Umfrage (S 3) oder Audio, Visual Map (Gesamtprüfung S. 2).</span></label>
+<label><input type="checkbox" /><span>Jedes Medium hat eine Aufgabe in der Argumentation, nicht nur Dekoration (Bewertungskriterium Medienkompetenz).</span></label>
+<label><input type="checkbox" /><span>Fachkonferenz-Situation: Publikum einbinden (S 3).</span></label>
+<label><input type="checkbox" /><span>KI-generierte Visuals als solche kennzeichnen und kritisch einordnen (Gesamtprüfung S. 2).</span></label>
+<label><input type="checkbox" /><span>Technik am Vortragsort: **nicht angegeben**; Offline-Backup bereithalten.</span></label>
 
-</Card>
-<Card title="Q&A · 10 Minuten Diskussion" tone="purple">
+</Lesestueck>
+<Lesestueck title="Q&A · 10 Minuten Diskussion" tone="purple">
 
-- Fragen zur Theorie: Quelle und Seite parat.
-- Fragen zum Case: eigene Entscheidung und Begründung aus der Klausur.
-- Fragen zur Haltung: Werteargument, Verantwortung.
-- Fragen zur KI-Nutzung: Prompts, Grenzen, eigene Leistung.
-- Verteilung der Antworten im Team vorab absprechen.
-- An den anderen Präsentationen selbst Fragen stellen (Beteiligung, S 1).
+<label><input type="checkbox" /><span>Fragen zur Theorie: Quelle und Seite parat.</span></label>
+<label><input type="checkbox" /><span>Fragen zum Case: eigene Entscheidung und Begründung aus der Klausur.</span></label>
+<label><input type="checkbox" /><span>Fragen zur Haltung: Werteargument, Verantwortung.</span></label>
+<label><input type="checkbox" /><span>Fragen zur KI-Nutzung: Prompts, Grenzen, eigene Leistung.</span></label>
+<label><input type="checkbox" /><span>Verteilung der Antworten im Team vorab absprechen.</span></label>
+<label><input type="checkbox" /><span>An den anderen Präsentationen selbst Fragen stellen (Beteiligung, S 1).</span></label>
 
-</Card>
-</Columns>
+</Lesestueck>
+</Spalten>
 
 <SourceNote>Prüfungsleistungen · S 1, S 3–4; Gesamtprüfung · S. 2; Arbeitshilfe dieses Topics</SourceNote>
 </section>
@@ -219,11 +234,11 @@ Jeder Punkt leitet sich aus einer Anforderung der Quellen ab (in Klammern). Form
 
 ## Rollenverteilung im 2er-Team
 
-<Callout type="info" title="Vorschlag">
+<Notiz ton="info" title="Vorschlag">
 Die Quellen nennen nur 2er-Gruppen bzw. 2er-Teams. Eine Rollenverteilung oder Redezeitregel ist **nicht angegeben**.
-</Callout>
+</Notiz>
 
-<CompareCard items={[
+<Gegenueber variant="mp-rollen" items={[
   { tag: 'Person A', title: 'Theorie und Literatur', accent: 'accent', points: ['Theoretische Einführung und Fundierung', 'Literaturauswahl aus den Modulquellen, Belege im Handout', 'Medium 1: Folien', 'Q&A: Fragen zu Begriffen, Modellen, Quellen'] },
   { tag: 'Person B', title: 'Praxistransfer und Medien', accent: 'purple', points: ['Brücke zum Live-Case, Erkenntnisse für die Praxis', 'Medium 2: Video, Interview, Umfrage, Audio oder Visual Map', 'Einbindung des Publikums (Fachkonferenz)', 'Q&A: Fragen zu Case, Entscheidung und Umsetzung'] },
   { tag: 'gemeinsam', title: 'Haltung und Reflexion', accent: 'positive', points: ['Kernaussage und Werteposition', 'KI-Offenlegung und kritische Bewertung', 'Handout-Endredaktion', 'Generalprobe mit Zeitmessung'] },
@@ -236,8 +251,8 @@ Die Quellen nennen nur 2er-Gruppen bzw. 2er-Teams. Eine Rollenverteilung oder Re
 
 ## Brücke zum Live-Case: Praxistransfer
 
-<Columns count={2}>
-<Card title="Was über den Case bekannt ist · Case-Teaser S. 1" tone="neutral">
+<Spalten variant="mp-praxistransfer">
+<Lesestueck title="Was über den Case bekannt ist · Case-Teaser S. 1" tone="neutral">
 
 - Mittelständisches **Familienunternehmen**, 2025 vor einem **Generations- und Transformationsprozess**.
 - Digitale Innovation, Nachhaltigkeit und wertebasierte Führung treffen auf ökonomischen Druck und kulturellen Wandel.
@@ -245,34 +260,39 @@ Die Quellen nennen nur 2er-Gruppen bzw. 2er-Teams. Eine Rollenverteilung oder Re
 - Zentraler Fokus: Führung · Ethik · Kommunikation · Controlling; KI als Werkzeug; Verantwortung und Haltung.
 - Der Fall bleibt **bis zur Prüfung vertraulich**.
 
-</Card>
-<Card title="Was der Transfer leisten soll" tone="accent" exam>
+</Lesestueck>
+<Lesestueck title="Was der Transfer leisten soll" tone="accent" exam>
 
 - „Praxistransfer durch Bezug zum Case aus der schriftlichen Prüfung“ (Prüfungsleistungen S 3).
 - „Ausarbeitung und Präsentation müssen zu Leadership und Case haben“ (S 4, Wortlaut).
 - Case-Teaser S. 1: Die Präsentation ist „zweite Lernstufe“ mit Reflexion, Transfer und Anwendung.
 - Klausurstruktur laut Case-Teaser S. 2: **Analyse → Entscheidung → Werte → Reflexion** – sie eignet sich als Raster, um die eigene Klausurentscheidung im Vortrag wieder aufzugreifen.
 
-</Card>
-</Columns>
+</Lesestueck>
+</Spalten>
 
-<Diagram title="Vorschlag: Klausur-Raster als Transferteil der Präsentation" height={480} chart={`flowchart TD
-  A["Case 18.12.: Szenario A, B oder C"] --> B["Analyse mit Cluster-Theorie"]
-  B --> C["Entscheidung: Ich entscheide mich für … weil …"]
-  C --> D["Werte: ethische Begründung"]
-  D --> E["Reflexion: KI-Nutzung, Grenzen"]
-  E --> P["Erkenntnis für die Praxis"]`} />
+<figure className="v2-ml2 v2-ml2-transfer">
+  <figcaption>Vorschlag: Klausur-Raster als Transferteil der Präsentation</figcaption>
+  <ol>
+    <li>Case 18.12.: Szenario A, B oder C</li>
+    <li>Analyse mit Cluster-Theorie</li>
+    <li>Entscheidung: Ich entscheide mich für … weil …</li>
+    <li>Werte: ethische Begründung</li>
+    <li>Reflexion: KI-Nutzung, Grenzen</li>
+    <li>Erkenntnis für die Praxis</li>
+  </ol>
+</figure>
 
-<DataTable caption={"Transferfragen je Cluster (Vorschlag; die Bezüge kommen aus Case-Teaser und Topics)"} columns={[{ key: 'c', label: 'Cluster' }, { key: 'f', label: 'Leitfrage für den Transfer' }]} rows={[
+<Arbeitsdaten layout="fragen" caption={"Transferfragen je Cluster (Vorschlag; die Bezüge kommen aus Case-Teaser und Topics)"} columns={[{ key: 'c', label: 'Cluster' }, { key: 'f', label: 'Leitfrage für den Transfer' }]} rows={[
   { c: '1 · Führung & Persönlichkeit', f: 'Welche Bedingungen des Führungserfolgs (Situation, Person, Verhalten) prägten die Entscheidung des Leadership-Teams im Case?' },
   { c: '2 · Motivation & Kommunikation', f: 'Wie wird die Entscheidung im Generationswechsel an Belegschaft und Familie kommuniziert, und welche Motive sind betroffen?' },
   { c: '3 · Controlling & Verantwortung', f: 'Welche Controlling-Instrumente aus dem Modul (z. B. Nutzwertanalyse, Kennzahlen, Budgetierung) stützen oder begrenzen die Entscheidung?' },
   { c: '4 · Leadership & Zukunft', f: 'Wie verändern digitale Innovation, Nachhaltigkeit und KI die Führungsaufgabe im Familienunternehmen?' },
 ]} />
 
-<Callout type="warn" title="Offen">
+<Notiz ton="warn" title="Offen">
 Wenn die Teammitglieder in der Klausur **verschiedene Szenarien** gewählt haben, ist nicht angegeben, auf welches sich der Transfer beziehen soll. Ebenso ist offen, ob der Case-Text nach der Prüfung verfügbar ist.
-</Callout>
+</Notiz>
 
 <SourceNote>Prüfungsleistungen · S 3–4 (PDF-Seiten 4–5); Case-Teaser schriftliche Prüfung · S. 1–2 (Wortlaut im Moodle-Bericht §6.6); Leitfragen und Diagramm: Vorschlag dieses Topics</SourceNote>
 </section>
@@ -281,7 +301,7 @@ Wenn die Teammitglieder in der Klausur **verschiedene Szenarien** gewählt haben
 
 ## Offene Punkte und Rückfragen
 
-<DataTable caption={"Stand 13.12.2026 laut Moodle-Bericht und Quellenabgleich"} columns={[{ key: 'p', label: 'Punkt' }, { key: 's', label: 'Befund' }, { key: 'a', label: 'Nächster Schritt' }]} rows={[
+<Arbeitsdaten layout="offen" caption={"Stand 13.12.2026 laut Moodle-Bericht und Quellenabgleich"} columns={[{ key: 'p', label: 'Punkt' }, { key: 's', label: 'Befund' }, { key: 'a', label: 'Nächster Schritt' }]} rows={[
   { p: 'Konkrete Themenliste', s: 'Nicht in Moodle; nur die vier Cluster (S 4) mit „Konkrete Themen & Vergabe folgen“', a: 'Beim Dozenten bzw. in Vorlesungsnotizen klären' },
   { p: 'Eigenes Thema', s: 'Themenvergabe laut S 1 in den ersten Vorlesungen; Ergebnis nicht dokumentiert', a: 'Eigene Notizen/E-Mails prüfen' },
   { p: 'Gruppenpartner', s: 'Offen', a: 'Bestätigen' },
@@ -293,9 +313,11 @@ Wenn die Teammitglieder in der Klausur **verschiedene Szenarien** gewählt haben
   { p: 'Ungelesene Moodle-Mitteilungen', s: 'Laut Bericht 1 Systemnachricht und 3 Mitteilungen ungeöffnet', a: 'Selbst lesen, evtl. Themenvergabe' },
 ]} />
 
-<Callout type="tip" title="Ausführliche To-do-Liste">
+<Notiz ton="tip" title="Ausführliche To-do-Liste">
 Entscheidungen, To-dos und die vollständigen Rückfragen an den Dozenten stehen im Planungsdokument `docs/ML_MUENDLICHE_PRUEFUNG.md` im Repository.
-</Callout>
+</Notiz>
 
 <SourceNote>Moodle-Bericht · 13.12.2026 · §3, §7; Prüfungsleistungen · S 1, S 4; Gesamtprüfung · S. 3</SourceNote>
 </section>
+
+</MlTopic>

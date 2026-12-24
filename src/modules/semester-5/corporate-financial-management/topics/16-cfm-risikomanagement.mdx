@@ -1,0 +1,283 @@
+import { RiskNotion, LegalDuties, RiskCategories, RiskProcess, ControllingInstruments, RequirementsHouse, DerivativesTree, ShortHedgeOffset, CompetitionHedge } from '../components/RiskVisuals.jsx';
+import { Entry, Record, Foot, Scenarios, Milestones } from './studio-cf2/Reading.jsx';
+import { Ledger } from './studio-cf2/kit.jsx';
+
+<section id="cfm-rm-begriff">
+
+## Risiko und Aufgaben des Risikomanagements
+
+<div className="v2-cf2-page" data-topic="16">
+
+Kapitel 6 schließt die Agenda des Moduls ab: **1 Einführung, 2 Grundlagen der Corporate Finance, 3 Beschaffung von Eigenkapital, 4 Beschaffung von Fremdkapital, 5 Finanzierungspolitik, 6 Risikomanagement** (Folie 2).
+
+<Entry term="Risiko" source="Folie 3">
+Unter Risiken versteht man **alle Unwägbarkeiten und Unsicherheiten, die die Erreichung von Unternehmenszielen gefährden**, verbunden mit einer **Eintrittswahrscheinlichkeit**.
+</Entry>
+
+<div className="cf-lens" data-kind="balance">
+
+<div><strong>Symmetrisch</strong><span>Positive und negative Abweichungen</span></div>
+<div><strong>Einseitig</strong><span>Unterschreitung einer Zielgröße</span></div>
+
+</div>
+
+<RiskNotion />
+
+<div className="cf-spread">
+
+<div className="cf-cell">
+
+<Record title="Element des Risikomanagements" tone="accent">
+
+**Internes Kontrollsystem, Risikocontrolling und Frühwarnsystem.**
+
+</Record>
+
+</div>
+
+<div className="cf-cell">
+
+<Record title="Überwachung durch">
+
+- **organisatorische Sicherungsmaßnahmen**, z. B. Funktionstrennung, Vier-Augen-Prinzip,
+- **systemintegrierte Sicherungsmaßnahmen**, z. B. Programmierung von Plausibilitäten innerhalb der Software.
+
+</Record>
+
+</div>
+
+</div>
+
+</div>
+
+<SourceNote>Corporate Financial Management · Kapitel 6 · Folien 2–3 · V26-12-14.</SourceNote>
+
+</section>
+
+<section id="cfm-rm-notwendigkeit">
+
+## Ökonomische und rechtliche Notwendigkeit
+
+<div className="v2-cf2-page" data-topic="16">
+
+Risikomanagement kann **zur Maximierung des Shareholder Value** beitragen (Folie 4). Die fünf Wirkungskanäle knüpfen an frühere Kapitel an:
+
+<div className="cf-lens" data-kind="balance">
+
+<div><strong>Ökonomische Sicht</strong><span>Wert des Unternehmens schützen</span></div>
+<div><strong>Rechtliche Sicht</strong><span>Organpflichten beachten</span></div>
+
+</div>
+
+<Ledger caption="Ökonomische Notwendigkeit · Folie 4 · Querbezug als Lesehilfe" columns={[{key:'k',label:'Beitrag laut Folie 4'},{key:'b',label:'Bezug im Modul (Einordnung)'}]} rows={[
+{k:'Reduktion der Kapitalkosten',b:'Niedrigerer WACC erhöht den Barwert der Free Cash Flows (Kapitel 2.2–2.3).'},
+{k:'Reduktion der Insolvenzwahrscheinlichkeit',b:'Geringere erwartete Insolvenzkosten (Trade-Off-Theorie, Kapitel 5).'},
+{k:'Stabilisierung der Dividendenzahlungen',b:'Dividendenglättung (Ausschüttungspolitik, Kapitel 5).'},
+{k:'Absicherung der Wettbewerbsposition',b:'Siehe aber den Wettbewerbseffekt auf Folie 19.'},
+{k:'Reduktion der Agency-Kosten',b:'Interessenkonflikte zwischen Management und Eigentümern (Kapitel 2.4).'}
+]} />
+
+<LegalDuties />
+
+</div>
+
+<SourceNote>Corporate Financial Management · Kapitel 6 · Folien 4–5. Die Spalte „Bezug im Modul“ ist eine Einordnung, nicht Teil der Folie.</SourceNote>
+
+</section>
+
+<section id="cfm-rm-abgrenzung">
+
+## Abgrenzung zu Revision und Compliance
+
+<div className="v2-cf2-page" data-topic="16">
+
+<Foot type="merksatz" title="Drei Rollen, drei Fragen">
+**Risikomanagement:** Welche Risiken bestehen und wie steuern wir sie? **Revision:** Ist das System vollständig, angemessen und funktionsfähig – geprüft von unabhängiger Stelle? **Compliance:** Halten wir Gesetze, Richtlinien und Werte ein?
+</Foot>
+
+<div className="cf-lens" data-kind="order">
+
+<div><strong>Risikomanagement</strong><span>Risiken steuern</span></div>
+<div><strong>Revision</strong><span>Kontrollsystem unabhängig prüfen</span></div>
+<div><strong>Compliance</strong><span>Regelkonformes Handeln sichern</span></div>
+
+</div>
+
+<Scenarios items={[
+{tag:'Folie 6',title:'Revision (Audit)',accent:'accent',points:['Überprüfung, ob die Risikofelder vollständig erfasst und Maßnahmen der Risikoerfassung und -kommunikation angemessen sind sowie systemintegrierte (oft prozessabhängige) Kontrollmechanismen funktionieren.','Unabhängigkeit vom Risikomanagement, um Objektivität sicherzustellen.','Aufgabenbereich orientiert sich zunehmend von der rein vergangenheitsorientierten hin zur gegenwarts- und zukunftsorientierten Prüfung und Beratung.','Zusammenarbeit mit Aufsichtsrat, Abschlussprüfern und Controlling gewinnt an Bedeutung.']},
+{tag:'Folie 7',title:'Compliance',accent:'purple',points:['Gesamtheit aller zumutbaren Maßnahmen, die das regelkonforme Verhalten eines Unternehmens, seiner Organisationsmitglieder und seiner Mitarbeiter im Hinblick auf alle gesetzlichen Ge- und Verbote begründen.','Gewährleistung der Übereinstimmung des Geschäftsgebarens auch mit allen gesellschaftlichen Richtlinien und Wertvorstellungen sowie mit Moral und Ethik.','Zahlreiche Unternehmen stellen Verhaltensrichtlinien auf (Codes of Conduct), z. B. zu Umfang möglicher Geschenke, Verhalten beim Empfang von Geschenken und Umgang mit Geschäftspartnern.','Unternehmensschädliches Verhalten (dolose Handlungen / Fraud) zum eigenen Nutzen (Diebstahl / Unterschlagung) soll vermieden werden.']}
+]} />
+
+<Entry term="Dolose Handlungen" source="Folie 7, Fußnote">
+Der Begriff fasst **Bilanzmanipulationen, Untreue, Unterschlagung** und alle anderen **zum Schaden des Unternehmens absichtlich** durchgeführten Handlungen zusammen.
+</Entry>
+
+</div>
+
+<SourceNote>Corporate Financial Management · Kapitel 6 · Folien 6–7. Merksatz als verdichtende Gegenüberstellung.</SourceNote>
+
+</section>
+
+<section id="cfm-rm-kategorien">
+
+## Risikokategorien
+
+<div className="v2-cf2-page" data-topic="16">
+
+<RiskCategories />
+
+<Foot type="info" title="Querbezug">
+Mehrere finanzwirtschaftliche Risikofelder wurden bereits behandelt: **Liquidität** (Liquiditätsgrade, Kapitel 2 und Übung 2.1), **Kundenbonität** (Factoring und Kreditwürdigkeit, Kapitel 4) und **Überschuldung** (Kapitalstruktur, Kapitel 5).
+</Foot>
+
+</div>
+
+<SourceNote>Corporate Financial Management · Kapitel 6 · Folie 8. Querbezug als Einordnung.</SourceNote>
+
+</section>
+
+<section id="cfm-rm-prozess">
+
+## Prozess, Instrumente und Anforderungen
+
+<div className="v2-cf2-page" data-topic="16">
+
+<RiskProcess />
+
+<ControllingInstruments />
+
+<RequirementsHouse />
+
+</div>
+
+<SourceNote>Corporate Financial Management · Kapitel 6 · Folien 9–11 · Funk/Rossmanith (2011), S. 80; Diederichs (2012), S. 48.</SourceNote>
+
+</section>
+
+<section id="cfm-rm-hedging">
+
+## Hedging-Techniken und Derivate
+
+<div className="v2-cf2-page" data-topic="16">
+
+<Ledger caption="Hedging-Techniken · Folie 12 · Copeland et al. (2008), S. 904" columns={[{key:'n',label:'Natürliche Hedges'},{key:'f',label:'Finanzielle Hedges'}]} rows={[
+{n:'Fremdkapital in jener Währung aufnehmen, in der das Vermögensrisiko vorliegt',f:'Futures: Warenterminkontrakte, Wertpapiere'},
+{n:'Für Flexibilität in der Geschäftstätigkeit sorgen',f:'Forwards: Warenterminkontrakte, Wertpapiere'},
+{n:'Diversifizieren',f:'Optionen'},
+{n:'Prognosen verbessern',f:''},
+{n:'Die Währung der Betriebskosten und der Umsatzerlöse abstimmen',f:''},
+{n:'Die Versicherungspolitik optimieren',f:''},
+{n:'Aktienrisiken: Joint Ventures, Verkaufsverträge',f:''}
+]} />
+
+<DerivativesTree />
+
+<div className="cf-lens" data-kind="calc">
+
+<div><strong>Grundgeschäft</strong><span>Offene Position bestimmen</span></div>
+<div><strong>Gegengeschäft</strong><span>Passendes Derivat auswählen</span></div>
+<div><strong>Gesamtposition</strong><span>Verbleibendes Risiko prüfen</span></div>
+
+</div>
+
+<Milestones events={[
+{label:'1',title:'Identifikation eines geeigneten Derivats',text:'Welches Derivat? Welche Laufzeit?'},
+{label:'2',title:'Bestimmung der Hedge-Ratio'},
+{label:'3',title:'Monitoring des Hedges während der Laufzeit'}
+]} />
+
+</div>
+
+<SourceNote>Corporate Financial Management · Kapitel 6 · Folien 12–14 · Tabelle nach Copeland et al. (2008), S. 904. Die Folie 12 ist als Tabellenbild enthalten und hier vollständig als Text wiedergegeben.</SourceNote>
+
+</section>
+
+<section id="cfm-rm-hedge-arten">
+
+## Long, Short, Mikro, Makro, Pure und Cross Hedge
+
+<div className="v2-cf2-page" data-topic="16">
+
+<Scenarios items={[
+{tag:'Folie 15',title:'Long Hedge',accent:'positive',subtitle:'Absicherung gegen steigende Kurse',points:['Beispiel: Long Future.','Begründung: Kapital zur Investition steht heute noch nicht zur Verfügung.','Sog. „Erwerbsvorbereitung“.']},
+{tag:'Folie 15',title:'Short Hedge',accent:'negative',subtitle:'Absicherung gegen fallende Kurse',points:['Beispiel: Short Future.','Begründung: Kursverluste im Basiswert sollen durch Gewinne aus verkauften Futures wieder ausgeglichen werden.']}
+]} />
+
+<div className="cf-lens" data-kind="balance">
+
+<div><strong>Long Hedge</strong><span>Steigende Beschaffungspreise absichern</span></div>
+<div><strong>Short Hedge</strong><span>Fallende Verkaufspreise absichern</span></div>
+
+</div>
+
+<ShortHedgeOffset />
+
+<Ledger caption="Umfang der Absicherung · Folie 16" columns={[{key:'a',label:'Art'},{key:'d',label:'Definition'},{key:'z',label:'Zuordnung Grund- und Sicherungsgeschäft'}]} rows={[
+{a:'Mikro-Hedge',d:'Absicherung einzelner, genau definierter Kassa- oder Terminpositionen.',z:'Lassen sich einander eindeutig zuordnen.'},
+{a:'Makro-Hedge',d:'Absicherung des Gesamtportfolios; Grundgeschäft ist die globale Nettoposition eines bestimmten Marktrisikos.',z:'Lassen sich nicht mehr eindeutig zuordnen.'},
+{a:'Portfolio-Hedge',d:'„Quasi-Makro-Hedge“ eines abgegrenzten Portfolios.',z:'—'}
+]} />
+
+<Scenarios items={[
+{tag:'Folie 17',title:'Pure Hedge',accent:'accent',points:['Basiswert der Hedging-Instrumente stimmt mit der abzusichernden Position überein.']},
+{tag:'Folie 17',title:'Cross Hedge',accent:'warning',points:['Abzusicherndes Asset ist nicht identisch mit dem Asset, das dem Derivat zugrunde liegt.','Beispiel: Airline sichert den zukünftigen Kerosinpreis durch einen Terminkontrakt auf Öl ab.','Folge: Die Korrelation zwischen Asset und Hedge-Instrument ist nicht perfekt positiv. Das Basisrisiko steigt.','In diesem Fall ist eine Hedge-Ratio von 1 nicht immer optimal.']}
+]} />
+
+</div>
+
+<SourceNote>Corporate Financial Management · Kapitel 6 · Folien 15–17.</SourceNote>
+
+</section>
+
+<section id="cfm-rm-bewertung">
+
+## Vor- und Nachteile des Hedgings mit Derivaten
+
+<div className="v2-cf2-page" data-topic="16">
+
+<Scenarios items={[
+{tag:'Folie 18 · Perspektive Management',title:'Vorteile',accent:'positive',points:['Konzentration auf das Kerngeschäft.','Hohe Sensitivität des wirtschaftlichen Erfolgs bei Variationen von Inputpreisen, Wechselkursen etc. kann vermieden werden.','Interessenskonflikte zwischen Fremdmanager und Eigentümer können reduziert werden (Reduzierung der Agency-Kosten).']},
+{tag:'Folie 18 · Perspektive Shareholder',title:'Nachteile',accent:'negative',points:['Aktionäre können im vollkommenen Markt selbst hedgen.','Aktionäre sind ggf. gut diversifiziert.','Allerdings: asymmetrische Informationsverteilung zu Gunsten des Managements und i. d. R. geringere Transaktionskosten des Unternehmens.']}
+]} />
+
+<CompetitionHedge />
+
+<div className="cf-lens" data-kind="balance">
+
+<div><strong>Preisrisiko</strong><span>Welche Schwankung wird ausgeglichen?</span></div>
+<div><strong>Zusatzrisiken</strong><span>Welche Unsicherheiten entstehen im Gegengeschäft?</span></div>
+
+</div>
+
+<Ledger caption="Zusätzliche Risiken des Hedgings über Derivate · Folie 20" columns={[{key:'r',label:'Risiko'},{key:'e',label:'Erläuterung laut Quelle'}]} rows={[
+{r:'Kreditrisiko',e:'Hedging eliminiert nur das Preisänderungsrisiko. Bei OTC-Geschäften entsteht zusätzlich ein Kreditrisiko.'},
+{r:'Liquiditätsrisiko',e:'Glattstellung des Kontrakts in illiquiden Märkten mitunter nicht möglich; insbesondere relevant bei OTC-Geschäften.'},
+{r:'Bewertungsrisiko',e:'Die Preise einiger Derivate-Typen lassen sich nur mit hohem Aufwand berechnen, z. B. Wetterderivate.'},
+{r:'Moral Hazard',e:'Beispiel CDS: Durch den Verkauf des Ausfallrisikos besteht für den Kreditgeber kein Anreiz mehr, den Kreditnehmer zu überwachen → Finanzmarktkrise.'}
+]} />
+
+<div className="cf-spread" style={{ '--ratio': 'minmax(0, 1.6fr) minmax(0, 1fr)' }}>
+
+<div className="cf-cell">
+
+<Foot type="pitfall" title="Hedging ist nicht risikofrei">
+Ein Hedge tauscht das **Preisänderungsrisiko** gegen andere Risiken: Gegenpartei (OTC), Glattstellung, Bewertung und Anreizprobleme. Der CDS-Fall verbindet Folie 20 mit den Kreditderivaten in Kapitel 4.4 und der Subprime-Krise in Kapitel 4.5.
+</Foot>
+
+</div>
+
+<div className="cf-cell">
+
+<Foot type="info" title="Abschlussfolie">
+Folie 21 („Sie haben es geschafft! Glückwunsch!“) enthält nur eine animierte Grafik (Quelle: gifer.com) und keinen weiteren Lerninhalt; sie wird nicht nachgebaut.
+</Foot>
+
+</div>
+
+</div>
+
+</div>
+
+<SourceNote>Corporate Financial Management · Kapitel 6 · Folien 18–21. Querbezüge zu Kapitel 4.4/4.5 als Einordnung.</SourceNote>
+
+</section>

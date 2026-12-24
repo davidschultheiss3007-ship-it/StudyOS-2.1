@@ -1,0 +1,252 @@
+import { Arbeitsdaten, Massstab, Ablauf, These, Spalten, Lesestueck, Firmenblatt, Werkgruppe } from './studio-ml2/Seminar.jsx';
+import { Notiz } from './studio-ml2/kit.jsx';
+import { meta } from './14-ml-controllingorganisation-in-der-praxis.js';
+import { MlTopic } from '../design/MlTopic.jsx';
+import { Quote, VwStruktur, VwKoordination, BoschOrganisation, FinanzagenturOrganigramm, BuchLandkarte } from './13-ml-vertiefung.jsx';
+
+<MlTopic meta={meta}>
+
+<section id="ml-cip-volkswagen">
+
+## Volkswagen: systemgestaltende Koordination im Weltkonzern
+
+Das Beispiel steht im Buch direkt nach der Methodik der Systemanalyse (Kapitel 13). Es zeigt laut Quelle die **systemgestaltende Koordination in einem Weltkonzern** (nach Pötsch 2012).
+
+<Firmenblatt frage="Wie stimmt Volkswagen die Einheiten des Konzerns aufeinander ab?" name="Volkswagen AG" url="http://www.volkswagenag.com" rows={[
+  ['Branche', 'Automotive'],
+  ['Sitz', 'Wolfsburg, Deutschland'],
+  ['Umsatz', 'ca. 202 Mrd. EUR (2014)'],
+  ['Mitarbeiter', 'ca. 592.600 Mitarbeiter (2014)'],
+]} foot="Steckbrief: Horváth/Gleich/Seiter 2015, S. 48 · Lit1.pdf, PDF-Seite 8" />
+
+<Massstab items={[
+  { value: 'ca. 335', label: 'Modelle (2014)' },
+  { value: '118', label: 'Produktionsstandorte weltweit' },
+  { value: 'mehr als 590.000', label: 'Beschäftigte laut Fließtext' },
+]} />
+
+- Der Controllingbereich ist dem **Vorstand für Finanzen und Controlling** zugeordnet (Abb. 2.11).
+- Die Bereichsstruktur in der Zentrale bildet die wesentlichen Themen ab: **Marken, Funktionen, Prozesse, Projekte**.
+- Marken und Tochtergesellschaften haben eigenständige Controllingstrukturen (Abb. 2.12).
+- Ein System dieser Mächtigkeit braucht kontinuierliche Organisationsentwicklung; Einbindung und Motivation der betroffenen Mitarbeiter sind eine große Herausforderung.
+
+<These term="dotted-line-Prinzip" source="Horváth/Gleich/Seiter 2015, S. 48">Die Bereiche der Zentrale haben eine **generelle fachliche Zuständigkeit**, die dezentralen Controllingbereiche sind **disziplinarisch** der jeweiligen Leitung der Unternehmenseinheit zugeordnet. Dadurch ergibt sich eine Art **Matrixstruktur** für die Controllingteilaufgabe.</These>
+
+<VwStruktur />
+
+<VwKoordination />
+
+Die finanzielle Zielgröße dieses Konzerns, den **Wertbeitrag** (Abb. 2.16), behandelt Kapitel 13 im Abschnitt „Zielsystem, Ergebnisziel und Gewinnbegriffe“.
+
+<SourceNote>Lit1.pdf · PDF-Seiten 8–9 · Buch-S. 48–49 · Abb. 2.11 und 2.12</SourceNote>
+</section>
+
+<section id="ml-cip-bosch">
+
+## Bosch-Gruppe: Koordination durch Standardisierung
+
+Die Bosch-Gruppe ist laut Quelle in den vergangenen zehn Jahren vor allem in **Asien/Pazifik und Amerika** gewachsen. Die Zahl der vollkonsolidierten Gesellschaften stieg von rund **260 auf ca. 340** in über **50 Ländern**. Zur Bewältigung der durch die Globalisierung bedingten **Komplexität** hat der Controllingbereich weltweit standardisierte Konzepte, Prozesse, Tools und IT-Systeme eingeführt.
+
+<Firmenblatt frage="Wie verteilen sich die Aufgaben auf die Controllingebenen?" name="Bosch-Gruppe" url="http://www.bosch.de" rows={[
+  ['Branche', 'Kraftfahrzeugtechnik, Industrietechnik, Gebrauchsgüter sowie Energie- und Gebäudetechnik'],
+  ['Sitz', 'Stuttgart, Deutschland'],
+  ['Umsatz', 'ca. 48,9 Mrd. EUR (2014)'],
+  ['Mitarbeiter', 'ca. 290.000 Mitarbeiter (2014)'],
+]} foot="Steckbrief: Horváth/Gleich/Seiter 2015, S. 61 · Lit1.pdf, PDF-Seite 21" />
+
+<BoschOrganisation />
+
+<Spalten variant="cip-bosch">
+<Lesestueck title="Aufgaben der Controllingebenen" tone="accent">
+
+Basis ist die weltweite, **weitgehend dezentralisierte** Controllingorganisation; die Controller unterstützen die Steuerung der Einheiten vor Ort.
+
+- **Konzerncontrolling:** Koordination des strategischen Controllings und der Planung, Analyse und Kommentierung von Planung und Ist-Entwicklungen, Beratung der Geschäftsführung, Erarbeitung und Vorgabe standardisierter Controllingmethoden und -konzepte.
+- **Bereichscontrolling:** unterstützt die Geschäfts- und Produktbereichsleitungen.
+- **Controlling vor Ort:** unterstützt die Steuerung der Fertigungsstandorte.
+- Daneben funktionale Spezialisierung, z. B. Einkauf, Vertrieb.
+
+</Lesestueck>
+<Lesestueck title="Steuerung und Einführung" tone="teal">
+
+- Die Konzepte, Prozesse und IT-Systeme wurden **seit 2000** neu eingeführt und kontinuierlich weiterentwickelt.
+- Spitzenkennzahl zur Steuerung der Geschäfts- und Produktbereiche ist die Residual-Gewinngröße **„Operativer Wertbeitrag“ (OVC)**.
+- Werttreiber sind in **Werttreiber-Bäumen** systematisiert; Planungs- und Reportingprozess sind weltweit einheitlich, die IT-Systeme des Rechnungswesens standardisiert.
+- Die Einführung erfolgte durch intensive persönliche Betreuung vor Ort, vorab internationale Workshops und weltweite Schulungen sowie personelle Maßnahmen wie Entsendung und Austausch von Mitarbeitern.
+
+</Lesestueck>
+</Spalten>
+
+<Notiz ton="warn" title="Abbildungsverweis der Quelle">
+Der Text auf S. 62 verweist für die Controllingorganisation auf „Abb. 2.22“. Abb. 2.22 zeigt aber die Konvergenz der Controllingansätze; die Bosch-Organisation steht in **Abb. 2.23**. Vermutlich ein Verweisfehler der Quelle.
+</Notiz>
+
+Laut Quelle beleuchtet das Beispiel „hervorragend“ die koordinative Rolle des Controllingbereichs für die Sicherstellung einer **weltweit zielorientierten Steuerung**.
+
+<SourceNote>Lit1.pdf · PDF-Seiten 20–22 · Buch-S. 60–62 · Abschnitt 2.4.1 und Abb. 2.23</SourceNote>
+</section>
+
+<section id="ml-cip-finanzagentur">
+
+## Finanzagentur: Steuerung durch Controlling
+
+<Firmenblatt frage="Wo liegen strategisches und operatives Controlling?" name="Bundesrepublik Deutschland – Finanzagentur GmbH" url="http://www.deutsche-finanzagentur.de" rows={[
+  ['Branche', 'Finanzdienstleistungen'],
+  ['Sitz', 'Frankfurt am Main, Deutschland'],
+  ['Verwaltetes Schuldenportfolio', 'ca. 1.106 Mrd. EUR (2015)'],
+  ['Mitarbeiter', 'ca. 260 Mitarbeiter (2015)'],
+]} foot="Steckbrief: Horváth/Gleich/Seiter 2015, S. 62 · Lit1.pdf, PDF-Seite 22" />
+
+<Ablauf variant="cip-finanzagentur" events={[
+  { label: '19.09.2000', title: 'Gründung', text: 'Alleinige Gesellschafterin ist die Bundesrepublik Deutschland, vertreten durch das Bundesministerium der Finanzen (BMF).' },
+  { label: '11.06.2001', title: 'Geschäftsaufnahme', text: 'Übernahme der Kernaufgaben Kreditaufnahme und Schuldenmanagement vom BMF und nachfolgend von der Deutschen Bundesbank.' },
+  { label: '01.08.2006', title: 'Übertragung aus der Bundeswertpapierverwaltung', text: 'Das inzwischen eingestellte Privatkundengeschäft mit Bundeswertpapieren und das Führen des Bundesschuldbuchs.' },
+  { label: '31.03.2015', title: 'Stand des Schuldenportfolios', text: 'ca. 1.106 Mrd. Euro für den Bund und seine Sondervermögen.' },
+]} />
+
+<Spalten variant="cip-finanzagentur">
+<Lesestueck title="Ziele (Lehr 2013)" tone="accent">
+
+- Reduktion der **Zinskostenbelastung** des Bundes aus der Kreditaufnahme.
+- Optimierung der **Risikostrukturen** des Schuldenportfolios des Bundes.
+
+</Lesestueck>
+<Lesestueck title="Treiber der Komplexität nach 2008 (Lehr 2011, S. 180)" tone="warning">
+
+- erhöhte Volatilität der Finanzmärkte,
+- schnellere und billigere Informationstechnologie,
+- Erhöhung der administrativen Regelungsdichte sowie der regulatorischen Anforderungen.
+
+</Lesestueck>
+</Spalten>
+
+Die Steuerungs- und Kontrollmechanismen wurden daraufhin grundlegend weiterentwickelt. Die Finanzagentur orientiert sich am theoretischen Ansatz der **Kybernetik**, d. h. an einem selbststeuernden System des Controllings zur Unternehmenslenkung.
+
+<Quote by="Lehr 2011, S. 181, zitiert bei Horváth/Gleich/Seiter 2015, S. 63">„Unter Controlling wird in der Finanzagentur ein funktionsübergreifendes Steuerungsinstrument verstanden, das den unternehmerischen Entscheidungs- und Steuerungsprozess durch zielgerichtete Informationsverarbeitung unterstützt“</Quote>
+
+<Arbeitsdaten layout="zustaendig" caption={"Wo das Controlling in der Finanzagentur angesiedelt ist · Buch-S. 63"} columns={[{ key: 'a', label: 'Controllingaufgabe' }, { key: 'o', label: 'Organisatorischer Ort' }]} rows={[
+  { a: 'Strategisches Controlling', o: 'Stabsstelle „Zentrale Steuerung“' },
+  { a: 'Operatives Controlling', o: 'im Wesentlichen die Bereiche „Finanzen“ und „Risikocontrolling“' },
+  { a: 'Personalcontrolling', o: 'separat von der Abteilung „Human Resources“' },
+]} />
+
+Unterschieden werden **service- und steuerungsorientierte** Aufgaben; die Verantwortung für das Controlling obliegt nicht einem einzelnen Bereich. Institutionell ist das Controlling in allen Fällen **direkt an der obersten Führungsebene** angegliedert. Die Lösung zeigt laut Quelle, dass in **kleineren Organisationen mit komplexer und dynamischer Aufgabenstruktur** die koordinierenden und unterstützenden Aufgaben durch **organisatorische Fokussierung** effektiv gestaltet werden können.
+
+<FinanzagenturOrganigramm />
+
+<SourceNote>Lit1.pdf · PDF-Seiten 22–23 · Buch-S. 62–63 · Abschnitt 2.4.2</SourceNote>
+</section>
+
+<section id="ml-cip-vergleich">
+
+## Drei Organisationslösungen im Vergleich
+
+Die folgende Tabelle ist eine **eigene Synthese** der drei Praxisbeispiele zur Prüfungsvorbereitung. Jede Zelle gibt nur Aussagen der genannten Buchseiten wieder; die Gegenüberstellung selbst stammt nicht aus der Quelle.
+
+<Arbeitsdaten layout="vergleich" caption={"Eigene Synthese · Volkswagen (S. 48–49), Bosch (S. 60–62), Finanzagentur (S. 62–63)"} columns={[{ key: 'k', label: 'Merkmal' }, { key: 'v', label: 'Volkswagen' }, { key: 'b', label: 'Bosch-Gruppe' }, { key: 'f', label: 'Finanzagentur' }]} rows={[
+  { k: 'Größe laut Steckbrief', v: 'ca. 202 Mrd. EUR Umsatz, ca. 592.600 Mitarbeiter (2014)', b: 'ca. 48,9 Mrd. EUR Umsatz, ca. 290.000 Mitarbeiter (2014)', f: 'ca. 1.106 Mrd. EUR Schuldenportfolio, ca. 260 Mitarbeiter (2015)' },
+  { k: 'Überschrift der Quelle', v: 'systemgestaltende Koordination in einem Weltkonzern', b: 'Koordination durch Standardisierung', f: 'Steuerung durch Controlling' },
+  { k: 'Organisatorische Verankerung', v: 'Vorstand für Finanzen und Controlling; Marken mit eigenen Controllingstrukturen', b: 'Konzern-, Bereichs- und Standortcontrolling; weitgehend dezentralisiert', f: 'mehrere Stellen, direkt an der obersten Führungsebene' },
+  { k: 'Abstimmungsmechanismus', v: 'dotted-line-Prinzip: fachlich zentral, disziplinarisch dezentral (Matrix)', b: 'weltweit standardisierte Konzepte, Prozesse, Tools und IT-Systeme', f: 'Kybernetik; Trennung service- und steuerungsorientierter Aufgaben' },
+  { k: 'Finanzielle Spitzengröße', v: 'Wertbeitrag (Abb. 2.16)', b: 'Operativer Wertbeitrag (OVC)', f: 'nicht genannt; Ziele: Zinskosten senken, Risikostrukturen optimieren' },
+  { k: 'Menschen und Wandel', v: 'kontinuierliche Organisationsentwicklung; Einbindung und Motivation als Herausforderung', b: 'Betreuung vor Ort, Workshops, Schulungen, Entsendung und Austausch', f: 'grundlegende Weiterentwicklung nach der Finanzkrise 2008' },
+]} />
+
+<Notiz ton="examfocus" title="Bezug zum Konzept aus Kapitel 13">
+Alle drei Fälle sind Beispiele für **systembildende Koordination** (Gestaltung der Controllingorganisation und -systeme). VW zeigt mit dem dotted-line-Prinzip eine institutionelle Lösung für Schnittstellen zwischen Zentrale und Einheiten; Bosch zeigt die Standardisierung als Voraussetzung für schnelle systemkoppelnde Abstimmung; die Finanzagentur zeigt organisatorische Fokussierung in einer kleinen Organisation. Diese Zuordnung ist eine Lernhilfe, keine Aussage der Quelle.
+</Notiz>
+
+<SourceNote>Eigene Synthese aus Lit1.pdf · PDF-Seiten 8–9 und 20–23 · Buch-S. 48–49 und 60–63</SourceNote>
+</section>
+
+<section id="ml-cip-zusammenfassung">
+
+## Zusammenfassung, Ausblick und Kapitel 3
+
+Ziel des Kapitels war es, ausgehend von den Befunden der Praxis ein theoriebasiertes Controllingkonzept zu entwickeln, das als Rahmenstruktur für das weitere Buch dient. Die Ergebnisse laut Quelle:
+
+<Arbeitsdaten layout="thesen" caption={"Ergebnisse von Kapitel 2 · Buch-S. 63–64"} columns={[{ key: 'n', label: 'Nr.' }, { key: 'e', label: 'Ergebnis' }]} rows={[
+  { n: 1, e: 'Um die Mehrdimensionalität des Controllings einzufangen, eignet sich die Systemtheorie als formaler Rahmen.' },
+  { n: 2, e: 'Inhaltliche Beiträge liefern die Entscheidungstheorien, die Organisationstheorien, die Institutionenökonomik und die Rechnungstheorie.' },
+  { n: 3, e: 'Die Basisidee des Controllings ist – wie in der Realität praktiziert – die Koordination als zielorientierte Abstimmung und Ausrichtung des Organisationsgeschehens.' },
+  { n: 4, e: 'Controllingrelevant sind die systemgestaltende und die systemkoppelnde Form der Koordination.' },
+  { n: 5, e: 'Koordination ist immer am Organisationsziel ausgerichtet.' },
+  { n: 6, e: 'Das individuelle mehrdimensionale Zielsystem ist maßgeblich für die Gestaltung des jeweiligen Controllingsystems.' },
+  { n: 7, e: 'Das Controllingsystem ist dreidimensional zu sehen: funktional, institutional und instrumental.' },
+  { n: 8, e: 'Die formale Sicht des Controllingsystems ist durch die Verhaltenskomponente zu erweitern.' },
+  { n: 9, e: 'Das koordinationsbasierte Konzept ruht auf den beiden „Säulen“ Planungs- und Kontrollsystem sowie Informationsversorgungssystem.' },
+  { n: 10, e: 'Über diese beiden Systeme werden alle Führungsteilsysteme koordiniert.' },
+  { n: 11, e: 'In der eher akademischen Literatur gibt es zahlreiche Ansätze; der Koordinationsaspekt ist vorherrschend.' },
+  { n: 12, e: 'In der Praxis besteht große Übereinstimmung zum Fokus des Controllings.' },
+]} />
+
+<Notiz ton="info" title="Begriffswechsel">Die Zusammenfassung spricht von „systemgestaltender“ Koordination, der Haupttext (S. 46 ff.) von „systembildender“. Gemeint ist dieselbe Form; Kapitel 13 verwendet den Begriff des Haupttexts.</Notiz>
+
+Die weitere Vorgehensweise des Buches: Kapitel 3 stellt das **PK-System** in den drei Dimensionen dar, Kapitel 4 das **IV-System**; Kapitel 5 analysiert Koordinationspotenzial und -bedarf der **IT-Unterstützung**, weil Controlling ohne sie nicht mehr denkbar ist; Kapitel 6 behandelt die **Gesamtorganisation** einschließlich Spezialisierungsaspekten; das Abschlusskapitel 7 die **Governanceaspekte**, denn Controlling ist Teil des unternehmensweiten Governancesystems.
+
+<BuchLandkarte />
+
+<Quote by="Siegfried Gänßlen, Vorsitzender des Internationalen Controller Vereins e.V., Motto von Kapitel 3 · Lit1.pdf, PDF-Seite 25">„Eine moderne Unternehmensplanung darf nicht fragmentarisch aufgebaut sein; als integriertes System muss die strategische Planung mit dem operativen Budget sowie dem Monatsreporting und Forecasting verknüpft werden. Aufsetzend auf dem Budget werden konkrete Maßnahmenpläne abgeleitet und umgesetzt.“</Quote>
+
+Kapitel 3 befasst sich laut Einleitung mit dem Planungs- und Kontrollsystem aus Sicht des Controllers: mit den konkreten Koordinationsaufgaben bei Gestaltung und Betrieb dieses Systems und ihrer Abgrenzung von den Aufgaben des Linienmanagements. Der Scan endet mit dieser Auftaktseite; die operative Planung und Budgetierung behandeln im Modul die Kapitel 07–09 nach Weber/Schäffer.
+
+<SourceNote>Lit1.pdf · PDF-Seiten 23–25 · Buch-S. 63–64 und Auftaktseite Kapitel 3</SourceNote>
+</section>
+
+<section id="ml-cip-fragen">
+
+## Wiederholungs- und Gestaltungsfragen der Quelle
+
+Das Buch schließt Kapitel 2 mit acht **Wiederholungsfragen** und sieben **Gestaltungsfragen an Manager und Controller**. Die Quelle liefert **keine Musterlösungen**. Unter den Wiederholungsfragen stehen deshalb nur Belegstellen und Antwortbausteine aus dem Text; die Gestaltungsfragen beziehen sich auf die eigene Organisation und bleiben offen.
+
+<Werkgruppe title="Theorien und Verhalten" start={1} end={3}>
+
+<Exercise title="Wiederholungsfrage 1" question="Welchen Beitrag soll der Systemansatz zur Analyse und Gestaltung der Controllingfunktion liefern?">Keine Musterlösung in der Quelle. Belegstellen: Systemtheorie als formaler Rahmen für die Mehrdimensionalität (S. 63); systemorientierter, gestaltungsorientierter Koordinationsbegriff mit systembildender und systemkoppelnder Koordination (S. 46); Systemanalyse als Methode (S. 47–48). Kapitel 13, Abschnitte „Systembildende und systemkoppelnde Koordination“ und „Koordinationsformen und Systemsicht“.</Exercise>
+
+<Exercise title="Wiederholungsfrage 2" question="Welchen Beitrag leisten verschiedene betriebswirtschaftliche Theorien zum Controllingkonzept?">Keine Musterlösung in der Quelle. Belegstellen: Entscheidungs- und Organisationstheorien, Institutionenökonomik und Rechnungstheorie liefern inhaltliche Beiträge (S. 63); Principal-Agent-Ansatz für Planungs-, Kontroll- und Anreizsysteme, Rechnungstheorie für Mess- und Wirkungsfragen (S. 43). Die übrigen Theorieabschnitte fehlen im Scan.</Exercise>
+
+<Exercise title="Wiederholungsfrage 3" question="Welche Aspekte der Verhaltensorientierung sind für das Controlling bedeutsam?">Keine Musterlösung in der Quelle. Belegstellen: begrenzte Rationalität, Eigeninteressen, psychologisch bedingte Verzerrungen (S. 54–55); Rationalitätsverzerrungen im Reportingprozess, Abb. 2.18 (S. 55–56); opportunistisches Verhalten bei Handlungsspielräumen (S. 50). Kapitel 13, Abschnitt „Verhaltensorientierung und Denkfehler im Reporting“.</Exercise>
+
+</Werkgruppe>
+
+<Werkgruppe title="Auftrag und Systemgrenzen" start={4} end={6}>
+
+<Exercise title="Wiederholungsfrage 4" question="Beschreiben Sie das IGC-Controllerleitbild!">Keine Musterlösung in der Quelle. Belegstelle: Abb. 2.21 (S. 58) mit Leitbildsatz, originären Aktionsfeldern (Planung, Berichtswesen, Steuerung/Performance Measurement), derivativen Aktionsfeldern (Gestaltung der Vorsysteme, Organisation des Controllerbereichs) und Rollenverständnis (betriebswirtschaftlicher Berater; Methoden- und Systemdienstleister).</Exercise>
+
+<Exercise title="Wiederholungsfrage 5" question="Welche Sachverhalte bezeichnen die Begriffe systembildende und systemkoppelnde Koordination?">Keine Musterlösung in der Quelle. Belegstellen: Definitionen und Beispiele S. 46; Verhältnis nach Gutenberg und Beispiel +50 % Nachfrage S. 46. Kapitel 13, Abschnitt „Systembildende und systemkoppelnde Koordination“.</Exercise>
+
+<Exercise title="Wiederholungsfrage 6" question="Beschreiben Sie „Controlling“ als Subsystem der Führung!">Keine Musterlösung in der Quelle. Belegstellen: Funktionsdefinition S. 58; sekundäre Koordination innerhalb der Führung S. 46–47; PK-, IV- und Koordinationssystem S. 56; Abb. 2.19 S. 57.</Exercise>
+
+</Werkgruppe>
+
+<Werkgruppe title="Ziel und Ausgestaltung" start={7} end={8}>
+
+<Exercise title="Wiederholungsfrage 7" question="Was heißt „Zielorientierung“ für das Controlling?">Keine Musterlösung in der Quelle. Belegstellen: „Koordination ist immer zielbezogen!“ und die fünf Zielfragen (S. 50); Mehrzielausrichtung, Triple Bottom Line und Ergebnisziel als oberste Priorität (S. 51); Koordination aller Zielkategorien (S. 60).</Exercise>
+
+<Exercise title="Wiederholungsfrage 8" question="Nach welchen Gesichtspunkten lassen sich verschiedene Ansätze des Controllings unterscheiden?">Keine Musterlösung in der Quelle. Belegstellen: Ausmaß der Koordinationsfunktion (drei Varianten Reichmann, Horváth, Küpper) und einbezogene Zielkategorien (S. 59–60); Konvergenz Abb. 2.22.</Exercise>
+
+</Werkgruppe>
+
+<Lesestueck title="Gestaltungsfragen an Manager und Controller · offen, auf die eigene Organisation bezogen" tone="neutral">
+
+1. Beschreiben Sie die oberste finanzielle Zielgröße Ihrer Organisation!
+2. Wie wird sie „heruntergebrochen“?
+3. Welche nicht-finanziellen Schlüsselindikatoren werden zur Steuerung eingesetzt?
+4. Wie ist Ihr Controllerbereich organisiert?
+5. In welcher Form ist der Controller an der Steuerung der Organisation beteiligt?
+6. Was sind die wichtigsten Herausforderungen an das Controlling in den nächsten Jahren?
+7. Gibt es für diese schon Lösungsansätze?
+
+</Lesestueck>
+
+<Lesestueck title="Weiterführende Literatur laut Quelle" tone="neutral">
+
+- Eine „immer noch“ gute Einführung zum Systemansatz: Ulrich, H., *Die Unternehmung als produktives soziales System*, 2. Aufl., Bern, Stuttgart 1970.
+- Die Institutionentheorie beschreibt ausgezeichnet: Göbel, E., *Neue Institutionenökonomik*, Stuttgart 2002.
+
+</Lesestueck>
+
+<SourceNote>Lit1.pdf · PDF-Seite 24 · Buch-S. 64 · Wiederholungsfragen, Gestaltungsfragen, weiterführende Literatur</SourceNote>
+</section>
+
+</MlTopic>

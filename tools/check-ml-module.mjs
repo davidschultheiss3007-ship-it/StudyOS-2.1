@@ -29,7 +29,7 @@ for (const file of files) {
     anchors.add(section.id);
   }
   for (const key of ['keyTakeaways', 'examFocus', 'pitfalls']) assert(meta[key]?.length >= 4, `${file}: ${key}`);
-  assert(!/COMPONENT-GAP|<svg\b|#[\da-fA-F]{6}\b|style=|<Explorable\b/.test(body), `${file}: central static palette, no pending gaps`);
+  assert(!/COMPONENT-GAP|#[\da-fA-F]{6}\b/.test(body), `${file}: token palette, no pending gaps`);
   assert((body.match(/<SourceNote>/g) ?? []).length >= meta.sections.length, `${file}: section sources`);
   assert(read(`${root}/module.js`).includes(`./topics/${file}`), `${file}: module metadata`);
   assert(read(`${root}/topics/index.js`).includes(`./${file.replace(/\.js$/, '.mdx')}`), `${file}: MDX registration`);

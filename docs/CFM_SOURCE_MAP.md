@@ -1,6 +1,6 @@
 # Corporate Financial Management: Quellen und Umsetzung
 
-Stand 2026-12-11: Alle 14 vorhandenen PDFs sind 14 Topics zugeordnet (PDF 6 ist eine Dublette; Kapitel 5 ergibt zwei Topics). 101 Sections, 13 Skriptübungen, 86 Quizfragen und vier Trainings mit 30 Aufgaben. Ursprünglicher Workflow: `CFM_WORKFLOW.md`; Ergänzung Kapitel 5 einschließlich Quellenabgleich und QA: `CFM_KAPITEL_5_BUILD_REPORT.md`.
+Stand 22.12.2026 · 15 PDFs, 15 Topics und 109 Abschnitte. PDF 6 ist eine Dublette. Kapitel 5 ergibt zwei Topics. Neu hinzugekommen ist Kapitel 6 mit 21 Folien. Ursprünglicher Workflow: `CFM_WORKFLOW.md`; Ergänzung Kapitel 5 einschließlich Quellenabgleich und QA: `CFM_KAPITEL_5_BUILD_REPORT.md`.
 
 Aktualisiert: 2026-12-11. PDFs sind die Primärquelle; Markdown dient ausschließlich der Klärung und Gegenprüfung. Quellenordner: `sources/semester-5/Corporate Financial Management/`.
 
@@ -21,11 +21,12 @@ Aktualisiert: 2026-12-11. PDFs sind die Primärquelle; Markdown dient ausschlie�
 | `11-CorpFM - Vorlesung - Kapital 4.3.pdf` | 1–22 | `cfm-langfristige-fremdfinanzierung` | Langfristige Finanzierung |
 | `12-CorpFM - Vorlesung - Kapitel 4.4.pdf` | 1–23 | `cfm-ratings` | (Marktimplizite) Ratings |
 | `13-CorpFM - Vorlesung - Kapitel 4.5.pdf` | 1–56 | `cfm-sonderformen-fremdfinanzierung` | Mezzanine und Kreditsurrogate |
-| `2612015_ CorpFM - Vorlesung - Kapital 5.pdf` | 1–36 / 37–51 | `cfm-kapitalstrukturpolitik` / `cfm-ausschuettungspolitik` | Kapitel 5.1 / 5.2, V26-12-07 |
+| `14-CorpFM - Vorlesung - Kapital 5.pdf` | 1–36 / 37–51 | `cfm-kapitalstrukturpolitik` / `cfm-ausschuettungspolitik` | Kapitel 5.1 / 5.2, V26-12-07 |
+| `15-CorpFM - Vorlesung - Kapitel 6.pdf` | 1–21 | `cfm-risikomanagement` | Risikokategorien, Risikomanagementprozess, Hedging und Derivate · V26-12-14 |
 
-14 Dateien, 419 PDF-Seiten, 399 unterschiedliche Quellseiten. Die 20 Seiten von PDF 6 stimmen nach Normalisierung von Versionsdatum/Foliennummer textlich vollständig mit PDF 4 überein; eingebettete Bildbytes sind pro Seite identisch, ebenso die Vektorobjektzahlen. Kein künstlicher zusätzlicher Eintrag 06; Kapitel 5 ist in Topics 14 und 15 geteilt. Die bestehende ID des Shareholder-Value-Topics bleibt erhalten.
+15 Dateien, 440 PDF-Seiten, 420 nach Abzug der Dublette. Die 20 Seiten von PDF 6 stimmen nach Normalisierung von Versionsdatum/Foliennummer textlich vollständig mit PDF 4 überein; eingebettete Bildbytes sind pro Seite identisch, ebenso die Vektorobjektzahlen. Kein künstlicher zusätzlicher Eintrag 06; Kapitel 5 ist in Topics 14 und 15 geteilt. Die bestehende ID des Shareholder-Value-Topics bleibt erhalten.
 
-Die Lernreihenfolge ist 01, 02, 04 (Übung 2.1), 03, 05 (Übung 2.2), 07–15. Foliennummern beginnen je PDF neu; Quellenbezüge nennen deshalb Kapitel/Skript. Finanzierungspolitik liegt nun vor; für Kapitel 6 Risikomanagement fehlt weiterhin die Quelle. Der Modulstatus bleibt `in-progress`.
+Die Lernreihenfolge ist 01, 02, 04 (Übung 2.1), 03, 05 (Übung 2.2), 07–16. Foliennummern beginnen je PDF neu; Quellenbezüge nennen deshalb Kapitel/Skript. Die Quellen für Finanzierungspolitik und Risikomanagement liegen vor.
 
 Workflow und Abnahmestand: `CFM_WORKFLOW.md`, Ergänzung `CFM_KAPITEL_5_BUILD_REPORT.md`. Seiten-/Abbildungsinventare, Ableitungen und Quellenfehler: `CFM_BUILD_ROOT.md`, `CFM_BUILD_A.md`, `CFM_BUILD_B.md`, `CFM_BUILD_C.md`, `CFM_KAPITEL_5_BUILD_NOTES.md`.
 

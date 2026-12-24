@@ -10,13 +10,17 @@ import { meta as forecasts } from './topics/09-ml-budgetverfahren-forecasts-und-
 import { meta as formulas } from './topics/10-ml-rechenwege-und-formeluebersicht.js';
 import { meta as playbook } from './topics/11-ml-pruefungs-playbook.js';
 import { meta as oralExam } from './topics/12-ml-muendliche-pruefung.js';
+import { meta as coordination } from './topics/13-ml-koordinationsbasiertes-controlling.js';
+import { meta as practice } from './topics/14-ml-controllingorganisation-in-der-praxis.js';
+import { meta as teamwork } from './topics/15-ml-teamarbeiten.js';
+import { meta as workStyle } from './topics/16-ml-motivations-und-arbeitsstil.js';
 
 export const module = {
   id: 'multidimensional-leadership',
   semesterId: 'semester-5',
   title: 'Multidimensional Leadership',
   shortTitle: 'Leadership',
-  description: 'Controlling als Führungsunterstützung, Kennzahlen und wertorientierte Steuerung, Unternehmensziele und Organisation sowie die Führungspersönlichkeit. Vertiefungen zu DCF, EVA und CVA, Berichtswesen, operativer Planung, Entscheidungsinstrumenten, Budgetierung, Forecasts und Kontrolle sowie zwei journalistische Führungsfälle.',
+  description: 'Controlling als Führungsunterstützung, Kennzahlen und wertorientierte Steuerung, Unternehmensziele und Organisation sowie die Führungspersönlichkeit. Vertiefungen zu DCF, EVA und CVA, Berichtswesen, operativer Planung, Entscheidungsinstrumenten, Budgetierung, Forecasts und Kontrolle sowie zwei journalistische Führungsfälle. Ergänzend: koordinationsbasiertes Controlling und Controllingorganisation in der Praxis nach Horváth/Gleich/Seiter, die vier Teamarbeiten und der Selbsttest zu Motivations- und Arbeitsstil.',
   status: 'in-progress',
   examDate: '2026-12-18',
   accent: 'var(--color-module-purple)',
@@ -36,11 +40,11 @@ export const module = {
     { title: 'Weber/Schäffer · Berichtswesen', detail: '21 PDF-Seiten · 2016, S. 237–255 · Topic 06' },
     { title: 'Weber/Schäffer · Operative Planung und Kontrolle', detail: '46 PDF-Seiten · 2016, S. 302–343 und Kapitelauftakt · Topics 07–09' },
     { title: 'Übungsfälle · KV Mini-Case', detail: '5 PDF-Seiten · Stand 12.12.2025 · zwei Kurzfälle mit Szenarien A/B, ohne Musterlösung · Topic 10' },
-    { title: 'Teamarbeiten · Leadership', detail: '6 PDF-Seiten · nur inventarisiert' },
-    { title: 'EM-Test · Fragebogen zu Motivation und Arbeitsstil', detail: '40 PDF-Seiten · WS 2025/26 · nur inventarisiert' },
-    { title: 'Horváth/Gleich/Seiter · Controlling (Lit1.pdf)', detail: '25 PDF-Seiten · Scan, OCR vor der Integration erforderlich' },
+    { title: 'Teamarbeiten · Leadership', detail: '6 PDF-Seiten · vier Aufträge TA I–IV · Topic 15 (Reichmann-Text zu TA IV fehlt im Quellordner)' },
+    { title: 'EM-Test · Fragebogen zu Motivation und Arbeitsstil', detail: '40 PDF-Seiten · WS 2025/26 · zwei Selbsttests mit Auswertung · Topic 16' },
+    { title: 'Horváth/Gleich/Seiter · Controlling (Lit1.pdf)', detail: '25 PDF-Seiten · Scan der 13. Auflage (2015), Buch-S. 43–64 und Kapitel-3-Auftakt, visuell gelesen · Topics 13–14' },
   ],
-  topics: [foundations, indicators, organization, personality, valuation, reporting, planning, decisions, forecasts, formulas, playbook, oralExam].map(meta => ({
+  topics: [foundations, indicators, organization, personality, valuation, reporting, planning, decisions, forecasts, formulas, playbook, oralExam, coordination, practice, teamwork, workStyle].map(meta => ({
     ...meta, status: 'available', hasContent: true,
   })),
 };

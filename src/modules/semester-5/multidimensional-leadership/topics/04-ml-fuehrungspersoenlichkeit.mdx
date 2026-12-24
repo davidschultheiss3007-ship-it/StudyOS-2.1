@@ -1,47 +1,62 @@
 import powerPosing from '../assets/04-power-posing.png';
+import { meta } from './04-ml-fuehrungspersoenlichkeit.js';
+import { MlTopic } from '../design/MlTopic.jsx';
+import { Beat, Note, Tbl } from './studio-ml1/kit.jsx';
+import { Blickfeld, Funktionsmeister, Passung, Fuehrungsaspekte, Hierarchiefelder, Profil, Erfolgsmodell, Verhaltensdreieck } from './studio-ml1/k04.jsx';
+
+<MlTopic meta={meta}>
 
 <section id="ml-fp-verantwortung">
 
 ## Führung als Verantwortung
 
-<Card title="Führung Kompakt · Workshop" tone="accent">
+### „You have control!?“ · Pilot in Command
+
+<div className="v2-ml1-satz">
+<p>Führung</p>
+<div>
+<p>übernimmt Verantwortung.</p>
+<p>trifft Entscheidungen.</p>
+<p>erfordert Training und Reflexion.</p>
+</div>
+</div>
+
+<Note kind="key" title="Workshop-Leitsatz · Folie 7">
+
+„Als Leader immer für alles zuständig, verantwortlich und letztendlich haftbar.“ Die Formulierung ist der zugespitzte Leitsatz des Workshops; sie stellt keine ausdifferenzierte juristische Haftungsregel dar.
+
+</Note>
+
+<Blickfeld />
+
+<div className="v2-ml1-split">
+<Beat tag="Pilot Failure · Folie 9" t="Im Cockpit">
+
+Fehler und Fehlentscheidungen haben laut Folie enorme Auswirkungen.
+
+</Beat>
+<Beat tag="Managementfehler · Folie 10" t="Im Unternehmen" tone="warn">
+
+Das Unternehmen ist ein Vermögensgegenstand. Die Quelle veranschaulicht dies mit dem Begriff Insolvenz.
+
+</Beat>
+</div>
+
+<div className="v2-ml1-side">
+<Note title="Führung Kompakt · Workshop">
 
 - **Leadership: Führungspersönlichkeit**, Hochschuldozent Frank Armbruster M.A., HDBW.
 - Das Skript ist eine umfassende Unterlage und zeigt den Gesamtzusammenhang. Kapitel werden in der Veranstaltung unterschiedlich tief behandelt; **alle Inhalte sind laut Bearbeitungshinweis prüfungsrelevant**.
 - Vor der Lehrveranstaltung einlesen, danach mit dem Skript nachbereiten; Skript und weitere Unterlagen mitbringen.
 - Die Erstellung wurde von Prof. Dr. Jeanine von Stehlik und Frank Armbruster unterstützt. Die Unterlage ist laut Quelle zum ausschließlichen Gebrauch der Studierenden bestimmt; eine Weitergabe ist untersagt, Rechte an enthaltenen Abbildungen können bei Dritten liegen.
 
-</Card>
+</Note>
+<Note kind="warn" title="Abweichende Semesterangabe">
 
-<Callout type="warn" title="Abweichende Semesterangabe">
 Folie 4 nennt **WS 2025/2026**; die Fußzeilen des Dokuments nennen **WS 2026/27**. Die abweichende Angabe bleibt als Quellenbesonderheit erhalten.
-</Callout>
 
-### „You have control!?“ · Pilot in Command
-
-<Columns count={3}>
-<Card title="Verantwortung" tone="accent">Führung übernimmt Verantwortung.</Card>
-<Card title="Entscheidungen">Führung trifft Entscheidungen.</Card>
-<Card title="Training & Reflexion" tone="teal">Führung erfordert Training und Reflexion.</Card>
-</Columns>
-
-<Callout type="merksatz" title="Workshop-Leitsatz · Folie 7">
-„Als Leader immer für alles zuständig, verantwortlich und letztendlich haftbar.“ Die Formulierung ist der zugespitzte Leitsatz des Workshops; sie stellt keine ausdifferenzierte juristische Haftungsregel dar.
-</Callout>
-
-### Vier Fokusse des Leaders · Anordnung der Folie 8
-
-<Columns count={2}>
-<Card title="Mein Personal" tone="accent">Personal im Blick behalten.</Card>
-<Card title="Das Unternehmen" tone="purple">Das Unternehmen im Blick behalten.</Card>
-<Card title="Mein Umfeld" tone="teal">Das Umfeld im Blick behalten.</Card>
-<Card title="Ich selbst">Die eigene Person im Blick behalten.</Card>
-</Columns>
-
-<CompareCard items={[
-  { title: 'Pilot Failure · Folie 9', points: ['Fehler und Fehlentscheidungen haben laut Folie enorme Auswirkungen.'] },
-  { title: 'Managementfehler · Folie 10', accent: 'warning', points: ['Das Unternehmen ist ein Vermögensgegenstand. Die Quelle veranschaulicht dies mit dem Begriff Insolvenz.'] },
-]} />
+</Note>
+</div>
 
 <SourceNote>Leadership: Führungspersönlichkeit · Folien 1–10</SourceNote>
 </section>
@@ -50,63 +65,67 @@ Folie 4 nennt **WS 2025/2026**; die Fußzeilen des Dokuments nennen **WS 2026/27
 
 ## Scientific Management nach Taylor
 
-<DefinitionBox term="Taylorismus / Scientific Management" source="Folie 11">
+<p className="v2-ml1-say">„Arbeiter gehorchen ähnlichen Gesetzen wie Teile einer Maschine“</p>
+
+<div className="v2-ml1-split">
+<Beat tag="Taylorismus / Scientific Management · Folie 11" t="Der Mensch als Produktionsfaktor">
+
 Die Quelle stellt Taylor (1856–1915, Ingenieur, USA) als Vertreter einer technisch-instrumentalen Sicht dar: Menschen werden als Produktionsfaktoren bzw. Leistungsträger behandelt; Betriebsabläufe sollen durch rationale Überlegungen neu strukturiert und „verwissenschaftlicht“ werden.
-</DefinitionBox>
 
-<Card title="Historisches Menschenbild der Quelle" tone="warning">
+</Beat>
+<Beat tag="Historisches Menschenbild der Quelle" t="Homo oeconomicus" tone="warn">
 
-- **Homo oeconomicus**; zugeschriebene Annahme: Menschen seien von Grund auf faul.
-- Mechanistische Sicht: „Arbeiter gehorchen ähnlichen Gesetzen wie Teile einer Maschine“ (Taylor, Zuschreibung gemäß Folie).
-- Diese Aussagen beschreiben den auf der Folie dargestellten Ansatz, keine allgemeingültige Eigenschaft von Menschen.
+Zugeschriebene Annahme: Menschen seien von Grund auf faul. Der Maschinenvergleich oben steht für die mechanistische Sicht (Taylor, Zuschreibung gemäß Folie). Diese Aussagen beschreiben den auf der Folie dargestellten Ansatz, keine allgemeingültige Eigenschaft von Menschen.
 
-</Card>
+</Beat>
+</div>
 
-### Vier Grundprinzipien
+### Vier Grundprinzipien und ihre Bruchstellen
 
-<Columns count={2}>
-<Card title="1 · Trennung von Hand- und Kopfarbeit" tone="accent">
+<div className="v2-ml1-prinz">
+<div>
+<p>1 · Trennung von Hand- und Kopfarbeit</p>
+<div>
 
 - Planung und Kontrolle der Produktion werden von der Ausführung getrennt.
 - Arbeiter übernehmen die physisch-mechanische Durchführung und werden als am Lohn interessiert beschrieben.
 - Spezialisten im Management analysieren und planen wissenschaftlich fundiert.
 
-</Card>
-<Card title="2 · Präzise Anleitungen">
+</div>
+</div>
+<div>
+<p>2 · Präzise Anleitungen</p>
+<div>
 
 - Das Management gibt präzise Arbeitsanleitungen vor.
 - Dahinter steht die Annahme eines besten Weges zur Bewältigung einer Arbeit: **one-best-way-Prinzip**.
 
-</Card>
-<Card title="3 · Hohe Arbeitsteilung" tone="teal">
+</div>
+</div>
+<div>
+<p>3 · Hohe Arbeitsteilung</p>
+<div>
 
 - Nur sehr kleine Arbeitsvorgänge können im Detail analysiert und präzise vorgeschrieben werden.
-- Ab einer gewissen Komplexität versagt das one-best-way-Prinzip: Mehrere ähnlich gute Wege können bestehen.
 
-</Card>
-<Card title="4 · Motivation durch Entgelt" tone="purple">
+<p className="v2-ml1-riss">Ab einer gewissen Komplexität versagt das one-best-way-Prinzip: Mehrere ähnlich gute Wege können bestehen.</p>
+</div>
+</div>
+<div>
+<p>4 · Motivation durch Entgelt</p>
+<div>
 
 - Bezahlung wird an die erbrachte Leistung gekoppelt.
 - Folgen laut Quelle: Akkordarbeit, Prämienlöhne, Verdichtung und bessere „Nutzung“ der Arbeit bzw. Arbeiter.
-- Die Prämien spiegelten die Produktivitätssteigerung nicht vollständig wider.
 
-</Card>
-</Columns>
+<p className="v2-ml1-riss">Die Prämien spiegelten die Produktivitätssteigerung nicht vollständig wider.</p>
+</div>
+</div>
+</div>
 
-### Acht Funktionsmeisterstellen
+<Funktionsmeister />
 
-<DataTable columns={[{ key: 'n', label: 'Nr.' }, { key: 'en', label: 'Bezeichnung' }, { key: 'de', label: 'Funktion' }]} rows={[
-  { n: '1', en: 'route clerk', de: 'Arbeitsverteiler' },
-  { n: '2', en: 'instruction card clerk', de: 'Unterweisungsbeamter' },
-  { n: '3', en: 'cost and time clerk', de: 'Kosten- und Zeitbeamter' },
-  { n: '4', en: 'gang boss', de: 'Verrichtungsmeister' },
-  { n: '5', en: 'speed boss', de: 'Geschwindigkeitsmeister' },
-  { n: '6', en: 'inspector', de: 'Prüfmeister' },
-  { n: '7', en: 'repair boss', de: 'Instandhaltungsmeister' },
-  { n: '8', en: 'shop disciplinarian', de: 'Aufsichtsbeamter' },
-]} caption="Funktionsmeisterstellen · Folie 14 · Originalreihenfolge" />
-
-<Card title="Gestaltung der Arbeit · Folie 15">
+### Gestaltung der Arbeit · Folie 15
 
 1. Geeignete Arbeiter auswählen.
 2. Durch Arbeits- und Zeitstudien zum optimalen Arbeitsablauf gelangen.
@@ -115,8 +134,6 @@ Die Quelle stellt Taylor (1856–1915, Ingenieur, USA) als Vertreter einer techn
 5. Arbeitskräfte spezialisieren: niedrige Anforderungen, kurze Anlernzeiten.
 6. Leistungsfördernde Umgebungseinflüsse gestalten: Lichtstärke, Temperatur, Farbgebung und Anordnung der Maschinen.
 7. Notwendige Erholungszeiten optimieren und gewähren.
-
-</Card>
 
 <SourceNote>Leadership: Führungspersönlichkeit · Folien 11–15</SourceNote>
 </section>
@@ -127,17 +144,17 @@ Die Quelle stellt Taylor (1856–1915, Ingenieur, USA) als Vertreter einer techn
 
 Die Übergangsfolie fragt: **„Und heute?“**
 
-<DefinitionBox term="Interessen, Talente und Tätigkeit" source="Folie 17 · Holland 1996/1997 gemäß Skript">
+<div className="v2-ml1-side">
+<Passung />
+<Note title="Interessen, Talente und Tätigkeit">
+
 Hollands Berufswahltheorie betont laut Quelle: Es ist gut, wenn die Interessen einer Person und der Charakter ihrer beruflichen Tätigkeit zusammenpassen. Beruflich relevante Interessen und Talente sollen mit dem Job und der ausführenden Person im Einklang stehen. Diese Passung nennt die Folie eine zentrale Aufgabe der Führungspersönlichkeit.
-</DefinitionBox>
 
-<Diagram title="Aspekte der Führung · Folie 18" minWidth="content" height={390} source="Hummel/Zander, Unternehmensführung 2008, S. 7 · Struktur gemäß Folie" chart={'flowchart TB\nF["Führung<br/>institutional | funktional"] --- U["Unternehmensführung"]\nF --- P["Personalführung"]\nU --- PR["Führungsprozess"]\nU --- TE["Führungstechniken"]\nU --- IN["Führungsinstrumente"]\nPR --> PL["Planung"] --> RE["Realisation"] --> KO["Kontrolle"]\nTE --- T["Portfolio-Analyse · Kennzahlensysteme · Simulation"]\nIN --- A["Planung und Steuerung · Organisation · Information"]\nP --- B["Beeinflussung von Personen, insbesondere von Verhaltensweisen und Einstellungen"]'} />
+<p className="v2-ml1-src">Folie 17 · Holland 1996/1997 gemäß Skript</p>
+</Note>
+</div>
 
-<DataTable caption="Drei Spalten der Unternehmensführung · Folie 18" columns={[{ key: 'p', label: 'Führungsprozess' }, { key: 't', label: 'Führungstechniken' }, { key: 'i', label: 'Führungsinstrumente' }]} rows={[
-  { p: 'Planung', t: 'z. B. Portfolio-Analyse', i: 'Planung & Steuerung' },
-  { p: 'Realisation', t: 'Kennzahlensysteme', i: 'Organisation' },
-  { p: 'Kontrolle', t: 'Simulation', i: 'Information' },
-]} />
+<Fuehrungsaspekte />
 
 <SourceNote>Leadership: Führungspersönlichkeit · Folien 16–18</SourceNote>
 </section>
@@ -146,46 +163,20 @@ Hollands Berufswahltheorie betont laut Quelle: Es ist gut, wenn die Interessen e
 
 ## Hierarchie und Führungs&shy;entscheidungen
 
-<SchematicFigure title="Tätigkeitsschwerpunkte über die Hierarchie · Folie 19" width={900} height={480} minWidth={900} source="Angelehnt an Hummel/Zander 2008, S. 8 · symbolisches Schema, keine quantitative Skala" description="Drei Managementebenen und vier Tätigkeitsfelder; die Kurven ordnen Tätigkeiten schematisch ein. Die Quelle enthält keine Prozentwerte." elements={[
-  { kind: 'rect', x: 220, y: 30, width: 650, height: 390, rx: 0 },
-  { kind: 'line', x1: 220, y1: 150, x2: 870, y2: 150 },
-  { kind: 'line', x1: 220, y1: 285, x2: 870, y2: 285 },
-  { kind: 'path', d: 'M220 30 Q530 65 870 245', tone: 'accent' },
-  { kind: 'path', d: 'M220 30 Q530 100 870 350', tone: 'purple' },
-  { kind: 'path', d: 'M220 30 Q460 290 870 390', tone: 'teal' },
-  { kind: 'text', x: 200, y: 80, anchor: 'end', text: 'Top Management', weight: 600 },
-  { kind: 'text', x: 200, y: 106, anchor: 'end', text: 'Obere Unternehmensleitung\nGF, Vorstände', fontSize: 13 },
-  { kind: 'text', x: 200, y: 211, anchor: 'end', text: 'Middle Management', weight: 600 },
-  { kind: 'text', x: 200, y: 237, anchor: 'end', text: 'Mittlere Führungsebene\nWerksleitung, Abteilungsleiter', fontSize: 13 },
-  { kind: 'text', x: 200, y: 345, anchor: 'end', text: 'Lower Management', weight: 600 },
-  { kind: 'text', x: 200, y: 371, anchor: 'end', text: 'Untere Führungsebene\nBüroleiter, Werkmeister', fontSize: 13 },
-  { kind: 'text', x: 700, y: 76, anchor: 'middle', text: 'Zielplanung &\nlangfristige Entscheidungen' },
-  { kind: 'text', x: 600, y: 197, anchor: 'middle', text: 'kurzfristige\nPlanungen &\nEntscheidungen' },
-  { kind: 'text', x: 805, y: 240, anchor: 'middle', text: 'Koordination\n& Kontrolle', fontSize: 13 },
-  { kind: 'text', x: 370, y: 340, text: 'Realisation' },
-  { kind: 'text', x: 545, y: 457, anchor: 'middle', text: 'Anteil der Arbeitszeit', weight: 600 },
-]} />
+<Hierarchiefelder />
 
 ### Cascading · Folie 20
 
-<Timeline events={[
-  { title: 'Auch nachfolgende Hierarchiestufen führen', text: 'Tätigkeiten mit Führungscharakter gibt es auch auf den nachfolgenden Stufen der Unternehmenshierarchie.' },
-  { title: 'Entscheidungen werden konkreter', text: 'Sie werden zunehmend zu detaillierten Sachentscheidungen.' },
-  { title: 'Spielraum wird enger', text: 'Rahmenbedingungen werden zunehmend detaillierter und präziser.' },
-  { title: 'Verantwortung und Delegation', text: 'Führungsverantwortung und die Bereitschaft zur Delegation nehmen laut Folie deutlich zu.' },
-]} />
+<div className="v2-ml1-casc">
+<p><b>Auch nachfolgende Hierarchiestufen führen</b>Tätigkeiten mit Führungscharakter gibt es auch auf den nachfolgenden Stufen der Unternehmenshierarchie.</p>
+<p><b>Entscheidungen werden konkreter</b>Sie werden zunehmend zu detaillierten Sachentscheidungen.</p>
+<p><b>Spielraum wird enger</b>Rahmenbedingungen werden zunehmend detaillierter und präziser.</p>
+<p><b>Verantwortung und Delegation</b>Führungsverantwortung und die Bereitschaft zur Delegation nehmen laut Folie deutlich zu.</p>
+</div>
 
 ### „Echte“ Führungsentscheidungen · Folie 21
 
-<Card title="Fünf Fallgruppen nach Gutenberg" exam>
-
-1. Unternehmenspolitik auf längere, strategische Sicht festlegen: etwa Geschäftsfeldstrategie und Standort.
-2. Große betriebliche Teilbereiche koordinieren: etwa Konzernstruktur und Portfolioanalyse.
-3. Störungen außergewöhnlicher Art im laufenden Unternehmensprozess beseitigen: etwa ein Embargo.
-4. Maßnahmen von außergewöhnlicher betrieblicher Bedeutung treffen.
-5. Führungspositionen besetzen: etwa lokale Rekrutierung oder internationale Entsendung.
-
-</Card>
+<Tbl caption="Fünf Fallgruppen nach Gutenberg" head={['Führungsentscheidung', 'etwa']} rows={[['1 · Unternehmenspolitik auf längere, strategische Sicht festlegen', 'Geschäftsfeldstrategie und Standort'], ['2 · Große betriebliche Teilbereiche koordinieren', 'Konzernstruktur und Portfolioanalyse'], ['3 · Störungen außergewöhnlicher Art im laufenden Unternehmensprozess beseitigen', 'ein Embargo'], ['4 · Maßnahmen von außergewöhnlicher betrieblicher Bedeutung treffen', ''], ['5 · Führungspositionen besetzen', 'lokale Rekrutierung oder internationale Entsendung']]} />
 
 <SourceNote>Leadership: Führungspersönlichkeit · Folien 19–21 · Folie 21 nach Erich Gutenberg, Unternehmensführung – Organisation und Entscheidungen, 1962, S. 57–97</SourceNote>
 </section>
@@ -194,28 +185,13 @@ Hollands Berufswahltheorie betont laut Quelle: Es ist gut, wenn die Interessen e
 
 ## Das Profil einer Führungskraft
 
-<SchematicFigure title="Profil Führungskraft · Folie 22" width={960} height={600} minWidth={960} description="Die sieben Gruppen der Quellgrafik bleiben in ihrer räumlichen Anordnung erhalten. Die Personensilhouetten der Quelle sind dekorativ." source="Leadership: Führungspersönlichkeit · Folie 22" elements={[
-  { kind: 'rect', x: 10, y: 200, width: 310, height: 240, fill: 'teal' },
-  { kind: 'text', x: 165, y: 230, anchor: 'middle', text: 'Arbeitseinstellung (besonders in KMU)\n– 5S –', weight: 600 },
-  { kind: 'text', x: 165, y: 287, anchor: 'middle', text: 'Selbermachen & selbst aktiv sein\nSpontaneität & Risikofreudigkeit\nSelbstentfaltung & persönliche Entwicklung\nSozialkontakt & Gemeinsamkeit\nSich entspannen & wohlfühlen', fontSize: 13 },
-  { kind: 'rect', x: 255, y: 70, width: 240, height: 90, fill: 'accent' },
-  { kind: 'text', x: 375, y: 97, anchor: 'middle', text: 'Soziale Intelligenz\n& Fähigkeit wahrzunehmen /\nverstehen / mitzuteilen' },
-  { kind: 'rect', x: 510, y: 10, width: 260, height: 135, fill: 'accent' },
-  { kind: 'text', x: 640, y: 36, anchor: 'middle', text: 'Ständiger Einfallsreichtum bei\nder Entwicklung von Märkten\n& Produkten\n& Kostenreduzierung\n& Finanzierung' },
-  { kind: 'rect', x: 755, y: 170, width: 195, height: 100, fill: 'purple' },
-  { kind: 'text', x: 852, y: 198, anchor: 'middle', text: 'Erfolgsorientierung\nNicht nur planen, sondern\nauch vollenden!', fontSize: 13 },
-  { kind: 'rect', x: 340, y: 240, width: 370, height: 110, fill: 'positive' },
-  { kind: 'text', x: 525, y: 270, anchor: 'middle', text: 'Bejahend-optimistische Grundeinstellung\nmit der Fertigkeit,\ndiese auch weiterzuvermitteln' },
-  { kind: 'rect', x: 740, y: 360, width: 210, height: 100, fill: 'warning' },
-  { kind: 'text', x: 845, y: 389, anchor: 'middle', text: 'Pragmatismus\n& gesunder Menschenverstand\n& Selbstdisziplin', fontSize: 13 },
-  { kind: 'rect', x: 795, y: 500, width: 130, height: 50, fill: 'teal' },
-  { kind: 'text', x: 860, y: 530, anchor: 'middle', text: 'Hoher EQ', weight: 600 },
-  { kind: 'text', x: 525, y: 450, anchor: 'middle', text: 'Führungskraft', weight: 600 },
-]} />
+<Profil />
 
-<Callout type="merksatz">
+<Note kind="key">
+
 Das Quellprofil verbindet soziale Fähigkeiten, eine vermittelbare optimistische Grundeinstellung, Einfallsreichtum, Erfolgsorientierung, Pragmatismus, Selbstdisziplin und einen hohen EQ. Die **5S** konkretisieren die Arbeitseinstellung, besonders in KMU.
-</Callout>
+
+</Note>
 
 <SourceNote>Leadership: Führungspersönlichkeit · Folie 22</SourceNote>
 </section>
@@ -224,57 +200,13 @@ Das Quellprofil verbindet soziale Fähigkeiten, eine vermittelbare optimistische
 
 ## Bedingungen des Führungserfolgs
 
-<Diagram title="Bedingungsmodell des Führungserfolgs · Folie 23" height={300} minWidth="content" source="Lutz von Rosenstiel, Führung, in Schuler (Hrsg.), Lehrbuch der Personalpsychologie 2006, S. 353–384 · gemäß Folie" chart={'flowchart TB\nS["Führungssituation"] --> V["Führungsverhalten"]\nS --> P["Person des Führenden"]\nP --> V\nV --> E["Führungserfolg"]'} />
+<Erfolgsmodell />
 
-<Columns count={2}>
-<Card title="Führungssituation" tone="accent">
+<Note kind="warn" title="Quellbeschriftungen erhalten">
 
-- Kultur und politisches System des Landes.
-- Branchenzugehörigkeit.
-- Unternehmensverfassung und rechtlicher Rahmen.
-- Organisationsstruktur und -kultur.
-- Funktion: Produktion, Finanzierung, Marketing, Personal etc.
-- Größe, Struktur und Klima der Gruppe.
-- Persönlichkeitsmerkmale der Gruppenmitglieder.
-- Machtbasis und Legitimierung der Führenden.
-
-</Card>
-<Card title="Person des Führenden" tone="purple">
-
-- Intelligenz.
-- „Dekoratives prozedurales Wissen“ – Quellwortlaut.
-- „Big Five“.
-- Soziale Kompetenz.
-
-</Card>
-</Columns>
-
-<Card title="Führungsverhalten" exam>
-
-- Autoritärer versus kooperativer Führungsstil.
-- Dimensionen des Führungsverhaltens.
-- Interpretation der Führungsrolle.
-- Verstärkung des erwünschten Geführtenverhaltens.
-- Transaktionale und transformationale Führung.
-- Vorbildverhalten.
-- Symbolische Führung.
-
-</Card>
-
-<DataTable caption="Führungserfolg · drei Gruppen der Originaltabelle auf Folie 23" columns={[{ key: 'v', label: 'Geführtenverhalten' }, { key: 'd', label: 'Effizient · disaggregiert' }, { key: 'a', label: 'Effizient · aggregiert' }]} rows={[
-  { v: 'Arbeitszufriedenheit', d: 'Problemlösungen', a: 'Wachstum' },
-  { v: 'Commitment', d: 'Verbesserungsvorschläge', a: 'Gewinn' },
-  { v: 'Selbstgesteuertes Lernen', d: 'Informationsaufwand', a: 'Umsatz' },
-  { v: 'Qualifizieren', d: 'Prozess- und Produkterneuerung', a: 'Marktanteile' },
-  { v: 'Engagement', d: 'Planabweichungen', a: 'Produktivität' },
-  { v: 'Teamorientiertes Verhalten', d: 'Arbeitsgerichtsverfahren', a: '' },
-  { v: 'Abwesenheit am Arbeitsplatz', d: 'Arbeitsunfälle', a: '' },
-  { v: 'Kündigung', d: '', a: '' },
-]} />
-
-<Callout type="warn" title="Quellbeschriftungen erhalten">
 Die Folie beschriftet die zweite Erfolgsgruppe mit **„Effizient“** und verwendet bei der Person des Führenden **„Dekoratives prozedurales Wissen“**. Die ungewöhnlichen Bezeichnungen sind als Quellwortlaut erhalten und werden hier nicht still korrigiert.
-</Callout>
+
+</Note>
 
 Die folgende Folie 24 zeigt ein Bällebadfoto ohne ergänzende Sachbeschriftung.
 
@@ -285,22 +217,18 @@ Die folgende Folie 24 zeigt ein Bällebadfoto ohne ergänzende Sachbeschriftung.
 
 ## Körpersprache und Verhaltens&shy;komponenten
 
-<figure>
+<div className="v2-ml1-split">
+<div>
+<figure className="v2-ml1-pose">
   <img src={powerPosing} alt="Quellvergleich mit fünf Personen: oben als High Power Posing bezeichnete offene, raumgreifende Haltungen; unten als Low Power Posing bezeichnete eher geschlossene, zurückgenommene Haltungen." />
   <figcaption>High Power Posing und Low Power Posing · Original-Fotocollage von Folie 25. <a href={powerPosing} target="_blank" rel="noreferrer">Abbildung vergrößern</a></figcaption>
 </figure>
 
 Die Fotocollage stellt Körperhaltungen gegenüber. Die Folie enthält dazu **keine Messwerte und keinen ausformulierten Wirkungsnachweis**.
 
-<SchematicFigure title="Komponenten des Verhaltens · Folie 26" width={900} height={470} minWidth={900} source="Leadership: Führungspersönlichkeit · Folie 26 · symbolisches Dreieck" description="Wissen/Kenntnisse stehen oben, Verhalten/Auftreten in der Mitte, Persönlichkeitsfaktoren/Unterbewusstes unten. Der Doppelpfeil reicht von leicht zu ändern bis kaum zu ändern." elements={[
-  { kind: 'polygon', points: [[375,20],[50,430],[700,430]], fill: 'accent', tone: 'accent' },
-  { kind: 'text', x: 375, y: 145, anchor: 'middle', text: 'WISSEN\nKENNTNISSE', weight: 600, fontSize: 18 },
-  { kind: 'text', x: 375, y: 270, anchor: 'middle', text: 'VERHALTEN\nAUFTRETEN', weight: 600, fontSize: 18 },
-  { kind: 'text', x: 375, y: 375, anchor: 'middle', text: 'PERSÖNLICHKEITSFAKTOREN\nUNTERBEWUSSTES', weight: 600, fontSize: 18 },
-  { kind: 'line', x1: 790, y1: 100, x2: 790, y2: 350, arrowStart: true, arrowEnd: true, tone: 'accent' },
-  { kind: 'text', x: 790, y: 65, anchor: 'middle', text: 'leicht zu ändern', weight: 600 },
-  { kind: 'text', x: 790, y: 390, anchor: 'middle', text: 'kaum zu ändern', weight: 600 },
-]} />
+</div>
+<Verhaltensdreieck />
+</div>
 
 <SourceNote>Leadership: Führungspersönlichkeit · Folien 25–26</SourceNote>
 </section>
@@ -309,7 +237,10 @@ Die Fotocollage stellt Körperhaltungen gegenüber. Die Folie enthält dazu **ke
 
 ## Selbstreflexion und Weiterentwicklung
 
-<Card title="Blick ins Ich · sieben Erfolgsfaktoren" tone="accent" exam>
+### Blick ins Ich · sieben Erfolgsfaktoren
+
+<div className="v2-ml1-side">
+<div className="v2-ml1-ich">
 
 1. Stärkung des Ichs.
 2. **„Blinde Flecken“ erkennen.**
@@ -319,20 +250,22 @@ Die Fotocollage stellt Körperhaltungen gegenüber. Die Folie enthält dazu **ke
 6. Chance zur gezielten Weiterentwicklung nutzen.
 7. **Stärken stärken / Schwächen schwächen.**
 
-</Card>
+</div>
+<Note kind="warn" title="„Wer bin ich?“ · fehlender Fragebogen">
 
-<Callout type="warn" title="„Wer bin ich?“ · fehlender Fragebogen">
 Folie 28 kündigt einen **Fragebogen zum Selbstcheck** an. Die bereitgestellte PDF enthält weder die Fragen noch eine Auswertung oder Musterlösung. Der Verweis bleibt erhalten; ein Ersatz-Selbsttest wird daraus nicht erfunden.
-</Callout>
 
-<Card title="Dozent und Quellenkontext">
+</Note>
+</div>
+
+<Note title="Dozent und Quellenkontext">
 
 - Frank Armbruster wird in den Folien als Betriebswirt, Wirtschaftsmediator (IHK), Trainer, Seniorpartner einer Wirtschaftskanzlei und Hochschuldozent vorgestellt. Die Kurzvita nennt kaufmännische Ausbildung, BWL-, rechtswissenschaftliches und Erwachsenenbildungsstudium (Master), HDBW seit 2023 und Hochschullehre seit 2013.
 - Seine Arbeitsfelder umfassen Unternehmensführung, Nachfolgeplanung, Konfliktmanagement, Vertragsverhandlung und Streitbeilegung; genannt werden auch Marketing, Personalmanagement, Turnaround Management und Kommunikationswerkstatt sowie Corporate Finance und Bankwesen als Interessen.
 - Folie 3 nennt außerdem staatlich anerkannte Gütestelle, Thesis-Advisor, Führungskräftetraining, psychologische Beratung und Geschäftsführung Verlagshaus Speyer GmbH. Folie 29 verweist auf das IKMM-Institut, regelmäßige Fachpublikationen, Hochschullehre an FOM, DHBW und HDBW sowie über 20 Jahre Erfahrung als Unternehmer, Vorstand und Geschäftsführer.
 - Kontakt gemäß Folie 30: **hochschule@frankarmbruster.de**, **www.frankarmbruster.de**. Ausführliche Vita und Standort-/Adressangaben stehen auf den Originalfolien 3, 29 und 30.
 
-</Card>
+</Note>
 
 <SourceNote>Leadership: Führungspersönlichkeit · Folien 27–30</SourceNote>
 </section>
@@ -341,71 +274,108 @@ Folie 28 kündigt einen **Fragebogen zum Selbstcheck** an. Die bereitgestellte P
 
 ## Warum Führung neu gelernt werden muss
 
-<Callout type="info" title="Ergänzende journalistische Perspektive">
+<Note title="Ergänzende journalistische Perspektive">
+
 Der zweitseitige Text mit dem Untertitel **„Corona, Digitalisierung, Remote Work – das Umfeld ändert sich rasant“** argumentiert für veränderte Führung. Autor und vollständige Publikationsangabe sind im Text nicht ausgewiesen; der FAZ-/Oktober-2021-Bezug ergibt sich lediglich aus dem Dateinamen. Die folgenden Positionen sind **Argumente und Beispiele des Artikels, kein empirischer Wirkungsnachweis**.
-</Callout>
+
+</Note>
 
 ### Motive erkennen · PDF-Seite 1
 
-<Columns count={2}>
-<Card title="Veränderte Arbeitswelt" tone="accent">
+<div className="v2-ml1-arg" data-v="1">
+<p>Anspruch und gelebte Praxis klaffen auseinander</p>
+<Beat tag="Wo die Anpassung gelingt">
 
 - Die schreibende Person berichtet, während der Pandemie monatelang von Gran Canaria statt London aus gearbeitet zu haben. Das habe funktioniert; vielen Organisationen sei die Anpassung dagegen schwergefallen.
-- Der Artikel kritisiert ablehnende Positionen zu Heimarbeit von Andrew Monk und Goldman-Sachs-Vorstandschef David Solomon als Fehleinschätzung eines umkämpften Talentmarkts.
 - Deloitte und Pricewaterhouse-Coopers werden als Beispiele schneller, innovativer Reaktionen auf die neue Normalität genannt.
+- Als positiven Kontrast nennt er Microsofts Aufforderung an Führungskräfte, möglichst viel Flexibilität anzubieten.
 
-</Card>
-<Card title="Anspruch und gelebte Praxis" tone="warning">
+</Beat>
+<Beat tag="Was der Artikel kritisiert" tone="warn">
 
+- Der Artikel kritisiert ablehnende Positionen zu Heimarbeit von Andrew Monk und Goldman-Sachs-Vorstandschef David Solomon als Fehleinschätzung eines umkämpften Talentmarkts.
 - Der Artikel sieht einen Widerspruch zwischen menschenorientierter Arbeitgeberwerbung und den Bewertungen auf Arbeitgeberportalen.
 - Rückkehranordnungen und genehmigungspflichtige Heimarbeit kritisiert er als Ausdruck fortbestehender Kontroll- und Kommandokultur.
-- Als positiven Kontrast nennt er Microsofts Aufforderung an Führungskräfte, möglichst viel Flexibilität anzubieten.
-- Remote Work könne nicht alles lösen. Wer jedoch die **innere Mission und Motive** der Beschäftigten ignoriere, riskiere nach der Argumentation des Textes eher steigende Fluktuation als Produktivität.
 
-</Card>
-</Columns>
+</Beat>
+</div>
+
+<Note kind="key">
+
+Remote Work könne nicht alles lösen. Wer jedoch die **innere Mission und Motive** der Beschäftigten ignoriere, riskiere nach der Argumentation des Textes eher steigende Fluktuation als Produktivität.
+
+</Note>
 
 ### Führung verändern · PDF-Seiten 1–2
 
-<Card title="Vom eigenen Stil zur Orientierung an Mitarbeitenden" tone="teal">
+<div className="v2-ml1-arg">
+<p>Vom eigenen Stil zur Orientierung an Mitarbeitenden</p>
+<div>
 
 - Einen persönlichen Führungsstil bloß auszuleben, kritisiert der Artikel als ichbezogen. Die Vorankündigung eigenen Fehlverhaltens rechtfertige dieses nicht.
 - Führung solle verstehen, was Mitarbeitende innerhalb und außerhalb der Berufswelt antreibt; ihre Motive können jenseits der Unternehmens- und Projektziele liegen.
 - **Vertrauen** sei nötig, um diese authentische innere Mission kennenzulernen. Der Artikel verbindet dies mit einer motivorientierten, an Mitarbeitenden ausgerichteten Führung.
 
-</Card>
+</div>
+</div>
 
-<CompareCard items={[
-  { title: 'Transaktionale Herangehensweise', accent: 'accent', points: ['Im Artikel als eher anweisungsbasiert beschrieben.'] },
-  { title: 'Transformationale Herangehensweise', accent: 'purple', points: ['Im Artikel als eher sinnorientiert beschrieben.'] },
-  { title: 'Situative Anwendung', accent: 'positive', points: ['Verschiedene Ansätze im Führungsrollenverständnis anwenden.', 'Der Text nennt autoritäre, permissive und kooperative Entscheidungsweisen; er gibt hierfür keine Zuordnungsmatrix oder allgemeine Erfolgsformel an.'] },
-]} />
+<div className="v2-ml1-pole">
+<div>
+<p>Transaktional</p>
 
-<Card title="Soziale Legitimation statt Titelgläubigkeit" exam>
+Im Artikel als eher anweisungsbasiert beschrieben.
 
-Der Artikel vertritt die These, dass Führung besonders bei jüngeren Generationen **durch soziale Anerkennung** legitimiert werde. Titel, Direktionszugehörigkeit oder hierarchische Position allein reichten nicht. Entscheidend seien Fähigkeiten im Tätigkeitsfeld, Expertise sowie ein im Tagesgeschäft gelebter Nachhaltigkeits- und Leadership-Gedanke. Diese Zuspitzung ist die Position des Artikels; sie hebt formale Zuständigkeiten nicht als belegte allgemeine Regel auf.
+</div>
+<div>
+<p>Transformational</p>
 
-</Card>
+Im Artikel als eher sinnorientiert beschrieben.
+
+</div>
+<div>
+<p>Situative Anwendung</p>
+
+Verschiedene Ansätze im Führungsrollenverständnis anwenden. Der Text nennt autoritäre, permissive und kooperative Entscheidungsweisen; er gibt hierfür keine Zuordnungsmatrix oder allgemeine Erfolgsformel an.
+
+</div>
+</div>
+
+<div className="v2-ml1-arg" data-v="1">
+<p>Soziale Legitimation statt Titelgläubigkeit</p>
+<Beat t="Reicht allein nicht" tone="warn">
+
+Titel, Direktionszugehörigkeit oder hierarchische Position.
+
+</Beat>
+<Beat t="Entscheidend" tone="teal">
+
+Fähigkeiten im Tätigkeitsfeld, Expertise sowie ein im Tagesgeschäft gelebter Nachhaltigkeits- und Leadership-Gedanke.
+
+</Beat>
+</div>
+
+Der Artikel vertritt die These, dass Führung besonders bei jüngeren Generationen **durch soziale Anerkennung** legitimiert werde. Diese Zuspitzung ist die Position des Artikels; sie hebt formale Zuständigkeiten nicht als belegte allgemeine Regel auf.
 
 ### Innovation wagen · PDF-Seite 2
 
-<Columns count={2}>
-<Card title="Kritik an schnellen Führungsrezepten" tone="warning">
+<div className="v2-ml1-arg" data-v="1">
+<p>Methoden verankern statt Rezepte konsumieren</p>
+<Beat tag="Kritik an schnellen Führungsrezepten" tone="warn">
 
 - Der Artikel wendet sich gegen populär- und pseudowissenschaftliche Bücher nach dem Muster „X Schritte zu Y“ sowie gegen substanzarme Motivationssprüche.
 - Er kritisiert unterhaltende Speaker-Vorträge mit wissenschaftlichem Anstrich und verweist auf Uwe Kannings Artikel „Speaker – vom Berufsstand zum Schimpfwort“.
 - Die Kritik ersetzt im vorliegenden Text keine eigene empirische Untersuchung der genannten Angebote.
 
-</Card>
-<Card title="Methoden professionell verankern" tone="accent">
+</Beat>
+<Beat tag="Methoden professionell verankern" tone="teal">
 
 - ISO-Standards, ITIL, SCRUM und AGILE haben nach dem Artikel ihre Berechtigung, wenn sie professionell eingeführt und verankert werden.
 - Akzeptanz und Motivation dafür erforderten gute Führung und eine Praxis, die den Versprechen der Arbeitgeberwerbung entspricht.
 - Genannt werden moderne Remote-Work-Ansätze, Karriereoptionen mit angemessener Work-Life-Balance sowie motivorientierte, situative Führung unter Berücksichtigung transaktionaler und transformationaler Aspekte.
 - Gute Führung wird als Voraussetzung einer nachhaltigeren, zukunftsfähigen Organisation mit Innovation und Digitalisierung gefordert; eine Effektgröße liefert der Text nicht.
 
-</Card>
-</Columns>
+</Beat>
+</div>
 
 <SourceNote>„Warum Führung neu gelernt werden muss“ · Datei 1.2_Fuehrung_FAZ_10_2021 DE.pdf · PDF-Seiten 1–2 · Autor und vollständige Publikationsangabe im Text nicht ausgewiesen</SourceNote>
 </section>
@@ -414,96 +384,129 @@ Der Artikel vertritt die These, dass Führung besonders bei jüngeren Generation
 
 ## Elon Musk: historischer journalistischer Führungsfall
 
-<Callout type="warn" title="Historischer Bericht, Stand 09.10.2021">
+<Note kind="warn" title="Historischer Bericht, Stand 09.10.2021">
+
 Der Auszug **„Der Ausserirdische: Warum Elon Musk vergöttert und verteufelt wird“** nennt als Quelle **Der Spiegel Nr. 41 (09.10.2021)**, enthält Auslassungszeichen und weist keinen Autor aus. Alle folgenden Unternehmens-, Technik-, Gerichts- und Untersuchungsangaben geben den damaligen Bericht wieder. **Vorwürfe, Verdachtslagen, zugeschriebene Aussagen und journalistische Deutungen sind keine hier festgestellten Tatsachen oder heutigen Befunde.** Der Fall wird nicht aktualisiert.
-</Callout>
+
+</Note>
 
 ### Zukunftsversprechen und Produktionsrealität · PDF-Seite 1
 
-<Card title="Die Hoffnungserzählung des Artikels" tone="accent">
-
 Der Artikel deutet Musks Anziehungskraft als Antwort auf Ängste vor Erderwärmung, Energieunsicherheit, Verkehrsproblemen und unkontrollierter künstlicher Intelligenz. Er ordnet den damaligen Zukunftsversprechen folgende Projekte zu:
 
-- **Tesla:** Elektroautos statt fossiler Brennstoffe; **SolarCity** und **Tesla Energy:** Solarstrom und Batteriespeicherung.
-- **Starlink:** weltweite Vernetzung über Satelliten; **Hyperloop:** schnelle Verbindungen zwischen Städten; **Boring Company:** Untertunnelung.
-- **Neuralink:** Gehirnimplantate als Antwort auf eine befürchtete Überlegenheit von Maschinen; **SpaceX:** Raumfahrt bis zur im Text zugespitzten Flucht zum Mars oder in ein anderes Sonnensystem.
+<Tbl caption="Die Hoffnungserzählung des Artikels" head={['Projekt', 'Versprechen laut Artikel']} rows={[['Tesla', 'Elektroautos statt fossiler Brennstoffe'], ['SolarCity und Tesla Energy', 'Solarstrom und Batteriespeicherung'], ['Starlink', 'weltweite Vernetzung über Satelliten'], ['Hyperloop', 'schnelle Verbindungen zwischen Städten'], ['Boring Company', 'Untertunnelung'], ['Neuralink', 'Gehirnimplantate als Antwort auf eine befürchtete Überlegenheit von Maschinen'], ['SpaceX', 'Raumfahrt bis zur im Text zugespitzten Flucht zum Mars oder in ein anderes Sonnensystem']]} />
 
 Diese Aufzählung bildet die Visionen des Berichts ab, keinen Nachweis ihrer Realisierung.
 
-</Card>
-
-<Columns count={2}>
-<Card title="Automatisierung und menschliche Problemlösung" tone="teal">
+<div className="v2-ml1-arg">
+<p>Automatisierung und menschliche Problemlösung</p>
+<div>
 
 - Laut Bericht lief die robotisierte Produktion langsamer an als erhofft. Beteiligte berichteten von Zwölf-Stunden-Schichten und Übernachtungen im Auto; Musk habe die Lage selbst als „Produktionshölle“ bezeichnet.
 - Der Artikel schildert, Ingenieure hätten ein überkomplexes Fördersystem entfernt und wichtige Aufgaben, etwa in der Endmontage, wieder Mechanikern und Technikern übertragen.
 - Die Deutung, Musk habe Robotern zu stark und Menschen zu wenig vertraut, ist eine journalistische Interpretation. Auch der im Text gezogene Bezug zu seiner Kindheit ist keine belegte kausale Erklärung.
 
-</Card>
-<Card title="Arbeitsbedingungen und Gesundheit" tone="warning">
+</div>
+</div>
+
+<div className="v2-ml1-arg">
+<p>Arbeitsbedingungen und Gesundheit</p>
+<div>
 
 - Der Artikel führt Worksafe mit der Aussage an, Arbeitsunfälle und chronische Erkrankungen lägen deutlich über dem Branchendurchschnitt. Arbeitnehmervertreter hätten ein gewerkschaftsfeindliches Klima, mäßige Bezahlung und hohe Fluktuation kritisiert. **Tesla habe solche Vorwürfe stets zurückgewiesen.**
 - Der Bericht nennt eine damals bekannt gewordene US-Gerichtsentscheidung über **mehr als 130 Millionen Dollar Schadensersatz** wegen unzureichenden Schutzes eines früheren Mitarbeiters vor rassistischer Diskriminierung. Ein späterer Verfahrensstand wird daraus nicht abgeleitet.
 - Für die Pandemie beschreibt der Artikel den Eindruck, Produktionsziele hätten Vorrang vor Beschäftigtengesundheit. Er schreibt Musk die Bezeichnungen „dumm“ für die Coronavirus-Panik und „faschistisch“ für behördliche Schließungsmaßnahmen zu.
 
-</Card>
-</Columns>
+</div>
+</div>
 
 ### Widerspruch, technische Grenzen und Sicherheit · PDF-Seite 2
 
-<Card title="Führungskultur als offene Frage">
+<div className="v2-ml1-arg">
+<p>Widerspricht ihm noch jemand? Führungskultur als offene Frage</p>
+<div>
 
 - Ein früherer Topingenieur charakterisiert Musk im Bericht als jemanden, der alles außer sich selbst verändern könne. Die Beschreibung als beratungsresistent ist eine Zuschreibung des Artikels.
 - Als Beispiele für Führungswechsel nennt der Text Doug Field und Michael Schwekutsch mit Wechsel zu Apple, frühere Mitstreiter bei Lucid Motors sowie den Abschied Jérôme Guillens im Juni.
 - Daraus formuliert der Artikel **Fragen** nach einer übermäßigen Ausrichtung auf Musk und danach, ob ihm noch widersprochen werde. Die Abgänge allein sind kein Nachweis ihrer Ursachen.
 
-</Card>
+</div>
+</div>
 
-<DefinitionBox term="Öffentliches FSD-Versprechen im Bericht von 2021" source="SPIEGEL-Auszug · PDF-Seite 2">
+<div className="v2-ml1-split">
+<Beat tag="SPIEGEL-Auszug · PDF-Seite 2" t="Öffentliches FSD-Versprechen im Bericht von 2021">
+
 Musk habe zu Jahresbeginn vollständig selbstfahrende Autos bis Ende 2021 angekündigt. Eine FSD-Betaversion sei an ausgewählte Kunden und Mitarbeiter verteilt worden; seit Ende September sei ein Download für US-Kunden möglich, ein Deutschlandstart vorgesehen gewesen.
-</DefinitionBox>
 
-<DefinitionBox term="Technische Einschätzung laut DMV-Memo" source="Im Artikel angeführtes Memo vom März 2021 · PDF-Seite 2">
+</Beat>
+<Beat tag="Im Artikel angeführtes Memo vom März 2021 · PDF-Seite 2" t="Technische Einschätzung laut DMV-Memo" tone="warn">
+
 Nach dem Memo habe ein Tesla-Ingenieur die Aussagen als nicht der technischen Realität entsprechend bezeichnet. Möglich sei damals **Level 2** gewesen; Vollautonomie auf **Level 5** bis Jahresende hätten die Ingenieure nicht bestätigen können. Level 2 bedeutet laut Artikel teilautomatisches Spurhalten auf der Autobahn, Bremsen, Beschleunigen und Überholhilfe; **der Fahrer bleibe voll verantwortlich** und müsse bei Computerfehlern übernehmen. BMW und Daimler werden auf vergleichbarem Stand eingeordnet.
-</DefinitionBox>
 
-<Callout type="warn" title="Kommunikationsrisiko laut DMV-Memo">
-Das Memo warne laut Artikel, dass öffentliche Missverständnisse der Grenzen und ein Missbrauch der Technologie tragische Folgen haben könnten.
-</Callout>
+**Kommunikationsrisiko:** Das Memo warne laut Artikel, dass öffentliche Missverständnisse der Grenzen und ein Missbrauch der Technologie tragische Folgen haben könnten.
 
-<Columns count={2}>
-<Card title="Untersuchungen sind kein Kausalitätsnachweis" tone="warning">
+</Beat>
+</div>
 
-- Seit dem im Artikel auf **2016** datierten Marktstart des Autopiloten habe die NHTSA **33 Untersuchungen** zu Tesla-Unfällen mit **elf Todesopfern** eingeleitet.
-- Der Artikel nennt einen **Verdacht**, dass das Assistenzsystem die Ursache gewesen sein könnte; er liefert damit keinen bestätigten Ursachennachweis.
-- Eine weitere Sicherheitsuntersuchung betreffe **zwölf** Kollisionen von Tesla-Modellen mit Rettungsfahrzeugen. Diese Angaben werden weder addiert noch als aktuelle Statistik ausgegeben.
-- Der Text beschreibt als mögliches Fehlverständnis, Fahrer könnten die Hände vom Lenkrad nehmen und sich anderem zuwenden.
+<div className="v2-ml1-zahl">
+<p><b>33</b>Untersuchungen zu Tesla-Unfällen habe die NHTSA seit dem im Artikel auf **2016** datierten Marktstart des Autopiloten eingeleitet.</p>
+<p><b>11</b>Todesopfer (elf) werden zu diesen Unfällen genannt.</p>
+<p><b>12</b>Kollisionen (zwölf) von Tesla-Modellen mit Rettungsfahrzeugen betreffe eine weitere Sicherheitsuntersuchung.</p>
+</div>
 
-</Card>
-<Card title="Technologiestreit im Artikel" tone="purple">
+<Note title="Untersuchungen sind kein Kausalitätsnachweis">
 
-- Tesla verzichte nach damaliger Darstellung anders als Argo AI und Waymo auf Lidar und setze vor allem auf Kamerasensoren.
-- Die Quelle beschreibt Lidar als teure Laserradartechnik zum präzisen Abtasten der Umgebung im **360-Grad-Winkel**.
-- Musk bezeichne Lidar als teuer und unnötig. Der frühere Tesla-Verantwortliche für autonomes Fahren Sterling Anderson vertrete dagegen die Position, wer die Technologie verstehe, verwende Lidar.
-- Die Gegenüberstellung dokumentiert den damaligen Streit; sie entscheidet ihn nicht und belegt keine allgemeine Sicherheitsüberlegenheit.
+Der Artikel nennt einen **Verdacht**, dass das Assistenzsystem die Ursache gewesen sein könnte; er liefert damit keinen bestätigten Ursachennachweis. Die Angaben werden weder addiert noch als aktuelle Statistik ausgegeben. Der Text beschreibt als mögliches Fehlverständnis, Fahrer könnten die Hände vom Lenkrad nehmen und sich anderem zuwenden.
 
-</Card>
-</Columns>
+</Note>
+
+<div className="v2-ml1-pole">
+<div>
+<p>Kameras: Position Musks</p>
+
+Tesla verzichte nach damaliger Darstellung anders als Argo AI und Waymo auf Lidar und setze vor allem auf Kamerasensoren. Musk bezeichne Lidar als teuer und unnötig.
+
+</div>
+<div>
+<p>Lidar: Position Andersons</p>
+
+Der frühere Tesla-Verantwortliche für autonomes Fahren Sterling Anderson vertrete dagegen die Position, wer die Technologie verstehe, verwende Lidar.
+
+</div>
+<div>
+<p>Technologiestreit im Artikel</p>
+
+Die Quelle beschreibt Lidar als teure Laserradartechnik zum präzisen Abtasten der Umgebung im **360-Grad-Winkel**. Die Gegenüberstellung dokumentiert den damaligen Streit; sie entscheidet ihn nicht und belegt keine allgemeine Sicherheitsüberlegenheit.
+
+</div>
+</div>
 
 ### Personenabhängigkeit und dauerhafte Firmenkultur · PDF-Seite 3
 
-<Card title="Innovation über die Führungsperson hinaus" exam>
+<div className="v2-ml1-split">
+<Beat tag="Risikothese des Artikels" t="Das Unternehmen hängt an einer Person" tone="warn">
 
-- Als **Risikothese** formuliert der Artikel, Musks Person könne selbst das größte Risiko sein: Marke und Konzern hingen von Popularität und – mit weiteren Führungsabgängen – seiner Expertise ab; die Emanzipation werde schwieriger.
-- Als Beispiel nennt er Mitgründer Jeffrey Brian Straubel, der im Sommer **2019** nach **15 Jahren** als Chefentwickler ausgeschieden sei, um ein neues Start-up aufzubauen.
-- Im angeführten SPIEGEL-Interview zu Redwood Materials würdige Straubel Musk als Innovator und Führungsperson, betone aber, innovative Unternehmen müssten eigenständig funktionieren können.
-- Straubels Position: Eine erfolgreiche Führungsperson schaffe eine sie überdauernde Firmenkultur; Ideen, Produkte und Mission seien wichtiger als das Individuum. Das ist eine zugeschriebene Führungsposition, kein empirischer Erfolgsbeweis.
+Musks Person könne selbst das größte Risiko sein: Marke und Konzern hingen von Popularität und – mit weiteren Führungsabgängen – seiner Expertise ab; die Emanzipation werde schwieriger.
 
-</Card>
+Als Beispiel nennt er Mitgründer Jeffrey Brian Straubel, der im Sommer **2019** nach **15 Jahren** als Chefentwickler ausgeschieden sei, um ein neues Start-up aufzubauen.
 
-<Callout type="info" title="Querverbindungen im Modul">
+</Beat>
+<Beat tag="Straubels Position" t="Die Firmenkultur überdauert die Person" tone="teal">
+
+Im angeführten SPIEGEL-Interview zu Redwood Materials würdige Straubel Musk als Innovator und Führungsperson, betone aber, innovative Unternehmen müssten eigenständig funktionieren können.
+
+Eine erfolgreiche Führungsperson schaffe eine sie überdauernde Firmenkultur; Ideen, Produkte und Mission seien wichtiger als das Individuum. Das ist eine zugeschriebene Führungsposition, kein empirischer Erfolgsbeweis.
+
+</Beat>
+</div>
+
+<Note title="Querverbindungen im Modul">
+
 Die in der Quellentriage begründeten Rückbezüge sind **Topic 01: kritischer Controller als Counterpart** zu Führung und Entscheidungsunterstützung sowie **Topic 03: Zielkonflikte und Organisation**. Der Falltext macht diese Verbindungen an den Fragen nach Widerspruch, Produktionszielen gegenüber Gesundheit/Sicherheit und der Abhängigkeit von einer Person nachvollziehbar. Diese Einordnung ist ein redaktioneller Querverweis; der SPIEGEL-Auszug selbst formuliert kein Controllingmodell und enthält keine Aufgabe oder Musterlösung.
-</Callout>
+
+</Note>
 
 <SourceNote>„Der Ausserirdische: Warum Elon Musk vergöttert und verteufelt wird“ · Datei 2.2c_Elon Musk DE.pdf · Der Spiegel Nr. 41 (09.10.2021) · PDF-Seiten 1–3 · gekürzter journalistischer Auszug</SourceNote>
 </section>
+
+</MlTopic>
