@@ -70,14 +70,24 @@ function countEstreeWords(node, mode = 'jsx', propKey = null) {
 // Walk the embedded JavaScript too, e.g. citations inside DataTable rows.
 function collect(node, part, inNotes = false, skipText = false) {
   if (!node || typeof node !== 'object') return
-  if (node.name === 'NurLesen' && !inNotes) {
-    part.notes.push(node.position)
+  const element = node.type === 'JSXElement' ? node.openingElement :
+    ['mdxJsxFlowElement', 'mdxJsxTextElement'].includes(node.type) ? node : null
+  const tag = element === node ? node.name : element?.name?.name
+  if (tag === 'NurLesen' && !inNotes) {
+    part.notes.push(node.position ?? { start: { offset: node.start }, end: { offset: node.end } })
     inNotes = true
+  }
+  if (tag && !skipText && !SKIP_TEXT_COMPONENTS.has(tag) && tag !== 'NurLesen') {
+    const attr = element.attributes.find(a => (a.name?.name ?? a.name) === 'id')
+    const value = attr?.value
+    const id = typeof value === 'string' ? value : value?.value ?? value?.expression?.value ??
+      value?.data?.estree?.body?.[0]?.expression?.value
+    part.elements.push({ tag, id, inNotes })
   }
   if (node.name === 'Zeitbudget' && !inNotes) {
     part.budgetMin += readNumericAttr(node, 'min')
   }
-  if (SKIP_TEXT_COMPONENTS.has(node.name)) skipText = true
+  if (SKIP_TEXT_COMPONENTS.has(tag)) skipText = true
 
   if (!inNotes && !skipText) {
     if (node.type === 'text' || node.type === 'inlineCode' || node.type === 'code') {
@@ -114,7 +124,7 @@ function collect(node, part, inNotes = false, skipText = false) {
 for (const node of tree.children.filter(n => n.name === 'section')) {
   const id = node.attributes.find(a => a.name === 'id')?.value
   check(typeof id === 'string' && id && !sections.has(id), 'Fehlende oder doppelte Heft-ID ' + id)
-  const part = { refs: [], coreRefs: new Set(), notes: [], coreWords: 0, budgetMin: 0 }
+  const part = { elements: [], refs: [], coreRefs: new Set(), notes: [], coreWords: 0, budgetMin: 0 }
   collect(node, part)
   const { start, end } = node.position
   part.text = source.slice(start.offset, end.offset)

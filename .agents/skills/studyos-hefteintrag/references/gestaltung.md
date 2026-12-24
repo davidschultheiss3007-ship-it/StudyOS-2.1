@@ -2,19 +2,26 @@
 
 ## Entwirf für die konkrete Erkenntnis
 
-Was soll auf einen Blick verständlich werden? Welche Beziehung übersieht man beim Lesen? Entwirf bei komplexen Stellen mehrere plausible Lösungen und wähle nach Lernwert, Quellentreue und Aufwand beim Abschreiben. Keine Pflicht zur Variation. Gleiche Anordnungen können Vergleiche erleichtern. Prüfe den Rhythmus der gesamten Seite.
+Beginne mit der Aufgabe, die der Lernende lösen soll. Nutze das Skript als visuellen Ausgangspunkt. Wenn eine Darstellung dort bereits gut funktioniert, behalte ihre Logik. Andernfalls entwickle eine passendere Form. Diese Fragen sind Anregungen und lassen sich kombinieren oder überspringen.
+
+- Lassen sich mehrere Fälle nach denselben Kriterien vergleichen? Richte sie in einer Tabelle oder Matrix an gemeinsamen Merkmalen aus.
+- Ändert eine Bedingung den nächsten Schritt? Zeige Verzweigungen, Rückwege und Endpunkte etwa in einem Entscheidungsbaum. Für eine einzige kurze Regel kann ein Satz genügen.
+- Geht es um Reihenfolge, Wechselwirkung oder Größenverhältnisse? Probiere einen Ablauf, Regelkreis, Zeitstrahl oder eine beschriftete Kurve.
+- Erklärt eine Definition oder ein kurzer Absatz die Sache bereits klar? Lass ihn stehen. Eine Box kann eine wichtige Ausnahme hervorheben. Prüfe bei Serien ähnlicher Boxen, ob der Leser die Zusammenhänge selbst zusammensuchen muss.
+
+Lass die gewählte Darstellung die Erklärung tragen. Ergänze Text dort, wo er beim Lesen, Anwenden oder Vermeiden eines Fehlers hilft. Erhalte zugängliche Textalternativen. Ein Nachweis in `coverage.json` rechtfertigt keine sichtbare Doppelung.
 
 - **Original** · Übernommene informative Abbildungen gemäß `docs/TOPIC_BUILD_SPEC.md` §2.0 rekonstruieren. Achsen, Werte, Beziehungen und Ausnahmen prüfen. Für eine Handskizze nur fachlich unerhebliche Details vereinfachen und die Vereinfachung kenntlich machen.
 - **Weiterentwicklung** · Eine Erläuterung direkt dort platzieren, wo die Entscheidung fällt. Ergänzungen eindeutig von Quelldaten trennen.
 - **Freier Entwurf** · Gerade bei verstreuten Textinformationen eigene Diagramme, räumliche Modelle oder illustrierte Herleitungen entwickeln. Beispiel QM · Die zwei Gewichtungsstufen der Lieferantenbewertung können in einem selbst gezeichneten Bewertungsbogen zusammenlaufen. Alle vier Qualitätszahlen fließen zuerst in Qualität ein, Logistik erst in die Gesamtwertung. Eine Skizze darf keine unbelegten Größenverhältnisse suggerieren.
 
-Nutze nach Bedarf freie Komposition, lokale React-Komponenten, SVG oder vorhandene Lernbausteine. Kein festes Raster. Beschriftungen, Kontraste, Textalternative und IDs auch im gemeinsamen Renderkontext prüfen. Erzeuge Grafiken lokal beim Bauen. Vermeide Laufzeitdienste. Formeln mit Variablen, Voraussetzungen, Einheiten und Interpretation. Pro Verfahren **eine** vollständige Musterrechnung vom gegebenen Wert bis zur fachlichen Entscheidung; weitere Skriptbeispiele bleiben im Topic und werden nur verlinkt. Formuliere knapp in Stichpunkten, kurzen Sätzen oder kompakten Tabellen statt in Fließtextwänden und vermeide eine zweite Erklärung derselben Grafik oder Tabelle.
+Nutze nach Bedarf freie Komposition, lokale React-Komponenten, SVG oder vorhandene Lernbausteine. Kein festes Raster. Beschriftungen, Kontraste, Textalternative und IDs auch im gemeinsamen Renderkontext prüfen. Erzeuge Grafiken lokal beim Bauen. Vermeide Laufzeitdienste. Formeln mit Variablen, Voraussetzungen, Einheiten und Interpretation. Zeige bei Rechenverfahren einen nachvollziehbaren Weg bis zur Entscheidung. Weitere Beispiele lohnen sich, wenn sie einen anderen Lösungsweg oder Grenzfall vermitteln.
 
 ## Integration
 
 Orientiere dich am Modul `qualitaetsmanagement`. Arbeite in `hefteintrag.mdx` und `heftquellen.js`. Binde den MDX-Default-Export als `module.Notebook` im vorhandenen Bundle ein, außerhalb der abschließbaren Topics. Setze `overviewId` nur bei registrierter Übersicht. Falls nötig in `src/pages/Module.jsx` den Gesamtansicht-Link an eine gültige Übersicht binden. Bestehende Navigation und Fortschritt testen.
 
-Verwende `NotebookParts.jsx`. Jede Leitfrage bekommt eine stabile `<section id="…">`. Halte das vorab festgelegte Abschreib-Budget als verbindliche Leitplanke ein (Standard für ein volles Modul: **4–6 Stunden** bzw. ca. **4.000–6.000 Wörter** im Abschreibmodus, ohne `NurLesen`). Schätze nach dem Rendern die reale Abschreibzeit anhand von Text, Formeln, Zeichnungen und Tabellen, dokumentiere die Schätzgrundlage und gleiche `Zeitbudget` je Abschnitt sowie die Gesamtsumme nach der Korrektur gegen das Zielbudget ab. Wächst das Heft über das Budget hinaus, straffe Formulierungen oder verschiebe Nebenstoff in `NurLesen` bzw. zurück ins Topic, statt das Budget still zu erhöhen.
+Verwende `NotebookParts.jsx`. Jede Leitfrage bekommt eine stabile `<section id="…">`. Schätze nach dem Rendern den Aufwand für Text, Formeln, Zeichnungen und Tabellen. Gleiche die Abschnittsangaben in `Zeitbudget` mit der Gesamtschätzung ab. Bei hohem Aufwand prüfe zuerst Redundanzen, schwer nachzuzeichnende Details und Nebenstoff. Erhalte die fachliche Aussage und aktualisiere die Schätzung bei Bedarf.
 
 ## Belege
 

@@ -1,33 +1,8 @@
 // Figuren zu den Heftabschnitten 8 bis 10.
 import { Fig, T, Box } from './Zeichnen.jsx';
-import { glocke, kurve, liegendeGlocke, komma } from './kurven.js';
+import { glocke, kurve, komma } from './kurven.js';
 
 /* ---------- 8 · Qualitätstechniken ---------- */
-
-export function RpzSkala({ title, faelle }) {
-  const X = v => 8 + v * 0.7;
-  return (
-    <Fig title={title} w={724} h={178} max={940}
-      note="Balken maßstäblich auf der Skala 1 bis 1.000. Gelb = Bereich 100–150, ab dem das Skript eine Optimierung empfiehlt. Eigene Darstellung der gedruckten Werte."
-      label={`Risikoprioritätszahlen auf einer Skala bis 1000: ${faelle.map(f => `${f.name} ${f.b} mal ${f.a} mal ${f.e} gleich ${f.b * f.a * f.e}`).join(', ')}. Optimierungsbereich ab 100 bis 150.`}>
-      <rect x={X(100)} y="22" width={X(150) - X(100)} height="124" className="fill-warn halb" />
-      <T x={X(100)} y={14} c="t-b" t="Optimierung ab 100–150" />
-      {faelle.map((f, i) => {
-        const rpz = f.b * f.a * f.e, y = 32 + i * 38;
-        return (
-          <g key={f.name}>
-            <rect x={X(0)} y={y} width={rpz * 0.7} height="24" className={rpz > 150 ? 'box-err' : rpz < 100 ? 'box-ok' : 'box-warn'} />
-            <T x={Math.max(X(rpz), X(150)) + 10} y={y + 17} t={[<tspan key="t"><tspan className="t-b">{f.name}</tspan> · {f.b} · {f.a} · {f.e} = <tspan className="t-b">{rpz}</tspan></tspan>]} />
-          </g>
-        );
-      })}
-      <path d={`M${X(0)} 146 H${X(1000)}`} className="ax" />
-      {[1, 100, 150, 500, 1000].map(v => (
-        <g key={v}><path d={`M${X(v)} 146 v6`} className="ax" /><T x={X(v)} y={168} a={v === 1 ? 'start' : v === 1000 ? 'end' : 'middle'} t={v === 1000 ? '1.000' : String(v)} /></g>
-      ))}
-    </Fig>
-  );
-}
 
 export function QfdHaus({ title }) {
   const nr = (x, y, n) => (
@@ -57,41 +32,6 @@ export function QfdHaus({ title }) {
           <T x={474} y={122} t={['Technik · senkrecht', 'zu den Zielwerten']} />
         </>
       )}
-    </Fig>
-  );
-}
-
-export function Werkprofile({ title }) {
-  const X = i => 110 + i * 190, Y = v => 178 - v * 2.5;
-  const art = ['Nutzleistung', 'Stützleistung', 'Blindleistung', 'Fehlleistung'];
-  const reihen = [
-    ['Werk 1', [21, -43, -15, -20], 'ln strich', 'fill-ink'],
-    ['Werk 2', [38, -41, -15, -6], 'ln-pur', 'fill-pur'],
-    ['Werk 3', [22, -41, -30, -7], 'ln-err', 'fill-err'],
-    ['Werk 4', [32, -50, -11, -7], 'ln-blau', 'fill-blau'],
-    ['Best Practice', [42, -40, -11, -6], 'ln-ok dick', 'fill-ok'],
-  ];
-  return (
-    <Fig title={title} w={740} h={334} max={940}
-      note="Werte sind ungefähre Bildablesungen. Die Marke 19 zeigt den abgeleiteten Abstand von Werk 3 zum Bestwert der Blindleistung in Prozentpunkten."
-      label={`Liniendiagramm der Leistungsprofile, Reihenfolge Nutz-, Stütz-, Blind-, Fehlleistung in Prozent. ${reihen.map(([n, w]) => `${n}: ${w.join(', ')}`).join('. ')}.`}>
-      {reihen.map(([n, , l, p], i) => (
-        <g key={n}>
-          <path d={`M${60 + i * 130} 12 h22`} className={l} /><circle cx={71 + i * 130} cy="12" r="4" className={p} />
-          <T x={88 + i * 130} y={16} t={n} />
-        </g>
-      ))}
-      {[50, 40, 30, 20, 10, 0, -10, -20, -30, -40, -50].map(v => (
-        <g key={v}><path d={`M52 ${Y(v)} H732`} className={v ? 'ln-hell' : 'ax'} /><T x={46} y={Y(v) + 4} a="end" t={`${String(v).replace('-', '−')} %`} /></g>
-      ))}
-      {reihen.map(([n, w, l, p]) => (
-        <g key={n}>
-          <polyline points={w.map((v, i) => `${X(i)},${Y(v)}`).join(' ')} className={l} />
-          {w.map((v, i) => <circle key={i} cx={X(i)} cy={Y(v)} r="4" className={p} />)}
-        </g>
-      ))}
-      <Box x={X(2) - 15} y={Y(-20.5) - 10} w={30} h={20} t="19" tc="t-b" rund={10} />
-      {art.map((a, i) => <T key={a} x={X(i)} y={326} a="middle" c="t-b" t={a} />)}
     </Fig>
   );
 }
@@ -171,7 +111,7 @@ export function RobustFigur({ title }) {
 export function ScorecardKreuz({ title }) {
   return (
     <Fig title={title} w={620} h={372} max={760}
-      note="Anordnung nach S. 263, Texte der Leitfragen in der Tabelle."
+      note="Anordnung nach S. 263 · Leitfragen gekürzt."
       label="Balanced Scorecard: Vision und Strategie in der Mitte, oben Finanzen, links Kunden, rechts interne Geschäftsprozesse, unten Lernen und Entwicklung. Pfeile in beide Richtungen verbinden die Mitte mit allen Perspektiven und jeweils benachbarte Perspektiven.">
       {pfeil => (
         <>
@@ -195,24 +135,6 @@ export function ScorecardKreuz({ title }) {
 
 /* ---------- 9 · Qualitätswerkzeuge ---------- */
 
-export function Korrelation({ title }) {
-  const p = [[70, 158], [88, 140], [102, 150], [120, 128], [138, 134], [150, 112], [168, 120], [184, 96], [200, 104], [218, 80], [236, 88], [252, 62], [270, 70]];
-  return (
-    <Fig title={title} w={330} h={214} max={400} note="Schema mit frei gewählten Punkten nach S. 270."
-      label="Korrelationsdiagramm: x/y-Wertepaare bilden eine steigende Punktwolke mit ansteigender Linie, also einen positiven Zusammenhang.">
-      {pfeil => (
-        <>
-          <path d="M40 184 H316" className="ax" markerEnd={pfeil('ink')} /><path d="M40 184 V16" className="ax" markerEnd={pfeil('ink')} />
-          <path d="M58 164 L288 54" className="ln-ton" />
-          {p.map(([x, y]) => <circle key={x} cx={x} cy={y} r="4" className="fill-ink" />)}
-          <T x={26} y={24} c="t-b" t="y" /><T x={312} y={204} c="t-b" t="x" />
-          <T x={60} y={44} t="positiver Zusammenhang" />
-        </>
-      )}
-    </Fig>
-  );
-}
-
 export function Histogramm({ title, klassen }) {
   return (
     <Fig title={title} w={560} h={290} max={720}
@@ -233,38 +155,6 @@ export function Histogramm({ title, klassen }) {
       ))}
       <T x={14} y={20} c="t-b" t="nᵢ" />
       <T x={536} y={276} a="end" t="Klassenmitte x̃ᵢ in mm" />
-    </Fig>
-  );
-}
-
-export function UrwertKarte({ title }) {
-  const L = [['OTG', 40, 'err'], ['OEG', 82, 'err'], ['M', 140, 'blau'], ['UEG', 198, 'err'], ['UTG', 240, 'err']];
-  // Je Stichprobe zwei Urwerte [x, y1, y2]; der Mittelwert wird daraus berechnet.
-  const stichproben = [[90, 107, 176], [170, 86, 194], [250, 30, 230], [330, 114, 186], [410, 96, 171], [490, 122, 207]];
-  const ur = stichproben.flatMap(([x, a, b]) => [[x, a], [x, b]]);
-  const mw = stichproben.map(([x, a, b]) => [x, (a + b) / 2]);
-  return (
-    <Fig title={title} w={744} h={286} max={940}
-      note="Schema mit frei gewählten Punkten nach S. 275 · F. 311 (Folie zusätzlich mit Warngrenzen)."
-      label="Urwerte grün streuen breit, ein Urwert liegt oberhalb der oberen Toleranzgrenze und ist Ausschuss. Die blauen Stichprobenmittelwerte liegen eng um die Mittellinie innerhalb der Eingriffsgrenzen. Rechts eine breite grüne Verteilung der Urwerte und eine schmale blaue der Mittelwerte.">
-      <rect x="50" y="82" width="474" height="116" className="fill-oks" />
-      {L.map(([k, y, c]) => (
-        <g key={k}>
-          <path d={`M50 ${y} H524`} className={`ln-${c}${k[0] === 'O' && k[1] === 'E' || k === 'UEG' ? ' strich' : ''}`} />
-          <T x={42} y={y + 4} a="end" c={`t-b t-${c}`} t={k} />
-        </g>
-      ))}
-      <path d={`${liegendeGlocke(18, 262, 530, 100, 140, 45)}`} className="ln-ok" />
-      <path d={`${liegendeGlocke(90, 190, 530, 130, 140, 14)}Z`} className="flaeche-blau" />
-      <path d={liegendeGlocke(90, 190, 530, 130, 140, 14)} className="ln-blau" />
-      <polyline points={mw.map(p => p.join(',')).join(' ')} className="ln-blau" />
-      {ur.map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="4.5" className="fill-ok" />)}
-      {mw.map(([x, y]) => <rect key={x} x={x - 5} y={y - 5} width="10" height="10" className="fill-blau" />)}
-      <circle cx="250" cy="30" r="10" className="ln-err" />
-      <T x={268} y={28} c="t-b t-err" t="Urwert jenseits der Toleranz = Ausschuss" />
-      <T x={632} y={104} c="t-b t-blau" t="■ Mittelwerte" />
-      <T x={612} y={222} c="t-b t-ok" t="● Urwerte" />
-      <T x={50} y={276} t="Stichprobe bzw. Zeitpunkt →" />
     </Fig>
   );
 }
@@ -315,7 +205,7 @@ export function Pareto({ title, daten }) {
       {daten.map((d, i) => (
         <g key={d.k}>
           <rect x={cx(i) - 34} y={y(d.p)} width="68" height={330 - y(d.p)} className="box-blau" />
-          <T x={cx(i)} y={d.p > 6 ? y(d.p) + 17 : y(d.p) - 6} a="middle" c="t-b" t={komma(d.p)} />
+          <T x={cx(i)} y={d.p > 8 ? y(d.p) + 17 : y(d.p) - 6} a="middle" c="t-b" t={komma(d.p)} />
           <T x={cx(i)} y={348} a="middle" c="t-b" t={d.k} />
           <T x={cx(i)} y={364} a="middle" t={kurz[i]} />
         </g>
@@ -359,119 +249,13 @@ export function Ishikawa({ title, wirkung, oben, unten }) {
   );
 }
 
-export function Relationsnetz({ title }) {
-  const k = (x, y, w, h, t, z, c = 'box') => (
-    <g>
-      <Box x={x} y={y} w={w} h={h} t={t} c={c} />
-      <rect x={x + w - 36} y={y + h - 8} width="36" height="18" rx="3" className="fill-ink" />
-      <T x={x + w - 18} y={y + h + 5} a="middle" c="t-b t-inv" t={z} />
-    </g>
-  );
-  const kanten = [
-    'M184 46 H264', 'M150 18 V8 H616 V16', 'M160 74 L286 128', 'M62 74 V132', 'M112 74 L196 254',
-    'M404 46 H514', 'M340 74 V122', 'M404 66 L574 254',
-    'M536 72 L448 134', 'M536 146 L406 64', 'M640 138 V88', 'M640 192 V254',
-    'M166 256 L102 196', 'M300 256 L336 200', 'M236 256 L278 76', 'M520 256 L440 194', 'M122 162 H281',
-  ];
-  return (
-    <Fig title={title} w={744} h={330} max={940}
-      note="Knoten, Pfeile und Zählwerte nach S. 288 · F. 340. Schwarzes Feld = hin/weg, die erste Zahl zählt eingehende Pfeile."
-      label="Relationsdiagramm: B Initiierung durch die Geschäftsleitung 0/5 wirkt auf Weiterbildung, Bedenken der Mitarbeiter, Ziele, Einführungsteam und Software. Weiterbildung 3/3, Bedenken der Mitarbeiter ernst nehmen 3/1, Ziele festlegen 2/1, Informationsmaterial erstellen 0/3, Einführungsteam bilden 1/3, Wissen der Mitarbeiter erhöhen 2/1. A Einführung neuer Service-Software 6/0 ist die Hauptwirkung.">
-      {pfeil => (
-        <>
-          {kanten.map(d => <path key={d} d={d} className="ln" markerEnd={pfeil('ink')} />)}
-          {k(8, 20, 174, 52, ['B · Initiierung durch', 'die Geschäftsleitung'], '0/5', 'voll-ton')}
-          {k(268, 22, 134, 48, 'Weiterbildung', '3/3')}
-          {k(518, 20, 214, 50, ['Bedenken der Mitarbeiter', 'ernst nehmen'], '3/1')}
-          {k(8, 136, 112, 48, 'Ziele festlegen', '2/1')}
-          {k(285, 128, 160, 56, ['A · Einführung neuer', 'Service-Software'], '6/0', 'voll-ton')}
-          {k(540, 140, 192, 48, ['Informationsmaterial', 'erstellen'], '0/3')}
-          {k(140, 258, 182, 46, 'Einführungsteam bilden', '1/3')}
-          {k(500, 258, 232, 46, 'Wissen der Mitarbeiter erhöhen', '2/1')}
-        </>
-      )}
-    </Fig>
-  );
-}
-
-export function Portfolio({ title }) {
-  const feld = (x, y, n) => <T x={x} y={y} c="t-l t-b" t={n} />;
-  return (
-    <Fig title={title} w={470} h={366} max={560}
-      note="Felder und Bewegung nach S. 289. Kreisgröße = Umsatz, hier nur als kleiner und größer dargestellt; Konkurrenzkreise weggelassen."
-      label="Portfolio mit Marktanteil waagerecht und Marktwachstum senkrecht. Questionmarks oben links, Stars oben rechts, Poor Dogs unten links, Cash Cows unten rechts. Eigenes Produkt wandert von 1 Ist bei Questionmarks zu 2 Soll bei Cash Cows mit größerem Umsatzkreis.">
-      {pfeil => (
-        <>
-          <rect x="60" y="24" width="196" height="146" className="fill-warns" /><rect x="260" y="24" width="196" height="146" className="fill-oks" />
-          <rect x="60" y="174" width="196" height="146" className="fill-errs" /><rect x="260" y="174" width="196" height="146" className="flaeche-blau" />
-          <path d="M58 322 H464" className="ax" markerEnd={pfeil('ink')} /><path d="M58 322 V16" className="ax" markerEnd={pfeil('ink')} />
-          {feld(72, 48, 'Questionmarks')}{feld(272, 48, 'Stars')}{feld(72, 306, 'Poor Dogs')}{feld(272, 306, 'Cash Cows')}
-          <path d="M162 116 L322 216" className="ln-ok" markerEnd={pfeil('ok')} />
-          <circle cx="146" cy="106" r="16" className="box-ok" /><T x={146} y={111} a="middle" c="t-b" t="1" />
-          <circle cx="352" cy="232" r="30" className="box-ok" /><T x={352} y={237} a="middle" c="t-b" t="2" />
-          <T x={128} y={136} a="middle" t="Ist" /><T x={400} y={236} t="Soll" />
-          <T x={58} y={12} c="t-b" t="Marktwachstum" /><T x={456} y={358} a="end" c="t-b" t="Marktanteil" />
-          <T x={52} y={36} a="end" t="hoch" /><T x={52} y={318} a="end" t="niedrig" />
-          <T x={60} y={340} t="niedrig" /><T x={456} y={340} a="end" t="hoch" />
-        </>
-      )}
-    </Fig>
-  );
-}
-
-export function Fehlerbaum({ title }) {
-  return (
-    <Fig title={title} w={744} h={238} max={940} note="Struktur nach S. 293 · F. 345. Offene Enden: Netz und Apparat defekt werden im Original weiterverzweigt."
-      label="Baumdiagramm Telefonausfall: Ast Gerät mit Hörer nicht aufgelegt, Anschlussleitung, Gabelschalter defekt und Apparat defekt; Anschlussleitung verzweigt in Stecker gezogen und Kabel unterbrochen. Ast Netz ist offen.">
-      <path d="M126 119 H156 M156 70 V198 M156 70 H180 M156 198 H180 M280 70 H308 M308 26 V214 M308 26 H332 M308 82 H332 M308 138 H332 M308 214 H332 M508 82 H536 M536 58 V110 M536 58 H560 M536 110 H560" className="ln" />
-      <path d="M280 198 H298 M508 214 H532" className="ln strich" />
-      <Box x={4} y={96} w={122} h={46} t="Telefonausfall" c="voll-ton" tc="t-b" />
-      <Box x={180} y={50} w={100} h={40} t="Gerät" c="box-ton" tc="t-b" />
-      <Box x={180} y={178} w={100} h={40} t="Netz" c="box-ton" tc="t-b" />
-      <Box x={332} y={8} w={176} h={36} t="Hörer nicht aufgelegt" />
-      <Box x={332} y={64} w={176} h={36} t="Anschlussleitung?" />
-      <Box x={332} y={120} w={176} h={36} t="Gabelschalter defekt" />
-      <Box x={332} y={196} w={176} h={36} t="Apparat defekt" />
-      <Box x={560} y={40} w={176} h={36} t="Stecker gezogen" c="box-leer" />
-      <Box x={560} y={92} w={176} h={36} t="Kabel unterbrochen" c="box-leer" />
-    </Fig>
-  );
-}
-
-export function Entscheidungsplan({ title }) {
-  const g = (x, wahl) => (
-    <g key={x}>
-      <Box x={x} y={196} w={126} h={40} t="Gegenmaßnahme" />
-      <circle cx={x + 63} cy={250} r="12" className={wahl ? 'fill-ok' : 'fill-err'} />
-      <T x={x + 63} y={255} a="middle" c="t-b t-inv" t={wahl ? '✓' : '✕'} />
-    </g>
-  );
-  return (
-    <Fig title={title} w={744} h={270} max={940} note="Prinzip nach S. 296 · F. 348. ✕ verworfen, ✓ ausgewählt, gestrichelt = weitere Zweige."
-      label="Problementscheidungsplan: Ziel verzweigt in drei Prozessschritte, diese in mögliche Störungen, diese in Gegenmaßnahmen. Im ausgeführten Ast sind zwei Gegenmaßnahmen verworfen und eine ausgewählt.">
-      {pfeil => (
-        <>
-          <path d="M372 34 L170 62 M372 34 V62 M372 34 L592 62 M150 94 L74 126 M150 94 L206 126 M592 94 L520 126 M592 94 L660 126 M206 160 L78 192 M206 160 V192 M206 160 L340 192 M660 160 V192" className="ln" />
-          <path d="M372 94 V124 M660 160 L540 192" className="ln strich" markerEnd={pfeil('ink')} />
-          <Box x={312} y={4} w={120} h={30} t="Ziel" c="voll-ton" tc="t-b" />
-          {[90, 312, 532].map(x => <Box key={x} x={x} y={64} w={120} h={30} t="Prozessschritt" c="box-ton" tc="t-b" />)}
-          {[20, 152, 466, 606].map(x => <Box key={x} x={x} y={128} w={108} h={32} t="Störung" />)}
-          <rect x="318" y="128" width="108" height="32" rx="3" className="box strich" />
-          <rect x="476" y="196" width="112" height="40" rx="3" className="box strich" />
-          {g(12, false)}{g(144, false)}{g(276, true)}{g(600, true)}
-        </>
-      )}
-    </Fig>
-  );
-}
-
 export function Netzplan({ title, knoten }) {
   const P = { 1: [6, 104], 2: [186, 6], 3: [186, 202], 4: [366, 104], 5: [546, 104] };
   const W = 142, H = 94, krit = new Set(['1-3', '3-4', '4-5']);
   const kanten = [[1, 2], [1, 3], [2, 4], [3, 4], [4, 5]];
   return (
     <Fig title={title} w={696} h={304} max={900}
-      note="Werte eigene Vorwärts-/Rückwärtsrechnung (Start 0, direkter Anschluss); gedruckte Knotenwerte siehe Tabelle."
+      note="Werte eigene Vorwärts-/Rückwärtsrechnung (Start 0, direkter Anschluss)."
       label={`Vorgangsknotennetz mit fünf Knoten. Kritischer Pfad 1, 3, 4, 5 hervorgehoben. ${knoten.map(n => `Knoten ${n.nr} ${n.name}: Dauer ${n.d}, FAZ ${n.faz}, FEZ ${n.fez}, SAZ ${n.saz}, SEZ ${n.sez}`).join('; ')}.`}>
       {pfeil => (
         <>
@@ -500,19 +284,6 @@ export function Netzplan({ title, knoten }) {
 }
 
 /* ---------- 10 · QM-Systeme ---------- */
-
-export function QmsHaus({ title, dach, links, rechts, basis }) {
-  return (
-    <Fig title={title} w={600} h={294} max={760} note="Nach S. 311 · F. 363."
-      label={`QM-System als Haus: Dach ${dach[0]}, Säulen ${links[0]} und ${rechts[0]}, Fundament ${basis[0]}.`}>
-      <path d="M20 104 L300 12 L580 104 Z" className="voll-ton" />
-      <T x={300} y={74} a="middle" t={[<tspan key="d" className="t-b">{dach[0]}</tspan>, dach[1]]} dy={17} />
-      <Box x={62} y={112} w={222} h={110} kopf t={links} />
-      <Box x={316} y={112} w={222} h={110} kopf t={rechts} />
-      <Box x={20} y={230} w={560} h={56} kopf t={basis} c="box-ton" />
-    </Fig>
-  );
-}
 
 export function Prozessmodell({ title, l }) {
   return (
@@ -614,37 +385,6 @@ export function Efqm({ title, befaehiger, ergebnisse, rueck }) {
       }))}
       <path d="M758 276 H24 L6 292 L24 308 H758 Z" className="box-pur" />
       <T x={388} y={297} a="middle" c="t-b" t={rueck} />
-    </Fig>
-  );
-}
-
-export function AuditZeitachse({ title, intern, extern }) {
-  const X = (jahr, monat) => 60 + (jahr - 2007) * 176 + (monat - 1) * 176 / 12;
-  return (
-    <Fig title={title} w={744} h={206} max={940} note="Datiertes Beispiel nach S. 322 · F. 374; Monate keine allgemeine Pflicht."
-      label="Zeitachse 2007 bis 2010: interne Audits jeweils im Januar oberhalb, externe Ereignisse jeweils im Juli unterhalb: Zertifizierung 2007, Überwachungen 2008 und 2009, Wiederholungsaudit 2010.">
-      {pfeil => (
-        <>
-          <T x={4} y={14} c="t-b" t="▼ intern · First Party, jeweils Januar" />
-          <T x={740} y={14} a="end" c="t-b t-ton" t="● extern · Third Party, jeweils Juli" />
-          <path d="M20 88 H736" className="ax dick" markerEnd={pfeil('ink')} />
-          {intern.map((t, i) => (
-            <g key={t}>
-              <path d={`M${X(2007 + i, 1)} 84 l-7 -13 h14 Z`} className="fill-ink" />
-              <T x={X(2007 + i, 1)} y={62} a="middle" c="t-b" t={t} />
-              <T x={X(2007 + i, 1)} y={106} a="middle" t={String(2007 + i)} />
-            </g>
-          ))}
-          {extern.map((t, i) => (
-            <g key={t}>
-              <circle cx={X(2007 + i, 7)} cy="88" r="8" className="fill-ton" />
-              <T x={X(2007 + i, 7)} y={130} a="middle" c="t-b" t={t.split(' · ')} />
-            </g>
-          ))}
-          <path d={`M${X(2007, 7)} 172 H${X(2010, 7)}`} className="ln-ton dick" markerStart={pfeil('ton')} markerEnd={pfeil('ton')} />
-          <T x={(X(2007, 7) + X(2010, 7)) / 2} y={196} a="middle" c="t-b t-ton" t="Zertifikat gilt drei Jahre" />
-        </>
-      )}
     </Fig>
   );
 }

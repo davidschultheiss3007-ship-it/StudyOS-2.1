@@ -2,16 +2,16 @@
 // Lernskizzen. Größenverhältnisse nur dort, wo das Skript Werte druckt; sonst
 // qualitativ und in der Bildnotiz benannt.
 export {
-  QtkDreieck, Umfrage, Studienwerte, Zehnerregel, KanoModell, SiebenM, Studiennetz,
-  Messabweichungen, Gewichtsfluss,
+  QtkDreieck, Zehnerregel, KanoModell, Messabweichungen, Gewichtsfluss,
 } from './FigurenA.jsx';
 export {
-  FehlerKostenVersatz, Badewanne, Pruefdynamik, Lenkungsverlauf, Prozesskette, ServiceFluss,
-  AuditFluss, Schwimmbahnen, Turtle, Eingriffszeitpunkt, Regelkreis, PdcaSdca, Ruestband,
-  SixSigma, Leistungsband, PpsKanban, SimultaneousEngineering,
+  FehlerKostenVersatz, Badewanne, Pruefdynamik, Lenkungsverlauf, Prozesskette, Turtle,
+  Regelkreis, PdcaSdca, SixSigma, Leistungsband,
 } from './FigurenB.jsx';
 export {
-  RpzSkala, QfdHaus, Werkprofile, TaguchiVerlust, RobustFigur, ScorecardKreuz, Korrelation,
-  Histogramm, UrwertKarte, Regelkarte, Pareto, Ishikawa, Relationsnetz, Portfolio, Fehlerbaum,
-  Entscheidungsplan, Netzplan, QmsHaus, Prozessmodell, DokuPyramide, Efqm, AuditZeitachse,
+  QfdHaus, TaguchiVerlust, RobustFigur, ScorecardKreuz, Histogramm, Regelkarte, Pareto,
+  Ishikawa, Netzplan, Prozessmodell, DokuPyramide, Efqm,
 } from './FigurenC.jsx';
+export {
+  Landkarte, Merkmalsbaum, Kartenwahl, SchubZug, M7Skizzen,
+} from './FigurenD.jsx';
