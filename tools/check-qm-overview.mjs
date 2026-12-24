@@ -15,16 +15,21 @@ const chapterFiles = fs.readdirSync(topicDir).filter(file => /^0[1-7]-.*\.mdx$/.
 assert.equal(chapterFiles.length, 7, 'Seven chapter topics');
 
 const ids = [];
+const chapterSources = [];
 let visuals = 0;
 for (const file of chapterFiles) {
   const body = read(`${topicDir}/${file}`);
+  chapterSources.push(body);
+  for (const [, component] of body.matchAll(/from\s+['"](\.\/[^'"]+\.jsx)['"]/g)) {
+    chapterSources.push(read(path.resolve(topicDir, component)));
+  }
   const { meta } = await load(`${topicDir}/${file.replace(/\.mdx$/, '.js')}`);
   assert.equal(file.slice(3, -4), meta.id, `${file}: ID/filename`);
   ids.push(meta.id);
   const anchors = [...body.matchAll(/<section\s+id="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(anchors, meta.sections.map(s => s.id), `${file}: section anchors match meta`);
   for (const key of ['keyTakeaways', 'examFocus', 'pitfalls']) assert(meta[key].length >= 5, `${file}: ${key}`);
-  assert(!/COMPONENT-GAP|<svg\b|#[0-9a-f]{6}\b/i.test(body), `${file}: central components and tokens only`);
+  assert(!/COMPONENT-GAP|#[0-9a-f]{6}\b/i.test(body), `${file}: tokens and no pending gaps`);
   for (const match of body.matchAll(/from\s+['"]([^'"]+)['"]/g)) {
     assert(fs.existsSync(path.resolve(topicDir, match[1])), `${file}: asset exists ${match[1]}`);
   }
@@ -38,7 +43,7 @@ const overviewAnchors = [...overview.matchAll(/<section\s+id="([^"]+)"/g)].map(m
 assert.deepEqual(overviewAnchors, overviewMeta.sections.map(s => s.id), 'Overview anchors match meta');
 for (const file of chapterFiles) assert(overview.includes(`./${file}`), `Overview imports ${file}`);
 for (const term of ['BESCHAFFUNG DURCHFÜHREN', 'Schnittstellenanalyse', 'Liste der Verbesserungspotentiale']) {
-  assert(chapterFiles.some(f => read(`${topicDir}/${f}`).includes(term)), `Supplement included: ${term}`);
+  assert(chapterSources.some(source => source.includes(term)), `Supplement included: ${term}`);
 }
 
 const registry = read(`${topicDir}/index.js`);

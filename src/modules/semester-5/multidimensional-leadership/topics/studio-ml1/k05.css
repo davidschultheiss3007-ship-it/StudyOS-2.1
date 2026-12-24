@@ -1,0 +1,45 @@
+.v2-ml1-svgm svg { max-width: 36rem; }
+
+/* Frage links, Kennzahl als Antwort rechts */
+.v2-ml1-frag { display: grid; gap: 1.6rem; }
+.v2-ml1-frag > div > p { margin: 0; padding-bottom: 0.5rem; border-bottom: 2px solid var(--color-text-primary); font: 500 1.3rem/1.25 var(--mlx-serif); color: var(--color-text-primary); }
+.v2-ml1-frag dl { margin: 0; }
+.v2-ml1-frag dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 8.8rem); gap: 1rem; align-items: center; padding: 0.7rem 0; border-bottom: 1px solid var(--learning-sheet-border); }
+.v2-ml1-frag dt { font-weight: 400; font-size: 0.94rem; line-height: 1.45; color: var(--color-text-secondary); }
+.v2-ml1-frag dd { margin: 0; font-size: 0.76rem; line-height: 1.4; color: var(--color-text-muted); }
+.v2-ml1-frag dd b { display: block; font-size: 1.02rem; overflow-wrap: anywhere; color: var(--mlx-ink-text); }
+@media (min-width: 900px) { .v2-ml1-frag { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+
+/* Kapitalkosten: drei Zutaten fließen in den EK-Satz, zwei Sätze in den WACC */
+.v2-ml1-wacc p { margin: 0; }
+.v2-ml1-wacc small { display: block; font-size: 0.8rem; line-height: 1.4; color: var(--color-text-secondary); }
+.v2-ml1-wacc__e { display: grid; gap: 0.6rem; padding-bottom: 1rem; }
+.v2-ml1-wacc__e p { font-size: 0.9rem; line-height: 1.55; color: var(--color-text-secondary); }
+.v2-ml1-wacc__e small { margin-bottom: 0.2rem; font-size: 1.02rem; font-weight: 650; color: var(--color-text-primary); }
+.v2-ml1-wacc__e i { font: 500 1.8rem/1 var(--mlx-serif); color: var(--mlx-ink-text); }
+.v2-ml1-wacc__k { display: grid; grid-template-columns: 1fr 1fr; }
+.v2-ml1-wacc__k p { padding: 1rem; font-size: 0.86rem; line-height: 1.4; color: var(--color-text-primary); background: var(--mlx-tint-strong); overflow-wrap: anywhere; hyphens: auto; }
+.v2-ml1-wacc__k p + p { background: color-mix(in srgb, var(--color-module-teal) 18%, transparent); text-align: right; }
+.v2-ml1-wacc__k b { display: block; font: 500 2.6rem/1.15 var(--mlx-serif); }
+.v2-ml1-wacc__s { padding: 0.9rem 1rem; background: var(--color-text-primary); text-align: center; font: 500 1.7rem/1.1 var(--mlx-serif); color: var(--learning-sheet-bg) !important; }
+.v2-ml1-wacc__s small { margin-top: 0.2rem; font-family: var(--font-family); color: inherit; }
+@media (min-width: 860px) { .v2-ml1-wacc__e { grid-template-columns: 1fr auto 1fr auto 1fr; gap: 1.2rem; align-items: start; } }
+
+.v2-ml1-schach > div, .v2-ml1-schach > div > div { margin-top: 0.9rem; padding: 1rem 0 0 6%; border-top: 3px solid var(--mlx-ink); }
+.v2-ml1-schach { padding: 1.1rem; background: var(--mlx-tint); }
+.v2-ml1-schach > div { background: var(--mlx-tint-strong); padding: 1.1rem 1.1rem 1.1rem 6%; }
+.v2-ml1-schach > div > div { background: color-mix(in srgb, var(--color-module-teal) 20%, var(--learning-sheet-bg)); padding: 1.1rem 1.1rem 1.1rem 6%; border-color: var(--color-module-teal); }
+.v2-ml1-schach p { margin: 0; max-width: 62ch; font-size: 0.92rem; line-height: 1.55; color: var(--color-text-secondary); }
+.v2-ml1-schach b { display: block; font: 500 1.25rem/1.3 var(--mlx-serif); color: var(--color-text-primary); }
+
+.v2-ml1-wpl { display: grid; gap: 1.2rem; }
+.v2-ml1-wpl ol { margin: 0; padding: 0; list-style: none; counter-reset: v2wpl; }
+.v2-ml1-wpl li { counter-increment: v2wpl; display: grid; grid-template-columns: 1.6rem minmax(0, 1fr) auto; gap: 0 0.5rem; padding: 0.8rem 0; border-top: 1px solid var(--color-border-strong); line-height: 1.35; color: var(--color-text-primary); }
+.v2-ml1-wpl li::before { content: counter(v2wpl); grid-row: 1 / 3; font: 500 1.4rem/1 var(--mlx-serif); color: var(--mlx-ink-text); }
+.v2-ml1-wpl li span { grid-column: 2; font-size: 0.85rem; color: var(--color-text-secondary); }
+.v2-ml1-wpl li strong { grid-column: 3; grid-row: 1 / 3; align-self: center; font: 500 1.6rem/1 var(--mlx-serif); }
+@media (min-width: 860px) { .v2-ml1-wpl { grid-template-columns: 1.5fr 1fr; gap: 2.5rem; align-items: center; } }
+
+.v2-ml1-dreizahl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; margin: 0; }
+.v2-ml1-dreizahl p { margin: 0; padding-top: 0.6rem; border-top: 2px solid var(--color-text-primary); font-size: 0.82rem; line-height: 1.4; color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.v2-ml1-dreizahl b { display: block; font: 500 clamp(1.15rem, 0.7rem + 1.8vw, 1.9rem)/1.15 var(--mlx-serif); color: var(--color-text-primary); }

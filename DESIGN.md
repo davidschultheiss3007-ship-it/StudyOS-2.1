@@ -39,11 +39,13 @@ semantic utilities (`bg-card`, `text-foreground`, `text-muted-foreground`,
 
 ## Typography
 
-One family: **Geist Variable** (`--font-family`), loaded via @fontsource. Body
-weight ~450 for presence on the light canvas; headings 600–700, tracking tightened
-(-0.015 to -0.02em on display sizes). Scale (StudyOS, not Tailwind default):
-sm .875 / base .9375 / md 1.0625 / lg 1.25 / xl 1.5 / 2xl 1.875 / 3xl 2.25rem.
-KaTeX for math, in-content visuals via the learning/visuals system.
+Geist Variable is the interface default. Learning content and semester-specific
+navigation have full typographic and compositional freedom. No content type
+requires a particular font, component, grid, or sequence. Choose type, hierarchy,
+spacing and illustrations for the actual explanation and its context. Use system
+fonts or locally hosted, licensed files with appropriate fallbacks. Scope
+experiments to the relevant surface. Preserve KaTeX metrics, responsive reading,
+contrast, focus, and print. Keep common controls predictable across subjects.
 
 ## Components
 
@@ -78,5 +80,4 @@ feedback on interactive surfaces (cards lift, buttons/rows nudge). Full
 ## Layout
 
 Fixed left sidebar (236px) + content (max 1080px) + optional right rail (332px on
-the dashboard). PageShell controls page padding. Responsive is structural
-(sidebar → overlay drawer under 900px), not fluid type.
+the dashboard). PageShell controls page padding. Responsive layouts may combine structural changes with fluid type.

@@ -1,0 +1,110 @@
+/* Morphologischer Kasten */
+.v2-ml1-morph { margin: 0; border-top: 2px solid var(--color-text-primary); }
+.v2-ml1-morph > div { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-bottom: 1px solid var(--color-border-strong); }
+.v2-ml1-morph dt { grid-column: 1 / -1; padding: 0.6rem 0 0.2rem; font-weight: 650; color: var(--color-text-primary); }
+.v2-ml1-morph dt i { margin-right: 0.6rem; font: 500 1.2rem/1 var(--mlx-serif); color: var(--mlx-ink-text); }
+.v2-ml1-morph dd { grid-column: span 3; margin: 0; padding: 0.55rem 0.5rem 0.65rem 0; font-size: 0.9rem; line-height: 1.4; color: var(--color-text-secondary); overflow-wrap: anywhere; hyphens: auto; }
+.v2-ml1-morph dd:nth-last-child(3):nth-child(2), .v2-ml1-morph dd:nth-last-child(3):nth-child(2) ~ dd { grid-column: span 2; }
+@media (min-width: 760px) {
+  .v2-ml1-morph > div { grid-template-columns: 14rem repeat(6, minmax(0, 1fr)); align-items: stretch; }
+  .v2-ml1-morph dt { grid-column: auto; padding: 0.85rem 0; }
+  .v2-ml1-morph dd { padding: 0.85rem 1rem; border-left: 1px solid var(--learning-sheet-border); text-align: center; }
+}
+
+/* Vier Schichten: oben breit und allgemein, unten geteilt und konkret */
+.v2-ml1-schnitt > div { display: grid; gap: 0.3rem 1.6rem; padding: 1.1rem 0; border-top: 1px solid var(--color-text-primary); font-size: 0.93rem; line-height: 1.55; color: var(--color-text-secondary); }
+.v2-ml1-schnitt > div > span { font-size: 0.84rem; font-weight: 600; color: var(--mlx-ink-text); }
+.v2-ml1-schnitt p { margin: 0 0 0.25rem; font: 500 1.25rem/1.25 var(--mlx-serif); color: var(--color-text-primary); }
+.v2-ml1-schnitt > div:nth-child(1) { background: color-mix(in srgb, var(--color-module-purple) 20%, transparent); }
+.v2-ml1-schnitt > div:nth-child(2) { background: color-mix(in srgb, var(--color-module-purple) 13%, transparent); }
+.v2-ml1-schnitt > div:nth-child(3) { background: color-mix(in srgb, var(--color-module-purple) 6%, transparent); }
+.v2-ml1-schnitt > div { padding-inline: 1rem; }
+.v2-ml1-schnitt__2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.v2-ml1-schnitt__2 > div + div { padding-left: 1rem; border-left: 1px dashed var(--color-text-muted); }
+@media (min-width: 760px) { .v2-ml1-schnitt > div { grid-template-columns: 13rem minmax(0, 1fr); } }
+
+/* Zielstränge */
+.v2-ml1-strang { display: grid; gap: 1rem; }
+.v2-ml1-strang > p { margin: 0; text-align: center; color: var(--color-text-primary); }
+.v2-ml1-strang__z { font: 500 1.7rem/1.1 var(--mlx-serif); }
+.v2-ml1-strang__s, .v2-ml1-strang__f { padding-top: 0.5rem; border-top: 3px solid var(--mlx-ink); font-weight: 650; }
+.v2-ml1-strang__s { border-color: var(--color-module-teal); }
+.v2-ml1-strang__1 { order: 1; } .v2-ml1-strang__f { order: 2; } .v2-ml1-strang__2 { order: 3; } .v2-ml1-strang__3 { order: 4; } .v2-ml1-strang__l { order: 5; }
+.v2-ml1-strang__l { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.9rem; background: var(--mlx-tint-strong); font-size: 0.85rem; line-height: 1.4; }
+.v2-ml1-strang__l b { font-size: 1.1rem; }
+@media (min-width: 900px) {
+  .v2-ml1-strang { grid-template-columns: 0.8fr 1.1fr 1.1fr; column-gap: 2rem; }
+  .v2-ml1-strang > * { order: 0 !important; }
+  .v2-ml1-strang__z, .v2-ml1-strang__l { grid-column: 1 / -1; } .v2-ml1-strang__f { grid-column: 2 / -1; }
+  .v2-ml1-strang__l { flex-direction: row; justify-content: space-between; align-items: center; }
+}
+
+/* Unternehmenssystem */
+.v2-ml1-usys { display: grid; gap: 0.8rem; }
+.v2-ml1-usys p { margin: 0; }
+.v2-ml1-usys__x { display: grid; align-content: center; gap: 0.3rem; font-size: 0.85rem; line-height: 1.4; color: var(--color-text-secondary); }
+.v2-ml1-usys__x b, .v2-ml1-usys__c b { color: var(--color-text-primary); }
+.v2-ml1-usys__u { padding: 0.8rem; border: 1px solid var(--color-text-muted); }
+.v2-ml1-usys__f { padding: 0.8rem; background: var(--mlx-tint); border: 1px solid var(--mlx-line); }
+.v2-ml1-usys__k { font-size: 0.82rem; font-weight: 650; color: var(--mlx-ink-text); }
+.v2-ml1-usys__ziel { max-width: 34rem; margin-inline: auto !important; text-align: center; font-size: 0.92rem; line-height: 1.5; color: var(--color-text-secondary); }
+.v2-ml1-usys__ziel b { display: block; font: 500 1.35rem/1.25 var(--mlx-serif); color: var(--color-text-primary); }
+.v2-ml1-usys__pf { display: grid; justify-items: center; padding: 0.25rem 0; line-height: 1.2; color: var(--mlx-ink-text); }
+.v2-ml1-usys__pf small { font-size: 0.78rem; text-align: center; color: var(--color-text-muted); }
+.v2-ml1-usys__c { display: grid; }
+.v2-ml1-usys__c > p { padding: 1.1rem 1rem; background: color-mix(in srgb, var(--color-module-teal) 16%, var(--learning-sheet-bg)); text-align: center; font-weight: 600; color: var(--color-text-primary); }
+.v2-ml1-usys__c > div { position: relative; z-index: 1; display: grid; justify-items: center; gap: 0.2rem; margin: -0.5rem 1rem; padding: 1.1rem 0.8rem; background: color-mix(in srgb, var(--color-module-purple) 24%, transparent); border: 1.5px solid var(--mlx-ink); text-align: center; font-size: 0.9rem; line-height: 1.45; color: var(--color-text-primary); backdrop-filter: none; }
+.v2-ml1-usys__c i { font-style: normal; font-size: 1.3rem; color: var(--mlx-ink-text); }
+.v2-ml1-usys__c small { font-size: 0.76rem; color: var(--color-text-secondary); }
+.v2-ml1-usys__fl { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem; padding: 0.8rem 0.2rem; font-size: 0.82rem; color: var(--color-text-secondary); }
+.v2-ml1-usys__fl b { color: var(--color-text-primary); }
+.v2-ml1-wk { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) 2.6rem; font-size: 0.84rem; text-align: center; color: var(--color-text-primary); }
+.v2-ml1-wk > span { border: 1px solid var(--color-border-strong); margin: 0 -1px -1px 0; }
+.v2-ml1-wk > .v2-ml1-wk__l { grid-column: 1 / -1; border: 0; padding: 0.4rem 0; text-align: left; font-size: 0.78rem; font-weight: 600; color: var(--color-text-secondary); }
+.v2-ml1-wk__r { grid-column: 1 / 6; padding: 0.45rem 0.5rem; }
+.v2-ml1-wk__b { display: grid; place-items: center; min-height: 12rem; }
+.v2-ml1-wk__b > span { writing-mode: vertical-rl; }
+.v2-ml1-wk > .v2-ml1-wk__g { grid-column: 6; grid-row: 2 / 7; display: grid; place-items: center; border: 0; background: var(--mlx-tint-strong); clip-path: polygon(0 0, 40% 0, 100% 50%, 40% 100%, 0 100%); }
+.v2-ml1-wk__g > span { writing-mode: vertical-rl; font-weight: 650; padding-right: 0.5rem; }
+@media (min-width: 860px) {
+  .v2-ml1-usys { grid-template-columns: 9.5rem minmax(0, 1fr); }
+  .v2-ml1-usys__c { grid-template-columns: 1fr 1.3fr 1fr; align-items: center; }
+  .v2-ml1-usys__c > p { padding: 3rem 2rem; } .v2-ml1-usys__c > p:first-child { padding-right: 3rem; } .v2-ml1-usys__c > p:last-child { padding-left: 3rem; }
+  .v2-ml1-usys__c > div { margin: 0 -2rem; padding-block: 1.6rem; }
+  .v2-ml1-wk__b { min-height: 6rem; padding: 0.5rem; } .v2-ml1-wk__b > span { writing-mode: horizontal-tb; }
+}
+.v2-ml1-haupt { display: grid; gap: 1.5rem; }
+.v2-ml1-haupt > div:first-child > p { margin: 0; font: 500 clamp(1.3rem, 1.1rem + 0.9vw, 1.75rem)/1.25 var(--mlx-serif); color: var(--color-text-primary); }
+.v2-ml1-haupt ul { gap: 0; margin: 0; padding: 0; list-style: none; }
+.v2-ml1-haupt li { padding: 0.5rem 0; border-bottom: 1px solid var(--learning-sheet-border); font-size: 0.94rem; }
+@media (min-width: 800px) { .v2-ml1-haupt { grid-template-columns: 1.4fr 1fr; gap: 3rem; } }
+
+/* Kreise */
+.v2-ml1-kreise { display: grid; gap: 2.4rem; }
+.v2-ml1-kreise svg { max-width: 32rem; margin-inline: auto; }
+@media (min-width: 900px) { .v2-ml1-kreise { grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; } }
+.v2-ml1-info { margin-top: -1rem; padding: 1.1rem; background: var(--mlx-tint-strong); font-size: 0.9rem; line-height: 1.5; color: var(--color-text-primary); }
+.v2-ml1-info p { margin: 0 0 0.5rem; font: 500 1.4rem/1.1 var(--mlx-serif); }
+.v2-ml1-info span { display: block; padding: 0.5rem 0; border-top: 1px solid var(--mlx-line); }
+
+/* Zwei Belegungen um eine Mittelspur */
+.v2-ml1-doppel { color: var(--color-text-primary); }
+.v2-ml1-doppel__k, .v2-ml1-doppel li, .v2-ml1-doppel__i { display: grid; grid-template-columns: minmax(0, 1fr) minmax(5.8rem, 0.75fr) minmax(0, 1fr); align-items: center; }
+.v2-ml1-doppel__k { grid-template-columns: 1fr 1fr; gap: 1rem; padding-bottom: 0.7rem; font: 500 1.2rem/1.2 var(--mlx-serif); }
+.v2-ml1-doppel__k b { font-weight: 500; } .v2-ml1-doppel__k b:last-child { text-align: right; }
+.v2-ml1-doppel__k small { display: block; font: 400 0.76rem/1.4 var(--font-family); color: var(--color-text-muted); }
+.v2-ml1-doppel ol { margin: 0; padding: 0; list-style: none; }
+.v2-ml1-doppel li { border-top: 1px solid var(--color-border-strong); font-size: 0.92rem; line-height: 1.4; }
+.v2-ml1-doppel li > span { padding: 1rem 0.6rem 1rem 0; hyphens: auto; overflow-wrap: anywhere; }
+.v2-ml1-doppel li > span > span { display: block; }
+.v2-ml1-doppel li > span:last-child { padding: 1rem 0 1rem 0.6rem; text-align: right; }
+.v2-ml1-doppel li > b { align-self: stretch; display: grid; place-content: center; padding: 0.8rem 0.3rem; background: var(--mlx-tint-strong); text-align: center; hyphens: auto; }
+.v2-ml1-doppel b small { display: block; font-size: 0.74rem; font-weight: 400; line-height: 1.35; color: var(--color-text-secondary); }
+.v2-ml1-doppel li[data-wert] { border-top: 0; }
+.v2-ml1-doppel li[data-wert] > b { grid-column: 2; padding: 0.4rem; background: var(--color-text-primary); color: var(--learning-sheet-bg); }
+.v2-ml1-doppel__z { margin: 0; padding: 0.7rem 0; border-top: 1px solid var(--color-border-strong); text-align: center; font-size: 0.88rem; font-weight: 650; color: var(--mlx-ink-text); }
+.v2-ml1-doppel__i { padding: 0.9rem 0; border-block: 1.5px dashed var(--mlx-ink); font-size: 0.92rem; line-height: 1.4; }
+.v2-ml1-doppel__i b { text-align: center; padding: 0 0.4rem; } .v2-ml1-doppel__i > span { hyphens: auto; } .v2-ml1-doppel__i > span:last-child { text-align: right; }
+
+.v2-ml1-kolophon { max-width: 46rem; margin-left: auto; padding-top: 1rem; border-top: 1px solid var(--color-text-primary); font-size: 0.86rem; }
+.v2-ml1-kolophon p, .v2-ml1-kolophon li { font-size: 0.86rem; line-height: 1.6; color: var(--color-text-secondary); overflow-wrap: anywhere; }

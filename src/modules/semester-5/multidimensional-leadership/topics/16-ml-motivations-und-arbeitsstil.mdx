@@ -1,0 +1,194 @@
+import { Arbeitsdaten, Spalten, Lesestueck } from './studio-ml2/Seminar.jsx';
+import { Notiz } from './studio-ml2/kit.jsx';
+import { meta } from './16-ml-motivations-und-arbeitsstil.js';
+import { MlTopic } from '../design/MlTopic.jsx';
+import { Fig, Quote } from './13-ml-vertiefung.jsx';
+import { EmSelbsttest, EmSchluessel, EmTypen, EmQuadrat } from './16-ml-em-test-lab.jsx';
+
+<MlTopic meta={meta}>
+
+<section id="ml-em-einordnung">
+
+## Einordnung, Aufbau und Grenzen des Handouts
+
+Das Handout trägt den Titel **„Arbeitsblatt Motivations- & Arbeitsstil · Motivations- & Arbeitsstil als Führungsperson“** (Dozent Frank Armbruster M. A., Wintersemester 2025/2026, Modul Leadership; Kopfzeile „Führung Kompakt · Handout | Test“). Es besteht aus zwei Selbsttests mit Auswertung und einer Notizseite.
+
+<Arbeitsdaten layout="seiten" caption={"Aufbau der 40 Handout-Seiten"} columns={[{ key: 's', label: 'Seiten' }, { key: 'i', label: 'Inhalt' }]} rows={[
+  { s: '1', i: 'Deckblatt' },
+  { s: '2–7', i: 'Fragebogen Motivationsstil: Hinweis, Skala, Aussagen 1–80' },
+  { s: '8–9', i: 'Motivationsprofil: Auswertungsschlüssel der acht Motivationsrichtungen' },
+  { s: '10–11', i: 'Motivationsquadrat und Hinweis zur Deutung' },
+  { s: '12–20', i: 'Auswertung Motivationsquadrat: Beschreibungen der acht Richtungen' },
+  { s: '21–26', i: 'Fragebogen Arbeitsstil: Hinweis, Skala, Aussagen 1–80' },
+  { s: '27–29', i: 'Arbeitsstilprofil: Mischtyp-Hinweis und Auswertungsschlüssel der acht Typen' },
+  { s: '30–31', i: 'Arbeitsstilmodell und Hinweis zur Deutung' },
+  { s: '32–39', i: 'Auswertung Arbeitsstil: Beschreibungen der acht Typen' },
+  { s: '40', i: 'Notizen (leer)' },
+]} />
+
+<Quote by="Handout S. 2, Fragebogen Motivationsstil">„Dieser Test sagt nichts über Ihre Eignung zur Führungskraft aus. Er kann auch nicht die innersten Tiefen Ihrer Seele und Berufung ausloten. Vielmehr soll er Ihnen Erkenntnisse auf Ihre persönliche Motivationsstruktur im Hinblick auf Ihre berufliche Karriere als Führungsperson geben.“</Quote>
+
+<Spalten variant="em-einordnung">
+<Lesestueck title="Was das Handout leistet" tone="accent">
+
+- strukturierte Selbsteinschätzung in zwei Tests mit je 80 Aussagen,
+- Summenbildung in je acht Kategorien (je zehn Aussagen),
+- ausführliche Beschreibungen mit Stärken und Gefahren jeder Ausprägung.
+
+</Lesestueck>
+<Lesestueck title="Grenzen laut Handout und Quellenlage" tone="warning">
+
+- keine Aussage über Führungseignung (S. 2, S. 11, S. 21),
+- kein „gutes“ oder „schlechtes“ Ergebnis (S. 31),
+- keine Normwerte, keine Autoren- oder Literaturangaben zur Testkonstruktion,
+- Fußzeilen wechseln zwischen „Leadership“ und „Kommunikationswerkstatt“; Ob es der in Kapitel 04 angekündigte Selbstcheck ist, ist nicht belegt.
+
+</Lesestueck>
+</Spalten>
+
+<Notiz ton="info" title="Texttreue">Aussagen und Beschreibungen sind aus dem Textlayer der PDF übernommen, einschließlich der Schreibweise der Quelle (z. B. „Wohntäter“, „Brachen“, „and ei Arbeit“). Die Absatzgrenzen der Beschreibungen sind aus dem Zeilenfall rekonstruiert.</Notiz>
+
+<SourceNote>EM-Test-Handout · S. 1–2, 11, 21, 27, 31, 40</SourceNote>
+</section>
+
+<section id="ml-em-motivation-test">
+
+## Fragebogen Motivationsstil
+
+Mit diesem Test können laut Handout folgende Motivationsrichtungen in ihrer jeweiligen Ausprägung bestimmt werden: **Wettbewerb, Macht, strategische Ausrichtung, Neigung zur Selbstdarstellung, Leistung, Fachorientierung, Streben nach harmonischen Beziehungen, Vorliebe für Beständigkeit**. Zu jeder der 80 Aussagen werden 0 bis 4 Punkte vergeben, je nachdem, wie man ihr zustimmt.
+
+<p className="v2-ml2-lesepfad">Bewerte jede Aussage. Über die acht Zahlenbereiche kannst du direkt zu einer Zehnergruppe springen. <a href="#ml-em-motivation-profil">Zum Auswertungsschlüssel</a></p>
+
+<EmSelbsttest kind="motivation" />
+
+<SourceNote>EM-Test-Handout · S. 2–7 · Fragebogen Motivationsstil</SourceNote>
+</section>
+
+<section id="ml-em-motivation-profil">
+
+## Motivationsprofil und Motivationsquadrat
+
+Laut S. 8 stellt man fest, in welcher der acht Motivationsrichtungen man die meisten Punkte erreicht hat: Die erreichten Punkte werden in die korrelierenden Spalten eingetragen und für jede Orientierung einzeln summiert.
+
+<div className="v2-ml2 v2-ml2-auswertung">
+
+<EmSchluessel kind="motivation" />
+
+<Fig title="Motivationsquadrat · Handout S. 10" foot={<>Nachbau des Handout-Quadrats: acht Dreiecksfelder um den Mittelpunkt, Nummerierung und Beschriftung wie im Original (dort einfarbig, ohne Skala). Die Felder bleiben hier leer; das Quadrat mit eigenen Summen zeigt der Selbsttest oben.</>}>
+<EmQuadrat kind="motivation" showFill={false} />
+</Fig>
+
+</div>
+
+<Quote by="Handout S. 10–11">„In einem Quadrat sollen acht für die berufliche Laufbahn wichtigen Motivationsschwerpunkte dargestellt werden. Die Verteilung der Punkte Ihres Testergebnisses soll Ihnen einen Hinweis geben, in welche Richtungen Sie vermutlich stark oder weniger stark motiviert sind. Das sagt zunächst gar nichts über eine Führungseignung aus. Es kann vielmehr für den Erfolg und Ihre Zufriedenheit wichtig sein, wenn Sie sich bei der Entscheidung für eine bestimmte Laufbahn, aber auch für eine bestimmte Branche bewusster damit auseinandersetzen, was Sie wirklich antreibt, was Sie begeistert, was Ihnen am Herzen liegt - oder auch nicht.“</Quote>
+
+<SourceNote>EM-Test-Handout · S. 8–11 · Motivationsprofil und Motivationsquadrat</SourceNote>
+</section>
+
+<section id="ml-em-motivation-richtungen">
+
+## Auswertung: acht Motivationsrichtungen
+
+Die Beschreibungen nennen zu jeder Richtung die typische Antriebslage, die Chancen für eine Führungslaufbahn und die Gefahren. Mehrere Beschreibungen verknüpfen Richtungen miteinander, etwa Macht mit natürlicher Autorität (Nr. 2) oder Harmoniestreben mit einem gewissen Machtstreben (Nr. 7).
+
+<p className="v2-ml2-lesepfad">Die Zuordnung der Aussagen zu jeder Motivationsrichtung findest du im Profil. <a href="#ml-em-motivation-profil">Zum Profil</a></p>
+
+<EmTypen kind="motivation" />
+
+<SourceNote>EM-Test-Handout · S. 12–20 · Auswertung Motivationsquadrat</SourceNote>
+</section>
+
+<section id="ml-em-arbeitsstil-test">
+
+## Fragebogen Arbeitsstil
+
+<Quote by="Handout S. 21, Fragebogen Arbeitsstil">„Dieser Test sagt nichts über Ihre Eignung zur Führungskraft aus. Vielmehr soll er Ihnen Erkenntnisse auf Ihre persönliche Motivationsstruktur im Hinblick auf Ihre berufliche Karriere geben.“</Quote>
+
+Auch hier werden zu jeder der 80 Aussagen 0 bis 4 Punkte vergeben. Die Aussagen sind andere als im Motivationstest; beide Tests werden getrennt ausgewertet.
+
+<p className="v2-ml2-lesepfad">Der Arbeitsstil hat einen eigenen Antwortbogen. Offene Aussagen kannst du über die Fortschrittsanzeige wiederfinden. <a href="#ml-em-arbeitsstil-profil">Zum Auswertungsschlüssel</a></p>
+
+<EmSelbsttest kind="work" />
+
+<SourceNote>EM-Test-Handout · S. 21–26 · Fragebogen Arbeitsstil</SourceNote>
+</section>
+
+<section id="ml-em-arbeitsstil-profil">
+
+## Arbeitsstilprofil und Arbeitsstilmodell
+
+Laut S. 27 stellt man fest, in welchem der acht Typenbereiche man die meisten Punkte erreicht hat. Das Arbeitsstil-Profil für Führungskräfte unterscheidet in einer Typologie **acht Verhaltensdimensionen**, die Konsequenzen für das tägliche Arbeitsverhalten haben.
+
+<Spalten variant="em-arbeitsstil-profil">
+<Lesestueck title="Mischtyp" tone="accent">Man entspricht „natürlich nicht einem der hier beschriebenen ‚Typen‘“, sondern ist ein „Mischtyp“. In der Regel sind die **zwei oder drei** Typen mit der höchsten Punktzahl für das tägliche Arbeitsverhalten wichtig.</Lesestueck>
+<Lesestueck title="Gleichverteilung als Vorteil" tone="positive">Bei etwa gleicher Punktzahl in allen Kategorien kann ein sehr breites Verhaltensspektrum vorteilhaft sein, um stets einzubringen, was gerade erforderlich ist.</Lesestueck>
+<Lesestueck title="Gleichverteilung als Gefahr" tone="warning">Zugleich besteht die Gefahr, als „Allrounder“ in keiner Hinsicht wirklich zu Spitzenleistungen zu kommen.</Lesestueck>
+</Spalten>
+
+<div className="v2-ml2 v2-ml2-auswertung">
+
+<EmSchluessel kind="work" />
+
+<Fig title="Arbeitsstilmodell · Handout S. 30" foot={<>Nachbau des Handout-Modells mit gleicher Geometrie wie das Motivationsquadrat; Nummerierung und Beschriftung wie im Original. Das Modell mit eigenen Summen zeigt der Selbsttest oben.</>}>
+<EmQuadrat kind="work" showFill={false} />
+</Fig>
+
+</div>
+
+<Quote by="Handout S. 30–31">„In dieses Arbeitsstilmodell mit seiner Typologie werden die Summenzahlen aus dem Arbeitsstil-Profil eingetragen. Wo Sie eine hohe Punktzahl erreichen, liegen vermutlich Ihre Stärken und ausbaufähigen Potentiale als erfolgreiche Führungskraft. Da liegen jedoch auch ihre größten Schwächen, die ein Scheitern als Führungskraft möglich machen können. Demnach kann dieser Test auch kein ‚gutes‘ oder ‚schlechtes‘ Ergebnis zutage fördern. Entscheidend ist, was Sie als Führungskraft aus Ihren Neigungen in die eine oder andere Richtung machen.“</Quote>
+
+<SourceNote>EM-Test-Handout · S. 27–31 · Arbeitsstilprofil und Arbeitsstilmodell</SourceNote>
+</section>
+
+<section id="ml-em-arbeitsstil-typen">
+
+## Auswertung: acht Arbeitsstiltypen
+
+Jede Typbeschreibung beginnt mit den Stärken im Führungsalltag. Danach folgt die Fehlentwicklung, bei sechs Typen mit „Negativ wird es, wenn …“ eingeleitet. Beim Experten ist das Dilemma in die Beschreibung eingewoben, beim Detaillisten heißt es „Eine große Schwäche …“. Experte und Detaillist werden laut Handout bei Bewerbern für Führungspositionen besonders kritisch gesehen.
+
+<p className="v2-ml2-lesepfad">Vergleiche die Typen mit den stärksten Ausprägungen in deinem Arbeitsstilprofil. <a href="#ml-em-arbeitsstil-profil">Zum Profil</a></p>
+
+<EmTypen kind="work" />
+
+<SourceNote>EM-Test-Handout · S. 32–39 · Auswertung Arbeitsstil</SourceNote>
+</section>
+
+<section id="ml-em-reflexion">
+
+## Ergebnis nutzen: Selbstreflexion und Präsentation
+
+<Arbeitsdaten layout="profil" caption={"Stärke und Fehlentwicklung je Arbeitsstiltyp · Kurzfassung der Beschreibungen S. 32–39"} columns={[{ key: 't', label: 'Typ' }, { key: 's', label: 'Stärke laut Handout' }, { key: 'g', label: 'Fehlentwicklung laut Handout' }]} rows={[
+  { t: '1 Verwalter', s: 'Ordnung, klare Regeln, ruhiges Arbeitsklima, selten Konflikte', g: 'ängstlicher „Absicherer“, lähmender Bürokratismus' },
+  { t: '2 Erfinder/Kreativer', s: 'Ideen, Freiräume, Fehler als Lernchance', g: '„Chaot“, halbfertige Dinge, vergessene Delegationen' },
+  { t: '3 Stratege/Visionär', s: 'Zukunftsorientierung, schnelle Entscheidungen, richtige Prioritäten', g: '„Spinner“ mit Luftschlössern, Begeisterung für wechselnde Management-Methoden' },
+  { t: '4 Pionier/Gründer', s: 'baut Neues auf, begeistert Mitarbeiter', g: 'versteht private Interessen nicht; scheitert am Führen des fertigen „Lebenswerks“' },
+  { t: '5 Machtstratege', s: 'natürliche Autorität, Charisma, Gespür für Machtstrukturen', g: 'Machtkämpfe statt Führungsverantwortung; duldet keine zweite starke Persönlichkeit' },
+  { t: '6 Experte', s: 'Fleiß, Wissen, Zuverlässigkeit, Erfahrung', g: 'löst sich nicht von der Sacharbeit; „Edelsachbearbeiter“' },
+  { t: '7 Detaillist', s: 'Genauigkeit, verlässliche Qualitätsarbeit', g: 'kontrolliert alles selbst, wird zum Flaschenhals; Change Management scheitert' },
+  { t: '8 Patriarch', s: 'Verantwortung für jeden Einzelnen, Förderung, natürliche Autorität', g: '„Club der Versager“ bei reiner Klimapflege; „Gruppenterror“, wenn er Mitarbeiter „adoptiert“' },
+]} />
+
+<Spalten variant="em-reflexion">
+<Lesestueck title="Reflexionsfragen · eigene Arbeitshilfe" tone="teal">
+
+Die folgenden Fragen sind **nicht** aus dem Handout, greifen aber dessen Hinweise auf (S. 11, 20, 31):
+
+1. Welche zwei oder drei Typen bzw. Richtungen haben die höchste Summe?
+2. Welche Fehlentwicklung beschreibt das Handout genau für diese Ausprägungen?
+3. Passt die Ausprägung zur angestrebten Laufbahn und Branche (S. 11)?
+4. Was mache ich als Führungskraft aus dieser Neigung (S. 31)?
+
+</Lesestueck>
+<Lesestueck title="Bezug zur mündlichen Prüfung" tone="accent">
+
+Kapitel 12 schlägt das Handout als möglichen **Selbstreflexions-Baustein** oder als **Umfrage-/Interaktionsmedium** für die Cluster „Führung & Persönlichkeit“ und „Motivation & Kommunikation“ vor. Für die theoretische Fundierung reicht das Handout nicht, weil es keine Literatur nennt; Bezüge zu Führung und Persönlichkeit liefert Kapitel 04.
+
+</Lesestueck>
+</Spalten>
+
+<Notiz ton="pitfall">Ergebnisse anderer Personen nur mit deren Einverständnis zeigen. Der Selbsttest dieses Kapitels speichert Antworten ausschließlich lokal im Browser; „Zurücksetzen“ löscht sie.</Notiz>
+
+<SourceNote>EM-Test-Handout · S. 2, 11, 20, 27, 31–39 · Bezüge: Kapitel 04 und 12 · Tabelle und Reflexionsfragen als eigene Verdichtung gekennzeichnet</SourceNote>
+</section>
+
+</MlTopic>

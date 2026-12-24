@@ -1,0 +1,50 @@
+.v2-ml2-ziele,.v2-ml2-plan,.v2-ml2-budget,.v2-ml2-weg { margin-block:1.55rem; min-width:0; overflow-wrap:anywhere; font-variant-numeric:tabular-nums }
+:is(.v2-ml2-ziele,.v2-ml2-plan,.v2-ml2-budget) figcaption { font-size:.94rem; font-weight:650; color:var(--v-ink); padding:.55rem 0; border-top:2px solid var(--v-ink); break-after:avoid }
+.v2-ml2-ziele h5,.v2-ml2-weg h5,.v2-ml2-budget h5 { margin:.65rem 0; color:var(--v-ink); font-size:1.12rem; font-weight:650; line-height:1.35 }
+.v2-ml2-zielband { display:flex; text-align:center; font-weight:650; background:var(--v-wash); margin:1rem 0; color:var(--v-tone-text) }
+.v2-ml2-zielband span { padding:.55rem 0; border-right:2px solid var(--v-paper) }
+.v2-ml2-zielband span:nth-child(odd) { background:var(--v-tone); color:var(--v-paper) }
+.v2-ml2-ziele section { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:.7rem; border-top:1px solid var(--v-line); padding:.8rem 0; break-inside:avoid }
+.v2-ml2-ziele section h5 { font-size:.98rem; margin:0 0 .25rem }
+.v2-ml2-ziele ul,.v2-ml2-budget ol { list-style:none; margin:0; padding:0 }
+.v2-ml2-ziele li { padding-bottom:.4rem; margin-bottom:.45rem; border-bottom:1px solid var(--v-hair); position:relative }
+.v2-ml2-ziele li i { position:absolute; bottom:-1px; left:0; height:3px; background:var(--v-teal) }
+.v2-ml2-ziele li span { display:block }
+.v2-ml2-ziele b { color:var(--v-tone-text) }
+.v2-ml2-ziele p { font-size:.82rem }
+.v2-ml2-plan figcaption b { display:block; font-size:1.07rem; color:var(--v-tone-text); margin-bottom:.3rem }
+.v2-ml2-resultat { display:flex; gap:.7rem 1.65rem; flex-wrap:wrap; justify-content:space-between; align-items:center; background:var(--v-wash); padding:.7rem .95rem }
+.v2-ml2-resultat span { font-weight:650; color:var(--v-ink) }
+.v2-ml2-resultat strong { color:var(--v-tone-text); font-size:1.18rem }
+.v2-ml2-resultat small { display:block; font-size:.78rem; color:var(--v-sec); font-weight:480 }
+.v2-ml2-plan table { width:100%; min-width:30rem; font-size:.9rem; line-height:1.42; text-align:right; border-collapse:collapse; margin:0 }
+.v2-ml2-plan :is(th,td) { padding:.65rem .6rem; border-bottom:1px solid var(--v-hair); min-width:6.25rem }
+.v2-ml2-plan thead th { font-size:.83rem; font-weight:650; vertical-align:bottom; color:var(--v-ink) }
+.v2-ml2-plan tbody th { font-weight:500; text-align:left; color:var(--v-ink) }
+.v2-ml2-plan tr > :first-child { text-align:left; min-width:9rem }
+.v2-ml2-plan tr[data-total] > *,.v2-ml2-plan [data-rang] { color:var(--v-tone-text); font-weight:680; background:var(--v-wash) }
+.v2-ml2-plan[data-matrix] tr > :first-child { min-width:3rem }
+.v2-ml2-plan[data-matrix] tr > :nth-child(2) { min-width:11rem; max-width:13rem; position:sticky; left:0; text-align:left; background:var(--v-paper); z-index:1; border-right:1px solid var(--v-line) }
+.v2-ml2-plan[data-matrix] tr > :is(:nth-child(7),:nth-child(10),:last-child) { background:var(--v-wash) }
+.v2-ml2-weg > h5 { display:flex; gap:.55rem; align-items:baseline; flex-wrap:wrap; font-size:1.22rem; padding:.7rem 0; border-top:2px solid var(--v-teal) }
+.v2-ml2-weg > h5 span { color:var(--v-sec); font-weight:475 }
+.v2-ml2-weg > h5 b { color:var(--v-tone-text) }
+.v2-ml2-weg > div { min-width:0 }
+.v2-ml2-weg .v2-ml2-plan figcaption { border-top:0 }
+.v2-ml2-weg[data-parallel] > div,.v2-ml2-budget > div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr)); gap:1.25rem; align-items:start }
+.v2-ml2-weg[data-parallel] > div > * { min-width:0 }
+.v2-ml2-budget section { padding:.85rem 1rem; border-top:3px solid var(--v-tone); background:var(--v-wash) }
+.v2-ml2-budget section + section { background:var(--v-teal-wash); border-color:var(--v-teal) }
+.v2-ml2-budget li { padding:.6rem 0; border-top:1px solid var(--v-line) }
+@media (max-width:680px) {
+ .v2-ml2-ziele section { grid-template-columns:1fr }
+ .v2-ml2-plan[data-matrix] tr > :nth-child(2) { min-width:7rem; max-width:7rem }
+}
+@media print {
+ .v2-ml2-plan table { min-width:0; table-layout:fixed; font-size:8pt }
+ .v2-ml2-plan :is(td,th),.v2-ml2-plan thead th { padding:.23rem; min-width:0 !important; position:static !important; font-size:8pt }
+ .v2-ml2-plan[data-matrix] :is(th,td) { font-size:7pt; padding:.12rem }
+ .v2-ml2-plan[data-matrix] tr > :nth-child(2) { width:16% }
+ .v2-ml2-plan tr { break-inside:avoid }
+ .v2-ml2-weg[data-parallel] > div { display:block }
+}

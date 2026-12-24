@@ -1,3 +1,8 @@
+import { Fall, Normen, Naht, Kette, Spruch, Gegen, Dreieck, Fazit, Tafel, Register, Frage } from './studio-wr2/Bausteine.jsx';
+import { Rechnung, Schreiben } from './studio-wr1/Studio.jsx';
+import { Points, Auftakt, Compare } from '../components/Recht.jsx';
+import { Fristenstaffel, Ausgleichsrechner } from '../components/HandelsvertreterFiguren.jsx';
+
 <section id="wr5-einstieg">
 
 ## Rückblick und Lernziele
@@ -10,93 +15,27 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 {/* source: VL5 Folie 1 */}
 
-<Card title="Leitfrage und Lernweg" tone="accent">
+<Frage frage={"Wer verkauft selbständig für Annas GmbH, was schulden sich beide Seiten, und was steht dem Handelsvertreter zu, wenn die Zusammenarbeit endet?"} weg={[["§ 84", "Status"], ["§ 85, § 86", "Pflichten"], ["§ 86a, § 86b", "Risiko"], ["§ 87", "Provision"], ["§ 89, § 89a", "Kündigung"], ["§ 89b", "Ausgleich"], ["§ 90, § 90a", "Wettbewerb"], ["§ 93", "Makler"], ["Gesamtfall", "Vertrag"]]}>
 
-<p>Leitfrage: Wer verkauft selbständig für Annas GmbH, was schulden sich beide Seiten, und was steht dem Handelsvertreter zu, wenn die Zusammenarbeit endet? Annas Weg: § 84 → § 85, § 86 → § 86a, § 86b → § 87 → § 89, § 89a → § 89b → § 90, § 90a → § 93 → Gesamtfall</p>
-
-</Card>
+</Frage>
 
 {/* source: VL5 Folie 2 */}
-
-### Rückblick · Learnings aus Vorlesung 4
-
-<Card title="Merksätze 1 bis 5 von 13">
-
-
-
-<p>1. Die Prokura erteilt nur der Inhaber oder sein gesetzlicher Vertreter, und nur ausdrücklich; die Eintragung wirkt deklaratorisch. (§ 48 Abs. 1, § 53 Abs. 1 HGB)</p>
-
-<p>2. Bei der Gesamtprokura vertreten die Prokuristen nur gemeinsam; wer allein handelt, handelt ohne Vertretungsmacht. (§ 48 Abs. 2 HGB, § 177 BGB)</p>
-
-<p>3. Die Prokura deckt alle Geschäfte, die der Betrieb irgendeines Handelsgewerbes mit sich bringt. (§ 49 Abs. 1 HGB)</p>
-
-<p>4. Grundstücke veräußern oder belasten darf der Prokurist nur mit besonderer Befugnis; erwerben darf er sie. (§ 49 Abs. 2 HGB)</p>
-
-<p>5. Interne Beschränkungen der Prokura wirken nach außen nicht; Grenzen setzen nur Kollusion und evidenter Missbrauch. (§ 50 Abs. 1 HGB, §§ 138, 242 BGB)</p>
-
-</Card>
-
 {/* source: VL5 Folie 3 */}
-
-### Rückblick · Learnings aus Vorlesung 4
-
-<Card title="Merksätze 6 bis 10 von 13">
-
-
-
-<p>6. Grundlagen- und Prinzipalgeschäfte deckt die Prokura nicht; Insichgeschäfte nur, wenn sie gestattet sind. (§ 49 HGB, § 181 BGB)</p>
-
-<p>7. Eine Prokura lässt sich nach außen auf eine Niederlassung beschränken, die unter eigener Firma auftritt. (§ 50 Abs. 3 HGB)</p>
-
-<p>8. Der Prokurist zeichnet mit Firma, Namen und „ppa.“; fehlt der Zusatz, entscheidet die Erkennbarkeit des Handelns für die Firma. (§ 51 HGB, § 164 BGB)</p>
-
-<p>9. Die Prokura ist jederzeit widerruflich und nicht übertragbar; bis zur Eintragung des Erlöschens schützt das Register den Dritten. (§ 52 Abs. 1, 2, § 15 Abs. 1 HGB)</p>
-
-<p>10. Die Handlungsvollmacht deckt nur das Gewöhnliche; Darlehen, Grundstücke und Prozesse brauchen eine besondere Befugnis. (§ 54 Abs. 1, 2 HGB)</p>
-
-</Card>
-
 {/* source: VL5 Folie 4 */}
 
 ### Rückblick · Learnings aus Vorlesung 4
 
-<Card title="Merksätze 11 bis 13 von 13">
-
-
-
-<p>11. Der Abschlussvertreter darf abschließen, aber keine Verträge ändern und nur mit Inkassovollmacht kassieren. (§ 55 Abs. 2 bis 4 HGB)</p>
-
-<p>12. Wer in einem Laden angestellt ist, gilt als ermächtigt zu gewöhnlichen Verkäufen und Empfangnahmen. (§ 56 HGB)</p>
-
-<p>13. Wer unterschreiben lässt, prüft zuerst die Stufe der Vertretungsmacht und dann ihre gesetzliche Grenze. (§ 35 GmbHG, §§ 49, 54 HGB)</p>
-
-</Card>
+<Register titel={"13 Merksätze · Folien 2–4"} gruppen={[{"thema": "Erteilung und Formen", "saetze": ["1. Die Prokura erteilt nur der Inhaber oder sein gesetzlicher Vertreter, und nur ausdrücklich; die Eintragung wirkt deklaratorisch. (§ 48 Abs. 1, § 53 Abs. 1 HGB)", "2. Bei der Gesamtprokura vertreten die Prokuristen nur gemeinsam; wer allein handelt, handelt ohne Vertretungsmacht. (§ 48 Abs. 2 HGB, § 177 BGB)"]}, {"thema": "Umfang und Erlöschen", "saetze": ["3. Die Prokura deckt alle Geschäfte, die der Betrieb irgendeines Handelsgewerbes mit sich bringt. (§ 49 Abs. 1 HGB)", "4. Grundstücke veräußern oder belasten darf der Prokurist nur mit besonderer Befugnis; erwerben darf er sie. (§ 49 Abs. 2 HGB)", "5. Interne Beschränkungen der Prokura wirken nach außen nicht; Grenzen setzen nur Kollusion und evidenter Missbrauch. (§ 50 Abs. 1 HGB, §§ 138, 242 BGB)", "6. Grundlagen- und Prinzipalgeschäfte deckt die Prokura nicht; Insichgeschäfte nur, wenn sie gestattet sind. (§ 49 HGB, § 181 BGB)", "7. Eine Prokura lässt sich nach außen auf eine Niederlassung beschränken, die unter eigener Firma auftritt. (§ 50 Abs. 3 HGB)", "8. Der Prokurist zeichnet mit Firma, Namen und „ppa.“; fehlt der Zusatz, entscheidet die Erkennbarkeit des Handelns für die Firma. (§ 51 HGB, § 164 BGB)", "9. Die Prokura ist jederzeit widerruflich und nicht übertragbar; bis zur Eintragung des Erlöschens schützt das Register den Dritten. (§ 52 Abs. 1, 2, § 15 Abs. 1 HGB)"]}, {"thema": "Weitere Vollmachten", "saetze": ["10. Die Handlungsvollmacht deckt nur das Gewöhnliche; Darlehen, Grundstücke und Prozesse brauchen eine besondere Befugnis. (§ 54 Abs. 1, 2 HGB)", "11. Der Abschlussvertreter darf abschließen, aber keine Verträge ändern und nur mit Inkassovollmacht kassieren. (§ 55 Abs. 2 bis 4 HGB)", "12. Wer in einem Laden angestellt ist, gilt als ermächtigt zu gewöhnlichen Verkäufen und Empfangnahmen. (§ 56 HGB)", "13. Wer unterschreiben lässt, prüft zuerst die Stufe der Vertretungsmacht und dann ihre gesetzliche Grenze. (§ 35 GmbHG, §§ 49, 54 HGB)"]}]} />
 
 {/* source: VL5 Folie 5 */}
 
 ### Heute · Annas Weg und unsere Lernziele
 
-<Columns count={2}>
-<Card>
+<Auftakt goals={["den Handelsvertreter vom Angestellten und vom Makler abgrenzen", "die Pflichten von Handelsvertreter und Unternehmer benennen", "Provisionsansprüche prüfen", "ordentliche und fristlose Kündigung sowie den Ausgleichsanspruch nach § 89b HGB anwenden", "Grenzen nachvertraglichen Wettbewerbs und den Schutz von Geschäftsgeheimnissen kennen"]}>
 
-<p>Annas Fall heute · Für den Vertrieb setzt Anna auf Max Möller, einen selbständigen Handelsvertreter – und auf Nina, die zwar einen „Handelsvertretervertrag“ hat, aber wie eine Angestellte arbeitet. Wir verfolgen Max’ Vertrag vom Handschlag über Provisionen und Konflikte bis zur fristlosen Kündigung, zum Ausgleichsanspruch und zur Frage, ob er die Kunden mitnehmen darf.</p>
+Für den Vertrieb setzt Anna auf Max Möller, einen selbständigen Handelsvertreter – und auf Nina, die zwar einen „Handelsvertretervertrag“ hat, aber wie eine Angestellte arbeitet. Wir verfolgen Max’ Vertrag vom Handschlag über Provisionen und Konflikte bis zur fristlosen Kündigung, zum Ausgleichsanspruch und zur Frage, ob er die Kunden mitnehmen darf.
 
-</Card>
-<Card>
-
-<p>Heute lernen Sie …</p>
-
-<ul>
-<li>den Handelsvertreter vom Angestellten und vom Makler abgrenzen</li>
-<li>die Pflichten von Handelsvertreter und Unternehmer benennen</li>
-<li>Provisionsansprüche prüfen</li>
-<li>ordentliche und fristlose Kündigung sowie den Ausgleichsanspruch nach § 89b HGB anwenden</li>
-<li>Grenzen nachvertraglichen Wettbewerbs und den Schutz von Geschäftsgeheimnissen kennen</li>
-</ul>
-
-</Card>
-</Columns>
-
+</Auftakt>
 
 <SourceNote>Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 5 · Folien 1–5</SourceNote>
 </section>
@@ -109,15 +48,9 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 ### Station 1 · Max oder Nina: Wer ist Handelsvertreter?
 
-<Card title="Sachverhalt der Quelle" tone="accent">
+<Gegen titel={"Wie selbständig arbeiten Max und Nina?"} kopf={["Max Möller", "Nina Novak"]} zeilen={[["Auftrag", "Max Möller (aus Vorlesung 4): schließt seit gut zwei Jahren für die Weber Digital Studio GmbH Standardverträge über Website-Pakete mit Mittelständlern in Bayern ab", "Nina Novak, seit dem Frühjahr für Schwaben: Vertrag überschrieben mit „Handelsvertretervertrag“"], ["Arbeitsalltag", "eigenes Büro in Rosenheim, arbeitet auch für mehrere Softwarehäuser, legt seine Termine selbst fest", "Nina arbeitet montags bis freitags von 9 bis 17 Uhr im Münchner Büro; Büroschlüssel, Dienstwagen, Urlaubsplan mit der Personalabteilung abgestimmt"], ["Vergütung", "Vergütung: ausschließlich Provision, 8 % vom Auftragswert", "festes Monatsgehalt 3.800 €; darf für niemanden sonst tätig werden"]]} />
 
-
-
-<p>Max Möller (aus Vorlesung 4): schließt seit gut zwei Jahren für die Weber Digital Studio GmbH Standardverträge über Website-Pakete mit Mittelständlern in Bayern ab – eigenes Büro in Rosenheim, arbeitet auch für mehrere Softwarehäuser, legt seine Termine selbst fest – Vergütung: ausschließlich Provision, 8 % vom Auftragswert – Nina Novak, seit dem Frühjahr für Schwaben: Vertrag überschrieben mit „Handelsvertretervertrag“ – Nina arbeitet montags bis freitags von 9 bis 17 Uhr im Münchner Büro; Büroschlüssel, Dienstwagen, Urlaubsplan mit der Personalabteilung abgestimmt – festes Monatsgehalt 3.800 €; darf für niemanden sonst tätig werden</p>
-
-</Card>
-
-<Exercise title="Station 1 · Max oder Nina: Wer ist Handelsvertreter? · Folie 6" question="Frage A: Ist Max Handelsvertreter? Frage B: Ist Nina Handelsvertreterin, wie es in ihrem Vertrag steht?">
+<Exercise title="Station 1 · Max oder Nina: Wer ist Handelsvertreter? · Folie 6" question={<><p>{"Frage A: Ist Max Handelsvertreter?"}</p><p>{"Frage B: Ist Nina Handelsvertreterin, wie es in ihrem Vertrag steht?"}</p></>}>
 
 <p>A: Max ist selbständiger Gewerbetreibender, ständig für die GmbH tätig und zum Abschluss fremder Geschäfte betraut (§ 84 Abs. 1 HGB). Eigenes Büro, mehrere Auftraggeber, freie Termine und Provisionsvergütung tragen die Gesamtschau; er ist Abschlussvertreter.</p>
 
@@ -127,18 +60,13 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 {/* source: VL5 Folie 7 */}
 
-### Station 1 · Die Normen
-
-<Diagram title="§ 84 Abs. 1 HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 7 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 84 Abs. 1 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"selbständig, Gewerbe ·<br/>Tätigkeit und Zeit im<br/>Wesentlichen frei (S. 2)\"]\nC0_1[\"ständig betraut · auf Dauer,<br/>unbestimmte Zahl von Geschäften\"]\nC0_0 ~~~ C0_1\nend\nsubgraph ROW1[\" \"]\ndirection LR\nC1_0[\"für anderen Unternehmer ·<br/>fremde Geschäfte\"]\nC1_1[\"vermitteln oder abschließen ·<br/>Vermittlung oder Abschluss\"]\nC1_0 ~~~ C1_1\nend\nROW0 ~~~ ROW1\nend\nR[\"Rechtsfolge Handelsvertreter<br/>(§§ 85 ff. HGB)\"]\nG --> R"} />
-
-<Diagram title="§ 84 Abs. 2 HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 7 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 84 Abs. 2 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"ständig mit Vermittlung oder<br/>Abschluss betraut · wie Absatz<br/>1\"]\nC0_1[\"nicht selbständig ·<br/>eingegliedert, weisungsgebunden\"]\nC0_0 ~~~ C0_1\nend\nend\nR[\"Rechtsfolge gilt als<br/>Angestellter\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 5 · Folie 7"} normen={[{"norm": "§ 84 Abs. 1 HGB", "tb": ["selbständig, Gewerbe · Tätigkeit und Zeit im Wesentlichen frei (S. 2)", "ständig betraut · auf Dauer, unbestimmte Zahl von Geschäften", "für anderen Unternehmer · fremde Geschäfte", "vermitteln oder abschließen · Vermittlung oder Abschluss"], "folge": "Handelsvertreter (§§ 85 ff. HGB)", "plus": "·"}, {"norm": "§ 84 Abs. 2 HGB", "tb": ["ständig mit Vermittlung oder Abschluss betraut · wie Absatz 1", "nicht selbständig · eingegliedert, weisungsgebunden"], "folge": "gilt als Angestellter", "plus": "·"}]} />
 
 {/* source: VL5 Folie 8 */}
 
-### Station 1 · Wer ist Handelsvertreter?
+#### Lösungsskizze · Wer ist Handelsvertreter?
 
-<Diagram title="Station 1 · Wer ist Handelsvertreter?" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 8" minWidth="content" height={190} chart={"flowchart LR\nN0[\"selbständiger Gewerbetreibender\"]\nN1[\"ständig betraut\"]\nN2[\"für einen anderen Unternehmer\"]\nN3[\"vermitteln oder abschließen\"]\nN4[\"Handelsvertreter (§ 84 Abs. 1)\"]\nN0 ~~~ N1\nN1 ~~~ N2\nN2 ~~~ N3\nN3 --> N4"} />
+<Kette titel={"Station 1 · Wer ist Handelsvertreter?"} quelle={"Wirtschaftsrecht 2 · Vorlesung 5 · Folie 8"} schritte={["selbständiger Gewerbetreibender", "ständig betraut", "für einen anderen Unternehmer", "vermitteln oder abschließen", "Handelsvertreter (§ 84 Abs. 1)"]} fuegung={["+", "+", "+", "→"]} />
 
 <Callout type="merksatz">
 
@@ -146,46 +74,18 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 </Callout>
 
-<DataTable caption="Folie 8 · Fallprüfung" columns={[{"key": "c0", "label": "Sachverhalt"}, {"key": "c1", "label": "Prüfung"}, {"key": "c2", "label": "Ergebnis"}]} rows={[{"c0": "Max: eigenes Büro, mehrere Auftraggeber, eigene Termine, nur Provision", "c1": "frei in Zeit und Tätigkeit; im Namen der GmbH → Abschlussvertreter", "c2": "HV"}, {"c0": "Nina: 9–17 Uhr, Urlaubsplan, Schlüssel, Dienstwagen, Fixgehalt, exklusiv", "c1": "eingegliedert, nicht frei → § 84 Abs. 2", "c2": "Angestellte"}]} />
-
-<p>+ +</p>
-<p>Folge der Fehleinordnung: Arbeitsrecht, Sozialversicherung, kein § 89b</p>
+<Spruch titel={"Folie 8 · Fallprüfung"} note={"Folge der Fehleinordnung: Arbeitsrecht, Sozialversicherung, kein § 89b"} form={"spalten"} zeilen={[["Max: eigenes Büro, mehrere Auftraggeber, eigene Termine, nur Provision", "frei in Zeit und Tätigkeit; im Namen der GmbH → Abschlussvertreter", "HV"], ["Nina: 9–17 Uhr, Urlaubsplan, Schlüssel, Dienstwagen, Fixgehalt, exklusiv", "eingegliedert, nicht frei → § 84 Abs. 2", "Angestellte"]]} />
 
 {/* source: VL5 Folie 9 */}
 
-
-<Callout type="merksatz">
-
-<p>Handelsvertreter ist, wer als selbständiger Gewerbetreibender ständig betraut ist, für einen Unternehmer Geschäfte zu vermitteln oder abzuschließen (§ 84 Abs. 1 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Selbständig ist, wer Tätigkeit und Arbeitszeit im Wesentlichen frei bestimmt; entscheidend ist die gelebte Praxis, nicht die Überschrift.</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Wer nicht selbständig ist, gilt als Angestellter (§ 84 Abs. 2 HGB).</p>
-
-</Callout>
-
-
+<Fazit saetze={["Handelsvertreter ist, wer als selbständiger Gewerbetreibender ständig betraut ist, für einen Unternehmer Geschäfte zu vermitteln oder abzuschließen (§ 84 Abs. 1 HGB).", "Selbständig ist, wer Tätigkeit und Arbeitszeit im Wesentlichen frei bestimmt; entscheidend ist die gelebte Praxis, nicht die Überschrift.", "Wer nicht selbständig ist, gilt als Angestellter (§ 84 Abs. 2 HGB)."]} form={"spalten"} />
 {/* source: VL5 Folie 10 */}
 
 ### Station 2 · Lukas und die Wiesn-Wirte: der Vermittlungsvertreter
 
-<Card title="Sachverhalt der Quelle" tone="accent">
+<Fall station={"2"} form={"protokoll"} zeilen={[["Lukas", "Lukas Lang: Student in München, seit Jahren Aushilfe auf dem Oktoberfest, kennt viele Wirte persönlich"], ["Vertrag", "Vertrag mit der GmbH: von Mai bis Oktober Gastronomiebetriebe für das Paket „Website und Kassensystem“ gewinnen"], ["Provision", "10 % Provision je Abschluss; unterschreiben darf er nicht, Interessenten gehen an das Vertriebsteam"], ["Betrieb", "kleines Gewerbe, nicht im Handelsregister eingetragen; Laptop und Visitenkarte"], ["Saison", "in der Saison bringt er 14 Wirte, 11 schließen ab"], ["Zusage", "einem Wirt sagt er am Stammtisch: „Unterschreib bei mir, ich mach das für die Weber.“"]]}>
 
-
-
-<p>Lukas Lang: Student in München, seit Jahren Aushilfe auf dem Oktoberfest, kennt viele Wirte persönlich – Vertrag mit der GmbH: von Mai bis Oktober Gastronomiebetriebe für das Paket „Website und Kassensystem“ gewinnen – 10 % Provision je Abschluss; unterschreiben darf er nicht, Interessenten gehen an das Vertriebsteam – kleines Gewerbe, nicht im Handelsregister eingetragen; Laptop und Visitenkarte – in der Saison bringt er 14 Wirte, 11 schließen ab – einem Wirt sagt er am Stammtisch: „Unterschreib bei mir, ich mach das für die Weber.“</p>
-
-</Card>
-
-<Exercise title="Station 2 · Lukas und die Wiesn-Wirte: der Vermittlungsvertreter · Folie 10" question="Frage A: Ist Lukas Handelsvertreter, obwohl er nur ein kleines, nicht eingetragenes Gewerbe betreibt und nur für eine Saison tätig ist? Frage B: Welche Art von Handelsvertreter ist er, und kann er für die GmbH Verträge abschließen?">
+<Exercise title="Station 2 · Lukas und die Wiesn-Wirte: der Vermittlungsvertreter · Folie 10" question={<><p>{"Frage A: Ist Lukas Handelsvertreter, obwohl er nur ein kleines, nicht eingetragenes Gewerbe betreibt und nur für eine Saison tätig ist?"}</p><p>{"Frage B: Welche Art von Handelsvertreter ist er, und kann er für die GmbH Verträge abschließen?"}</p></>}>
 
 <p>A: Ja. Kleingewerbe ohne Registereintrag genügt (§ 84 Abs. 4 HGB); die Saison Mai bis Oktober ist auf Dauer für eine unbestimmte Zahl von Geschäften angelegt.</p>
 
@@ -193,60 +93,23 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 </Exercise>
 
+</Fall>
+
 {/* source: VL5 Folie 11 */}
 
-### Station 2 · Die Normen
-
-<Diagram title="§ 84 Abs. 1 HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 11 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 84 Abs. 1 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"selbständig, Gewerbe ·<br/>Tätigkeit und Zeit im<br/>Wesentlichen frei (S. 2)\"]\nC0_1[\"ständig betraut · auch eine<br/>Saison genügt\"]\nC0_0 ~~~ C0_1\nC0_2[\"für anderen Unternehmer ·<br/>fremde Geschäfte\"]\nC0_1 ~~~ C0_2\nC0_3[\"vermitteln oder abschließen ·<br/>Vermittlung oder Abschluss\"]\nC0_2 ~~~ C0_3\nend\nend\nR[\"Rechtsfolge Handelsvertreter\"]\nG --> R"} />
-
-<Diagram title="§ 84 Abs. 4 HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 11 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 84 Abs. 4 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"kein kaufmännischer<br/>Geschäftsbetrieb erforderlich ·<br/>Kleingewerbe genügt\"]\nend\nend\nR[\"Rechtsfolge<br/>Handelsvertreterrecht gilt<br/>trotzdem\"]\nG --> R"} />
-
-<Diagram title="§ 91a Abs. 1 HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 11 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 91a Abs. 1 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"nur Vermittler · keine<br/>Abschlussvollmacht\"]\nC0_1[\"Abschluss im fremden Namen ·<br/>trotzdem\"]\nC0_0 ~~~ C0_1\nC0_2[\"Dritter gutgläubig · kannte den<br/>Mangel nicht\"]\nC0_1 ~~~ C0_2\nC0_3[\"nicht unverzüglich abgelehnt ·<br/>gegenüber dem Dritten, nach<br/>Benachrichtigung\"]\nC0_2 ~~~ C0_3\nend\nend\nR[\"Rechtsfolge Geschäft gilt als<br/>genehmigt\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 5 · Folie 11"} normen={[{"norm": "§ 84 Abs. 1 HGB", "tb": ["selbständig, Gewerbe · Tätigkeit und Zeit im Wesentlichen frei (S. 2)", "ständig betraut · auch eine Saison genügt", "für anderen Unternehmer · fremde Geschäfte", "vermitteln oder abschließen · Vermittlung oder Abschluss"], "folge": "Handelsvertreter", "plus": "·"}, {"norm": "§ 84 Abs. 4 HGB", "tb": ["kein kaufmännischer Geschäftsbetrieb erforderlich · Kleingewerbe genügt"], "folge": "Handelsvertreterrecht gilt trotzdem", "plus": "·"}, {"norm": "§ 91a Abs. 1 HGB", "tb": ["nur Vermittler · keine Abschlussvollmacht", "Abschluss im fremden Namen · trotzdem", "Dritter gutgläubig · kannte den Mangel nicht", "nicht unverzüglich abgelehnt · gegenüber dem Dritten, nach Benachrichtigung"], "folge": "Geschäft gilt als genehmigt", "plus": "·"}]} />
 
 {/* source: VL5 Folie 12 */}
 
-### Station 2 · Der Vermittlungsvertreter
+#### Lösungsskizze · Der Vermittlungsvertreter
 
-<Columns count={2}>
-<Card>
+<Points items={["Vermittlungsvertreter führt Kunden zu; Unternehmer schließt ab", "Abschlussvertreter schließt mit Vollmacht im Namen des Unternehmers ab (§ 55)"]} />
 
-<p>Vermittlungsvertreter führt Kunden zu; Unternehmer schließt ab</p>
-
-</Card>
-<Card>
-
-<p>Abschlussvertreter schließt mit Vollmacht im Namen des Unternehmers ab (§ 55)</p>
-
-</Card>
-</Columns>
-
-<DataTable caption="Folie 12 · Fallprüfung" columns={[{"key": "c0", "label": "Sachverhalt"}, {"key": "c1", "label": "Prüfung"}, {"key": "c2", "label": "Ergebnis"}]} rows={[{"c0": "Kleingewerbe, nicht eingetragen", "c1": "§ 84 Abs. 4: HV-Recht gilt trotzdem", "c2": "unschädlich"}, {"c0": "nur Saison Mai bis Oktober", "c1": "Dauer + unbestimmte Zahl von Abschlüssen → ständig betraut", "c2": "ja"}, {"c0": "„Unterschreib bei mir“", "c1": "ohne Vollmacht → § 177 BGB; Schweigen der GmbH → genehmigt (§ 91a)", "c2": "schwebend"}]} />
-
-<p>Ergebnis: Lukas ist Handelsvertreter, und zwar Vermittlungsvertreter</p>
+<Spruch titel={"Folie 12 · Fallprüfung"} note={"Ergebnis: Lukas ist Handelsvertreter, und zwar Vermittlungsvertreter"} form={"spalten"} zeilen={[["Kleingewerbe, nicht eingetragen", "§ 84 Abs. 4: HV-Recht gilt trotzdem", "unschädlich"], ["nur Saison Mai bis Oktober", "Dauer + unbestimmte Zahl von Abschlüssen → ständig betraut", "ja"], ["„Unterschreib bei mir“", "ohne Vollmacht → § 177 BGB; Schweigen der GmbH → genehmigt (§ 91a)", "schwebend"]]} />
 
 {/* source: VL5 Folie 13 */}
 
-
-<Callout type="merksatz">
-
-<p>Auch der Kleingewerbetreibende kann Handelsvertreter sein (§ 84 Abs. 4 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Ständig betraut heißt: auf Dauer angelegt für eine unbestimmte Zahl von Geschäften; eine Saison kann genügen.</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Der Vermittlungsvertreter führt zu, der Abschlussvertreter schließt mit Vollmacht ab; ohne Vollmacht gilt § 91a HGB.</p>
-
-</Callout>
-
-
+<Fazit saetze={["Auch der Kleingewerbetreibende kann Handelsvertreter sein (§ 84 Abs. 4 HGB).", "Ständig betraut heißt: auf Dauer angelegt für eine unbestimmte Zahl von Geschäften; eine Saison kann genügen.", "Der Vermittlungsvertreter führt zu, der Abschlussvertreter schließt mit Vollmacht ab; ohne Vollmacht gilt § 91a HGB."]} form={"spalten"} />
 <SourceNote>Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 5 · Folien 6–13</SourceNote>
 </section>
 
@@ -258,15 +121,9 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 ### Station 3 · Handschlag und Funkstille: Vertrag und Berichtspflicht
 
-<Card title="Sachverhalt der Quelle" tone="accent">
+<Fall station={"3"} form={"zeit"} zeilen={[["Abschluss", "vor gut zwei Jahren: Max und Anna (für die GmbH) vereinbaren die Zusammenarbeit bei einem Abendessen"], ["E-Mail", "Eckpunkte in Annas E-Mail: Bayern, Standard-Website-Pakete, Abschlussvollmacht, 8 % Provision; kein unterschriebener Vertrag"], ["Verlangen", "Max verlangt jetzt einen: „Ich will schwarz auf weiß haben, was gilt.“"], ["Buchhaltung", "Buchhaltung: „Mündlich ist mündlich. Einen Vertrag brauchen wir nicht.“"], ["Drei Monate", "seit drei Monaten kein Bericht von Max; von zwei Abschlüssen erfährt die GmbH erst, als die Kunden nach dem Starttermin fragen"], ["Max", "Max: „Ich bin selbständig. Ich muss mich nicht abmelden.“"]]}>
 
-
-
-<p>vor gut zwei Jahren: Max und Anna (für die GmbH) vereinbaren die Zusammenarbeit bei einem Abendessen – Eckpunkte in Annas E-Mail: Bayern, Standard-Website-Pakete, Abschlussvollmacht, 8 % Provision; kein unterschriebener Vertrag – Max verlangt jetzt einen: „Ich will schwarz auf weiß haben, was gilt.“ – Buchhaltung: „Mündlich ist mündlich. Einen Vertrag brauchen wir nicht.“ – seit drei Monaten kein Bericht von Max; von zwei Abschlüssen erfährt die GmbH erst, als die Kunden nach dem Starttermin fragen – Max: „Ich bin selbständig. Ich muss mich nicht abmelden.“</p>
-
-</Card>
-
-<Exercise title="Station 3 · Handschlag und Funkstille: Vertrag und Berichtspflicht · Folie 14" question="Frage A: Ist der Vertrag ohne Unterschrift wirksam, und kann Max eine unterschriebene Urkunde verlangen? Frage B: Musste Max über seine Abschlüsse berichten?">
+<Exercise title="Station 3 · Handschlag und Funkstille: Vertrag und Berichtspflicht · Folie 14" question={<><p>{"Frage A: Ist der Vertrag ohne Unterschrift wirksam, und kann Max eine unterschriebene Urkunde verlangen?"}</p><p>{"Frage B: Musste Max über seine Abschlüsse berichten?"}</p></>}>
 
 <p>A: Der Vertrag ist durch Handschlag und E-Mail formfrei wirksam. Max hat nach § 85 HGB einen nicht ausschließbaren Anspruch auf eine von der anderen Seite unterzeichnete Vertragsurkunde.</p>
 
@@ -274,22 +131,19 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 </Exercise>
 
+</Fall>
+
 {/* source: VL5 Folie 15 */}
 
-### Station 3 · Die Normen
-
-<Diagram title="§ 85 HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 15 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 85 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Handelsvertretervertrag ·<br/>formfrei geschlossen\"]\nC0_1[\"Verlangen eines Teils · nicht<br/>ausschließbar\"]\nC0_0 ~~~ C0_1\nend\nend\nR[\"Rechtsfolge Anspruch auf vom<br/>anderen unterzeichnete Urkunde<br/>über den Vertragsinhalt\"]\nG --> R"} />
-
-<Diagram title="§ 86 Abs. 2 HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 15 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 86 Abs. 2 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Handelsvertreter · § 84 Abs. 1<br/>HGB\"]\nC0_1[\"erforderliche Nachrichten ·<br/>insbesondere jede Vermittlung<br/>und jeder Abschluss\"]\nC0_0 ~~~ C0_1\nC0_2[\"unverzüglich · ohne<br/>schuldhaftes Zögern\"]\nC0_1 ~~~ C0_2\nend\nend\nR[\"Rechtsfolge Berichtspflicht\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 5 · Folie 15"} normen={[{"norm": "§ 85 HGB", "tb": ["Handelsvertretervertrag · formfrei geschlossen", "Verlangen eines Teils · nicht ausschließbar"], "folge": "Anspruch auf vom anderen unterzeichnete Urkunde über den Vertragsinhalt", "plus": "·"}, {"norm": "§ 86 Abs. 2 HGB", "tb": ["Handelsvertreter · § 84 Abs. 1 HGB", "erforderliche Nachrichten · insbesondere jede Vermittlung und jeder Abschluss", "unverzüglich · ohne schuldhaftes Zögern"], "folge": "Berichtspflicht", "plus": "·"}]} />
 
 {/* source: VL5 Folie 16 */}
 
-### Station 3 · Vertrag und Berichtspflicht
+#### Lösungsskizze · Vertrag und Berichtspflicht
 
-<Diagram title="Station 3 · Vertrag und Berichtspflicht" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 16" minWidth="content" height={190} chart={"flowchart LR\nN0[\"Handschlag + E-Mail\"]\nN1[\"Vertrag formfrei → wirksam\"]\nN2[\"§ 85: Anspruch auf<br/>unterzeichnete Urkunde, nicht<br/>ausschließbar\"]\nN0 --> N1\nN1 --> N2"} />
+<Kette titel={"Station 3 · Vertrag und Berichtspflicht"} quelle={"Wirtschaftsrecht 2 · Vorlesung 5 · Folie 16"} schritte={["Handschlag + E-Mail", "Vertrag formfrei → wirksam", "§ 85: Anspruch auf unterzeichnete Urkunde, nicht ausschließbar"]} fuegung={["→", "→"]} />
 
-<Diagram title="Station 3 · Vertrag und Berichtspflicht" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 16" minWidth="content" height={190} chart={"flowchart LR\nN0[\"zwei Abschlüsse wochenlang<br/>verschwiegen\"]\nN1[\"§ 86 Abs. 2: jeden Abschluss<br/>unverzüglich melden\"]\nN2[\"Pflichtverletzung → Abmahnung, §<br/>280 BGB\"]\nN0 --> N1\nN1 --> N2"} />
+<Kette titel={"Station 3 · Vertrag und Berichtspflicht"} quelle={"Wirtschaftsrecht 2 · Vorlesung 5 · Folie 16"} schritte={["zwei Abschlüsse wochenlang verschwiegen", "§ 86 Abs. 2: jeden Abschluss unverzüglich melden", "Pflichtverletzung → Abmahnung, § 280 BGB"]} fuegung={["→", "→"]} />
 
 <Callout type="merksatz">
 
@@ -301,43 +155,14 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 {/* source: VL5 Folie 17 */}
 
-
-<Callout type="merksatz">
-
-<p>Der Handelsvertretervertrag ist formfrei; jeder Teil kann aber eine unterzeichnete Urkunde verlangen (§ 85 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Der Handelsvertreter muss jeden Abschluss und jede Vermittlung unverzüglich melden (§ 86 Abs. 2 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Selbständig heißt frei im Wie, nicht frei von Pflichten gegenüber dem Unternehmer.</p>
-
-</Callout>
-
-
+<Fazit saetze={["Der Handelsvertretervertrag ist formfrei; jeder Teil kann aber eine unterzeichnete Urkunde verlangen (§ 85 HGB).", "Der Handelsvertreter muss jeden Abschluss und jede Vermittlung unverzüglich melden (§ 86 Abs. 2 HGB).", "Selbständig heißt frei im Wie, nicht frei von Pflichten gegenüber dem Unternehmer."]} form={"leit"} />
 {/* source: VL5 Folie 18 */}
 
 ### Station 4 · Max und CloudNext: Interessenwahrung und Wettbewerbsverbot
 
-<Card title="Sachverhalt der Quelle" tone="accent">
+<Fall station={"4"} form={"protokoll"} lage={"links"} zeilen={[["Mandat", "Max vertritt seit Jahren auch die CloudNext GmbH, ein Softwarehaus für Warenwirtschaft; bisher kein Problem"], ["Frühjahr", "seit dem Frühjahr: CloudNext bietet selbst Website-Pakete für Gastronomie und Handel an, zu ähnlichen Preisen wie die GmbH"], ["Vertrieb", "Max verkauft beides"], ["Kunden", "preissensiblen Kunden empfiehlt er das etwas günstigere CloudNext-Paket: 12 statt 8 % Provision"], ["Anna", "Anna erfährt es von einem Kunden, der beide Angebote auf den Tisch legt, beide von Max"]]}>
 
-
-
-<p>Max vertritt seit Jahren auch die CloudNext GmbH, ein Softwarehaus für Warenwirtschaft; bisher kein</p>
-
-<p>Problem – seit dem Frühjahr: CloudNext bietet selbst Website-Pakete für Gastronomie und Handel an, zu ähnlichen</p>
-
-<p>Preisen wie die GmbH – Max verkauft beides – preissensiblen Kunden empfiehlt er das etwas günstigere CloudNext-Paket: 12 statt 8 % Provision – Anna erfährt es von einem Kunden, der beide Angebote auf den Tisch legt, beide von Max</p>
-
-</Card>
-
-<Exercise title="Station 4 · Max und CloudNext: Interessenwahrung und Wettbewerbsverbot · Folie 18" question="Frage A: Darf Max weiterhin für CloudNext Website-Pakete verkaufen? Frage B: Was kann die GmbH tun?">
+<Exercise title="Station 4 · Max und CloudNext: Interessenwahrung und Wettbewerbsverbot · Folie 18" question={<><p>{"Frage A: Darf Max weiterhin für CloudNext Website-Pakete verkaufen?"}</p><p>{"Frage B: Was kann die GmbH tun?"}</p></>}>
 
 <p>A: Seit CloudNext konkurrierende Website-Pakete anbietet, verletzt Max mit der Weitervermittlung und der Lenkung wegen 12 statt 8 % Provision seine Treuepflicht (§ 86 Abs. 1 HGB). Mehrfirmenvertretung ist grundsätzlich möglich, Konkurrenz während des Vertrags nicht.</p>
 
@@ -345,76 +170,32 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 </Exercise>
 
+</Fall>
+
 {/* source: VL5 Folie 19 */}
 
-### Station 4 · Die Normen
-
-<Diagram title="§ 86 Abs. 1 HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 19 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 86 Abs. 1 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"sich um Geschäfte bemühen ·<br/>Bemühenspflicht\"]\nC0_1[\"Interesse des Unternehmers<br/>wahrnehmen · Treuepflicht; kein<br/>Wettbewerb während des Vertrags\"]\nC0_0 ~~~ C0_1\nend\nend\nR[\"Rechtsfolge Pflichtverletzung:<br/>Unterlassung, Schadensersatz (§<br/>280 BGB)\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 5 · Folie 19"} normen={[{"norm": "§ 86 Abs. 1 HGB", "tb": ["sich um Geschäfte bemühen · Bemühenspflicht", "Interesse des Unternehmers wahrnehmen · Treuepflicht; kein Wettbewerb während des Vertrags"], "folge": "Pflichtverletzung: Unterlassung, Schadensersatz (§ 280 BGB)", "plus": "·"}]} />
 
 {/* source: VL5 Folie 20 */}
 
-### Station 4 · Interessenwahrung und Wettbewerbsverbot
+#### Lösungsskizze · Interessenwahrung und Wettbewerbsverbot
 
-<Columns count={2}>
-<Card>
+<Points items={["Bemühenspflicht angemessene Umsätze, beste Bedingungen", "Interessenwahrung (Treuepflicht) keine Geheimnisse, keine Abwerbung, kein Wettbewerb"]} />
 
-<p>Bemühenspflicht angemessene Umsätze, beste Bedingungen</p>
+<Kette titel={"Station 4 · Interessenwahrung und Wettbewerbsverbot"} quelle={"Wirtschaftsrecht 2 · Vorlesung 5 · Folie 20"} schritte={["Mehrfirmenvertreter: grundsätzlich zulässig", "CloudNext wird Konkurrent", "Lenkung wegen 12 statt 8 % → Treuebruch"]} fuegung={["→", "→"]} />
 
-</Card>
-<Card>
-
-<p>Interessenwahrung (Treuepflicht) keine Geheimnisse, keine Abwerbung, kein Wettbewerb</p>
-
-</Card>
-</Columns>
-
-<Diagram title="Station 4 · Interessenwahrung und Wettbewerbsverbot" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 20" minWidth="content" height={190} chart={"flowchart LR\nN0[\"Mehrfirmenvertreter:<br/>grundsätzlich zulässig\"]\nN1[\"CloudNext wird Konkurrent\"]\nN2[\"Lenkung wegen 12 statt 8 % →<br/>Treuebruch\"]\nN0 --> N1\nN1 --> N2"} />
-
-<DataTable caption="Folie 20 · Fallprüfung" columns={[{"key": "c0", "label": "Sachverhalt"}, {"key": "c1", "label": "Prüfung"}, {"key": "c2", "label": "Ergebnis"}]} rows={[{"c0": "Weiter für CloudNext verkaufen?", "c1": "Wettbewerbsverbot während des Vertrags", "c2": "nein"}, {"c0": "Reaktion der GmbH", "c1": "Unterlassung, Abmahnung, Auskunft, Schadensersatz (§ 280 BGB); sonst § 89a", "c2": "Abmahnung"}]} />
-
+<Spruch titel={"Folie 20 · Fallprüfung"} form={"spalten"} zeilen={[["Weiter für CloudNext verkaufen?", "Wettbewerbsverbot während des Vertrags", "nein"], ["Reaktion der GmbH", "Unterlassung, Abmahnung, Auskunft, Schadensersatz (§ 280 BGB); sonst § 89a", "Abmahnung"]]} />
 
 {/* source: VL5 Folie 21 */}
 
-
-<Callout type="merksatz">
-
-<p>Der Handelsvertreter muss sich bemühen und die Interessen des Unternehmers wahren (§ 86 Abs. 1 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Während des Vertrags darf er dem Unternehmer keine Konkurrenz machen, auch ohne ausdrückliche Vereinbarung.</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Mehrfirmenvertretung ist erlaubt, solange die Unternehmen nicht konkurrieren.</p>
-
-</Callout>
-
-
+<Fazit saetze={["Der Handelsvertreter muss sich bemühen und die Interessen des Unternehmers wahren (§ 86 Abs. 1 HGB).", "Während des Vertrags darf er dem Unternehmer keine Konkurrenz machen, auch ohne ausdrückliche Vereinbarung.", "Mehrfirmenvertretung ist erlaubt, solange die Unternehmen nicht konkurrieren."]} form={"spalten"} />
 {/* source: VL5 Folie 22 */}
 
 ### Station 5 · Bistro Bella zahlt nicht: Bonitätsprüfung und Delkredere
 
-<Card title="Sachverhalt der Quelle" tone="accent">
+<Dreieck titel={"Wer übernimmt den Zahlungsausfall?"} lede={"Max schließt im Namen der GmbH mit der Bella Gastro UG (haftungsbeschränkt), Betreiberin des Bistro Bella, einen Vertrag über 18.000 €"} oben={{"name": "Weber Digital Studio GmbH", "rolle": "Unternehmerin"}} links={{"name": "Max", "rolle": "Handelsvertreter"}} rechts={{"name": "Bella Gastro UG", "rolle": "Betreibt das Bistro Bella"}} kanten={{"links": {"weg": "Abrede am Telefon", "text": "Max am Telefon: „Für Bella und zwei weitere Neukunden stehe ich künftig selbst ein, wenn die nicht zahlen. Dafür will ich zwei Prozent extra.“ Anna sagt für die GmbH am Telefon zu"}, "rechts": {"weg": "Leistung und Zahlung", "text": "die GmbH liefert; Bella zahlt nicht"}, "unten": {"weg": "Bonität", "text": "Creditreform: schon bei Vertragsschluss deutliche Warnung zur Zahlungsfähigkeit; Max hat keine Auskunft eingeholt: „Der Wirt war so nett.“"}}} />
 
-
-
-<p>Max schließt im Namen der GmbH mit der Bella Gastro UG (haftungsbeschränkt), Betreiberin des</p>
-
-<p>Bistro Bella, einen Vertrag über 18.000 € – die GmbH liefert; Bella zahlt nicht – Creditreform: schon bei Vertragsschluss deutliche Warnung zur Zahlungsfähigkeit; Max hat keine</p>
-
-<p>Auskunft eingeholt: „Der Wirt war so nett.“ – Max am Telefon: „Für Bella und zwei weitere Neukunden stehe ich künftig selbst ein, wenn die nicht</p>
-
-<p>zahlen. Dafür will ich zwei Prozent extra.“ – Anna sagt für die GmbH am Telefon zu</p>
-
-</Card>
-
-<Exercise title="Station 5 · Bistro Bella zahlt nicht: Bonitätsprüfung und Delkredere · Folie 22" question="Frage A: Muss Max für den Zahlungsausfall von Bella einstehen? Frage B: Ist Max’ telefonische Zusage, für Bella und zwei weitere Kunden einzustehen, wirksam?">
+<Exercise title="Station 5 · Bistro Bella zahlt nicht: Bonitätsprüfung und Delkredere · Folie 22" question={<><p>{"Frage A: Muss Max für den Zahlungsausfall von Bella einstehen?"}</p><p>{"Frage B: Ist Max’ telefonische Zusage, für Bella und zwei weitere Kunden einzustehen, wirksam?"}</p></>}>
 
 <p>A: Das Ausfallrisiko trägt grundsätzlich die GmbH; ohne Delkredere ist Max kein Garant für Bellas 18.000 €. Die unterlassene Bonitätsprüfung trotz Warnung verletzt aber §§ 86 Abs. 1, 3 HGB und kann Schadensersatz nach § 280 BGB begründen; Mitverschulden nach § 254 BGB ist zu prüfen.</p>
 
@@ -424,16 +205,11 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 {/* source: VL5 Folie 23 */}
 
-### Station 5 · Die Normen
-
-<Diagram title="§ 86 Abs. 1, 3 HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 23 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 86 Abs. 1, 3 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Interessenwahrung · Bonität<br/>neuer Kunden prüfen\"]\nC0_1[\"Sorgfalt eines ordentlichen<br/>Kaufmanns · Maßstab\"]\nC0_0 ~~~ C0_1\nend\nend\nR[\"Rechtsfolge bei Verletzung<br/>Schadensersatz (§ 280 BGB)\"]\nG --> R"} />
-
-<Diagram title="§ 86b Abs. 1 HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 23 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 86b Abs. 1 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Einstehen für die Erfüllung ·<br/>Handelsvertreter haftet für den<br/>Kunden\"]\nC0_1[\"bestimmtes Geschäft oder<br/>bestimmte Dritte · kein<br/>pauschales Einstehen\"]\nC0_0 ~~~ C0_1\nC0_2[\"Schriftform · § 126 BGB\"]\nC0_1 ~~~ C0_2\nend\nend\nR[\"Rechtsfolge Delkredere;<br/>Anspruch auf<br/>Delkredereprovision\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 5 · Folie 23"} normen={[{"norm": "§ 86 Abs. 1, 3 HGB", "tb": ["Interessenwahrung · Bonität neuer Kunden prüfen", "Sorgfalt eines ordentlichen Kaufmanns · Maßstab"], "folge": "bei Verletzung Schadensersatz (§ 280 BGB)", "plus": "·"}, {"norm": "§ 86b Abs. 1 HGB", "tb": ["Einstehen für die Erfüllung · Handelsvertreter haftet für den Kunden", "bestimmtes Geschäft oder bestimmte Dritte · kein pauschales Einstehen", "Schriftform · § 126 BGB"], "folge": "Delkredere; Anspruch auf Delkredereprovision", "plus": "·"}]} />
 
 {/* source: VL5 Folie 24 */}
 
-### Station 5 · Bonitätsprüfung und Delkredere
+#### Lösungsskizze · Bonitätsprüfung und Delkredere
 
 <Callout type="merksatz">
 
@@ -441,51 +217,18 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 </Callout>
 
-<DataTable caption="Folie 24 · Fallprüfung" columns={[{"key": "c0", "label": "Sachverhalt"}, {"key": "c1", "label": "Prüfung"}, {"key": "c2", "label": "Ergebnis"}]} rows={[{"c0": "Einstehen für Bellas 18.000 €?", "c1": "kein Delkredere vereinbart → keine Garantie", "c2": "nein"}, {"c0": "Bonität nicht geprüft trotz Warnung", "c1": "§ 86 Abs. 1, 3 verletzt → § 280 BGB; Mitverschulden (§ 254)", "c2": "Schadensersatz"}, {"c0": "Telefonzusage: „Ich stehe ein“", "c1": "§ 86b: nur bestimmte Geschäfte/Kunden, Schriftform → § 125 BGB", "c2": "nichtig"}]} />
-
-<p>Delkredere = Einstandspflicht gegen besondere Provision · schriftlich · nicht pauschal · Provisionsanspruch nicht vorab ausschließbar</p>
+<Spruch titel={"Folie 24 · Fallprüfung"} note={"Delkredere = Einstandspflicht gegen besondere Provision · schriftlich · nicht pauschal · Provisionsanspruch nicht vorab ausschließbar"} form={"spalten"} zeilen={[["Einstehen für Bellas 18.000 €?", "kein Delkredere vereinbart → keine Garantie", "nein"], ["Bonität nicht geprüft trotz Warnung", "§ 86 Abs. 1, 3 verletzt → § 280 BGB; Mitverschulden (§ 254)", "Schadensersatz"], ["Telefonzusage: „Ich stehe ein“", "§ 86b: nur bestimmte Geschäfte/Kunden, Schriftform → § 125 BGB", "nichtig"]]} />
 
 {/* source: VL5 Folie 25 */}
 
-
-<Callout type="merksatz">
-
-<p>Das Ausfallrisiko trägt der Unternehmer; der Handelsvertreter muss aber die Bonität prüfen und haftet bei Verletzung auf Schadensersatz.</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Will der Handelsvertreter für Kunden einstehen, braucht es ein schriftliches Delkredere für bestimmte Geschäfte oder Kunden (§ 86b HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Für das Delkredere steht ihm eine besondere Provision zu, die nicht vorab ausgeschlossen werden kann.</p>
-
-</Callout>
-
-
+<Fazit saetze={["Das Ausfallrisiko trägt der Unternehmer; der Handelsvertreter muss aber die Bonität prüfen und haftet bei Verletzung auf Schadensersatz.", "Will der Handelsvertreter für Kunden einstehen, braucht es ein schriftliches Delkredere für bestimmte Geschäfte oder Kunden (§ 86b HGB).", "Für das Delkredere steht ihm eine besondere Provision zu, die nicht vorab ausgeschlossen werden kann."]} form={"spalten"} />
 {/* source: VL5 Folie 26 */}
 
 ### Station 6 · Max beschwert sich: die Pflichten des Unternehmers
 
-<Card title="Sachverhalt der Quelle" tone="accent">
+<Fall station={"6"} form={"protokoll"} zeilen={[["Beschwerde", "Max schreibt Anna eine Liste mit Vorwürfen"], ["Preise", "erstens: neue Preise ab Januar hat er aus der Zeitung erfahren; drei Kunden mit alten Preisen angeboten"], ["Aufträge", "zweitens: drei von ihm vermittelte Großprojekte abgelehnt; Mitteilung erst nach sechs Wochen, ohne Grund"], ["Hosting", "drittens: Hosting seit Monaten ausgebucht; niemand hat es ihm gesagt"], ["Projekte", "die Großprojekte lagen außerhalb seiner Abschlussvollmacht; Anna lehnte ab, weil die Kunden Individualsoftware wollten, die die GmbH nicht mehr anbietet"]]}>
 
-
-
-<p>Max schreibt Anna eine Liste mit Vorwürfen – erstens: neue Preise ab Januar hat er aus der Zeitung erfahren; drei Kunden mit alten Preisen</p>
-
-<p>angeboten – zweitens: drei von ihm vermittelte Großprojekte abgelehnt; Mitteilung erst nach sechs Wochen, ohne</p>
-
-<p>Grund – drittens: Hosting seit Monaten ausgebucht; niemand hat es ihm gesagt – die Großprojekte lagen außerhalb seiner Abschlussvollmacht; Anna lehnte ab, weil die Kunden</p>
-
-<p>Individualsoftware wollten, die die GmbH nicht mehr anbietet</p>
-
-</Card>
-
-<Exercise title="Station 6 · Max beschwert sich: die Pflichten des Unternehmers · Folie 26" question="Frage A: Musste die GmbH Max die neuen Preislisten geben und ihn über die Auslastung im Hosting informieren? Frage B: Durfte die GmbH die drei vermittelten Großprojekte ablehnen?">
+<Exercise title="Station 6 · Max beschwert sich: die Pflichten des Unternehmers · Folie 26" question={<><p>{"Frage A: Musste die GmbH Max die neuen Preislisten geben und ihn über die Auslastung im Hosting informieren?"}</p><p>{"Frage B: Durfte die GmbH die drei vermittelten Großprojekte ablehnen?"}</p></>}>
 
 <p>A: Ja. Neue Preislisten sind erforderliche Unterlagen (§ 86a Abs. 1 HGB); die erhebliche Einschränkung der Hosting-Kapazität ist unverzüglich mitzuteilen (§ 86a Abs. 2 Satz 3 HGB). Beides wurde verletzt.</p>
 
@@ -493,43 +236,21 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 </Exercise>
 
+</Fall>
+
 {/* source: VL5 Folie 27 */}
 
-### Station 6 · Die Normen
-
-<Diagram title="§ 86a HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 27 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 86a HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"erforderliche Unterlagen ·<br/>Muster, Zeichnungen,<br/>Preislisten, Werbedrucksachen,<br/>AGB (Abs. 1)\"]\nC0_1[\"Annahme oder Ablehnung<br/>mitteilen · unverzüglich (Abs.<br/>2 S. 2)\"]\nC0_0 ~~~ C0_1\nC0_2[\"erheblich geringerer Umfang ·<br/>unverzüglich unterrichten (Abs.<br/>2 S. 3)\"]\nC0_1 ~~~ C0_2\nend\nend\nR[\"Rechtsfolge Pflichten des<br/>Unternehmers; Verletzung:<br/>Schadensersatz\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 5 · Folie 27"} normen={[{"norm": "§ 86a HGB", "tb": ["erforderliche Unterlagen · Muster, Zeichnungen, Preislisten, Werbedrucksachen, AGB (Abs. 1)", "Annahme oder Ablehnung mitteilen · unverzüglich (Abs. 2 S. 2)", "erheblich geringerer Umfang · unverzüglich unterrichten (Abs. 2 S. 3)"], "folge": "Pflichten des Unternehmers; Verletzung: Schadensersatz", "plus": "·"}]} />
 
 {/* source: VL5 Folie 28 */}
 
-### Station 6 · Die Pflichten des Unternehmers
+#### Lösungsskizze · Die Pflichten des Unternehmers
 
-<DataTable caption="Folie 28 · Fallprüfung" columns={[{"key": "c0", "label": "Sachverhalt"}, {"key": "c1", "label": "Prüfung"}, {"key": "c2", "label": "Ergebnis"}]} rows={[{"c0": "Neue Preislisten nicht übergeben", "c1": "§ 86a Abs. 1: erforderliche Unterlagen", "c2": "verletzt"}, {"c0": "Hosting ausgebucht, nicht mitgeteilt", "c1": "§ 86a Abs. 2 S. 3: erheblich geringerer Umfang → unverzüglich", "c2": "verletzt"}, {"c0": "Drei Großprojekte abgelehnt", "c1": "unternehmerische Freiheit; sachlicher Grund, keine Willkür", "c2": "zulässig"}, {"c0": "Ablehnung nach sechs Wochen mitgeteilt", "c1": "§ 86a Abs. 2 S. 2: unverzüglich", "c2": "verletzt"}]} />
-
-<p>Außerdem: Abrechnung monatlich, höchstens vierteljährlich, und Buchauszug (§ 87c) · Bezirksprovision bei zugewiesenem Bezirk (§ 87 Abs. 2)</p>
+<Spruch titel={"Folie 28 · Fallprüfung"} note={"Außerdem: Abrechnung monatlich, höchstens vierteljährlich, und Buchauszug (§ 87c) · Bezirksprovision bei zugewiesenem Bezirk (§ 87 Abs. 2)"} form={"liste"} zeilen={[["Neue Preislisten nicht übergeben", "§ 86a Abs. 1: erforderliche Unterlagen", "verletzt"], ["Hosting ausgebucht, nicht mitgeteilt", "§ 86a Abs. 2 S. 3: erheblich geringerer Umfang → unverzüglich", "verletzt"], ["Drei Großprojekte abgelehnt", "unternehmerische Freiheit; sachlicher Grund, keine Willkür", "zulässig"], ["Ablehnung nach sechs Wochen mitgeteilt", "§ 86a Abs. 2 S. 2: unverzüglich", "verletzt"]]} />
 
 {/* source: VL5 Folie 29 */}
 
-
-<Callout type="merksatz">
-
-<p>Der Unternehmer muss den Handelsvertreter mit Unterlagen ausstatten und informieren (§ 86a HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Vermittelte Geschäfte darf er frei ablehnen, aber nicht willkürlich, und er muss die Entscheidung unverzüglich mitteilen.</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Über drohende Einschränkungen seines Geschäfts muss er den Handelsvertreter unverzüglich unterrichten.</p>
-
-</Callout>
-
-
+<Fazit saetze={["Der Unternehmer muss den Handelsvertreter mit Unterlagen ausstatten und informieren (§ 86a HGB).", "Vermittelte Geschäfte darf er frei ablehnen, aber nicht willkürlich, und er muss die Entscheidung unverzüglich mitteilen.", "Über drohende Einschränkungen seines Geschäfts muss er den Handelsvertreter unverzüglich unterrichten."]} form={"spalten"} />
 <SourceNote>Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 5 · Folien 14–29</SourceNote>
 </section>
 
@@ -541,17 +262,11 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 ### Station 7 · Drei Posten auf der Abrechnung: der Provisionsanspruch
 
-<Card title="Sachverhalt der Quelle" tone="accent">
+<Rechnung cap={"Drei Aufträge in Max’ Abrechnung"} max={18} rows={[{"z": "9.000 €", "l": "Café Sonne · von Max abgeschlossen", "von": 0, "bis": 9, "tone": "a"}, {"z": "6.000 €", "l": "Bäckerei Huber · direkt online bestellt", "von": 0, "bis": 6, "tone": "t"}, {"z": "18.000 €", "l": "Bistro Bella · unbezahlt", "von": 0, "bis": 18, "tone": "o"}]} />
 
+<Fall station={"7"} form={"szenen"} zeilen={[["Forderung", "Max verlangt Provision für drei Posten des letzten Quartals"], ["Café Sonne", "Café Sonne: von Max im Namen der GmbH abgeschlossen, 9.000 €; geliefert und bezahlt"], ["Bäckerei Huber", "Bäckerei Huber: Josef Huber, von Max vor einem Jahr geworben, bestellt ein zweites Paket über 6.000 € direkt im Onlineshop; Max nicht beteiligt"], ["Bistro Bella", "Bistro Bella: 18.000 €, geliefert, nicht bezahlt; Inkassobüro: bei Bella ist nichts mehr zu holen"], ["Abrechnung", "Buchhaltung will nur für Café Sonne zahlen: „Huber hat online bestellt, und Bella hat nicht gezahlt.“"]]} />
 
-
-<p>Max verlangt Provision für drei Posten des letzten Quartals – Café Sonne: von Max im Namen der GmbH abgeschlossen, 9.000 €; geliefert und bezahlt – Bäckerei Huber: Josef Huber, von Max vor einem Jahr geworben, bestellt ein zweites Paket über</p>
-
-<p>6.000 € direkt im Onlineshop; Max nicht beteiligt – Bistro Bella: 18.000 €, geliefert, nicht bezahlt; Inkassobüro: bei Bella ist nichts mehr zu holen – Buchhaltung will nur für Café Sonne zahlen: „Huber hat online bestellt, und Bella hat nicht gezahlt.“</p>
-
-</Card>
-
-<Exercise title="Station 7 · Drei Posten auf der Abrechnung: der Provisionsanspruch · Folie 30" question="Frage A: Hat Max Anspruch auf Provision für Café Sonne und für die Online-Nachbestellung der Bäckerei Huber? Frage B: Hat er Anspruch auf Provision für das Geschäft mit Bistro Bella?">
+<Exercise title="Station 7 · Drei Posten auf der Abrechnung: der Provisionsanspruch · Folie 30" question={<><p>{"Frage A: Hat Max Anspruch auf Provision für Café Sonne und für die Online-Nachbestellung der Bäckerei Huber?"}</p><p>{"Frage B: Hat er Anspruch auf Provision für das Geschäft mit Bistro Bella?"}</p></>}>
 
 <p>A: Café Sonne: 8 % von 9.000 € = 720 €. Huber: 8 % von 6.000 € = 480 €, weil ein gleichartiges Folgegeschäft mit einem von Max geworbenen Kunden auch ohne neue Mitwirkung provisionspflichtig ist (§ 87 Abs. 1 HGB). Zusammen 1.200 €.</p>
 
@@ -561,45 +276,19 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 {/* source: VL5 Folie 31 */}
 
-### Station 7 · Die Normen
-
-<Diagram title="§ 87 Abs. 1 HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 31 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 87 Abs. 1 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Geschäft während des<br/>Vertragsverhältnisses ·<br/>Abschluss in der Vertragszeit\"]\nC0_1[\"auf seine Tätigkeit<br/>zurückzuführen · mitursächlich\"]\nC0_0 ~~~ C0_1\nC0_2[\"oder mit geworbenem Kunden<br/>gleicher Art · Folgegeschäft,<br/>auch ohne Mitwirkung\"]\nC0_1 ~~~ C0_2\nend\nend\nR[\"Rechtsfolge Provisionsanspruch<br/>dem Grunde nach\"]\nG --> R"} />
-
-<Diagram title="§ 87a Abs. 1, 2 HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 31 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 87a Abs. 1, 2 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Ausführung durch den<br/>Unternehmer · Abs. 1: Anspruch<br/>entsteht\"]\nC0_1[\"Dritter leistet nicht · steht<br/>fest (Abs. 2): Anspruch<br/>entfällt\"]\nC0_0 ~~~ C0_1\nend\nend\nR[\"Rechtsfolge Erfolgsvergütung\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 5 · Folie 31"} normen={[{"norm": "§ 87 Abs. 1 HGB", "tb": ["Geschäft während des Vertragsverhältnisses · Abschluss in der Vertragszeit", "auf seine Tätigkeit zurückzuführen · mitursächlich", "oder mit geworbenem Kunden gleicher Art · Folgegeschäft, auch ohne Mitwirkung"], "folge": "Provisionsanspruch dem Grunde nach", "plus": "·"}, {"norm": "§ 87a Abs. 1, 2 HGB", "tb": ["Ausführung durch den Unternehmer · Abs. 1: Anspruch entsteht", "Dritter leistet nicht · steht fest (Abs. 2): Anspruch entfällt"], "folge": "Erfolgsvergütung", "plus": "·"}]} />
 
 {/* source: VL5 Folie 32 */}
 
-### Station 7 · Der Provisionsanspruch
+#### Lösungsskizze · Der Provisionsanspruch
 
-<Diagram title="Station 7 · Der Provisionsanspruch" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 32" minWidth="content" height={190} chart={"flowchart LR\nN0[\"HV-Vertrag\"]\nN1[\"Geschäft während der Laufzeit\"]\nN2[\"Ursächlichkeit oder geworbener<br/>Kunde\"]\nN3[\"Ausführung durch den Unternehmer\"]\nN4[\"keine feststehende Nichtleistung\"]\nN0 --> N1\nN1 --> N2\nN2 --> N3\nN3 --> N4"} />
+<Kette titel={"Station 7 · Der Provisionsanspruch"} quelle={"Wirtschaftsrecht 2 · Vorlesung 5 · Folie 32"} schritte={["HV-Vertrag", "Geschäft während der Laufzeit", "Ursächlichkeit oder geworbener Kunde", "Ausführung durch den Unternehmer", "keine feststehende Nichtleistung"]} fuegung={["→", "→", "→", "→"]} />
 
-<DataTable caption="Folie 32 · Fallprüfung" columns={[{"key": "c0", "label": "Sachverhalt"}, {"key": "c1", "label": "Prüfung"}, {"key": "c2", "label": "Ergebnis"}]} rows={[{"c0": "Café Sonne, 9.000 €", "c1": "von Max abgeschlossen, geliefert, bezahlt", "c2": "720 €"}, {"c0": "Huber online, 6.000 €", "c1": "von Max geworbener Kunde, Geschäft gleicher Art (§ 87 Abs. 1 S. 1 Alt. 2)", "c2": "480 €"}, {"c0": "Bistro Bella, 18.000 €", "c1": "Kunde leistet feststehend nicht (§ 87a Abs. 2)", "c2": "entfällt"}]} />
-
-<p>Ergebnis: 1.200 € · ohne Abrede zur Höhe: üblicher Satz (§ 87b)</p>
+<Spruch titel={"Folie 32 · Fallprüfung"} note={"Ergebnis: 1.200 € · ohne Abrede zur Höhe: üblicher Satz (§ 87b)"} form={"liste"} zeilen={[["Café Sonne, 9.000 €", "von Max abgeschlossen, geliefert, bezahlt", "720 €"], ["Huber online, 6.000 €", "von Max geworbener Kunde, Geschäft gleicher Art (§ 87 Abs. 1 S. 1 Alt. 2)", "480 €"], ["Bistro Bella, 18.000 €", "Kunde leistet feststehend nicht (§ 87a Abs. 2)", "entfällt"]]} />
 
 {/* source: VL5 Folie 33 */}
 
-
-<Callout type="merksatz">
-
-<p>Provision gibt es für Geschäfte, die auf die Tätigkeit des Handelsvertreters zurückgehen, und für Folgegeschäfte mit Kunden, die er geworben hat (§ 87 Abs. 1 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Der Anspruch entsteht mit der Ausführung durch den Unternehmer und entfällt, wenn feststeht, dass der Kunde nicht leistet (§ 87a HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Fehlt eine Abrede zur Höhe, gilt der übliche Satz (§ 87b HGB).</p>
-
-</Callout>
-
-
+<Fazit saetze={["Provision gibt es für Geschäfte, die auf die Tätigkeit des Handelsvertreters zurückgehen, und für Folgegeschäfte mit Kunden, die er geworben hat (§ 87 Abs. 1 HGB).", "Der Anspruch entsteht mit der Ausführung durch den Unternehmer und entfällt, wenn feststeht, dass der Kunde nicht leistet (§ 87a HGB).", "Fehlt eine Abrede zur Höhe, gilt der übliche Satz (§ 87b HGB)."]} form={"spalten"} />
 <SourceNote>Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 5 · Folien 30–33</SourceNote>
 </section>
 
@@ -611,19 +300,9 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 ### Station 8 · „Ab sofort nicht mehr“: ordentliche und fristlose Kündigung
 
-<Card title="Sachverhalt der Quelle" tone="accent">
+<Fall station={"8"} form={"zeit"} zeilen={[["Anlass", "trotz schriftlicher Abmahnung im Frühjahr (Station 4) verkauft Max weiter CloudNext-Pakete an Kunden der GmbH; drei neue Fälle"], ["15. September", "15. September: Anna kündigt als Geschäftsführerin „fristlos, hilfsweise zum nächstmöglichen Termin“"], ["Vertragszeit", "Vertrag seit dem 1. April vor zweieinhalb Jahren, auf unbestimmte Zeit"], ["Einwand", "Max: „Fristlos geht nicht. Ich habe Anspruch auf eine Kündigungsfrist.“"], ["Anspruch", "Max: „Und Sie schulden mir die Provision, die mir dadurch entgeht.“"]]}>
 
-
-
-<p>trotz schriftlicher Abmahnung im Frühjahr (Station 4) verkauft Max weiter CloudNext-Pakete</p>
-
-<p>an Kunden der GmbH; drei neue Fälle – 15. September: Anna kündigt als Geschäftsführerin „fristlos, hilfsweise zum nächstmöglichen</p>
-
-<p>Termin“ – Vertrag seit dem 1. April vor zweieinhalb Jahren, auf unbestimmte Zeit – Max: „Fristlos geht nicht. Ich habe Anspruch auf eine Kündigungsfrist.“ – Max: „Und Sie schulden mir die Provision, die mir dadurch entgeht.“</p>
-
-</Card>
-
-<Exercise title="Station 8 · „Ab sofort nicht mehr“: ordentliche und fristlose Kündigung · Folie 34" question="Frage A: Ist die fristlose Kündigung wirksam? Frage B: Wann hätte der Vertrag bei einer ordentlichen Kündigung geendet?">
+<Exercise title="Station 8 · „Ab sofort nicht mehr“: ordentliche und fristlose Kündigung · Folie 34" question={<><p>{"Frage A: Ist die fristlose Kündigung wirksam?"}</p><p>{"Frage B: Wann hätte der Vertrag bei einer ordentlichen Kündigung geendet?"}</p></>}>
 
 <p>A: Wiederholte Konkurrenz trotz Abmahnung ist ein wichtiger Grund für die fristlose Kündigung am 15. September (§ 89a Abs. 1 HGB). Das Recht ist unabdingbar; bei Pflichtverletzungen ist regelmäßig eine Abmahnung erforderlich. Schadensersatz schuldet nach § 89a Abs. 2 HGB die Seite, die den Grund zu vertreten hat; hier kann die GmbH fordern.</p>
 
@@ -631,89 +310,32 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 </Exercise>
 
+</Fall>
+
 {/* source: VL5 Folie 35 */}
 
-### Station 8 · Die Normen
-
-<Diagram title="§ 89a Abs. 1 HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 35 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 89a Abs. 1 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Kündigung durch einen Teil ·<br/>ohne Einhaltung einer Frist\"]\nC0_1[\"wichtiger Grund · Fortsetzung<br/>bis Fristende unzumutbar\"]\nC0_0 ~~~ C0_1\nC0_2[\"Abmahnung (ungeschrieben) · bei<br/>Pflichtverletzung in der Regel<br/>vorher erforderlich\"]\nC0_1 ~~~ C0_2\nend\nend\nR[\"Rechtsfolge fristlose<br/>Kündigung; Schadensersatz (Abs.<br/>2)\"]\nG --> R"} />
-
-<Diagram title="§ 89 Abs. 1 HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 35 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 89 Abs. 1 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Vertrag auf unbestimmte Zeit ·<br/>ordentliche Kündigung\"]\nC0_1[\"Frist nach Vertragsjahr · 1<br/>Monat im 1., 2 im 2., 3 im 3.<br/>bis 5., dann 6\"]\nC0_0 ~~~ C0_1\nC0_2[\"Monatsende · zum Schluss eines<br/>Kalendermonats\"]\nC0_1 ~~~ C0_2\nend\nend\nR[\"Rechtsfolge Ende zum<br/>Fristablauf\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 5 · Folie 35"} normen={[{"norm": "§ 89a Abs. 1 HGB", "tb": ["Kündigung durch einen Teil · ohne Einhaltung einer Frist", "wichtiger Grund · Fortsetzung bis Fristende unzumutbar", "Abmahnung (ungeschrieben) · bei Pflichtverletzung in der Regel vorher erforderlich"], "folge": "fristlose Kündigung; Schadensersatz (Abs. 2)", "plus": "·"}, {"norm": "§ 89 Abs. 1 HGB", "tb": ["Vertrag auf unbestimmte Zeit · ordentliche Kündigung", "Frist nach Vertragsjahr · 1 Monat im 1., 2 im 2., 3 im 3. bis 5., dann 6", "Monatsende · zum Schluss eines Kalendermonats"], "folge": "Ende zum Fristablauf", "plus": "·"}]} />
 
 {/* source: VL5 Folie 36 */}
 
-### Station 8 · Ordentliche und fristlose Kündigung
+#### Lösungsskizze · Ordentliche und fristlose Kündigung
 
-<Columns count={3}>
-<Card>
+<Fristenstaffel />
 
-<p>1. Jahr 1 Monat</p>
-
-</Card>
-<Card>
-
-<p>2. Jahr 2 Monate</p>
-
-</Card>
-<Card>
-
-<p>3. bis 5. Jahr 3 Monate</p>
-
-</Card>
-<Card>
-
-<p>ab 6. Jahr 6 Monate</p>
-
-</Card>
-</Columns>
-
-<DataTable caption="Folie 36 · Fallprüfung" columns={[{"key": "c0", "label": "Sachverhalt"}, {"key": "c1", "label": "Prüfung"}, {"key": "c2", "label": "Ergebnis"}]} rows={[{"c0": "Fristlos am 15. September", "c1": "Konkurrenz trotz Abmahnung → wichtiger Grund (§ 89a Abs. 1)", "c2": "wirksam"}, {"c0": "Hilfsweise ordentlich", "c1": "drittes Jahr: 3 Monate → 15.12. → Monatsende", "c2": "31.12."}, {"c0": "Max verlangt Schadensersatz", "c1": "§ 89a Abs. 2: zahlt, wer den Grund zu vertreten hat", "c2": "GmbH kann fordern"}]} />
-
-<p>jeweils zum Monatsende (§ 89 Abs. 1 S. 3) · für den Unternehmer nicht kürzer als für den HV (§ 89 Abs. 2)</p>
+<Naht titel={"Folie 36 · Fallprüfung"} note={"jeweils zum Monatsende (§ 89 Abs. 1 S. 3) · für den Unternehmer nicht kürzer als für den HV (§ 89 Abs. 2)"} koepfe={["Sachverhalt", "Prüfung"]} zeilen={[["Fristlos am 15. September", "Konkurrenz trotz Abmahnung → wichtiger Grund (§ 89a Abs. 1)", "wirksam", "neutral"], ["Hilfsweise ordentlich", "drittes Jahr: 3 Monate → 15.12. → Monatsende", "31.12.", "neutral"], ["Max verlangt Schadensersatz", "§ 89a Abs. 2: zahlt, wer den Grund zu vertreten hat", "GmbH kann fordern", "neutral"]]} />
 
 {/* source: VL5 Folie 37 */}
 
-
-<Callout type="merksatz">
-
-<p>Ordentlich kündigen lässt sich nur mit den gestaffelten Mindestfristen des § 89 HGB, jeweils zum Monatsende.</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Aus wichtigem Grund kann jeder Teil fristlos kündigen; das Recht ist unabdingbar, setzt aber in der Regel eine Abmahnung voraus (§ 89a Abs. 1 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Wer den Kündigungsgrund zu vertreten hat, schuldet Schadensersatz (§ 89a Abs. 2 HGB).</p>
-
-</Callout>
-
-
+<Fazit saetze={["Ordentlich kündigen lässt sich nur mit den gestaffelten Mindestfristen des § 89 HGB, jeweils zum Monatsende.", "Aus wichtigem Grund kann jeder Teil fristlos kündigen; das Recht ist unabdingbar, setzt aber in der Regel eine Abmahnung voraus (§ 89a Abs. 1 HGB).", "Wer den Kündigungsgrund zu vertreten hat, schuldet Schadensersatz (§ 89a Abs. 2 HGB)."]} form={"leit"} />
 {/* source: VL5 Folie 38 */}
 
 ### Station 9 · Max verlangt 40.000 Euro: der Ausgleichsanspruch
 
-<Card title="Sachverhalt der Quelle" tone="accent">
+<Rechnung cap={"Ausgleich und Provisionen im Vergleich"} max={42} rows={[{"z": "30.000 €", "l": "Erstes Vertragsjahr", "von": 0, "bis": 30, "tone": "a"}, {"z": "36.000 €", "l": "Zweites Vertragsjahr", "von": 0, "bis": 36, "tone": "t"}, {"z": "42.000 €", "l": "Laufendes Vertragsjahr · hochgerechnet", "von": 0, "bis": 42, "tone": "o"}, {"z": "40.000 €", "l": "Geforderter Ausgleich", "von": 0, "bis": 40, "tone": "p"}]} />
 
+<Fall station={"9"} form={"protokoll"} zeilen={[["Anwalt", "Max’ Anwalt: Max hat der GmbH 60 neue Kunden gebracht, die weiter bestellen; er verlangt einen Ausgleich von 40.000 €"], ["Buchhaltung", "Buchhaltung verweist auf die Urkunde zu Max’ Vertrag: „Ein Ausgleichsanspruch ist ausgeschlossen.“"], ["Anna", "Anna fragt ihren Steuerberater: Was gälte bei einer ordentlichen Kündigung, weil die GmbH ohnehin auf einen Onlineshop umstellt, ohne weitere Pflichtverletzungen von Max?"], ["Provisionen", "Max’ Provisionen: 1. Vertragsjahr 30.000 €, 2. Vertragsjahr 36.000 €, laufendes Jahr hochgerechnet 42.000 €"]]}>
 
-
-<p>Max’ Anwalt: Max hat der GmbH 60 neue Kunden gebracht, die weiter bestellen; er verlangt einen</p>
-
-<p>Ausgleich von 40.000 € – Buchhaltung verweist auf die Urkunde zu Max’ Vertrag: „Ein Ausgleichsanspruch ist</p>
-
-<p>ausgeschlossen.“ – Anna fragt ihren Steuerberater: Was gälte bei einer ordentlichen Kündigung, weil die GmbH ohnehin</p>
-
-<p>auf einen Onlineshop umstellt, ohne weitere Pflichtverletzungen von Max? – Max’ Provisionen: 1. Vertragsjahr 30.000 €, 2. Vertragsjahr 36.000 €, laufendes Jahr hochgerechnet</p>
-
-<p>42.000 €</p>
-
-</Card>
-
-<Exercise title="Station 9 · Max verlangt 40.000 Euro: der Ausgleichsanspruch · Folie 38" question="Frage A: Steht Max nach der fristlosen Kündigung ein Ausgleich zu? Frage B: Was gälte bei einer ordentlichen Kündigung wegen der Umstellung auf den Onlineshop, und wie hoch wäre der Ausgleich höchstens?">
+<Exercise title="Station 9 · Max verlangt 40.000 Euro: der Ausgleichsanspruch · Folie 38" question={<><p>{"Frage A: Steht Max nach der fristlosen Kündigung ein Ausgleich zu?"}</p><p>{"Frage B: Was gälte bei einer ordentlichen Kündigung wegen der Umstellung auf den Onlineshop, und wie hoch wäre der Ausgleich höchstens?"}</p></>}>
 
 <p>A: Die Voraus-Ausschlussklausel ist unwirksam (§ 89b Abs. 4 Satz 1 HGB). Trotzdem ist der Ausgleich im Hauptfall gesetzlich ausgeschlossen, weil wegen schuldhafter Konkurrenz aus wichtigem Grund gekündigt wurde (§ 89b Abs. 3 Nr. 2 HGB).</p>
 
@@ -721,54 +343,33 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 </Exercise>
 
+</Fall>
+
 {/* source: VL5 Folie 39 */}
 
-### Station 9 · Die Normen
-
-<Diagram title="§ 89b Abs. 1 HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 39 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 89b Abs. 1 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Vertragsverhältnis beendet ·<br/>gleich auf welche Weise\"]\nC0_1[\"erhebliche Vorteile des<br/>Unternehmers · aus Geschäften<br/>mit vom Handelsvertreter<br/>geworbenen Kunden (Nr. 1)\"]\nC0_0 ~~~ C0_1\nC0_2[\"Billigkeit · insbesondere<br/>entgehende Provisionen (Nr. 2)\"]\nC0_1 ~~~ C0_2\nend\nend\nR[\"Rechtsfolge angemessener<br/>Ausgleich\"]\nG --> R"} />
-
-<Diagram title="§ 89b Abs. 2 bis 4 HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 39 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 89b Abs. 2 bis 4 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Höchstbetrag · eine<br/>Jahresprovision im Durchschnitt<br/>der letzten fünf Jahre (Abs. 2)\"]\nC0_1[\"kein Ausschlussgrund · z. B.<br/>Kündigung wegen schuldhaften<br/>Verhaltens (Abs. 3 Nr. 2)\"]\nC0_0 ~~~ C0_1\nC0_2[\"geltend gemacht binnen eines<br/>Jahres · im Voraus nicht<br/>ausschließbar (Abs. 4)\"]\nC0_1 ~~~ C0_2\nend\nend\nR[\"Rechtsfolge Grenzen des<br/>Anspruchs\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 5 · Folie 39"} normen={[{"norm": "§ 89b Abs. 1 HGB", "tb": ["Vertragsverhältnis beendet · gleich auf welche Weise", "erhebliche Vorteile des Unternehmers · aus Geschäften mit vom Handelsvertreter geworbenen Kunden (Nr. 1)", "Billigkeit · insbesondere entgehende Provisionen (Nr. 2)"], "folge": "angemessener Ausgleich", "plus": "·"}, {"norm": "§ 89b Abs. 2 bis 4 HGB", "tb": ["Höchstbetrag · eine Jahresprovision im Durchschnitt der letzten fünf Jahre (Abs. 2)", "kein Ausschlussgrund · z. B. Kündigung wegen schuldhaften Verhaltens (Abs. 3 Nr. 2)", "geltend gemacht binnen eines Jahres · im Voraus nicht ausschließbar (Abs. 4)"], "folge": "Grenzen des Anspruchs", "plus": "·"}]} />
 
 {/* source: VL5 Folie 40 */}
 
-### Station 9 · Der Ausgleichsanspruch
+#### Lösungsskizze · Der Ausgleichsanspruch
 
-<Diagram title="Station 9 · Der Ausgleichsanspruch" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 40" minWidth="content" height={190} chart={"flowchart LR\nN0[\"Vertrag beendet\"]\nN1[\"erhebliche Vorteile aus neuen<br/>Kunden (Nr. 1)\"]\nN2[\"Billigkeit, v. a. entgehende<br/>Provisionen (Nr. 2)\"]\nN3[\"kein Ausschluss (Abs. 3)\"]\nN4[\"Ausgleich\"]\nN0 ~~~ N1\nN1 ~~~ N2\nN2 ~~~ N3\nN3 --> N4"} />
+<Kette titel={"Station 9 · Der Ausgleichsanspruch"} quelle={"Wirtschaftsrecht 2 · Vorlesung 5 · Folie 40"} schritte={["Vertrag beendet", "erhebliche Vorteile aus neuen Kunden (Nr. 1)", "Billigkeit, v. a. entgehende Provisionen (Nr. 2)", "kein Ausschluss (Abs. 3)", "Ausgleich"]} fuegung={["+", "+", "+", "→"]} />
 
-<DataTable caption="Folie 40 · Fallprüfung" columns={[{"key": "c0", "label": "Sachverhalt"}, {"key": "c1", "label": "Prüfung"}, {"key": "c2", "label": "Ergebnis"}]} rows={[{"c0": "Klausel „Ausgleich ausgeschlossen“", "c1": "im Voraus unzulässig (Abs. 4 S. 1)", "c2": "unwirksam"}, {"c0": "Fristlose Kündigung wegen schuldhafter Konkurrenz", "c1": "Abs. 3 Nr. 2", "c2": "kein Ausgleich"}, {"c0": "Variante: ordentliche Kündigung (Onlineshop)", "c1": "Voraussetzungen erfüllt; Konkurrenz mindert nach Billigkeit", "c2": "Ausgleich"}]} />
+<Spruch titel={"Folie 40 · Fallprüfung"} form={"spalten"} zeilen={[["Klausel „Ausgleich ausgeschlossen“", "im Voraus unzulässig (Abs. 4 S. 1)", "unwirksam"], ["Fristlose Kündigung wegen schuldhafter Konkurrenz", "Abs. 3 Nr. 2", "kein Ausgleich"], ["Variante: ordentliche Kündigung (Onlineshop)", "Voraussetzungen erfüllt; Konkurrenz mindert nach Billigkeit", "Ausgleich"]]} />
 
 <Callout type="merksatz">
 
-<Formula title="Höchstbetrag (Abs. 2) · Folie 40" expr={"\\frac{30.000 + 36.000 + 42.000}{3} = 36.000\\,\\text{€}"} />
+<Formula title="Höchstbetrag (Abs. 2) · Folie 40" expr={"\\frac{30.000 + 36.000 + 42.000}{3} = 36.000\\,\\text{EUR}"} />
 
 <p>Geltend machen binnen eines Jahres (Abs. 4 S. 2).</p>
 
 </Callout>
 
+<Ausgleichsrechner />
 
 {/* source: VL5 Folie 41 */}
 
-
-<Callout type="merksatz">
-
-<p>Nach Vertragsende erhält der Handelsvertreter einen Ausgleich, wenn der Unternehmer aus den geworbenen Kunden erhebliche Vorteile hat und die Zahlung der Billigkeit entspricht (§ 89b Abs. 1 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Höchstens eine durchschnittliche Jahresprovision; geltend zu machen binnen eines Jahres; im Voraus nicht ausschließbar.</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Ausgeschlossen bei Eigenkündigung ohne Anlass und bei fristloser Kündigung wegen schuldhaften Verhaltens (§ 89b Abs. 3 HGB).</p>
-
-</Callout>
-
-
+<Fazit saetze={["Nach Vertragsende erhält der Handelsvertreter einen Ausgleich, wenn der Unternehmer aus den geworbenen Kunden erhebliche Vorteile hat und die Zahlung der Billigkeit entspricht (§ 89b Abs. 1 HGB).", "Höchstens eine durchschnittliche Jahresprovision; geltend zu machen binnen eines Jahres; im Voraus nicht ausschließbar.", "Ausgeschlossen bei Eigenkündigung ohne Anlass und bei fristloser Kündigung wegen schuldhaften Verhaltens (§ 89b Abs. 3 HGB)."]} form={"spalten"} />
 <SourceNote>Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 5 · Folien 34–41</SourceNote>
 </section>
 
@@ -780,19 +381,9 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 ### Station 10 · Kundenliste und Wettbewerbsabrede: was nach Vertragsende gilt
 
-<Card title="Sachverhalt der Quelle" tone="accent">
+<Fall station={"10"} form={"zeit"} zeilen={[["Urkunde", "Urkunde zu Max’ Vertrag: drei Jahre nach Vertragsende kein Vertrieb von Website-Paketen für Wettbewerber in Bayern; keine Entschädigung"], ["Aushändigung", "Anna hat die Urkunde unterschrieben, Max hat sie erhalten"], ["Eine Woche später", "eine Woche nach der fristlosen Kündigung ruft Max Kunden der GmbH an, nun für CloudNext"], ["Kundendaten", "er nutzt eine Kundenliste, die er vor seinem Ausscheiden aus dem Kundensystem der GmbH exportiert hat: Ansprechpartner, Vertragslaufzeiten, Preise"], ["Anna", "Anna überlegt, ob sie Max an der Wettbewerbsabrede festhält, auch wenn das Geld kostet"]]}>
 
-
-
-<p>Urkunde zu Max’ Vertrag: drei Jahre nach Vertragsende kein Vertrieb von Website-Paketen für Wettbewerber</p>
-
-<p>in Bayern; keine Entschädigung – Anna hat die Urkunde unterschrieben, Max hat sie erhalten – eine Woche nach der fristlosen Kündigung ruft Max Kunden der GmbH an, nun für CloudNext – er nutzt eine Kundenliste, die er vor seinem Ausscheiden aus dem Kundensystem der GmbH exportiert hat:</p>
-
-<p>Ansprechpartner, Vertragslaufzeiten, Preise – Anna überlegt, ob sie Max an der Wettbewerbsabrede festhält, auch wenn das Geld kostet</p>
-
-</Card>
-
-<Exercise title="Station 10 · Kundenliste und Wettbewerbsabrede: was nach Vertragsende gilt · Folie 42" question="Frage A: Darf Max die exportierte Kundenliste für CloudNext nutzen? Frage B: Bindet die Wettbewerbsabrede Max, muss die GmbH dafür zahlen, und kann sie sich davon lösen?">
+<Exercise title="Station 10 · Kundenliste und Wettbewerbsabrede: was nach Vertragsende gilt · Folie 42" question={<><p>{"Frage A: Darf Max die exportierte Kundenliste für CloudNext nutzen?"}</p><p>{"Frage B: Bindet die Wettbewerbsabrede Max, muss die GmbH dafür zahlen, und kann sie sich davon lösen?"}</p></>}>
 
 <p>A: Die exportierte Kundenliste mit Ansprechpartnern, Laufzeiten und Preisen darf Max nicht für CloudNext verwerten (§ 90 HGB; Geschäftsgeheimnisschutz). Grundsätzlich ist Konkurrenz nach Vertragsende erlaubt, Geheimnisverwertung bleibt verboten.</p>
 
@@ -800,20 +391,15 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 </Exercise>
 
+</Fall>
+
 {/* source: VL5 Folie 43 */}
 
-### Station 10 · Die Normen
-
-<Diagram title="§ 90 HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 43 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 90 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Geheimnis · nicht offenkundig,<br/>wertvoll, geschützt\"]\nC0_1[\"anvertraut oder bekannt · durch<br/>die Tätigkeit\"]\nC0_0 ~~~ C0_1\nC0_2[\"Verwertung, Mitteilung · auch<br/>nach Vertragsende\"]\nC0_1 ~~~ C0_2\nC0_3[\"gegen Berufsauffassung · eines<br/>ordentlichen Kaufmanns\"]\nC0_2 ~~~ C0_3\nend\nend\nR[\"Rechtsfolge verboten\"]\nG --> R"} />
-
-<Diagram title="§ 90a Abs. 1 HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 43 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 90a Abs. 1 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Wettbewerbsabrede ·<br/>Beschränkung nach Vertragsende\"]\nC0_1[\"Schriftform, Urkunde · vom<br/>Unternehmer unterzeichnet,<br/>ausgehändigt\"]\nC0_0 ~~~ C0_1\nC0_2[\"höchstens zwei Jahre · ab<br/>Vertragsende\"]\nC0_1 ~~~ C0_2\nC0_3[\"Bezirk, Kunden, Produkte · nur<br/>der bisherigen Tätigkeit\"]\nC0_2 ~~~ C0_3\nend\nend\nR[\"Rechtsfolge wirksam;<br/>angemessene Entschädigung<br/>geschuldet\"]\nG --> R"} />
-
-<Diagram title="§ 90a Abs. 3 HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 43 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 90a Abs. 3 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Kündigung aus wichtigem Grund ·<br/>wegen schuldhaften Verhaltens<br/>des anderen Teils\"]\nC0_1[\"schriftliche Lossagung · binnen<br/>eines Monats nach der Kündigung\"]\nC0_0 ~~~ C0_1\nend\nend\nR[\"Rechtsfolge Abrede entfällt\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 5 · Folie 43"} normen={[{"norm": "§ 90 HGB", "tb": ["Geheimnis · nicht offenkundig, wertvoll, geschützt", "anvertraut oder bekannt · durch die Tätigkeit", "Verwertung, Mitteilung · auch nach Vertragsende", "gegen Berufsauffassung · eines ordentlichen Kaufmanns"], "folge": "verboten", "plus": "·"}, {"norm": "§ 90a Abs. 1 HGB", "tb": ["Wettbewerbsabrede · Beschränkung nach Vertragsende", "Schriftform, Urkunde · vom Unternehmer unterzeichnet, ausgehändigt", "höchstens zwei Jahre · ab Vertragsende", "Bezirk, Kunden, Produkte · nur der bisherigen Tätigkeit"], "folge": "wirksam; angemessene Entschädigung geschuldet", "plus": "·"}, {"norm": "§ 90a Abs. 3 HGB", "tb": ["Kündigung aus wichtigem Grund · wegen schuldhaften Verhaltens des anderen Teils", "schriftliche Lossagung · binnen eines Monats nach der Kündigung"], "folge": "Abrede entfällt", "plus": "·"}]} />
 
 {/* source: VL5 Folie 44 */}
 
-### Station 10 · Was nach Vertragsende gilt
+#### Lösungsskizze · Was nach Vertragsende gilt
 
 <Callout type="merksatz">
 
@@ -821,32 +407,11 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 </Callout>
 
-<DataTable caption="Folie 44 · Fallprüfung" columns={[{"key": "c0", "label": "Sachverhalt"}, {"key": "c1", "label": "Prüfung"}, {"key": "c2", "label": "Ergebnis"}]} rows={[{"c0": "Exportierte Kundenliste nutzen", "c1": "Geschäftsgeheimnis verwertet (§ 90; GeschGehG)", "c2": "verboten"}, {"c0": "Abrede drei Jahre", "c1": "höchstens zwei Jahre (§ 90a Abs. 1 S. 2)", "c2": "2 Jahre"}, {"c0": "„Keine Entschädigung“", "c1": "angemessene Entschädigung zwingend (Abs. 1 S. 3, Abs. 4)", "c2": "geschuldet"}, {"c0": "Lossagung durch die GmbH", "c1": "Kündigung wegen schuldhaften Verhaltens → binnen eines Monats (Abs. 3)", "c2": "bis 15.10."}]} />
-
-<p>Annas Wahl: Verbot halten und zahlen – oder lossagen; Max bleibt an § 90 gebunden</p>
+<Spruch titel={"Folie 44 · Fallprüfung"} note={"Annas Wahl: Verbot halten und zahlen – oder lossagen; Max bleibt an § 90 gebunden"} form={"liste"} zeilen={[["Exportierte Kundenliste nutzen", "Geschäftsgeheimnis verwertet (§ 90; GeschGehG)", "verboten"], ["Abrede drei Jahre", "höchstens zwei Jahre (§ 90a Abs. 1 S. 2)", "2 Jahre"], ["„Keine Entschädigung“", "angemessene Entschädigung zwingend (Abs. 1 S. 3, Abs. 4)", "geschuldet"], ["Lossagung durch die GmbH", "Kündigung wegen schuldhaften Verhaltens → binnen eines Monats (Abs. 3)", "bis 15.10."]]} />
 
 {/* source: VL5 Folie 45 */}
 
-
-<Callout type="merksatz">
-
-<p>Nach Vertragsende darf der Handelsvertreter konkurrieren, aber keine Geschäftsgeheimnisse verwerten (§ 90 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Eine Wettbewerbsabrede braucht Schriftform und Urkunde, gilt höchstens zwei Jahre und kostet immer eine angemessene Entschädigung (§ 90a Abs. 1 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Wer aus wichtigem Grund wegen schuldhaften Verhaltens kündigt, kann sich binnen eines Monats lossagen (§ 90a Abs. 3 HGB).</p>
-
-</Callout>
-
-
+<Fazit saetze={["Nach Vertragsende darf der Handelsvertreter konkurrieren, aber keine Geschäftsgeheimnisse verwerten (§ 90 HGB).", "Eine Wettbewerbsabrede braucht Schriftform und Urkunde, gilt höchstens zwei Jahre und kostet immer eine angemessene Entschädigung (§ 90a Abs. 1 HGB).", "Wer aus wichtigem Grund wegen schuldhaften Verhaltens kündigt, kann sich binnen eines Monats lossagen (§ 90a Abs. 3 HGB)."]} form={"leit"} />
 <SourceNote>Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 5 · Folien 42–45</SourceNote>
 </section>
 
@@ -858,25 +423,9 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 ### Station 11 · Makler, Vertragshändler, Franchise: die Verwandten des Handelsvertreters
 
-<Card title="Sachverhalt der Quelle" tone="accent">
+<Fall station={"11"} form={"szenen"} zeilen={[["Bedarf", "Rechenzentrum: die GmbH will gebrauchte Server vom Insolvenzverwalter der insolventen HanseHost GmbH, Hamburg, kaufen"], ["Makler", "Kontakt über Karl Kraus: gewerblicher Vermittler für IT-Anlagen, tätig für Käufer und Verkäufer, nur für dieses eine Geschäft; keine Abrede über die Vergütung"], ["DigitalHaus", "DigitalHaus GmbH, Augsburg, vertreibt seit fünf Jahren den Shop-Baukasten der GmbH"], ["Lizenzkauf", "DigitalHaus kauft Lizenzen bei der GmbH und verkauft sie im eigenen Namen und auf eigene Rechnung weiter"], ["Vertrag", "vertraglich in das Vertriebssystem eingebunden; muss bei Vertragsende die Kundendaten an die GmbH übergeben"], ["Kündigung", "die GmbH kündigt ordentlich; DigitalHaus verlangt einen Ausgleich"]]} />
 
-
-
-<p>Rechenzentrum: die GmbH will gebrauchte Server vom Insolvenzverwalter der insolventen HanseHost GmbH, Hamburg, kaufen</p>
-
-<p>Kontakt über Karl Kraus: gewerblicher Vermittler für IT-Anlagen, tätig für Käufer und Verkäufer, nur für dieses eine Geschäft; keine Abrede über die Vergütung</p>
-
-<p>DigitalHaus GmbH, Augsburg, vertreibt seit fünf Jahren den Shop-Baukasten der GmbH</p>
-
-<p>DigitalHaus kauft Lizenzen bei der GmbH und verkauft sie im eigenen Namen und auf eigene Rechnung weiter</p>
-
-<p>vertraglich in das Vertriebssystem eingebunden; muss bei Vertragsende die Kundendaten an die GmbH übergeben</p>
-
-<p>die GmbH kündigt ordentlich; DigitalHaus verlangt einen Ausgleich</p>
-
-</Card>
-
-<Exercise title="Station 11 · Makler, Vertragshändler, Franchise: die Verwandten des Handelsvertreters · Folie 46" question="Frage A: Ist Kraus Handelsvertreter, und wer schuldet ihm die Vergütung? Frage B: Kann DigitalHaus als Vertragshändlerin einen Ausgleich nach § 89b HGB verlangen?">
+<Exercise title="Station 11 · Makler, Vertragshändler, Franchise: die Verwandten des Handelsvertreters · Folie 46" question={<><p>{"Frage A: Ist Kraus Handelsvertreter, und wer schuldet ihm die Vergütung?"}</p><p>{"Frage B: Kann DigitalHaus als Vertragshändlerin einen Ausgleich nach § 89b HGB verlangen?"}</p></>}>
 
 <p>A: Kraus ist bei einmaliger Vermittlung Handelsmakler (§ 93 HGB), weil er nicht ständig betraut ist. Ohne Lohnvereinbarung trägt jede Partei vorbehaltlich Ortsgebrauchs die Hälfte (§ 99 HGB).</p>
 
@@ -886,82 +435,42 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 {/* source: VL5 Folie 47 */}
 
-### Station 11 · Die Normen
-
-<Diagram title="§ 93 Abs. 1 HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 47 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 93 Abs. 1 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"gewerbsmäßig · planmäßig,<br/>entgeltlich\"]\nC0_1[\"Vermittlung von Verträgen für<br/>andere · über Gegenstände des<br/>Handelsverkehrs\"]\nC0_0 ~~~ C0_1\nC0_2[\"nicht ständig betraut ·<br/>Einzelauftrag\"]\nC0_1 ~~~ C0_2\nend\nend\nR[\"Rechtsfolge Handelsmakler\"]\nG --> R"} />
-
-<Diagram title="§ 99 HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 47 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 99 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"keine Vereinbarung über den<br/>Lohn · wer zahlt, offen\"]\nend\nend\nR[\"Rechtsfolge jede Partei zur<br/>Hälfte (vorbehaltlich<br/>Ortsgebrauch)\"]\nG --> R"} />
-
-<Diagram title="§ 89b HGB analog" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 47 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 89b HGB analog\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Eingliederung · in die<br/>Absatzorganisation des<br/>Herstellers\"]\nC0_1[\"Pflicht zur Überlassung des<br/>Kundenstamms · bei Vertragsende\"]\nC0_0 ~~~ C0_1\nend\nend\nR[\"Rechtsfolge Ausgleich auch für<br/>den Vertragshändler\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 5 · Folie 47"} normen={[{"norm": "§ 93 Abs. 1 HGB", "tb": ["gewerbsmäßig · planmäßig, entgeltlich", "Vermittlung von Verträgen für andere · über Gegenstände des Handelsverkehrs", "nicht ständig betraut · Einzelauftrag"], "folge": "Handelsmakler", "plus": "·"}, {"norm": "§ 99 HGB", "tb": ["keine Vereinbarung über den Lohn · wer zahlt, offen"], "folge": "jede Partei zur Hälfte (vorbehaltlich Ortsgebrauch)", "plus": "·"}, {"norm": "§ 89b HGB analog", "tb": ["Eingliederung · in die Absatzorganisation des Herstellers", "Pflicht zur Überlassung des Kundenstamms · bei Vertragsende"], "folge": "Ausgleich auch für den Vertragshändler", "plus": "·"}]} />
 
 {/* source: VL5 Folie 48 */}
 
-### Station 11 · Makler, Vertragshändler, Franchise
+#### Lösungsskizze · Makler, Vertragshändler, Franchise
 
-<DataTable caption="Folie 48 · Fallprüfung" columns={[{"key": "c0", "label": "Sachverhalt"}, {"key": "c1", "label": "Prüfung"}, {"key": "c2", "label": "Ergebnis"}]} rows={[{"c0": "Kraus: vermittelt einmalig Server", "c1": "nicht ständig betraut → Handelsmakler (§ 93)", "c2": "Makler"}, {"c0": "Vergütung nicht vereinbart", "c1": "§ 99: jede Partei die Hälfte", "c2": "½ + ½"}, {"c0": "DigitalHaus: eigener Name, eigene Rechnung", "c1": "eingegliedert + Pflicht zur Übergabe der Kundendaten → § 89b analog", "c2": "analog"}, {"c0": "Handelsvertreter fremder Name, fremde Rechnung", "c1": "Vertragshändler eigener Name, eigene Rechnung", "c2": "Franchisenehmer eigener Name + System des Gebers"}]} />
+<Spruch titel={"Folie 48 · Fallprüfung"} note={"Für Vertragshändler und Franchise gibt es keine gesetzlichen Sonderregeln"} form={"spalten"} zeilen={[["Kraus: vermittelt einmalig Server", "nicht ständig betraut → Handelsmakler (§ 93)", "Makler"], ["Vergütung nicht vereinbart", "§ 99: jede Partei die Hälfte", "½ + ½"], ["DigitalHaus: eigener Name, eigene Rechnung", "eingegliedert + Pflicht zur Übergabe der Kundendaten → § 89b analog", "analog"]]} />
 
-<p>Für Vertragshändler und Franchise gibt es keine gesetzlichen Sonderregeln</p>
+<Points title="Abgrenzung der Folie 48" items={["Handelsvertreter: fremder Name, fremde Rechnung", "Vertragshändler: eigener Name, eigene Rechnung", "Franchisenehmer: eigener Name + System des Gebers"]} />
 
 {/* source: VL5 Folie 49 */}
 
-
-<Callout type="merksatz">
-
-<p>Der Handelsmakler vermittelt, ohne ständig betraut zu sein; ohne Vereinbarung zahlen beide Parteien je die Hälfte seines Lohns (§§ 93, 99 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Vertragshändler und Franchisenehmer handeln im eigenen Namen und auf eigene Rechnung.</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Ein eingegliederter Vertragshändler, der den Kundenstamm überlassen muss, kann einen Ausgleich entsprechend § 89b HGB verlangen.</p>
-
-</Callout>
-
-
+<Fazit saetze={["Der Handelsmakler vermittelt, ohne ständig betraut zu sein; ohne Vereinbarung zahlen beide Parteien je die Hälfte seines Lohns (§§ 93, 99 HGB).", "Vertragshändler und Franchisenehmer handeln im eigenen Namen und auf eigene Rechnung.", "Ein eingegliederter Vertragshändler, der den Kundenstamm überlassen muss, kann einen Ausgleich entsprechend § 89b HGB verlangen."]} form={"spalten"} />
 {/* source: VL5 Folie 50 */}
 
 ### Absatzmittler im Vergleich
 
-<Card title="Zusammenfassung der Stationen 1 bis 11">
+<Compare caption="Zusammenfassung der Stationen 1 bis 11 · Folie 50" columns={["Modell", "Handelt in wessen Namen?", "Auf wessen Rechnung?", "Bindung", "Ausgleich § 89b"]} verdicts={[4]} rows={[
+  ["Angestellter Außendienst", "des Unternehmers", "des Unternehmers", "Arbeitsvertrag", "nein (Arbeitsrecht)"],
+  ["Handelsvertreter", "vermittelt oder im Namen des Unternehmers", "des Unternehmers", "ständig betraut", "ja"],
+  ["Handelsmakler", "vermittelt für beide Seiten", "der Parteien", "Einzelfall", "nein"],
+  ["Vertragshändler", "im eigenen Namen", "eigene", "eingegliedert", "analog möglich"],
+  ["Franchisenehmer", "im eigenen Namen", "eigene", "System, Gebühr", "analog umstritten"]
+]} />
 
+<Callout type="info" title="Rekonstruktion">
 
+Die Tabelle der Folie 50 lag nur als zeilenweise extrahierter Text vor; die Spaltenzuordnung folgt der Kopfzeile Modell · Name · Rechnung · Bindung · Ausgleich.
 
-<p>Modell Handelt in wessen Namen? Auf wessen Rechnung? Bindung Ausgleich § 89b</p>
-
-<p>Angestellter Außendienst des Unternehmers des Unternehmers Arbeitsvertrag nein (Arbeitsrecht)</p>
-
-<p>Handelsvertreter vermittelt oder im Namen des Unternehmers</p>
-
-<p>des Unternehmers ständig betraut ja</p>
-
-<p>Handelsmakler vermittelt für beide Seiten der Parteien Einzelfall nein</p>
-
-<p>Vertragshändler im eigenen Namen eigene eingegliedert analog möglich</p>
-
-<p>Franchisenehmer im eigenen Namen eigene System, Gebühr analog umstritten</p>
-
-</Card>
+</Callout>
 
 {/* source: VL5 Folie 51 */}
 
 ### Station 12 · Gesamtfall: Der Vertrag für Max’ Nachfolgerin
 
-<Card title="Sachverhalt der Quelle" tone="accent">
-
-
-
-<p>Nora Neumann: erfahrene selbständige Vertriebsberaterin, eigenes Büro in Landsberg; soll Max’</p>
-
-<p>Bezirk übernehmen – Klausel 1: arbeitet ausschließlich für die GmbH, Bürozeiten 9 bis 17 Uhr – Klausel 2: Ausgleich nach § 89b HGB ausgeschlossen – Klausel 3: Kündigungsfrist für die GmbH zwei Wochen – Klausel 4: Haftung für alle Zahlungsausfälle ihrer Kunden – Klausel 5: Wettbewerbsverbot nach Vertragsende drei Jahre, ohne Entschädigung</p>
-
-</Card>
+<Schreiben titel={"Vertragsentwurf für die Nachfolge von Max"} kopf={[["Nora", "Nora Neumann: erfahrene selbständige Vertriebsberaterin, eigenes Büro in Landsberg; soll Max’ Bezirk übernehmen"], ["Klausel 1", "Klausel 1: arbeitet ausschließlich für die GmbH, Bürozeiten 9 bis 17 Uhr"], ["Klausel 2", "Klausel 2: Ausgleich nach § 89b HGB ausgeschlossen"], ["Klausel 3", "Klausel 3: Kündigungsfrist für die GmbH zwei Wochen"], ["Klausel 4", "Klausel 4: Haftung für alle Zahlungsausfälle ihrer Kunden"], ["Klausel 5", "Klausel 5: Wettbewerbsverbot nach Vertragsende drei Jahre, ohne Entschädigung"]]} />
 
 <Exercise title="Station 12 · Gesamtfall: Der Vertrag für Max’ Nachfolgerin · Folie 51" question="Frage: Welche Klauseln in Annas Entwurf halten, und welche nicht?">
 
@@ -973,78 +482,28 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 {/* source: VL5 Folie 52 */}
 
-### Station 12 · Die Normen
-
-<Diagram title="§ 84 Abs. 2 HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 52 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 84 Abs. 2 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Bürozeiten, Ausschließlichkeit<br/>· gefährden die Selbständigkeit\"]\nend\nend\nR[\"Rechtsfolge Risiko: Angestellte\"]\nG --> R"} />
-
-<Diagram title="§§ 89, 89b Abs. 4 HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 52 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§§ 89, 89b Abs. 4 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Kündigungsfrist,<br/>Ausgleichsausschluss · zwingend<br/>zugunsten des Handelsvertreters\"]\nend\nend\nR[\"Rechtsfolge unwirksam\"]\nG --> R"} />
-
-<Diagram title="§§ 86b, 90a HGB" source="Wirtschaftsrecht 2 · Vorlesung 5 · Folie 52 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§§ 86b, 90a HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Delkredere, Wettbewerbsverbot ·<br/>nur begrenzt, schriftlich,<br/>gegen Vergütung\"]\nend\nend\nR[\"Rechtsfolge in der Fassung des<br/>Entwurfs unwirksam\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 5 · Folie 52"} normen={[{"norm": "§ 84 Abs. 2 HGB", "tb": ["Bürozeiten, Ausschließlichkeit · gefährden die Selbständigkeit"], "folge": "Risiko: Angestellte", "plus": "·"}, {"norm": "§§ 89, 89b Abs. 4 HGB", "tb": ["Kündigungsfrist, Ausgleichsausschluss · zwingend zugunsten des Handelsvertreters"], "folge": "unwirksam", "plus": "·"}, {"norm": "§§ 86b, 90a HGB", "tb": ["Delkredere, Wettbewerbsverbot · nur begrenzt, schriftlich, gegen Vergütung"], "folge": "in der Fassung des Entwurfs unwirksam", "plus": "·"}]} />
 
 {/* source: VL5 Folie 53 */}
 
-### Station 12 · Gesamtfall: der neue Vertrag
+#### Lösungsskizze · Gesamtfall: der neue Vertrag
 
-<Card title="Station 12, Nora Neumann · §§ 84 bis 90a HGB">
-
-
-
-<p>Klausel Norm Bewertung</p>
-
-<p>Bürozeiten 9–17 Uhr, exklusiv § 84 Abs. 2 gefährlich: Angestellte?</p>
-
-<p>Ausgleich ausgeschlossen § 89b Abs. 4 S. 1 unwirksam</p>
-
-<p>Kündigungsfrist zwei Wochen § 89 Abs. 1, 2 unwirksam</p>
-
-<p>Haftung für alle Ausfälle § 86b unzulässig (pauschal, Form)</p>
-
-<p>Wettbewerbsverbot 3 Jahre, ohne Entschädigung § 90a 2 Jahre, Entschädigung geschuldet</p>
-
-<p>Ergänzen: Bezirk · Provision und Abrechnung · Vollmacht · Berichtswege · Urkunde (§ 85)</p>
-
-</Card>
+<Tafel titel={"Station 12, Nora Neumann · §§ 84 bis 90a HGB · Folie 53"} note={"Ergänzen: Bezirk · Provision und Abrechnung · Vollmacht · Berichtswege · Urkunde (§ 85)"} spalten={["Klausel", "Norm", "Bewertung"]} zeilen={[["Bürozeiten 9–17 Uhr, exklusiv", "§ 84 Abs. 2", "gefährlich: Angestellte?"], ["Ausgleich ausgeschlossen", "§ 89b Abs. 4 S. 1", "unwirksam"], ["Kündigungsfrist zwei Wochen", "§ 89 Abs. 1, 2", "unwirksam"], ["Haftung für alle Ausfälle", "§ 86b", "unzulässig (pauschal, Form)"], ["Wettbewerbsverbot 3 Jahre, ohne Entschädigung", "§ 90a", "2 Jahre, Entschädigung geschuldet"]]} />
 
 {/* source: VL5 Folie 54 */}
 
-
-<Callout type="merksatz">
-
-<p>Die meisten Schutzvorschriften des Handelsvertreterrechts sind zwingend zugunsten des Handelsvertreters.</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Kein Ausschluss des Ausgleichs im Voraus, keine kürzeren Fristen, kein pauschales Delkredere, keine unbezahlte Wettbewerbsabrede.</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Wer den Handelsvertreter wie einen Angestellten führt, riskiert, dass er einer wird.</p>
-
-</Callout>
-
-
+<Fazit saetze={["Die meisten Schutzvorschriften des Handelsvertreterrechts sind zwingend zugunsten des Handelsvertreters.", "Kein Ausschluss des Ausgleichs im Voraus, keine kürzeren Fristen, kein pauschales Delkredere, keine unbezahlte Wettbewerbsabrede.", "Wer den Handelsvertreter wie einen Angestellten führt, riskiert, dass er einer wird."]} form={"spalten"} />
 {/* source: VL5 Folie 55 */}
 
 ### Ausblick · Handelsgeschäfte und Handelskauf (Vorlesung 6)
 
 <Card title="Was als Nächstes kommt">
 
-
-
-<p>– Nora Neumann telefoniert mit einem neuen Kunden und schickt danach eine E-Mail: „Wie besprochen bestätigen wir Ihnen den Auftrag.“ Der Kunde schweigt. Ist er gebunden? Das kaufmännische Bestätigungsschreiben und das Schweigen des Kaufmanns (§ 362 HGB)</p>
-
-<p>– Wann ist ein Geschäft ein Handelsgeschäft (§§ 343 bis 345 HGB), und was gilt, wenn nur eine Seite Kaufmann ist?</p>
-
-<p>– Handelsbrauch, Sorgfalt, Vertragsstrafe, Bürgschaft ohne Schriftform, Zinsen ab Fälligkeit, Abtretung trotz Abtretungsverbot, gutgläubiger Erwerb und Zurückbehaltungsrecht (§§ 346 bis 372 HGB)</p>
-
-<p>– Der Handelskauf: Annahmeverzug und Selbsthilfeverkauf, Fixhandelskauf und die Rüge nach § 377 HGB – die Klammer zu Vorlesung 1</p>
-
-<p>– Vorbereitung: §§ 343 bis 381 HGB einmal lesen; Frage mitbringen: Wann haben Sie zuletzt auf eine E-Mail nicht geantwortet, und hätte das rechtliche Folgen haben können?</p>
+- Nora Neumann telefoniert mit einem neuen Kunden und schickt danach eine E-Mail: „Wie besprochen bestätigen wir Ihnen den Auftrag.“ Der Kunde schweigt. Ist er gebunden? Das kaufmännische Bestätigungsschreiben und das Schweigen des Kaufmanns (§ 362 HGB)
+- Wann ist ein Geschäft ein Handelsgeschäft (§§ 343 bis 345 HGB), und was gilt, wenn nur eine Seite Kaufmann ist?
+- Handelsbrauch, Sorgfalt, Vertragsstrafe, Bürgschaft ohne Schriftform, Zinsen ab Fälligkeit, Abtretung trotz Abtretungsverbot, gutgläubiger Erwerb und Zurückbehaltungsrecht (§§ 346 bis 372 HGB)
+- Der Handelskauf: Annahmeverzug und Selbsthilfeverkauf, Fixhandelskauf und die Rüge nach § 377 HGB – die Klammer zu Vorlesung 1
+- Vorbereitung: §§ 343 bis 381 HGB einmal lesen; Frage mitbringen: Wann haben Sie zuletzt auf eine E-Mail nicht geantwortet, und hätte das rechtliche Folgen haben können?
 
 </Card>
 

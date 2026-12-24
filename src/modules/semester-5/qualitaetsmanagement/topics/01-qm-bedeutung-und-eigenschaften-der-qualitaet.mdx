@@ -1,4 +1,10 @@
+import { Zielwandel, Kostenvergleich, Fehlerkosten } from './studio-qm1/Lesespuren.jsx';
 import shiftLock from '../assets/01-shift-lock.png';
+import { meta } from './01-qm-bedeutung-und-eigenschaften-der-qualitaet.js';
+import { QmTopic } from './design/QmTopic.jsx';
+import { Bezug, Begriff, Buehne, Faecher, Gegen, GleisVersatz, Kette, Rand, Register, Stufen, Zeitstrahl } from './studio-qm1/kitb.jsx';
+
+<QmTopic meta={meta}>
 
 <section id="qm1-veranstaltung-lernziele-und-vorlesungsstruktur">
 
@@ -12,7 +18,7 @@ Quellenangaben nennen zuerst die **PDF-Seite**, dann die gedruckte Folie. Ab PDF
 
 ### Prüfung und Benotung
 
-<DataTable caption="Angaben der Veranstaltung, Quellenstand Oktober 2025 (PDF 5 / Folie 5)" columns={[
+<Register art="blatt" caption="Angaben der Veranstaltung, Quellenstand Oktober 2025 (PDF 5 / Folie 5)" columns={[
   { key: 'merkmal', label: 'Merkmal' }, { key: 'angabe', label: 'Angabe' },
 ]} rows={[
   { merkmal: 'Art', angabe: 'Klausur' },
@@ -25,75 +31,75 @@ Quellenangaben nennen zuerst die **PDF-Seite**, dann die gedruckte Folie. Ab PDF
 
 ### Kompetenzen laut Modulhandbuch
 
-<Columns count={3}>
-<Card title="Grundlagen und Anwendung" tone="accent">
+<Buehne art="drei">
+<Rand title="Grundlagen und Anwendung">
 
 - Grundlagen des Qualitätsmanagements verstehen und **praxisbezogen anwenden**.
 - Unterschiedliche Qualitätsmanagementsysteme und deren Durchführung kennen.
 
-</Card>
-<Card title="Umfassendes Qualitätsmanagement / TQM" tone="purple">
+</Rand>
+<Rand title="Umfassendes Qualitätsmanagement / TQM">
 
 - Vertiefte Kenntnisse umfassender QM-Systeme in Unternehmen im Sinne des TQM.
 - Konzepte, Strategien und Managementinstrumente kennen; **TQM-Prozesse steuern**.
 - Mit Qualitätspreisen und Bewertungsmodellen vertraut sein.
 
-</Card>
-<Card title="Globale QM-Systeme" tone="teal">
+</Rand>
+<Rand title="Globale QM-Systeme">
 
 - Globale Qualitätsmanagementsysteme sowie deren Umsetzung und Bedeutung in Unternehmen kennen.
 - Mit Konzepten und Lösungsvarianten globaler QM-Systeme vertraut sein.
 
-</Card>
-</Columns>
+</Rand>
+</Buehne>
 
 ### Vorlesungsstruktur
 
 Der Überblick trägt im Skript **Kapitelnummer 0**. Die folgenden Karten erhalten die Kapitelgruppen und ihre Unterpunkte von PDF-Seiten 2–4; Kapitel 1 wird auf PDF-Seiten 8–9 nochmals eröffnet.
 
-<Columns count={2}>
-<Card title="0 · Überblick">
+<Buehne>
+<Rand title="0 · Überblick">
 
 - Informationen zur Veranstaltung.
 
-</Card>
-<Card title="1 · Bedeutung der Qualität" tone="accent">
+</Rand>
+<Rand title="1 · Bedeutung der Qualität">
 
 - Qualität als Erfolgsfaktor.
 - Entwicklungstendenzen.
 - Erfolgsfaktoren der Unternehmensführung.
 
-</Card>
-<Card title="2 · Qualität und ihre Eigenschaften">
+</Rand>
+<Rand title="2 · Qualität und ihre Eigenschaften">
 
 - Eigenschaften der Qualität.
 - Einflussfaktoren der Qualität.
 - Bewertungsprinzip der Qualität.
 
-</Card>
-<Card title="3 · Prinzip des Qualitätsmanagements">
+</Rand>
+<Rand title="3 · Prinzip des Qualitätsmanagements">
 
 - Elemente des Qualitätsmanagements.
 - Ebenen des Qualitätsmanagements.
 - Aufgaben des Qualitätsmanagements.
 - Qualitätslenkung.
 
-</Card>
-<Card title="4 · Prozessmanagement">
+</Rand>
+<Rand title="4 · Prozessmanagement">
 
 - Basis des Prozessmanagements.
 - Prozesse definieren, bewerten, lenken.
 - Prozesskettenabsicherung.
 
-</Card>
-<Card title="5 · Strategien zur Qualitäts- und Prozessoptimierung">
+</Rand>
+<Rand title="5 · Strategien zur Qualitäts- und Prozessoptimierung">
 
 - Ziele und ihre Abhängigkeit.
 - Kontinuierlicher Verbesserungsprozess.
 - Six Sigma.
 
-</Card>
-<Card title="6 · Qualitätstechniken">
+</Rand>
+<Rand title="6 · Qualitätstechniken">
 
 - FMEA (Fehlermöglichkeits- und Einflussanalyse).
 - QFD (Quality Function Deployment).
@@ -101,15 +107,15 @@ Der Überblick trägt im Skript **Kapitelnummer 0**. Die folgenden Karten erhalt
 - Poka Yoke.
 - BSC (Balanced Score Card).
 
-</Card>
-<Card title="7 · Qualitätswerkzeuge">
+</Rand>
+<Rand title="7 · Qualitätswerkzeuge">
 
 - Elementare Qualitätswerkzeuge (Q7).
 - Sieben Managementwerkzeuge (M7).
 - Zusammenwirken von QT und QW.
 
-</Card>
-<Card title="8 · Normen, Richtlinien und Qualitätsmanagementsysteme">
+</Rand>
+<Rand title="8 · Normen, Richtlinien und Qualitätsmanagementsysteme">
 
 - Aufgaben und Arten von Normen.
 - Gründe, Aufbau und Einführung von QM-Systemen.
@@ -117,8 +123,8 @@ Der Überblick trägt im Skript **Kapitelnummer 0**. Die folgenden Karten erhalt
 - Integrierte Managementsysteme.
 - TQM und Business Excellence.
 
-</Card>
-</Columns>
+</Rand>
+</Buehne>
 
 ### Literaturauswahl aus dem Modulhandbuch
 
@@ -147,12 +153,7 @@ Kapitel 1 behandelt **Qualität als Erfolgsfaktor**, **Entwicklungstendenzen** u
 
 ### Faktor der Wettbewerbsfähigkeit
 
-<Diagram title="Qualität und Wettbewerbsfähigkeit" minWidth={620} source="PDF 10 / Folie 10" chart={`flowchart TB
-  Q["Qualität – Faktor der Wettbewerbsfähigkeit"] --> G["Gewinn"]
-  Q --> M["Markterfolg"]
-  Q --> K["Kunde"]
-  Q --> I["Image"]
-`} />
+<Faecher title="Qualität und Wettbewerbsfähigkeit" source="PDF 10 / Folie 10" wurzel="Qualität – Faktor der Wettbewerbsfähigkeit" zweige={[['Gewinn'],['Markterfolg'],['Kunde'],['Image']]} />
 
 Die vier auswärts gerichteten Beziehungen der Quelle verbinden Qualität mit **Gewinn, Markterfolg, Kunde und Image**. Die Abbildung enthält keine numerischen Wirkungsstärken.
 
@@ -1030,6 +1031,8 @@ Die Quelle betrachtet Input und Output im Umfeld von **Markt, Kunden und Allgeme
 
 Die folgenden Säulendiagramme zeigen die **Antwortanteile** „Ja“, „Nein“ und „unbekannt“ in Prozent. Ein Anteil von 29 % bedeutet hier nicht, dass ein einzelnes Unternehmen seine Kosten um 29 % gesenkt hat. Die Quelle nennt **BeVo1.0**, aber keine Stichprobengröße.
 
+<Buehne>
+
 <DataChart title="Verringerung der Fehlerverhütungskosten" type="bar" minWidth={540} height={300} xKey="antwort" xLabel="Kosteneinsparung" yLabel="Prozent" yDomain={[0,60]} yTicks={[0,10,20,30,40,50,60].map(value => ({value,label:String(value)}))} valueLabels data={[
   {antwort:'Ja',anteil:29},{antwort:'Nein',anteil:42},{antwort:'unbekannt',anteil:29},
 ]} series={[{key:'anteil',name:'Antwortanteil (%)'}]} source="PDF 13 und 14 / Folien 13 und 14 · identische Wiederholung · Quelle im Bild: BeVo1.0" />
@@ -1046,6 +1049,8 @@ Die folgenden Säulendiagramme zeigen die **Antwortanteile** „Ja“, „Nein�
   {antwort:'Ja',anteil:32},{antwort:'Nein',anteil:52},{antwort:'unbekannt',anteil:16},
 ]} series={[{key:'anteil',name:'Antwortanteil (%)'}]} source="PDF 17 / Folie 17 · BeVo1.0 · Achsentitel der Quelle beibehalten" />
 
+</Buehne>
+
 <Callout type="warn" title="Besonderheiten der Quelle">
 PDF-Seiten 13 und 14 wiederholen dieselbe Abbildung; sie wird hier einmal mit beiden Belegen gezeigt. Auf PDF-Seite 17 heißt die x-Achse trotz des Titels zur Zeitverkürzung weiterhin **„Kosteneinsparung“**. Diese Beschriftung wurde nicht stillschweigend geändert.
 </Callout>
@@ -1060,30 +1065,23 @@ PDF-Seiten 13 und 14 wiederholen dieselbe Abbildung; sie wird hier einmal mit be
 
 ### Nichtqualität als Unternehmensrisiko
 
-<Card title="Bildbeispiel: Gleisbau ohne passenden Übergang" tone="warning">
+<Buehne art="bild">
+
+<GleisVersatz />
+
+<Rand title="Bildbeispiel: Gleisbau ohne passenden Übergang">
 
 Die Karikatur auf **PDF 18 / Folie 19** zeigt zwei Gleisbautrupps, deren getrennt gebaute Schienen am Übergang nicht zusammenpassen. Ein Zug nähert sich; eine Person steht ratlos am fehlerhaften Anschluss. Das Bild veranschaulicht das Unternehmensrisiko eines nicht funktionsfähigen Gesamtergebnisses trotz einzelner Arbeitsleistungen. Quelle der Karikatur: **Benes, Groh 2012**.
 
-</Card>
+</Rand>
 
-<Diagram title="Nichtqualität an der Schnittstelle zweier Arbeitsabschnitte" source="PDF 18 / Folie 19 · Benes, Groh 2012 · räumliche Kernaussage der Karikatur nativ dargestellt" minWidth={640} chart={`flowchart LR
-  A["Gleisbautrupp 1: Schienenabschnitt"] --- S["Übergang: Schienen passen nicht zusammen"]
-  B["Gleisbautrupp 2: Schienenabschnitt"] --- S
-  Z["Herannahender Zug"] --> S
-  S --- R["Ratlose Person am Anschluss"]
-`} />
+</Buehne>
 
 ### Qualitätsprobleme und ihre Auswirkungen
 
-<Diagram title="F&E-Erfolgsfaktoren und historische Problembeispiele" source="PDF 19 / Folie 20 · Benes, Groh 2011" minWidth={720} chart={`flowchart TB
-  F["Erfolgsfaktoren F&E-Bereich: Leistung / Entwicklungszeit / Kosten / Qualität"] --- A["AUDI AG"]
-  F --- M["Mercedes-Benz AG"]
-  F --- O["OPEL AG"]
-  F --- V["VW AG"]
-  F --- S["Mikro-Compact-Car AG"]
-`} />
+<Kette title="F&E-Erfolgsfaktoren und historische Problembeispiele" source="PDF 19 / Folie 20 · Benes, Groh 2011" schritte={[['Erfolgsfaktoren F&E-Bereich','Leistung / Entwicklungszeit / Kosten / Qualität'],['Herstellerbeispiele','AUDI AG · Mercedes-Benz AG · OPEL AG · VW AG · Mikro-Compact-Car AG']]} />
 
-<DataTable caption="Historische Beispiele der Quelle, keine aktualisierte Herstellerbewertung" columns={[
+<Register art="leiter" caption="Historische Beispiele der Quelle, keine aktualisierte Herstellerbewertung" columns={[
   {key:'hersteller',label:'Hersteller'}, {key:'probleme',label:'Genannte Qualitätsprobleme / Folgen'}, {key:'beleg',label:'Belege der Folie'},
 ]} rows={[
   {hersteller:'AUDI AG',probleme:'Automatikgetriebe unsicher; Airbag löst ungewollt aus; Kindersicherung defekt',beleg:'1, 2, 3'},
@@ -1097,28 +1095,30 @@ Pressebelege der Folie: **1)** Der Spiegel 45/1997; **2)** FAZ 13.10.1997, S. 24
 
 ### Audi USA 1985–1986: Problem, Analyse und Maßnahmen
 
-<Diagram title="Einfluss der Kundenzufriedenheit – Qualitätsproblem der Audi-Modelle" minWidth={700} source="PDF 20 / Folie 21 · Benes, Groh 2011" chart={`flowchart LR
-  P["Qualitätsproblem: unerklärliches Anfahren von Pkw mit Automatikgetriebe"] --> F["Folge: tödlicher Unfall"]
-  F --> A["Analyse laut Folie: kein technischer Defekt; Verwechslung des Brems- und Gaspedals"]
-`} />
+<Kette title="Einfluss der Kundenzufriedenheit – Qualitätsproblem der Audi-Modelle" source="PDF 20 / Folie 21 · Benes, Groh 2011" schritte={[['Qualitätsproblem','unerklärliches Anfahren von Pkw mit Automatikgetriebe'],['Folge','tödlicher Unfall'],['Analyse laut Folie','kein technischer Defekt; Verwechslung des Brems- und Gaspedals']]} />
 
 Die Folie verweist zur Analyse auf **Audi AG, Virginia Polytechnic und das Institut des amerikanischen Verkehrsministeriums**. Die Aussage „kein technischer Defekt“ wird als **Darstellung der Quelle** wiedergegeben.
 
-<Diagram title="Durchgeführte Maßnahmen" minWidth={700} source="PDF 21 / Folie 22 · Benes, Groh 2011" chart={`flowchart TB
-  K["Konstruktive Maßnahme: Entwicklung einer Sperre (Shift Lock)"] --> M["Marktorientierte Maßnahmen: 130.000 Fahrzeuge nachrüsten; 80 Mio. Dollar Werbekampagne; hohe Rabatte auf Neufahrzeuge"]
-  K --> S["Sperre – auf der Folie als mechanisches Bauteil fotografiert"]
-`} />
+<Buehne art="bild">
 
-Das Bauteilfoto zeigt die **entwickelte Sperre**; es enthält keine zusätzliche quantitative Information. Die konstruktive Maßnahme und die marktbezogenen Aufwendungen sind getrennt zu betrachten.
+<div>
 
 <a href={shiftLock} target="_blank" rel="noreferrer" title="Originalfoto der Shift-Lock-Sperre vergrößern" aria-label="Originalfoto vergrößern: mechanische Shift-Lock-Sperre mit Maßstab aus dem Skript">
 <img src={shiftLock} alt="Originalfoto der mechanischen Shift-Lock-Sperre: ein schwarzes Metallbauteil mit kreisförmiger Öffnung und länglichem Hebel, darüber ein Maßstab." />
 Originalfoto der Shift-Lock-Sperre vergrößern
 </a>
 
+Das Bauteilfoto zeigt die **entwickelte Sperre**; es enthält keine zusätzliche quantitative Information. Die konstruktive Maßnahme und die marktbezogenen Aufwendungen sind getrennt zu betrachten.
+
+</div>
+
+<Stufen title="Durchgeführte Maßnahmen" source="PDF 21 / Folie 22 · Benes, Groh 2011" ebenen={[['Konstruktive Maßnahme','Entwicklung einer Sperre (Shift Lock)'],['Sperre','auf der Folie als mechanisches Bauteil fotografiert'],['Marktorientierte Maßnahmen','130.000 Fahrzeuge nachrüsten; 80 Mio. Dollar Werbekampagne; hohe Rabatte auf Neufahrzeuge']]} />
+
+</Buehne>
+
 <SourceNote>Qualitätsmanagement · PDF-Seite 21 / Folie 22 · Benes, Groh 2011 · Weg C: ausschließlich das echte Bauteilfoto zugeschnitten; Maßstab unverändert, keine Maße daraus abgeleitet</SourceNote>
 
-<Card title="Kundenvertrauen und Auswirkungen" tone="negative">
+<Rand title="Kundenvertrauen und Auswirkungen">
 
 - Audi wurde laut Folie die Unterstellung zugeschrieben: **„Ihre Kunden können nicht Auto fahren“**.
 - Misstrauen gegenüber der Aussagerichtigkeit der Techniker.
@@ -1126,7 +1126,7 @@ Originalfoto der Shift-Lock-Sperre vergrößern
 - **Auswirkungen: Imageverlust und Absatzeinbruch.**
 - Mitte März 1986: Berichte im US-Fernsehen über Mängel mit Automatikgetriebe beim Audi 5000.
 
-</Card>
+</Rand>
 
 <DataChart title="Fehler mit Folgen: Auslieferungen von Audi-Modellen in den USA" type="line" minWidth={900} height={360} xKey="jahr" xLabel="Jahr (kategoriale Abstände wie in der Quelle)" yLabel="Auslieferungen" yDomain={[0,90000]} valueLabels data={[
   {jahr:'1985',absatz:74000},{jahr:'86',absatz:58000},{jahr:'88',absatz:22900},{jahr:'90',absatz:21100},
@@ -1140,21 +1140,16 @@ Für **1991 ca. 10.800**, **1993 ca. 14.600** und **1995 ca. 16.300** fehlen ged
 
 ### Qualitätsanforderung und Produkthaftung
 
-<CompareCard items={[
+<Gegen items={[
   {title:'Wirkung und Ursache',accent:'warning',points:['Die Karikatur zeigt ein verunfalltes Auto an einem Baum als Wirkung.', 'Ein defektes Fahrzeugteil ist als Ursache markiert.']},
   {title:'Produzent und Haftung',accent:'accent',points:['Der Produzent wird dem Unfallgeschehen gegenübergestellt.', 'Ein Gerichtsgebäude steht für Haftung. Die vier Begriffe der Quelle sind Wirkung, Ursache, Produzent, Haftung.']},
 ]} />
 
 <SourceNote>Bildbeschreibung zu PDF 23 / Folie 24 · Benes, Groh 2011</SourceNote>
 
-<Diagram title="Qualitätsanforderung und Produkthaftung: vier Begriffe der Quellabbildung" source="PDF 23 / Folie 24 · Benes, Groh 2011 · Begriffsbeziehungen der Karikatur; keine zusätzliche rechtliche Aussage" minWidth={600} chart={`flowchart LR
-  U["Ursache: defektes Fahrzeugteil"] --> W["Wirkung: Unfall"]
-  P["Produzent"] --- H["Haftung: Gericht"]
-  U --- P
-  W --- H
-`} />
+<Bezug title="Qualitätsanforderung und Produkthaftung: vier Begriffe der Quellabbildung" source="PDF 23 / Folie 24 · Benes, Groh 2011 · Begriffsbeziehungen der Karikatur; keine zusätzliche rechtliche Aussage" spalten={['Wirkung: Unfall','Produzent','Haftung: Gericht']} zeilen={[['Ursache: defektes Fahrzeugteil','xx.'],['Wirkung: Unfall','..x'],['Produzent','..x']]} x="in der Abbildung verbunden; Ursache führt zur Wirkung" />
 
-<DataTable caption="Haftung in den USA kann teuer werden – historische Tabelle der Quelle (Beträge in US-Dollar)" columns={[
+<Register art="leiter" caption="Haftung in den USA kann teuer werden – historische Tabelle der Quelle (Beträge in US-Dollar)" columns={[
   {key:'betrag',label:'Betrag'}, {key:'faellig',label:'Fälligkeit'}, {key:'klaeger',label:'Kläger'}, {key:'vorwurf',label:'Vorwurf laut Folie'},
 ]} rows={[
   {betrag:'1,2 Milliarden',faellig:'März 2014',klaeger:'Justizministerium gegen Toyota',vorwurf:'Klemmendes Gaspedal verursacht schwere Unfälle; Vergleich, um Schadensersatzansprüche zu vermeiden.'},
@@ -1183,43 +1178,28 @@ PDF 24 / Folie 25 nennt **„auto-motor-sport 19/99“** als Quelle und enthält
 
 Die Karikatur auf **PDF 25 / Folie 26** zeigt die A-Klasse beim Ausweichen zwischen Pylonen in kippender Lage. Die folgenden Folien behandeln **Qualitätsauswirkungen**, **Rahmenbedingungen** und **Ursachen** unter dem Titel „Unvollständiges Pflichtenheft“.
 
-<Diagram title="A-Klasse – Qualitätsauswirkungen" minWidth={850} source="PDF 26 / Folie 27 · Benes, Groh 2011" chart={`flowchart TB
-  K["Zusätzliche Entwicklungs-, Änderungs- und Umrüstkosten; Umrüstung ausgelieferter Fahrzeuge"] --> S["Gesamtschaden für den Konzern geschätzt: 600 bis 800 Mio. Euro"]
-  E["Mehrausstattungskosten: ESP serienmäßig, geschätzt 100 Mio./Jahr"] --> S
-  M["Zusätzliche Marketingkosten"] --> S
-  G["Entgangener Gewinn durch einst aufpreispflichtiges Extra"] --> S
-  A["Daimler-Aktie verlor vorübergehend bis zu 14 %"] --- I["Imageverlust"]
-  V["Geschätzter Absatzverlust 1998: 20 %"] --- I
-  S --- I
-  R["Marktakzeptanz der A-Klasse; ca. 1,3 Mrd. Euro Investitionen; mehrere Tausend Arbeitsplätze"] -. "?" .-> S
-  P["Modellpolitik: ESP serienmäßig für alle Modelle; Jahresproduktion 700.000 Fahrzeuge"] -. "?" .-> I
-`} />
+<Buehne>
+
+<Faecher title="A-Klasse – Qualitätsauswirkungen: Kosten" source="PDF 26 / Folie 27 · Benes, Groh 2011" zweige={[['Zusätzliche Entwicklungs-, Änderungs- und Umrüstkosten','Umrüstung ausgelieferter Fahrzeuge'],['Mehrausstattungskosten','ESP serienmäßig, geschätzt 100 Mio./Jahr'],['Zusätzliche Marketingkosten'],['Entgangener Gewinn','durch einst aufpreispflichtiges Extra'],['?  Marktakzeptanz der A-Klasse','ca. 1,3 Mrd. Euro Investitionen; mehrere Tausend Arbeitsplätze']]} ziel="Gesamtschaden für den Konzern geschätzt: 600 bis 800 Mio. Euro" />
+
+<Faecher title="A-Klasse – Qualitätsauswirkungen: Ansehen" source="PDF 26 / Folie 27 · Benes, Groh 2011" zweige={[['Gesamtschaden für den Konzern'],['Daimler-Aktie','verlor vorübergehend bis zu 14 %'],['Geschätzter Absatzverlust 1998','20 %'],['?  Modellpolitik','ESP serienmäßig für alle Modelle; Jahresproduktion 700.000 Fahrzeuge']]} ziel="Imageverlust" />
+
+</Buehne>
 
 <Callout type="warn" title="Schätzungen und offene Auswirkungen der Quelle">
 **600–800 Mio. Euro**, **100 Mio./Jahr** und der **Absatzverlust 1998 von 20 %** sind bereits in der Quelle Schätzungen. Bei „100 Mio./Jahr“ nennt die Abbildung **keine Währung**. Die zusätzlichen Beziehungen zu Marktakzeptanz, Investitionen, Arbeitsplätzen und Modellpolitik sind mit **Fragezeichen** versehen; sie sind keine weiteren bezifferten Schadensposten.
 </Callout>
 
-<Diagram title="A-Klasse – Rahmenbedingungen und Ursachen" minWidth={900} source="PDF 27 / Folie 28 · Benes, Groh 2012" chart={`flowchart LR
-  N["Neuentwicklung ohne Erfahrung bei frontgetriebenen Pkw"] --> F["Fahrsimulator – computergestützt"]
-  L["Fehlen des Elch-Ausweichtests im Lastenheft (1)"] --> F
-  N --> E["Verkürzte Erprobungszeit (3)"]
-  L --> E
-  Z["Verkürzte Entwicklungszeit"] --> E
-  U["Unsicherheiten bei Fahrsimulationen"] --> F
-  K["Enge Kostenvorgabe"] --> H["Bewusste Anwendung einer veralteten Hinterachse (2)"]
-  F --> T["Kippen des Fahrzeuges"]
-  E --> T
-  H --> T
-`} />
+<Bezug title="A-Klasse – Rahmenbedingungen und Ursachen" source="PDF 27 / Folie 28 · Benes, Groh 2012" ecke="Rahmenbedingung" spalten={['Fahrsimulator – computergestützt','Verkürzte Erprobungszeit (3)','Bewusste Anwendung einer veralteten Hinterachse (2)']} zeilen={[['Neuentwicklung ohne Erfahrung bei frontgetriebenen Pkw','xx.'],['Fehlen des Elch-Ausweichtests im Lastenheft (1)','xx.'],['Verkürzte Entwicklungszeit','.x.'],['Unsicherheiten bei Fahrsimulationen','x..'],['Enge Kostenvorgabe','..x'],['Folge: Kippen des Fahrzeuges','xxx']]} x="führt zu; unterste Zeile: alle drei führen zum Kippen" />
 
-<Card title="Quellenhinweise zu den Ursachen">
+<Rand title="Quellenhinweise zu den Ursachen">
 
 - **(1)** Erklärung des Vorstandes der Daimler-Benz AG vom **30.10.97**.
 - **(2)** Der Spiegel **45/1997**.
 - **(3)** A-Klasse-Buch Mercedes: Für umfangreiche Untersuchungen mit verschiedenen Achstypen, die normalerweise bei der Konzeption eines völlig neuen Automobils auf dem Programm stehen, **fehlte diesmal die Zeit**.
 - Der Kapitelkopf nennt „Pflichtenheft“, der konkrete fehlende Elch-Ausweichtest wird auf dieser Folie dem **Lastenheft** zugeordnet. Beide Quellbegriffe bleiben erhalten.
 
-</Card>
+</Rand>
 
 <SchematicFigure title="Hinterachskonzepte und Bewegungsrichtungen – schematisch" source="PDF 27 / Folie 28 · Benes, Groh 2012" width={1020} height={385} elements={[
   {
@@ -1724,22 +1704,17 @@ Die Karikatur auf **PDF 25 / Folie 26** zeigt die A-Klasse beim Ausweichen zwisc
   }
 ]} />
 
-<CompareCard items={[
+<Gegen items={[
   {title:'Starre Längslenker-Konstruktion',accent:'warning',points:['Platzsparend.', 'Erlaubt kein Einlenken der Hinterräder bei Kurvenfahrt.', 'Das Wagenheck kann leichter ausbrechen.']},
   {title:'Aufwendigeres Querlenkerprinzip',accent:'accent',points:['Die Hinterräder werden in Kurven zum Mitlenken gezwungen.']},
 ]} />
 
 ### Lufthansa: Ausfall der Computersysteme
 
-<Diagram title="Softwarefehler und seine Auswirkungen" minWidth={740} source="PDF 28 / Folie 29 · Benes, Groh 2011" chart={`flowchart TB
-  Q["Qualitäts-Einflüsse: Testsystem / gründliche Testreihen / produktive Umgebung abbildbar? / hohe Anzahl an Variablen / getestete Software hundertprozentig fehlerfrei?"] --> U["Ursache: Software-Problem, Fehler bei Software-Update am 23.09.04, 4.30 Uhr"]
-  U --> A["Auswirkungen auf den Betrieb"]
-  U --> B["Beeinträchtigungen über das Unternehmen hinaus"]
-  A -.-> B
-`} />
+<Faecher title="Softwarefehler und seine Auswirkungen" source="PDF 28 / Folie 29 · Benes, Groh 2011" wurzel="Qualitäts-Einflüsse" zweige={[['Testsystem'],['gründliche Testreihen'],['produktive Umgebung abbildbar?'],['hohe Anzahl an Variablen'],['getestete Software hundertprozentig fehlerfrei?']]} ziel="Ursache: Software-Problem, Fehler bei Software-Update am 23.09.04, 4.30 Uhr" />
 
-<Columns count={2}>
-<Card title="Auswirkungen" tone="negative">
+<Buehne>
+<Rand title="Auswirkungen">
 
 - **8 Stunden** kein Computersystem.
 - **6.000 Fluggäste** direkt betroffen.
@@ -1750,15 +1725,15 @@ Die Karikatur auf **PDF 25 / Folie 26** zeigt die A-Klasse beim Ausweichen zwisc
 - Einnahmeverluste.
 - Sicherheit … (so offen in der Quelle).
 
-</Card>
-<Card title="Weitere Beeinträchtigungen" tone="warning">
+</Rand>
+<Rand title="Weitere Beeinträchtigungen">
 
 - Steuerung der Flugpläne durch die **Deutsche Flugsicherung (DFS)**.
 - **46 Fluggesellschaften** direkt oder indirekt betroffen.
 - Genannt werden: **British Midland, Austrian Airlines, Eurowings, Lufthansa City Line, Augsburg Airlines, Air Dolomiti, polnische LOT und Lufthansa Cargo**.
 
-</Card>
-</Columns>
+</Rand>
+</Buehne>
 
 <Callout type="examfocus">
 An beiden Beispielen die **Anforderungen und Entwicklungsbedingungen**, die **Prüfung beziehungsweise Erprobung** und die **betrieblichen sowie marktbezogenen Folgen** getrennt erläutern. Die Fragestellungen zur Testumgebung und Fehlerfreiheit sind in der Lufthansa-Folie als Fragen formuliert; die Quelle liefert keinen Beweis hundertprozentiger Fehlerfreiheit.
@@ -1774,7 +1749,7 @@ An beiden Beispielen die **Anforderungen und Entwicklungsbedingungen**, die **Pr
 
 ### Qualitätsgarantie aus der archaischen Zeit
 
-<Card title="Codex Hammurabi, laut Folie ca. 3.700 Jahre alt" tone="accent">
+<Rand title="Codex Hammurabi, laut Folie ca. 3.700 Jahre alt">
 
 - Baut und vollendet ein Baumeister ein Haus, erhält er als Lohn **zwei Shekel Silber für einen Sar**.
 - Ist die Konstruktion nicht stark, stürzt das Haus ein und tötet den Bauherrn, soll der Baumeister getötet werden.
@@ -1782,7 +1757,7 @@ An beiden Beispielen die **Anforderungen und Entwicklungsbedingungen**, die **Pr
 - Kommt ein Sklave des Bauherrn um, soll der Baumeister einen Sklaven gleichen Wertes geben.
 - Wird Eigentum zerstört, soll der Baumeister auf eigene Kosten wiederherstellen, was zerstört wurde.
 
-</Card>
+</Rand>
 
 <Formula title="Einheitenangaben der historischen Quelle" expr="1\,\text{Shekel} = 360\,\text{Weizenkörner} = 9{,}1\,\mathrm{g};\qquad 1\,\text{Sar} = 14{,}88\,\mathrm{m}^2" />
 
@@ -1790,7 +1765,7 @@ An beiden Beispielen die **Anforderungen und Entwicklungsbedingungen**, die **Pr
 
 ### Im Mittelalter sicherten Zünfte die Qualität
 
-<Card title="Handwerksverordnung für Gold- und Silberschmiede – Auszug" tone="teal">
+<Rand title="Handwerksverordnung für Gold- und Silberschmiede – Auszug">
 
 - Genaue Vorschriften: Verarbeitetes Silber soll **gutes Kaufmannsgut** und des **Stadtzeichens wert** sein.
 - **Alle sechs Monate** bestellt das Handwerk **zwei Meister als Gold- und Silberschauer**.
@@ -1799,31 +1774,31 @@ An beiden Beispielen die **Anforderungen und Entwicklungsbedingungen**, die **Pr
 - Wer Kupfer, Zinn, Blei, Stahl oder Eisen betrügerisch in Gold oder Silber verbirgt, wird laut historischem Text **an Leib und Gut** bestraft.
 - Wer unedle Metalle als Edelmetalle verkauft, dem werden laut Text Hände und Füße zusammengebunden; er wird **in der Donau ertränkt**.
 
-</Card>
+</Rand>
 
 <SourceNote>PDF 30 / Folie 31 · Benes, Groh 2011 · historische Sanktionen, keine heutige Regelung</SourceNote>
 
 ### Trennung von Arbeitsausführung und Kontrolle
 
-<Columns count={3}>
-<Card title="Oberstes Grundgesetz" tone="accent">
+<Buehne art="drei">
+<Rand title="Oberstes Grundgesetz">
 
 Das **General Regulativ der Firma Friedrich Krupp (1879)** verlangt bei allen Anlagen und im großen wie im einzelnen Werksbetrieb, in der Fabrikation stets **das Ausgezeichnetste und möglichst Vollkommene** zu leisten.
 
-</Card>
-<Card title="Mittel zum Qualitätsziel">
+</Rand>
+<Rand title="Mittel zum Qualitätsziel">
 
 - Rohstoffe und Hilfsmaterialien nur in **bester Qualität** anschaffen.
 - Die **zweckmäßigsten Maschinen** herstellen.
 - Die **möglichst vollkommene Fabrikationsmethode** anwenden.
 
-</Card>
-<Card title="Voraussicht, Ausführung und Kontrolle" tone="purple">
+</Rand>
+<Rand title="Voraussicht, Ausführung und Kontrolle">
 
 Mit sorgsamer Aufmerksamkeit in **Voraussicht, Ausführung und Kontrolle** sicherstellen, dass keine Stockungen oder Überraschungen auftreten und jedes entstehende Bedürfnis seine Befriedigung vorbereitet findet.
 
-</Card>
-</Columns>
+</Rand>
+</Buehne>
 
 <SourceNote>PDF 31 / Folie 32 · General Regulativ (Fa. Friedrich Krupp, 1879) · Benes, Groh 2011</SourceNote>
 
@@ -1831,11 +1806,11 @@ Mit sorgsamer Aufmerksamkeit in **Voraussicht, Ausführung und Kontrolle** siche
 
 Die Folie nennt **Bosch, Krupp, Daimler, Siemens, Rolls, …** und führt folgenden Robert-Bosch-Leitsatz an:
 
-<Card title="Robert Bosch – Qualitätsanspruch" tone="accent">
+<Rand title="Robert Bosch – Qualitätsanspruch">
 
 „Das Beste, was sich bei gutem Willen nach reiflicher Überlegung und eingehenden Versuchen, mit den vollkommensten Hilfsmitteln der Technik aus den besten Rohstoffen herstellen lässt, ist gerade gut genug, den Namen ‚Bosch‘ zu tragen.“
 
-</Card>
+</Rand>
 
 <SourceNote>Qualitätsmanagement · Historie der Qualität · PDF-Seiten 29–32 · gedruckte Folien 30–33 · Benes, Groh 2011</SourceNote>
 
@@ -1846,6 +1821,8 @@ Die Folie nennt **Bosch, Krupp, Daimler, Siemens, Rolls, …** und führt folgen
 ## Gesellschaftliche Ziele, Marktwandel und Interessen
 
 ### Wandel gesellschaftlicher Ziele in industriellen Staaten
+
+<Zielwandel />
 
 <SchematicFigure title="Wandel der gesellschaftlichen Ziele in den industriellen Staaten" source="PDF 33 / Folie 34 · Benes, Groh 2011" width={1100} height={690} elements={[
   {
@@ -2218,7 +2195,7 @@ Die Abbildung verbindet die Phasen mit **persönlichen** und **globalen Zielen**
 
 ### Hersteller- und Kundenmarkt
 
-<DataTable caption="Marktwandel und Qualitätsmanagement (PDF 34 / Folie 35)" columns={[
+<Register art="leiter" caption="Marktwandel und Qualitätsmanagement (PDF 34 / Folie 35)" columns={[
   {key:'dimension',label:'Dimension'}, {key:'hersteller',label:'Herstellermarkt – ungesättigter Markt'}, {key:'kunde',label:'Kundenmarkt – gesättigter Markt'},
 ]} rows={[
   {dimension:'Kennzeichen',hersteller:'Produktionsorientierung; Mangel; Nachfrage',kunde:'Absatzorientierung; Überangebot; Konkurrenz'},
@@ -2227,9 +2204,7 @@ Die Abbildung verbindet die Phasen mit **persönlichen** und **globalen Zielen**
   {dimension:'Vorrang',hersteller:'Stückzahl; Rationalisierung',kunde:'Innovation; Qualität und Zuverlässigkeit'},
 ]} />
 
-<Diagram title="Zeitlicher Wandel gemäß Quellenpfeil" minWidth={480} chart={`flowchart LR
-  A["1960 – Herstellermarkt"] --> B["1980 – Kundenmarkt"]
-`} source="PDF 34 / Folie 35 · Benes, Groh 2012" />
+<Kette title="Zeitlicher Wandel gemäß Quellenpfeil" source="PDF 34 / Folie 35 · Benes, Groh 2012" schritte={[['1960','Herstellermarkt'],['1980','Kundenmarkt']]} />
 
 ### Quellenübung: Qualitätsmanagement im Kontext von Industrie 4.0
 
@@ -2243,16 +2218,10 @@ Die Quelle auf PDF-Seite 35 / Folie 36 enthält **keine Musterlösung**. Hier wi
 
 ### Qualität im Spannungsfeld der Interessen
 
-<Diagram title="Einzelinteresse ↔ Gesamtinteresse" minWidth={720} source="PDF 36 / Folie 37 · Benes, Groh 2011" chart={`flowchart TB
-  K["Kunde"] <--> A["Allgemeinheit"]
-  K <--> P["Produzent"]
-  P <--> A
-  K <--> Q["Qualitätsrelevante Interessen"]
-  P --> Q
-`} />
+<Bezug title="Einzelinteresse ↔ Gesamtinteresse" source="PDF 36 / Folie 37 · Benes, Groh 2011" spalten={['Allgemeinheit','Produzent','Qualitätsrelevante Interessen']} zeilen={[['Kunde','xxx'],['Produzent','x.o']]} x="wechselseitige Beziehung" o="Pfeil nur zu den Interessen hin" />
 
-<Columns count={3}>
-<Card title="Kunde" tone="accent">
+<Buehne art="drei">
+<Rand title="Kunde">
 
 - Zuverlässigkeit.
 - Gebrauchstauglichkeit.
@@ -2260,22 +2229,22 @@ Die Quelle auf PDF-Seite 35 / Folie 36 enthält **keine Musterlösung**. Hier wi
 - Service.
 - … (offene Fortsetzung der Quelle).
 
-</Card>
-<Card title="Allgemeinheit" tone="teal">
+</Rand>
+<Rand title="Allgemeinheit">
 
 - Sozialverträglichkeit des Produktionsprozesses.
 - Umweltverträglichkeit des Produktes und des Produktionsprozesses.
 - Sicherheit des Produktes und des Produktionsprozesses.
 
-</Card>
-<Card title="Produzent" tone="purple">
+</Rand>
+<Rand title="Produzent">
 
 - Marktakzeptanz.
 - Wirtschaftlichkeit und Beherrschung des Produktionsprozesses.
 - Risikobegrenzung der Produkthaftung und Garantie.
 
-</Card>
-</Columns>
+</Rand>
+</Buehne>
 
 <SourceNote>Qualitätsmanagement · Entwicklungstendenzen · PDF-Seiten 33–36 · gedruckte Folien 34–37</SourceNote>
 
@@ -2286,6 +2255,8 @@ Die Quelle auf PDF-Seite 35 / Folie 36 enthält **keine Musterlösung**. Hier wi
 ## Kosten, Preisakzeptanz und Rentabilität
 
 ### Relative Herstellkosten nach Marktanteil und Qualitätsniveau
+
+<Kostenvergleich />
 
 <DataChart title="Einfluss des Materials und Qualitätsniveaus auf die Herstellkosten – Titel der Quelle" type="bar" minWidth={860} height={380} xKey="markt" xLabel="Marktanteil [%]" yLabel="rel. Kosten" yDomain={[98,104]} yTicks={[98,99,100,101,102,103,104].map(value => ({value,label:String(value)}))} valueLabels data={[
   {markt:'niedrig bis 25%',niedrig:104,mittel:104,hoch:104},
@@ -2301,7 +2272,7 @@ Die Quelle auf PDF-Seite 35 / Folie 36 enthält **keine Musterlösung**. Hier wi
 Der Quelltitel spricht vom Einfluss des **Materials**; die Diagrammachse ist mit **„Marktanteil [%]“** beschriftet. Der Nachbau erhält die tatsächlichen Achsenkategorien und Zahlen. Die räumlich hintereinander gezeichneten Qualitätsgruppen der Originalsäulen werden durch eindeutig bezeichnete Serien wiedergegeben; es wird keine weitere quantitative Raumdimension erfunden.
 </Callout>
 
-<DataTable caption="Gedruckte relative Kosten nach Marktanteil und relativer Qualität" columns={[
+<Register art="spalten" caption="Gedruckte relative Kosten nach Marktanteil und relativer Qualität" columns={[
   {key:'markt',label:'Marktanteil'}, {key:'niedrig',label:'Qualität bis 33%'}, {key:'mittel',label:'Qualität 33–67%'}, {key:'hoch',label:'Qualität über 67%'},
 ]} rows={[
   {markt:'niedrig bis 25%',niedrig:104,mittel:104,hoch:104},
@@ -2330,7 +2301,9 @@ Die Qualitätsrichtung dieser Abbildung ist **5 = niedrige Qualität** und **1 =
   {key:'roi',name:'Return on Investment (Kapitalrendite)'},
 ]} source="PDF 39 / Folie 40 · Buzzle/Gale 1989 · gedruckte Zahlen; bei niedrig sind keine Werte eingezeichnet" />
 
-<DataTable caption="Gedruckte Werte des ROS-/ROI-Diagramms (%)" columns={[
+<Buehne art="bild">
+
+<Register art="spalten" caption="Gedruckte Werte des ROS-/ROI-Diagramms (%)" columns={[
   {key:'q',label:'Relatives Qualitätsniveau'}, {key:'ros',label:'ROS'}, {key:'roi',label:'ROI'},
 ]} rows={[
   {q:'niedrig',ros:'nicht angegeben',roi:'nicht angegeben'},
@@ -2341,19 +2314,13 @@ Die Qualitätsrichtung dieser Abbildung ist **5 = niedrige Qualität** und **1 =
 Die erste Achsenmarke **„niedrig“** steht in der Quelle ohne Säulenpaar. Fehlende Werte werden deshalb **nicht als 0** interpretiert. Die Abbildung zeigt die dargestellten Zusammenhänge; das Skript liefert hier keine zusätzlichen Formeln oder statistischen Kausalitätsnachweise.
 </Callout>
 
+</Buehne>
+
 ### Qualitätsauswirkungen und betriebswirtschaftliche Komponenten
 
-<DataTable caption="Auswirkungen der Qualität aus Produzentensicht: Beeinflussung von Umsatz und Gewinn" columns={[
-  {key:'kurz',label:'Kurzfristig'}, {key:'mittel',label:'Mittelfristig'}, {key:'lang',label:'Langfristig'},
-]} rows={[
-  {kurz:'Reklamationen',mittel:'Produkthaftung',lang:'Image'},
-  {kurz:'Garantieleistungen',mittel:'Rentabilität',lang:'Marktanteil'},
-  {kurz:'Nacharbeit / Verschrottung',mittel:'Preisniveau',lang:'Wettbewerbsfähigkeit'},
-  {kurz:'Rückrufaktionen',mittel:'Kundenzufriedenheit',lang:'Kundenloyalität'},
-  {kurz:'Prozesseffizienz',mittel:'',lang:''},
-]} />
+<Zeitstrahl events={[{label:'Kurzfristig',title:'Auswirkungen der Qualität aus Produzentensicht',text:'Reklamationen · Garantieleistungen · Nacharbeit / Verschrottung · Rückrufaktionen · Prozesseffizienz'},{label:'Mittelfristig',title:'Beeinflussung von Umsatz und Gewinn',text:'Produkthaftung · Rentabilität · Preisniveau · Kundenzufriedenheit'},{label:'Langfristig',title:'Stellung am Markt',text:'Image · Marktanteil · Wettbewerbsfähigkeit · Kundenloyalität'}]} />
 
-Die Zeilen erhalten die Quellanordnung; sie behaupten keine paarweise Ursache-Wirkungs-Beziehung zwischen den drei Spalten. Quelle: **PDF 40 / Folie 41, Benes, Groh 2011**.
+Die Reihenfolge innerhalb der Horizonte folgt der Quelle; sie behauptet keine paarweise Ursache-Wirkungs-Beziehung zwischen den drei Spalten der Vorlage. Quelle: **PDF 40 / Folie 41, Benes, Groh 2011**.
 
 <SourceNote>Qualitätsmanagement · Auswirkungen der Qualität · PDF-Seiten 37–40 · gedruckte Folien 38–41</SourceNote>
 
@@ -2364,6 +2331,8 @@ Die Zeilen erhalten die Quellanordnung; sie behaupten keine paarweise Ursache-Wi
 ## Zehnerregel, globale Wirkung und Unternehmensführung
 
 ### Zehnerregel
+
+<Fehlerkosten />
 
 <SchematicFigure title="Prozess" source="PDF 41 / Folie 42" width={1000} height={185} elements={[
   {
@@ -2691,14 +2660,13 @@ Die Quelle veranschaulicht eine Steigerung des **Kostenfaktors je Fehler** über
 
 ### Qualität als globaler Einflussfaktor
 
-<Diagram title="Globale Sichtweise" minWidth={620} source="PDF 42 / Folie 43 · Benes, Groh 2014" chart={`flowchart TB
-  S["Globale Sicherheit"] <--> Q["Qualität"]
-  U["Klima und Umwelt"] <--> Q
-  Q <--> R["Ressourcen"]
-  Q <--> L["Lebensniveau"]
-`} />
+<Buehne art="bild">
+
+<Faecher title="Globale Sichtweise" source="PDF 42 / Folie 43 · Benes, Groh 2014" wurzel="Qualität ↔" zweige={[['Globale Sicherheit'],['Klima und Umwelt'],['Ressourcen'],['Lebensniveau']]} />
 
 Die Abbildung stellt **wechselseitige Beziehungen** dar; sie nennt keine Gewichtungen oder Zahlen.
+
+</Buehne>
 
 ### Erfolgsfaktoren der Unternehmensführung
 
@@ -2712,7 +2680,9 @@ Die Abbildung stellt **wechselseitige Beziehungen** dar; sie nennt keine Gewicht
   {faktor:'Unternehmenspolitik',anteil:5.16},
 ]} series={[{key:'anteil',name:'Eingeschätzter Erfolgsfaktor (%)'}]} source="PDF 43 / Folie 44 · gedruckte Werte · Quelle im Bild: BeSu04" />
 
-<DataTable caption="Bewertung der Erfolgsfaktoren in Originalreihenfolge" columns={[
+<Buehne>
+
+<Register art="wert" caption="Bewertung der Erfolgsfaktoren in Originalreihenfolge" columns={[
   {key:'faktor',label:'Erfolgsfaktor'}, {key:'anteil',label:'Prozent',align:'right'},
 ]} rows={[
   {faktor:'Produktqualität',anteil:'24,41'}, {faktor:'Mitarbeiterqualität',anteil:'19,11'},
@@ -2726,6 +2696,8 @@ Die Abbildung stellt **wechselseitige Beziehungen** dar; sie nennt keine Gewicht
 Die **Produktqualität** steht in dieser Einschätzung an erster Stelle, gefolgt von **Mitarbeiterqualität** und **Kundenorientierung**. Der Quellenbezug „eingeschätzte Erfolgsfaktoren“ bleibt entscheidend; die Grafik behauptet keine allgemeingültige kausale Gewichtung für jedes Unternehmen.
 </Callout>
 
+</Buehne>
+
 <SourceNote>Qualitätsmanagement · Bedeutung der Qualität und Erfolgsfaktoren der Unternehmensführung · PDF-Seiten 41–43 · gedruckte Folien 42–44</SourceNote>
 
 </section>
@@ -2736,19 +2708,15 @@ Die **Produktqualität** steht in dieser Einschätzung an erster Stelle, gefolgt
 
 Dieses Kapitel behandelt **Eigenschaften**, **Einflussfaktoren** und das **Bewertungsprinzip der Qualität**. Grundlage ist Kapitel 2 bei Prof. Dr. Markus Kleinschwärzer, Hochschule der Bayerischen Wirtschaft. Die Seitenangaben beziehen sich auf die PDF, nicht auf die abweichende gedruckte Nummerierung.
 
-<Diagram title={"Qualität im Zentrum der vier Betrachtungsweisen"} height={280} minWidth={600} chart={`flowchart TB
- F["Forderungen"] --> Q(["Qualität"])
- E["Eigenschaften"] --> Q
- I["Einflussfaktoren"] --> Q
- M["Messbarkeit"] --> Q`} />
+<Faecher title="Qualität im Zentrum der vier Betrachtungsweisen" zweige={[['Forderungen'],['Eigenschaften'],['Einflussfaktoren'],['Messbarkeit']]} ziel="Qualität" />
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 44–46 · gedruckte Folie(n) 45–47 · V2.0, Oktober 2025</SourceNote>
 
 ### Verbraucher- und Produzentenperspektive
 
-<Timeline events={[{"label": "1972", "title": "Deutsche Gesellschaft für Qualität", "text": "Beschaffenheit, mit der die Ware dem Verwendungszweck genügt."}, {"label": "1979", "title": "DIN 55350 Teil 11", "text": "Gesamtheit von Eigenschaften und Merkmalen eines Produktes oder einer Tätigkeit, die sich auf deren Eignung zur Erfüllung gegebener Erfordernisse beziehen."}, {"label": "1995", "title": "ISO EN DIN 8402", "text": "Beschaffenheit einer Einheit bezüglich ihrer Eignung, festgelegte und vorausgesetzte Anforderungen zu erfüllen."}, {"label": "2005", "title": "ISO EN 9000:2005", "text": "Grad, in dem ein Satz inhärenter Merkmale alle Anforderungen erfüllt."}]} />
+<Zeitstrahl events={[{"label": "1972", "title": "Deutsche Gesellschaft für Qualität", "text": "Beschaffenheit, mit der die Ware dem Verwendungszweck genügt."}, {"label": "1979", "title": "DIN 55350 Teil 11", "text": "Gesamtheit von Eigenschaften und Merkmalen eines Produktes oder einer Tätigkeit, die sich auf deren Eignung zur Erfüllung gegebener Erfordernisse beziehen."}, {"label": "1995", "title": "ISO EN DIN 8402", "text": "Beschaffenheit einer Einheit bezüglich ihrer Eignung, festgelegte und vorausgesetzte Anforderungen zu erfüllen."}, {"label": "2005", "title": "ISO EN 9000:2005", "text": "Grad, in dem ein Satz inhärenter Merkmale alle Anforderungen erfüllt."}]} />
 
-<DataTable caption={"Begriffe der Definition (Wortlaut der Quelle)"} columns={[{"key": "0", "label": "Begriff"}, {"key": "1", "label": "Bedeutung"}]} rows={[{"0": "Merkmal", "1": "Kennzeichnende Eigenschaft"}, {"0": "Anforderungen", "1": "Erfordernis oder Erwartung, das oder die festgelegt, üblicherweise vorausgesetzt oder verpflichtend ist."}, {"0": "Inhärent", "1": "„Innewohnend“ im Gegensatz zu „zugeordnet“."}]} />
+<Register art="leiter" caption={"Begriffe der Definition (Wortlaut der Quelle)"} columns={[{"key": "0", "label": "Begriff"}, {"key": "1", "label": "Bedeutung"}]} rows={[{"0": "Merkmal", "1": "Kennzeichnende Eigenschaft"}, {"0": "Anforderungen", "1": "Erfordernis oder Erwartung, das oder die festgelegt, üblicherweise vorausgesetzt oder verpflichtend ist."}, {"0": "Inhärent", "1": "„Innewohnend“ im Gegensatz zu „zugeordnet“."}]} />
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 47 · gedruckte Folie(n) 48 · V2.0, Oktober 2025</SourceNote>
 
@@ -2756,20 +2724,20 @@ Dieses Kapitel behandelt **Eigenschaften**, **Einflussfaktoren** und das **Bewer
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 48 · gedruckte Folie(n) 49 · V2.0, Oktober 2025</SourceNote>
 
-<DataTable caption={"Fünf Ansätze nach Garvin"} columns={[{"key": "0", "label": "Ansatz"}, {"key": "1", "label": "Definition und Quellbeispiel"}]} rows={[{"0": "Transzendent", "1": "Das Formvollendete und Absolute wird von jedem Menschen subjektiv gesehen; es entspricht unserem Empfinden."}, {"0": "Produktbezogen", "1": "Rein messbare, klassifizierbare Eigenschaften: Edelmetallanteil in einem Ring, Reifegrad eines Käses, Anzahl der Lackierschichten."}, {"0": "Kundenbezogen", "1": "Anforderungen des Kunden stehen im Vordergrund: vom Kunden wahrgenommene Qualitätsmerkmale, z. B. Kraftstoffverbrauch eines Kraftfahrzeugs."}, {"0": "Wertbezogen", "1": "Verhältnis der Kosten bzw. des Preises zum Nutzen. Quellbeispiel: Das 3-Liter-Auto von VW wurde wegen seines hohen Anschaffungspreises kein Markterfolg."}, {"0": "Produktionsbezogen", "1": "Sekundärmerkmale für die Erfüllung produkt-, wert- und kundenbezogener Merkmale bei der Produktentstehung: z. B. Rollwiderstand mit Wirkung auf den Kraftstoffverbrauch."}]} />
+<Register art="spalten" caption={"Fünf Ansätze nach Garvin"} columns={[{"key": "0", "label": "Ansatz"}, {"key": "1", "label": "Definition und Quellbeispiel"}]} rows={[{"0": "Transzendent", "1": "Das Formvollendete und Absolute wird von jedem Menschen subjektiv gesehen; es entspricht unserem Empfinden."}, {"0": "Produktbezogen", "1": "Rein messbare, klassifizierbare Eigenschaften: Edelmetallanteil in einem Ring, Reifegrad eines Käses, Anzahl der Lackierschichten."}, {"0": "Kundenbezogen", "1": "Anforderungen des Kunden stehen im Vordergrund: vom Kunden wahrgenommene Qualitätsmerkmale, z. B. Kraftstoffverbrauch eines Kraftfahrzeugs."}, {"0": "Wertbezogen", "1": "Verhältnis der Kosten bzw. des Preises zum Nutzen. Quellbeispiel: Das 3-Liter-Auto von VW wurde wegen seines hohen Anschaffungspreises kein Markterfolg."}, {"0": "Produktionsbezogen", "1": "Sekundärmerkmale für die Erfüllung produkt-, wert- und kundenbezogener Merkmale bei der Produktentstehung: z. B. Rollwiderstand mit Wirkung auf den Kraftstoffverbrauch."}]} />
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 49 · gedruckte Folie(n) 50 · V2.0, Oktober 2025</SourceNote>
 
 ### Qualität nach Genichi Taguchi
 
-<Card title={"Abweichung bedeutet Verlust"} tone="accent">
+<Rand title={"Abweichung bedeutet Verlust"}>
 
 - Mathematisch erfassbare Definition: Eine Abweichung vom Sollwert bedeutet **Fehler** und stellt einen **finanziellen Verlust** dar.
 - Definition der Folie: „Die Qualität ist umgekehrt proportional zu dem Verlust für die Gesellschaft, zum Zeitpunkt an, zu dem ein Produkt ausgeliefert wird.“
 - Bedeutung: Je besser die Produktqualität, desto kleiner der Verlust für die Gesellschaft.
 - Ziel der Qualitätssicherung: Minimierung des mit der Qualität assoziierten Verlustes.
 
-</Card>
+</Rand>
 
 <SchematicFigure title={"Taguchi · Verlustfunktion"} width={800} height={430} minWidth={800} elements={[{"kind": "line", "x1": 120, "y1": 340, "x2": 750, "y2": 340, "arrowEnd": true}, {"kind": "line", "x1": 120, "y1": 340, "x2": 120, "y2": 65, "arrowEnd": true}, {"kind": "path", "d": "M 170 90 Q 450 590 730 90", "tone": "accent"}, {"kind": "line", "x1": 450, "y1": 340, "x2": 450, "y2": 100, "dashed": true}, {"kind": "line", "x1": 280, "y1": 340, "x2": 280, "y2": 110, "dashed": true}, {"kind": "line", "x1": 620, "y1": 340, "x2": 620, "y2": 110, "dashed": true}, {"kind": "text", "x": 30, "y": 60, "text": "Zielwert (€)"}, {"kind": "text", "x": 600, "y": 390, "text": "Qualitätsmerkmal"}, {"kind": "text", "x": 450, "y": 85, "text": "Zielwert", "anchor": "middle"}, {"kind": "text", "x": 245, "y": 365, "text": "Unterer\nGrenzwert"}, {"kind": "text", "x": 585, "y": 365, "text": "Oberer\nGrenzwert"}]} />
 
@@ -2783,23 +2751,25 @@ Dieses Kapitel behandelt **Eigenschaften**, **Einflussfaktoren** und das **Bewer
 
 ## Merkmale, Anforderungen und Kano-Modell
 
-<DefinitionBox term="Qualität ist nichts Absolutes">Die Summe der einzelnen Forderungen ergibt die gewünschte Qualität. Qualität wird mithilfe von **Qualitätsmerkmalen** beschrieben und definiert.</DefinitionBox>
+<Kette title="Qualität ist ein Erfüllungsgrad – nicht ein Merkmal" source="Eigene Verdichtung der Definition nach ISO EN 9000:2005 („Grad, in dem ein Satz inhärenter Merkmale alle Anforderungen erfüllt“), der drei Anforderungsperspektiven und der harten und weichen Merkmale dieses Kapitels" schritte={[['Anforderungen: Wer fordert?','Allgemeinheit · Kunden · Unternehmen'],['Inhärente Merkmale: Was hat das Produkt?','harte und weiche Merkmale; sie verlangen unterschiedliche Mess- und Bewertungsverfahren'],['Qualität: Grad der Erfüllung','Ein messbares Qualitätsmerkmal ist nicht die Qualität selbst; Qualität entsteht erst im Abgleich mit allen Anforderungen.']]} />
 
-<Card title={"Quantitative Feststellung und qualitative Bewertung"} tone="neutral">
+<Begriff term="Qualität ist nichts Absolutes">Die Summe der einzelnen Forderungen ergibt die gewünschte Qualität. Qualität wird mithilfe von **Qualitätsmerkmalen** beschrieben und definiert.</Begriff>
+
+<Rand title={"Quantitative Feststellung und qualitative Bewertung"}>
 
 Die Folie zeigt ein Blutdruckmessgerät mit **120/80 mm Hg**. Die quantitative Feststellung bezieht sich auf die in Millimeter Quecksilbersäule angegebene Messgröße Blutdruck; der qualitative Aspekt lautet in der Quelle: **„Blutdruck liegt im Normalbereich.“**
 
 Die Folie nennt in Ruhe systolisch 13,3–17,4 kPa (100–130 mm Hg) und diastolisch 8,0–11,3 kPa (60–85 mm Hg). Der pulsatile Druck unterliegt dem Gesetz von Hagen-Poiseuille und entspricht dem Produkt aus Herzminutenvolumen und Gefäßwiderstand. Dies ist das historische Lehrbeispiel der Quelle, keine ergänzte medizinische Empfehlung.
 
-</Card>
+</Rand>
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 51 · gedruckte Folie(n) 52 · V2.0, Oktober 2025</SourceNote>
 
-<Card title={"Qualität selbst ist keine physikalische Messgröße"} tone="neutral">
+<Rand title={"Qualität selbst ist keine physikalische Messgröße"}>
 
 Die Folie nennt Gegenstände, Vorgänge und Zustände sowie Oberflächenrauigkeit einer Welle, Liefertreue eines Zulieferers, Geschmack von Bier, Passform von Schuhen, Erreichbarkeit eines Griffes, Reparaturfreundlichkeit eines Gerätes und Aussagefähigkeit eines Prospektes. Die Qualität ist dabei keine physikalische Größe, deren Werte unmittelbar messbar sind.
 
-</Card>
+</Rand>
 
 <Callout type="warn" title="Pauschale Aussage der Quelle">PDF-Seite 52 nennt die Beispiele pauschal „nicht quantifizierbare Merkmale“ und „keine physikalischen Größen“. Die folgende Folie unterscheidet jedoch harte messbare und weiche Merkmale. Die pauschale Formulierung wird deshalb nicht als Verbot einer Merkmalsmessung ausgelegt.</Callout>
 
@@ -2811,71 +2781,25 @@ Die Folie zeigt eine strukturierte Außenfassade. **„Rau“** beschreibt nur d
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 52–53 · gedruckte Folie(n) 53–54 · V2.0, Oktober 2025</SourceNote>
 
-<Diagram title={"Qualitätsmerkmale"} height={330} minWidth={800} chart={`flowchart TB
- Q["Qualitätsmerkmale"] --> H["harte Q-Merkmale"]
- Q --> W["weiche Q-Merkmale"]
- H --> H1["Physikalische, messbare Größen: Länge, elektrische Spannung"]
- W --> W1["Nichtphysikalische Größen: Schönheit eines Produktes, Arbeitsverhalten, Wirtschaftlichkeit; umfangreich, kaum eingrenzbar"]`} />
+<Gegen items={[{title:'harte Q-Merkmale',subtitle:'Physikalische, messbare Größen',points:['Länge','elektrische Spannung']},{title:'weiche Q-Merkmale',subtitle:'Nichtphysikalische Größen; umfangreich, kaum eingrenzbar',points:['Schönheit eines Produktes','Arbeitsverhalten','Wirtschaftlichkeit']}]} />
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 54 · gedruckte Folie(n) 56 · V2.0, Oktober 2025</SourceNote>
 
-<Diagram title={"Qualität aus Sicht der Allgemeinheit"} height={400} minWidth={750} chart={`flowchart TB
- subgraph R["Interessengruppen · Rahmenbedingungen"]
- A["Gesetzliche Vorschriften"]
- B["Soziale Aspekte"]
- C["Umwelt- und Klimaschutz"]
- end
- subgraph F["Forderungen"]
- P["Produktqualität"]
- Q["Prozessqualität"]
- S["Systemqualität"]
- end
- R --> F --> U["Unternehmen · Qualitätspolitik"]`} />
+<Buehne art="bild">
+
+<Kette title="Qualität aus Sicht der Allgemeinheit" schritte={[['Interessengruppen · Rahmenbedingungen','Gesetzliche Vorschriften · Soziale Aspekte · Umwelt- und Klimaschutz'],['Forderungen','Produktqualität · Prozessqualität · Systemqualität'],['Unternehmen','Qualitätspolitik']]} />
 
 Die Allgemeinheit stellt Forderungen an die Produzenten, die sich in der Qualitätspolitik des Unternehmens niederschlagen.
 
+</Buehne>
+
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 55 · gedruckte Folie(n) 57 · V2.0, Oktober 2025</SourceNote>
 
-<Diagram title={"Qualität aus Kundensicht"} height={460} minWidth={750} chart={`flowchart TB
- subgraph M["Markt"]
- A["Nachfrage"]
- B["Preis"]
- C["Qualität"]
- D["Unternehmensstrategie"]
- end
- subgraph K["Kunde"]
- E["Individuelle Bedürfnisse"]
- F["Erfahrung"]
- G["Preis/Leistungsverhältnis"]
- H["Zufriedenheit"]
- end
- subgraph R["Forderungen"]
- I["Produktqualität"]
- J["Prozessqualität"]
- L["Systemqualität"]
- end
- M --> K --> R --> U["Unternehmen · Qualitätspolitik"]`} />
+<Kette title="Qualität aus Kundensicht" schritte={[['Markt','Nachfrage · Preis · Qualität · Unternehmensstrategie'],['Kunde','Individuelle Bedürfnisse · Erfahrung · Preis/Leistungsverhältnis · Zufriedenheit'],['Forderungen','Produktqualität · Prozessqualität · Systemqualität'],['Unternehmen','Qualitätspolitik']]} />
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 56 · gedruckte Folie(n) 58 · V2.0, Oktober 2025</SourceNote>
 
-<Diagram title={"Qualität aus Unternehmenssicht"} height={440} minWidth={750} chart={`flowchart TB
- subgraph U["Unternehmen"]
- A["Ziele"]
- B["Ressourcen"]
- C["Strategie"]
- end
- subgraph P["Produktionsfaktor"]
- D["Material"]
- E["Arbeit"]
- F["Information"]
- G["Energie"]
- end
- subgraph R["Forderungen · Produktentstehung"]
- H["Produktionsfähigkeit"]
- I["Produktionssicherheit"]
- J["Produktionswirtschaftlichkeit"]
- end
- U --> P --> R --> Q["Unternehmen · Qualitätspolitik"]`} />
+<Kette title="Qualität aus Unternehmenssicht" schritte={[['Unternehmen','Ziele · Ressourcen · Strategie'],['Produktionsfaktor','Material · Arbeit · Information · Energie'],['Forderungen · Produktentstehung','Produktionsfähigkeit · Produktionssicherheit · Produktionswirtschaftlichkeit'],['Unternehmen','Qualitätspolitik']]} />
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 57 · gedruckte Folie(n) 59 · V2.0, Oktober 2025</SourceNote>
 
@@ -2883,7 +2807,7 @@ Die Allgemeinheit stellt Forderungen an die Produzenten, die sich in der Qualit�
 
 Das Kano-Modell berücksichtigt unterschiedliche **externe und interne Kundenwünsche** bei der Produktentwicklung. Die Quelle unterscheidet folgende Forderungen:
 
-<DataTable caption={"Kano-Forderungen"} columns={[{"key": "0", "label": "Art"}, {"key": "1", "label": "Bewusstheit / Formulierung"}, {"key": "2", "label": "Quellbeispiel"}]} rows={[{"0": "Begeisterungsfaktoren", "1": "Unausgesprochen, noch nicht bewusst", "2": "Sonderausstattung"}, {"0": "Qualitäts- und Leistungsforderungen", "1": "Ausgesprochen, bewusst", "2": "Hohe Lebensdauer; Rost als unerfüllte Erwartung"}, {"0": "Basisforderungen", "1": "Unausgesprochen, selbstverständlich", "2": "Selbstverständliche Grundanforderungen"}]} />
+<Register art="spalten" caption={"Kano-Forderungen"} columns={[{"key": "0", "label": "Art"}, {"key": "1", "label": "Bewusstheit / Formulierung"}, {"key": "2", "label": "Quellbeispiel"}]} rows={[{"0": "Begeisterungsfaktoren", "1": "Unausgesprochen, noch nicht bewusst", "2": "Sonderausstattung"}, {"0": "Qualitäts- und Leistungsforderungen", "1": "Ausgesprochen, bewusst", "2": "Hohe Lebensdauer; Rost als unerfüllte Erwartung"}, {"0": "Basisforderungen", "1": "Unausgesprochen, selbstverständlich", "2": "Selbstverständliche Grundanforderungen"}]} />
 
 <SchematicFigure title={"Kano-Modell · qualitative Kurven und zeitliche Tendenz"} width={900} height={540} minWidth={900} elements={[{"kind": "rect", "x": 90, "y": 40, "width": 335, "height": 230, "tone": "orange", "fill": true}, {"kind": "rect", "x": 425, "y": 270, "width": 320, "height": 190, "tone": "positive", "fill": true}, {"kind": "line", "x1": 65, "y1": 270, "x2": 800, "y2": 270, "arrowEnd": true}, {"kind": "line", "x1": 425, "y1": 475, "x2": 425, "y2": 25, "arrowEnd": true}, {"kind": "path", "d": "M 130 240 C 330 240 510 210 650 50", "tone": "negative"}, {"kind": "line", "x1": 100, "y1": 440, "x2": 725, "y2": 60, "tone": "accent"}, {"kind": "path", "d": "M 270 460 C 370 280 530 285 745 295", "tone": "positive", "arrowEnd": true}, {"kind": "text", "x": 430, "y": 20, "text": "Kundenzufriedenheit"}, {"kind": "text", "x": 425, "y": 500, "text": "Unzufriedenheit", "anchor": "middle"}, {"kind": "text", "x": 690, "y": 252, "text": "Erfüllungsgrad"}, {"kind": "text", "x": 55, "y": 294, "text": "Erwartungen\nnicht erfüllt"}, {"kind": "text", "x": 748, "y": 295, "text": "Erwartungen\nübertroffen"}, {"kind": "text", "x": 100, "y": 68, "text": "Begeisterungsfaktoren\nunausgesprochen\nnoch nicht bewusst", "tone": "negative"}, {"kind": "text", "x": 100, "y": 222, "text": "Sonderausstattung"}, {"kind": "text", "x": 660, "y": 55, "text": "Qualitäts- und\nLeistungsforderungen\nausgesprochen\nbewusst", "tone": "accent"}, {"kind": "text", "x": 660, "y": 150, "text": "Hohe Lebensdauer"}, {"kind": "text", "x": 120, "y": 390, "text": "Rost"}, {"kind": "text", "x": 540, "y": 375, "text": "Basisforderungen\nunausgesprochen\nselbstverständlich", "tone": "positive"}, {"kind": "line", "x1": 350, "y1": 195, "x2": 400, "y2": 260, "arrowEnd": true, "tone": "muted"}, {"kind": "line", "x1": 425, "y1": 285, "x2": 480, "y2": 350, "arrowEnd": true, "tone": "muted"}, {"kind": "text", "x": 300, "y": 300, "text": "Zeitliche Tendenz", "rotate": 42}]} />
 
@@ -2905,32 +2829,21 @@ Die Quelle enthält keine Musterlösung. Die Aufgabe wird als offene Gruppenarbe
 
 **Qualität wird durch alle Elemente der Betriebsstruktur beeinflusst.**
 
-<Diagram title={"Wo entsteht Qualität? · zwei Qualitätskreisläufe nach der Quellstruktur"} height={650} minWidth={1200} chart={`flowchart LR
- subgraph I["Hersteller · Zentrale Abteilungen"]
- A["Anspruchsniveau bezüglich Produkt"] --> B["Akquisition"] --> C["Entwicklung"] --> D["Konstruktion"] --> E["Arbeitsvorbereitung"] --> F["Einkauf"] --> G["Materiallager"] --> H["Fertigung"] --> J["Prüffeld"] --> K["Warenlager"] --> L["Versand"] --> M["Transport"] --> N["Außenmontage"] --> O["Service"] --> A
- end
- subgraph Q["Qualität des Produktes"]
- Q1["Entwurfsqualität"] --> Q2["Qualität der Fertigungsanweisungen"] --> Q3["Qualität des Vormaterials"] --> Q4["Fertigungsqualität"] --> Q5["Qualität der Prüfung"] --> Q6["Lager- und Versandqualität"] --> Q7["Montagequalität"] --> Q8["Servicequalität"] --> Q1
- end`} />
+<Kette title="Wo entsteht Qualität? Erster Kreislauf: Hersteller · Zentrale Abteilungen" kreis="Vom Service zurück zum Anspruchsniveau bezüglich Produkt" schritte={[['Anspruchsniveau bezüglich Produkt'],['Akquisition'],['Entwicklung'],['Konstruktion'],['Arbeitsvorbereitung'],['Einkauf'],['Materiallager'],['Fertigung'],['Prüffeld'],['Warenlager'],['Versand'],['Transport'],['Außenmontage'],['Service']]} />
+
+<Kette title="Zweiter Kreislauf: Qualität des Produktes" kreis="Von der Servicequalität zurück zur Entwurfsqualität" schritte={[['Entwurfsqualität'],['Qualität der Fertigungsanweisungen'],['Qualität des Vormaterials'],['Fertigungsqualität'],['Qualität der Prüfung'],['Lager- und Versandqualität'],['Montagequalität'],['Servicequalität']]} />
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 59 · gedruckte Folie(n) 61 · V2.0, Oktober 2025</SourceNote>
 
-<Card title={"Aspekte einer Zugverspätung"} tone="neutral">
+<Rand title={"Aspekte einer Zugverspätung"}>
 
 Die Quelle illustriert Einflussfaktoren mit einer Karikatur eines ICE und einer Person bei Arbeiten am Gleis. Sie enthält keine ausgearbeitete Ursachenliste und keine Zahlen; aus der Illustration werden deshalb keine zusätzlichen Ursachen behauptet.
 
-</Card>
+</Rand>
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 60 · gedruckte Folie(n) 62 · V2.0, Oktober 2025</SourceNote>
 
-<Diagram title={"Die sieben Einflussfaktoren der Qualität"} height={330} minWidth={750} chart={`flowchart TB
- A["Mensch"] --- Q(["Qualität"])
- B["Maschine"] --- Q
- C["Material"] --- Q
- D["Messbarkeit"] --- Q
- E["Management"] --- Q
- F["Methode"] --- Q
- G["Mitwelt"] --- Q`} />
+<Faecher title="Die sieben Einflussfaktoren der Qualität" zweige={[['Mensch'],['Maschine'],['Material'],['Messbarkeit'],['Management'],['Methode'],['Mitwelt']]} ziel="Qualität" />
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 62 · gedruckte Folie(n) 64 · V2.0, Oktober 2025</SourceNote>
 
@@ -2948,7 +2861,7 @@ Die Quelle bezeichnet die Grundgesamtheit als Arbeitnehmer ab 18 Jahren in der B
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 64 · gedruckte Folie(n) 66 · V2.0, Oktober 2025</SourceNote>
 
-<Card title={"Rahmenbedingungen für Unternehmen"} tone="neutral">
+<Rand title={"Rahmenbedingungen für Unternehmen"}>
 
 - Rasanter wirtschaftlicher Wandel
 - Entwicklung der Informations- und Kommunikationstechniken
@@ -2961,19 +2874,21 @@ Die Quelle bezeichnet die Grundgesamtheit als Arbeitnehmer ab 18 Jahren in der B
 - Komplexität der Prozesse
 - Diversifikation der Human Ressourcen
 
-</Card>
+</Rand>
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 65 · gedruckte Folie(n) 67 · V2.0, Oktober 2025</SourceNote>
 
-<Diagram title={"Wandel der industriellen Gesellschaft · Beispiel Großbritannien"} height={240} minWidth={1000} chart={`flowchart LR
- A["Großbritannien · Wiege des Industriezeitalters"] --> B["Wissens-, Informations- und Dienstleistungsgesellschaft"]
- B --> C["Inländisches Bruttosozialprodukt laut Folie: Dienstleistungen 78,9 % · Industrie 20,5 % · Landwirtschaft 0,7 %"]`} />
+<Buehne art="bild">
+
+<Kette title="Wandel der industriellen Gesellschaft · Beispiel Großbritannien" schritte={[['Großbritannien','Wiege des Industriezeitalters'],['Wissens-, Informations- und Dienstleistungsgesellschaft'],['Inländisches Bruttosozialprodukt laut Folie','Dienstleistungen 78,9 % · Industrie 20,5 % · Landwirtschaft 0,7 %']]} />
 
 Der stetige Wandel bedingt eine Vielzahl von Managementkonzepten. Die rasante Entwicklung der Kommunikations- und Informationstechnologie greift in alle berufsbezogenen Bereiche ein. Die drei gedruckten Anteile summieren sich rundungsbedingt auf 100,1 %; die Quelle datiert ihr „heute“ nicht genauer.
 
+</Buehne>
+
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 66 · gedruckte Folie(n) 68 · V2.0, Oktober 2025</SourceNote>
 
-<Card title={"Forderungen an den Humanfaktor"} tone="neutral">
+<Rand title={"Forderungen an den Humanfaktor"}>
 
 - Informationsbeschaffung, -verarbeitung und -analysen
 - Hohe Wissens- und Technologieforderungen
@@ -2987,21 +2902,15 @@ Der stetige Wandel bedingt eine Vielzahl von Managementkonzepten. Die rasante En
 - Wertewandel
 - Hohe Flexibilität und Verfügbarkeit
 
-</Card>
+</Rand>
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 67 · gedruckte Folie(n) 69 · V2.0, Oktober 2025</SourceNote>
 
-<Diagram title={"Mitarbeiter im Zentrum des Geschehens"} height={350} minWidth={700} chart={`flowchart TB
- G["Geschäftsleitung: Ziele · Ressourcen"] --- S["Strukturen · Prozesse"]
- S --- T["Technologie · Produktionsmittel"]
- T --- G
- M["Mitarbeiter: Wissen/Kompetenz · Verhalten"] --- G
- M --- S
- M --- T`} />
+<Faecher title="Mitarbeiter im Zentrum des Geschehens" source="Die drei Felder sind im Quellenbild auch untereinander verbunden" wurzel="Mitarbeiter: Wissen/Kompetenz · Verhalten" zweige={[['Geschäftsleitung',['Ziele','Ressourcen']],['Strukturen',['Prozesse']],['Technologie',['Produktionsmittel']]]} />
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 68 · gedruckte Folie(n) 70 · V2.0, Oktober 2025</SourceNote>
 
-<Card title={"Mitarbeitererwartungen an ihren Arbeitsplatz"} tone="neutral">
+<Rand title={"Mitarbeitererwartungen an ihren Arbeitsplatz"}>
 
 Die in der Quelle genannte internationale Studie für USA, EU, Japan und Russland zeigt laut Folie ein quasi einheitliches Bild:
 
@@ -3011,13 +2920,13 @@ Die in der Quelle genannte internationale Studie für USA, EU, Japan und Russlan
 - Gute Löhne und Gehälter.
 - Angenehme Kollegen.
 
-</Card>
+</Rand>
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 69 · gedruckte Folie(n) 71 · V2.0, Oktober 2025</SourceNote>
 
 <DataChart title={"Gründe für Veränderungsprojekte · abgelesen/rekonstruiert"} data={[{"grund": "Schlechte Qualität", "anzahl": 19.6}, {"grund": "Komplexes Produkt-Design", "anzahl": 25.4}, {"grund": "Falsche Sortimentsstruktur", "anzahl": 21.9}, {"grund": "Verlust von Marktanteilen", "anzahl": 28.1}, {"grund": "Suboptimaler Kundennutzen", "anzahl": 41.5}, {"grund": "Hohe Prozesskosten", "anzahl": 69.0}, {"grund": "Hohe Durchlaufzeiten", "anzahl": 52.1}, {"grund": "Schlechte Produktions-Logistik", "anzahl": 25.6}, {"grund": "Hohe Lagerbestände", "anzahl": 22.9}, {"grund": "Mangelnde EDV-Unterstützung", "anzahl": 25.6}, {"grund": "Unternehmenskulturelle Probleme", "anzahl": 29.1}, {"grund": "Hohe Fehlzeiten / Krankenstand", "anzahl": 45.1}, {"grund": "Unzureichende Vertrauenskultur", "anzahl": 29.1}, {"grund": "Widerstand gegen Neuerungen", "anzahl": 31.6}, {"grund": "Gegenseitige Schuldzuweisungen", "anzahl": 37.1}, {"grund": "Geringe Identifikation mit Unternehmen", "anzahl": 48.6}, {"grund": "Hoher Zeitdruck", "anzahl": 36.1}, {"grund": "Keine Feedback-Kultur", "anzahl": 29.9}, {"grund": "Mangelnde Autonomie", "anzahl": 38.8}, {"grund": "Geringe Realisierung von Zielen", "anzahl": 46.7}, {"grund": "Hoher Anteil der Mikropolitik", "anzahl": 37.1}, {"grund": "Kooperation mit anderen Unternehmen", "anzahl": 40.6}]} series={[{"key": "anzahl", "name": "Anzahl der Nennungen (rekonstruiert)"}]} type={"bar"} layout={"vertical"} xKey={"grund"} xDomain={[0, 70]} xTicks={[{"value": 0, "label": "0"}, {"value": 10, "label": "10"}, {"value": 20, "label": "20"}, {"value": 30, "label": "30"}, {"value": 40, "label": "40"}, {"value": 50, "label": "50"}, {"value": 60, "label": "60"}, {"value": 70, "label": "70"}]} xLabel={"Anzahl der Nennungen"} categoryWidth={310} minWidth={950} height={1000} />
 
-<DataTable caption={"Gruppierung der Quellkategorien"} columns={[{"key": "0", "label": "Bereich"}, {"key": "1", "label": "Kategorien"}]} rows={[{"0": "Produktbezogene", "1": "Schlechte Qualität; Komplexes Produkt-Design; Falsche Sortimentsstruktur"}, {"0": "Marktbezogene", "1": "Verlust von Marktanteilen; Suboptimaler Kundennutzen"}, {"0": "Geschäftsprozessbezogene", "1": "Hohe Prozesskosten; Hohe Durchlaufzeiten; Schlechte Produktions-Logistik; Hohe Lagerbestände; Mangelnde EDV-Unterstützung"}, {"0": "Mitarbeiterbezogene", "1": "Unternehmenskulturelle Probleme; Hohe Fehlzeiten / Krankenstand; Unzureichende Vertrauenskultur; Widerstand gegen Neuerungen; Gegenseitige Schuldzuweisungen; Geringe Identifikation mit Unternehmen"}, {"0": "Führungsbezogene", "1": "Hoher Zeitdruck; Keine Feedback-Kultur; Mangelnde Autonomie; Geringe Realisierung von Zielen; Hoher Anteil der Mikropolitik"}, {"0": "Strukturbezogene", "1": "Kooperation mit anderen Unternehmen"}]} />
+<Register art="leiter" caption={"Gruppierung der Quellkategorien"} columns={[{"key": "0", "label": "Bereich"}, {"key": "1", "label": "Kategorien"}]} rows={[{"0": "Produktbezogene", "1": "Schlechte Qualität; Komplexes Produkt-Design; Falsche Sortimentsstruktur"}, {"0": "Marktbezogene", "1": "Verlust von Marktanteilen; Suboptimaler Kundennutzen"}, {"0": "Geschäftsprozessbezogene", "1": "Hohe Prozesskosten; Hohe Durchlaufzeiten; Schlechte Produktions-Logistik; Hohe Lagerbestände; Mangelnde EDV-Unterstützung"}, {"0": "Mitarbeiterbezogene", "1": "Unternehmenskulturelle Probleme; Hohe Fehlzeiten / Krankenstand; Unzureichende Vertrauenskultur; Widerstand gegen Neuerungen; Gegenseitige Schuldzuweisungen; Geringe Identifikation mit Unternehmen"}, {"0": "Führungsbezogene", "1": "Hoher Zeitdruck; Keine Feedback-Kultur; Mangelnde Autonomie; Geringe Realisierung von Zielen; Hoher Anteil der Mikropolitik"}, {"0": "Strukturbezogene", "1": "Kooperation mit anderen Unternehmen"}]} />
 
 <Callout type="info" title="Abgelesen/rekonstruiert">Die Quelle druckt keine Zahlen an die Balken. Die Werte wurden an der Skala 0–70 kalibriert (0 bei x=532, 70 bei x=1110 im eingebetteten Bild); Ableseunsicherheit etwa ±0,3 Nennungen. Sie sind keine gedruckten Exaktwerte.</Callout>
 
@@ -3031,31 +2940,9 @@ Die in der Quelle genannte internationale Studie für USA, EU, Japan und Russlan
 
 ### Human-Relations-Ansatz
 
-<Diagram title={"Erfolgsfaktoren, Mitarbeiterwünsche und Barrieren"} height={600} minWidth={1250} chart={`flowchart LR
- S["Berücksichtigung sozialer Bedürfnisse der Arbeitnehmer"] --> W["Erhöhung der Arbeitszufriedenheit, weniger Widerstand, mehr Arbeitswille"] --> Q["Erhöhte Qualität und Produktivität"]
- subgraph E["Erfolgsfaktoren"]
- E1["Allgemeine Veränderungsbereitschaft der Mitarbeiter; Grad der gewährten Eigenverantwortung"]
- E2["Vorherrschende Vertrauenskultur; Leistungsbereitschaft und Leistungsförderung"]
- E3["Allgemeiner Umgang miteinander"]
- end
- subgraph M["Mitarbeiterwünsche"]
- M1["Echte Freude an der Arbeit"]
- M2["Zukunftssicherheit"]
- M3["Berufs- und Privatleben in Einklang bringen"]
- M4["Angenehme Kollegen"]
- M5["Gute Entlohnung"]
- end
- subgraph B["Barrieren"]
- B1["Zurückhaltende Einstellung gegenüber Wandel; geringe Delegationsbereitschaft"]
- B2["Ausgeprägte Misstrauenskultur"]
- B3["Konfliktscheuer Umgang"]
- B4["Zu niedrige Entlohnung"]
- end
- E1 --- M1 --- B1
- E2 --- M2 --- B2
- E2 --- M3 --- B3
- E3 --- M4 --- B3
- M5 --- B4`} />
+<Kette title="Human-Relations-Ansatz: die Wirkungskette" schritte={[['Berücksichtigung sozialer Bedürfnisse der Arbeitnehmer'],['Erhöhung der Arbeitszufriedenheit','weniger Widerstand, mehr Arbeitswille'],['Erhöhte Qualität und Produktivität']]} />
+
+<Register caption="Erfolgsfaktoren, Mitarbeiterwünsche und Barrieren: verbundene Felder je Zeile" columns={[{key:'w',label:'Mitarbeiterwunsch'},{key:'e',label:'Erfolgsfaktor'},{key:'b',label:'Barriere'}]} rows={[{w:'Echte Freude an der Arbeit',e:'Allgemeine Veränderungsbereitschaft der Mitarbeiter; Grad der gewährten Eigenverantwortung',b:'Zurückhaltende Einstellung gegenüber Wandel; geringe Delegationsbereitschaft'},{w:'Zukunftssicherheit',e:'Vorherrschende Vertrauenskultur; Leistungsbereitschaft und Leistungsförderung',b:'Ausgeprägte Misstrauenskultur'},{w:'Berufs- und Privatleben in Einklang bringen',e:'Vorherrschende Vertrauenskultur; Leistungsbereitschaft und Leistungsförderung',b:'Konfliktscheuer Umgang'},{w:'Angenehme Kollegen',e:'Allgemeiner Umgang miteinander',b:'Konfliktscheuer Umgang'},{w:'Gute Entlohnung',e:'keine Verbindung gezeichnet',b:'Zu niedrige Entlohnung'}]} />
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 71 · gedruckte Folie(n) 73 · V2.0, Oktober 2025</SourceNote>
 
@@ -3063,88 +2950,23 @@ Die in der Quelle genannte internationale Studie für USA, EU, Japan und Russlan
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 72 · gedruckte Folie(n) 74 · V2.0, Oktober 2025</SourceNote>
 
-<Diagram title={"Mittel zur Lenkung und Steuerung der Produktionsfaktoren"} height={620} minWidth={1050} chart={`flowchart TB
- N["Techn. Normen: DIN · VDI · ISO · …"] --- MA["Material"]
- N --- BE["Betriebsmittel"]
- MS["Managementsysteme: Controlling · Marketing · Produktionsplanung · …"] --- MA
- MS --- BE
- QS["Q-Systeme: TQM · EFQM · ISO · …"] --- MA
- QS --- BE
- TS["Techn. Systeme: FEM · CAD · …"] --- MA
- TS --- BE
- BS["Betr. Systeme: PPS · SPC · …"] --- MA
- BS --- BE
- QS -.- AR["Arbeit · Mensch"]
- PM["Personalmanagement: Planung · Führung · Entwicklung"] -.- AR
- PF["Personalführung: MA-Zufriedenheit · Intuition · Erfahrung"] -.- AR
- QS -.- PF
- PM -.- PF`} />
+<Bezug title="Mittel zur Lenkung und Steuerung der Produktionsfaktoren" ecke="Mittel" spalten={['Material','Betriebsmittel','Arbeit · Mensch','Personalführung']} zeilen={[['Techn. Normen: DIN · VDI · ISO · …','xx..'],['Managementsysteme: Controlling · Marketing · Produktionsplanung · …','xx..'],['Q-Systeme: TQM · EFQM · ISO · …','xxoo'],['Techn. Systeme: FEM · CAD · …','xx..'],['Betr. Systeme: PPS · SPC · …','xx..'],['Personalmanagement: Planung · Führung · Entwicklung','..oo'],['Personalführung: MA-Zufriedenheit · Intuition · Erfahrung','..o.']]} x="diskursive Abhängigkeit" o="intuitive Abhängigkeit" />
 
 Linienlegende der Quelle: **durchgezogen = diskursive Abhängigkeit**, **gestrichelt = intuitive Abhängigkeit**. Material, Betriebsmittel sowie Arbeit/Mensch sind die drei Produktionsfaktoren.
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 73 · gedruckte Folie(n) 75 · V2.0, Oktober 2025</SourceNote>
 
-<Diagram title={"Humanfaktor und Qualitätsbereiche"} height={450} minWidth={900} chart={`flowchart TB
- subgraph I["Interne Qualität"]
- A["Q-Politik"]
- B["Prozesse"]
- C["Produkte und Dienstleistungen"]
- end
- subgraph H["Humanfaktor"]
- F["Führung"]
- M["Mitarbeiter"]
- end
- subgraph E["Externe Qualität"]
- D["Finanzperspektive · Geschäftsergebnisse"]
- Z["Zulieferer"]
- K["Kunde"]
- G["Gesellschaftsverantwortung"]
- end
- A --- H
- B --- H
- C --- H
- H --- D
- H --- Z
- H --- K
- H --- G`} />
+<Buehne>
+
+<Faecher title="Humanfaktor und Qualitätsbereiche: Interne Qualität" zweige={[['Q-Politik'],['Prozesse'],['Produkte und Dienstleistungen']]} ziel="Humanfaktor: Führung · Mitarbeiter" />
+
+<Faecher title="Externe Qualität" wurzel="Humanfaktor: Führung · Mitarbeiter" zweige={[['Finanzperspektive',['Geschäftsergebnisse']],['Zulieferer'],['Kunde'],['Gesellschaftsverantwortung']]} />
+
+</Buehne>
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 74 · gedruckte Folie(n) 76 · V2.0, Oktober 2025</SourceNote>
 
-<Diagram title={"Einfluss der Führungsmerkmale auf die Merkmale der Q-Politik"} height={700} minWidth={1150} chart={`flowchart TB
-subgraph F["Führung · Förderung und persönliche MA-Bezogenheit = MA-Orientierung"]
-A0["Aufgabenorientierung"]
-A1["Förderung"]
-A2["Persönliche MA-Bezogenheit"]
-A3["Lernprozessorientierung"]
-A4["Arbeitsorganisation"]
-end
-subgraph Q["Q-Politik"]
-B0["U-Leitbild"]
-B1["Informationsfluss"]
-B2["Weiterbildung"]
-B3["Innovationsklima"]
-end
-A0 --- B0
-A0 -.- B1
-A0 --- B2
-A0 --- B3
-A1 --- B0
-A1 --- B1
-A1 --- B2
-A1 --- B3
-A2 --- B0
-A2 --- B1
-A2 -.- B2
-A2 --- B3
-A3 --- B0
-A3 --- B1
-A3 -.- B2
-A3 --- B3
-A4 --- B0
-A4 --- B1
-A4 -.- B2
-A4 --- B3
-`} />
+<Bezug title="Einfluss der Führungsmerkmale auf die Merkmale der Q-Politik" source="Förderung und persönliche MA-Bezogenheit = MA-Orientierung" ecke="Führung ↓ · Q-Politik →" spalten={['U-Leitbild','Informationsfluss','Weiterbildung','Innovationsklima']} zeilen={[['Aufgabenorientierung','xoxx'],['Förderung','xxxx'],['Persönliche MA-Bezogenheit','xxox'],['Lernprozessorientierung','xxox'],['Arbeitsorganisation','xxox']]} x="Korrelation" o="keine Korrelation" />
 
 Quelllegende: **durchgezogen = Korrelation**, **gestrichelt = keine Korrelation**. Eine Korrelation wird nicht als Kausalbeweis interpretiert.
 
@@ -3178,22 +3000,7 @@ Vorgaben der Quelle: **mindestens 4 Seiten**; Recherche mit Primärliteratur (Bi
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 79 · gedruckte Folie(n) 81 · V2.0, Oktober 2025</SourceNote>
 
-<Diagram title={"Differenzierte Betrachtung der Mitarbeiterzufriedenheit"} height={480} minWidth={1000} chart={`flowchart TB
- Z(["Mitarbeiterzufriedenheit"])
- subgraph P["Mit Personalverantwortung"]
- A["Arbeitsmotivation · Verantwortungsbewusstsein · individuelle Arbeitsproduktivität"]
- B["Fehlerquote · Durchlaufzeiten · Produktqualität"]
- A <--> B
- end
- subgraph O["Ohne Personalverantwortung"]
- C["Arbeitsmotivation · Verantwortungsbewusstsein · individuelle Arbeitsproduktivität"]
- D["Fehlerquote · Durchlaufzeiten · Produktqualität"]
- C <--> D
- end
- Z <--> A
- Z <--> B
- Z <--> C
- Z <-.-> D`} />
+<Bezug title="Differenzierte Betrachtung der Mitarbeiterzufriedenheit" ecke="Mitarbeiterzufriedenheit ↔" spalten={['Arbeitsmotivation · Verantwortungsbewusstsein · individuelle Arbeitsproduktivität','Fehlerquote · Durchlaufzeiten · Produktqualität','beide Merkmalsgruppen untereinander']} zeilen={[['Mit Personalverantwortung','xxx'],['Ohne Personalverantwortung','xox']]} x="Korrelation" o="keine Korrelation" />
 
 Durchgezogen = Korrelation; gestrichelt = keine Korrelation. Die Quelle differenziert insbesondere den Zusammenhang von Mitarbeiterzufriedenheit und Prozess-/Produktmerkmalen nach Personalverantwortung.
 
@@ -3223,7 +3030,7 @@ Durchgezogen = Korrelation; gestrichelt = keine Korrelation. Die Quelle differen
 
 <DataTable caption={"Führungsverhalten · gedruckte Werte"} columns={[{"key": "0", "label": "Merkmal"}, {"key": "1", "label": "Sehr erfolgreich"}, {"key": "2", "label": "Wenig erfolgreich"}]} rows={[{"0": "Leistungsanspruch", "1": 2.7, "2": 2.5}, {"0": "Erfolgskontrolle", "1": 2.2, "2": 1.6}, {"0": "Zielvorgabe", "1": 2.2, "2": 1.7}, {"0": "Coaching", "1": 2, "2": 1.4}, {"0": "Partizipation", "1": 1.9, "2": 1.1}, {"0": "Persönliche Zuwendung", "1": 1.8, "2": 1.1}, {"0": "Berufliche Förderung", "1": 2.2, "2": 1.3}, {"0": "Persönliche Leistungsrückmeldung", "1": 2, "2": 1.4}, {"0": "Vertrauen", "1": 1.9, "2": 1.5}]} />
 
-<Card title={"Erklärungen zum Führungsverhalten"} tone="neutral">
+<Rand title={"Erklärungen zum Führungsverhalten"}>
 
 - Erfolgreiche Vorgesetzte räumen ihren Mitarbeitern größere Freiräume ein.
 - Sie investieren mehr Zeit für persönliche Belange der Mitarbeiter.
@@ -3231,7 +3038,7 @@ Durchgezogen = Korrelation; gestrichelt = keine Korrelation. Die Quelle differen
 - Trotz Seminarkosten und geopferter Zeit werden beachtliche Erfolge erzielt.
 - In partizipativ geführten Unternehmen wird Projektarbeit verstärkt eingesetzt; Projektziele werden mehrheitlich erreicht.
 
-</Card>
+</Rand>
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 84 · gedruckte Folie(n) 86 · V2.0, Oktober 2025</SourceNote>
 
@@ -3243,35 +3050,35 @@ Die beiden letzten Säulen summieren sich mit den gedruckten Werten auf 99 %. Di
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 85 · gedruckte Folie(n) 87 · V2.0, Oktober 2025</SourceNote>
 
-<Card title={"Mit Coaching führen"} tone="neutral">
+<Rand title={"Mit Coaching führen"}>
 
 Beratende Unterstützung einer Führungskraft bei der Lösung eines fachlichen oder zwischenmenschlichen Problems eines Mitarbeiters.
 
-</Card>
+</Rand>
 
-<Card title={"Mit Zielen motivieren"} tone="neutral">
+<Rand title={"Mit Zielen motivieren"}>
 
 Aufgabenorientierung der Führungskraft nach Zielvorgaben, Planung und Ergebniskontrolle sowie Leistungsanspruch.
 
-</Card>
+</Rand>
 
-<Card title={"Qualitätspolitik aktiv betreiben"} tone="neutral">
+<Rand title={"Qualitätspolitik aktiv betreiben"}>
 
 Bestehende Arbeitsprozesse hinterfragen, auch im Hinblick auf das Innovationsklima verbessern und reibungslosen Informationsfluss gewährleisten.
 
-</Card>
+</Rand>
 
-<Card title={"Unternehmenskultur prägen"} tone="neutral">
+<Rand title={"Unternehmenskultur prägen"}>
 
 Unternehmensleitbild und gelebte Unternehmenskultur prägen soziales Selbstvertrauen und Unternehmensbindung.
 
-</Card>
+</Rand>
 
-<Card title={"Humanfaktor lenken"} tone="neutral">
+<Rand title={"Humanfaktor lenken"}>
 
 Ressourcen entsprechend ihrer Eignung und Zielsetzung einsetzen.
 
-</Card>
+</Rand>
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 86 · gedruckte Folie(n) 88 · V2.0, Oktober 2025</SourceNote>
 
@@ -3281,23 +3088,19 @@ Ressourcen entsprechend ihrer Eignung und Zielsetzung einsetzen.
 
 ## Maschine, Material und Methode
 
-<DefinitionBox term="Maschine · Definition im Skript">Nach der auf der Folie genannten Richtlinie 2006/42/EG ist eine Maschine eine Gesamtheit miteinander verbundener Teile oder Vorrichtungen, von denen mindestens eines beweglich ist, sowie gegebenenfalls von Betätigungsgeräten, Steuer- und Energiekreisen usw., die für eine bestimmte Anwendung wie Verarbeitung, Behandlung, Fortbewegung oder Aufbereitung eines Werkstoffs zusammengefügt sind.</DefinitionBox>
+<Begriff term="Maschine · Definition im Skript">Nach der auf der Folie genannten Richtlinie 2006/42/EG ist eine Maschine eine Gesamtheit miteinander verbundener Teile oder Vorrichtungen, von denen mindestens eines beweglich ist, sowie gegebenenfalls von Betätigungsgeräten, Steuer- und Energiekreisen usw., die für eine bestimmte Anwendung wie Verarbeitung, Behandlung, Fortbewegung oder Aufbereitung eines Werkstoffs zusammengefügt sind.</Begriff>
 
 Maschinen wurden entwickelt, um Menschen ihre Tätigkeiten zu erleichtern. Die historischen Maschinenillustrationen der Folie dienen als Beispiele.
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 87 · gedruckte Folie(n) 89 · V2.0, Oktober 2025</SourceNote>
 
-<Diagram title={"Maschinenaufteilung entsprechend ihrer Wirkung"} height={330} minWidth={850} chart={`flowchart TB
- M["Maschinen"] --> A["Antriebsmaschinen"]
- M --> B["Arbeitsmaschinen"]
- A --> C["Zugeführte Energie → kinetische Energie; z. B. Dampfturbine"]
- B --> D["Zugeführte kinetische Energie → verschiedene Energiearten; z. B. Pumpe"]`} />
+<Gegen items={[{title:'Antriebsmaschinen',subtitle:'Zugeführte Energie → kinetische Energie',points:['z. B. Dampfturbine']},{title:'Arbeitsmaschinen',subtitle:'Zugeführte kinetische Energie → verschiedene Energiearten',points:['z. B. Pumpe']}]} />
 
 <Callout type="examfocus">Der **Wirkungsgrad** bei Maschinen ist ein Qualitätsmerkmal.</Callout>
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 88 · gedruckte Folie(n) 90 · V2.0, Oktober 2025</SourceNote>
 
-<Card title={"Auswahl einer Maschine"} tone="neutral">
+<Rand title={"Auswahl einer Maschine"}>
 
 - Eignung für den Verwendungszweck.
 - Erfüllung technischer und betriebswirtschaftlicher Forderungen.
@@ -3307,60 +3110,41 @@ Maschinen wurden entwickelt, um Menschen ihre Tätigkeiten zu erleichtern. Die h
 
 Die Folie zeigt als Foto eine Werkzeugmaschine; die Kriterien gelten für ihre Auswahl.
 
-</Card>
+</Rand>
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 89 · gedruckte Folie(n) 91 · V2.0, Oktober 2025</SourceNote>
 
-<Card title={"Materialwahl · ICE-Radsatzwelle"} tone="neutral">
+<Rand title={"Materialwahl · ICE-Radsatzwelle"}>
 
 Die Qualität und Merkmale der Endprodukte hängen unmittelbar von der richtigen Materialwahl und den Materialeigenschaften ab. Laut Quellbeispiel brachen im Einsatz von ICE-3-Zügen Radsatzwellen. Als sicherheitsrelevante Bauteile müssen sie **dauerfest** sein, laut Folie also uneingeschränkt lange halten. Beim ICE 3 war ein hochfester, aber kerbempfindlicherer Werkstoff gewählt worden.
 
 Die beiden Fotos zeigen eine **Ultraschallprüfung einer ICE-Radsatzwelle** und das **Schadensbild einer gebrochenen Welle**. Ihr Informationsgehalt ist hier textlich erklärt; es werden keine Bildassets verwendet.
 
-</Card>
+</Rand>
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 90 · gedruckte Folie(n) 92 · V2.0, Oktober 2025</SourceNote>
 
-<Diagram title={"Mögliche Ursachen für den Dauerbruch der ICE-Radsatzwelle"} height={660} minWidth={1100} chart={`flowchart TB
- S["Schaden: Biegedauerbruch"] --> U(["Ursache?"])
- U --> W["Werkstoffauswahl: 34CrNiMo6 · hochfester, aber kerbempfindlicher"]
- U --> A["Abmessungen: Ø160 statt Ø180 mm · Leichtbau · TGV Ø220 mm"]
- U --> K["Kerbwirkung"]
- K --> N["Nichtmetallische Einschlüsse"]
- K --> O["Verletzung der Oberfläche"]
- O --> O1["mechanisch"]
- O --> O2["Steineinschlag"]
- O --> O3["Rost"]
- U --> B["Unsicherheiten in der Berechnung"]
- B --> B1["Fehlendes Modell zur Rissfortschrittsberechnung"] --> B2["Nicht ausreichende empirische Daten"]
- U --> L["Beanspruchung"]
- L --> L1["Kurven- und steigungsreiche Trassenführung"] --> L2["Beschaffenheit des Gleisbettes"]`} />
+<Faecher title="Mögliche Ursachen für den Dauerbruch der ICE-Radsatzwelle" zweige={[['Werkstoffauswahl','34CrNiMo6 · hochfester, aber kerbempfindlicher'],['Abmessungen','Ø160 statt Ø180 mm · Leichtbau · TGV Ø220 mm'],['Kerbwirkung',['Nichtmetallische Einschlüsse','Verletzung der Oberfläche: mechanisch, Steineinschlag, Rost']],['Unsicherheiten in der Berechnung','Fehlendes Modell zur Rissfortschrittsberechnung → Nicht ausreichende empirische Daten'],['Beanspruchung','Kurven- und steigungsreiche Trassenführung → Beschaffenheit des Gleisbettes']]} ziel="Schaden: Biegedauerbruch" />
 
 TGV steht in der Quellfußnote für „Train à grande vitesse“. Die Grafik nennt mögliche Ursachen, keine Gewichtung ihrer Anteile.
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 91 · gedruckte Folie(n) 93 · V2.0, Oktober 2025</SourceNote>
 
-<DefinitionBox term="Methode">Eine **planmäßige, folgerichtige Vorgehensweise**, um ein Ziel zu erreichen.</DefinitionBox>
+<Begriff term="Methode">Eine **planmäßige, folgerichtige Vorgehensweise**, um ein Ziel zu erreichen.</Begriff>
 
-<Card title={"Methoden in nahezu allen Berufszweigen"} tone="neutral">
+<Rand title={"Methoden in nahezu allen Berufszweigen"}>
 
 Heilungsmethoden im Gesundheitswesen; Programmiermethoden im IT-Bereich; Lernmethoden im Bildungsbereich; Lösungsmethoden in der Mathematik; Konstruktionsmethoden im Entwicklungsbereich; Produktionsmethoden usw.
 
-</Card>
+</Rand>
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 92 · gedruckte Folie(n) 94 · V2.0, Oktober 2025</SourceNote>
 
-<Diagram title={"Lösungsmethoden im Konstruktionsbereich"} height={450} minWidth={1150} chart={`flowchart TB
- L["Lösungsmethoden"] --> K["Konventionelle Methoden"]
- L --> I["Intuitiv betonte Methoden"]
- L --> D["Diskursiv betonte Methoden"]
- K --> K1["Literaturrecherche · Analyse natürlicher Systeme · Analyse bekannter Systeme · Analogiebetrachtungen · Messungen, Modelle"]
- I --> I1["Brainstorming · Methode 635 · Delphi-Methode · Galeriemethode · Synetik"]
- D --> D1["Systematische Untersuchungen des physikalischen Zusammenhangs · systematische Suche mithilfe von Ordnungsschemen (morphologischer Kasten) · Verwendung von Katalogen"]`} />
+<Register art="spalten" caption="Lösungsmethoden im Konstruktionsbereich" columns={[{key:'a',label:'Art'},{key:'b',label:'Methoden'}]} rows={[{a:'Konventionelle Methoden',b:'Literaturrecherche · Analyse natürlicher Systeme · Analyse bekannter Systeme · Analogiebetrachtungen · Messungen, Modelle'},{a:'Intuitiv betonte Methoden',b:'Brainstorming · Methode 635 · Delphi-Methode · Galeriemethode · Synetik'},{a:'Diskursiv betonte Methoden',b:'Systematische Untersuchungen des physikalischen Zusammenhangs · systematische Suche mithilfe von Ordnungsschemen (morphologischer Kasten) · Verwendung von Katalogen'}]} />
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 93 · gedruckte Folie(n) 95 · V2.0, Oktober 2025</SourceNote>
 
-<CompareCard items={[{"title": "Konventionelle Methode", "subtitle": "Wiederkehrende Undichtheit an Rohrleitungen", "points": ["Versuch durchführen; Betriebsbedingungen wie Temperatur, Druck und Schwingungen messen.", "Auf Basis der Daten und einer Analogiebetrachtung dichter Verbindungen eine Lösung suchen."]}, {"title": "Ordnungsschema / morphologischer Kasten", "points": ["Undichte Stelle in Grundfunktionen zerlegen: Flansch, Dichtung, Oberflächenbeschaffenheit, Schrauben usw.", "Einfluss der einzelnen Grundfunktionen auf die Funktionsfähigkeit der Dichtung bewerten; das Ergebnis liefert den Ansatz zur Problemlösung.", "Systematisch analytische Kreativitätstechnik nach dem Schweizer Astrophysiker Fritz Zwicky (1898–1974), Quellenverweis [PaBe03]."]}]} />
+<Gegen items={[{"title": "Konventionelle Methode", "subtitle": "Wiederkehrende Undichtheit an Rohrleitungen", "points": ["Versuch durchführen; Betriebsbedingungen wie Temperatur, Druck und Schwingungen messen.", "Auf Basis der Daten und einer Analogiebetrachtung dichter Verbindungen eine Lösung suchen."]}, {"title": "Ordnungsschema / morphologischer Kasten", "points": ["Undichte Stelle in Grundfunktionen zerlegen: Flansch, Dichtung, Oberflächenbeschaffenheit, Schrauben usw.", "Einfluss der einzelnen Grundfunktionen auf die Funktionsfähigkeit der Dichtung bewerten; das Ergebnis liefert den Ansatz zur Problemlösung.", "Systematisch analytische Kreativitätstechnik nach dem Schweizer Astrophysiker Fritz Zwicky (1898–1974), Quellenverweis [PaBe03]."]}]} />
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 94 · gedruckte Folie(n) 96 · V2.0, Oktober 2025</SourceNote>
 
@@ -3370,23 +3154,13 @@ Heilungsmethoden im Gesundheitswesen; Programmiermethoden im IT-Bereich; Lernmet
 
 ## Messgrößen, Messergebnisse und Messabweichungen
 
-<Diagram title={"Prinzip der Messeinrichtung"} height={260} minWidth={800} chart={`flowchart LR
- G["Messgröße · z. B. elektrischer Strom"] --> V["Vergleicher"] --> W["Messwert · z. B. 0,1 A"]
- B["Vergleichsgröße · z. B. 1 Ampere"] --> V`} />
+<Faecher title="Prinzip der Messeinrichtung" zweige={[['Messgröße','z. B. elektrischer Strom'],['Vergleichsgröße','z. B. 1 Ampere']]} ziel="Vergleicher → Messwert · z. B. 0,1 A" />
 
-<CompareCard items={[{"title": "Dimensionslose Messgrößen", "points": ["Winkel, Brechzahlen, …", "Wert ist eine rationale Zahl."]}, {"title": "Dimensionsbehaftete Messgrößen", "points": ["Dichte, Ladung, Geschwindigkeit, …", "Wert mit einer Dimension verkettet."]}]} />
+<Gegen items={[{"title": "Dimensionslose Messgrößen", "points": ["Winkel, Brechzahlen, …", "Wert ist eine rationale Zahl."]}, {"title": "Dimensionsbehaftete Messgrößen", "points": ["Dichte, Ladung, Geschwindigkeit, …", "Wert mit einer Dimension verkettet."]}]} />
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 95 · gedruckte Folie(n) 100 · V2.0, Oktober 2025</SourceNote>
 
-<Diagram title={"Arten des Messergebnisses"} height={480} minWidth={1050} chart={`flowchart TB
- M["Messergebnis"] --> W["Durch Messung gewonnener Wert, der einer Maßeinheit zugeordnet ist"]
- W --> U["Unberichtigtes Messergebnis"]
- W --> B["Berichtigtes Messergebnis"]
- W --> V["Vollständiges Messergebnis"]
- U1["Bereits ein einzelner Messwert kann das unberichtigte Messergebnis sein"] --> U
- B1["Um die bekannte systematische Messabweichung berichtigt"] --> B
- V1["Um die bekannte systematische Messabweichung berichtigter Mittelwert"] --> V
- V2["Abgeschätzte zufällige Messabweichung, die Messunsicherheit"] --> V`} />
+<Stufen title="Arten des Messergebnisses: vom einzelnen Wert zur vollständigen Angabe" ebenen={[['Messergebnis','Durch Messung gewonnener Wert, der einer Maßeinheit zugeordnet ist'],['Unberichtigtes Messergebnis','Bereits ein einzelner Messwert kann das unberichtigte Messergebnis sein'],['Berichtigtes Messergebnis','Um die bekannte systematische Messabweichung berichtigt'],['Vollständiges Messergebnis','Um die bekannte systematische Messabweichung berichtigter Mittelwert; dazu die abgeschätzte zufällige Messabweichung, die Messunsicherheit']]} />
 
 Der ermittelte Messwert heißt **Istwert**: das an einem fertigen Produkt tatsächlich vorhandene Maß. Er sollte idealerweise innerhalb der vorgegebenen Toleranz um den **Nennwert** liegen.
 
@@ -3394,10 +3168,7 @@ Der ermittelte Messwert heißt **Istwert**: das an einem fertigen Produkt tatsä
 
 Fehlerfreies Messen ist nicht möglich. Einflussfaktoren führen zu Abweichungen in Bezug auf das Prüfergebnis.
 
-<Diagram title={"Arten von Messabweichungen"} height={340} minWidth={1000} chart={`flowchart LR
- A["Messabweichung"] --> S["Systematische Messabweichung"] --> S1["Beruht auf erfassten Ursachen"]
- A --> Z["Zufällige Messabweichung"] --> Z1["Beruht auf nicht erfassten Ursachen"]
- A --> G["Grobe Messabweichung"] --> G1["Beruht auf vermeidbaren Ursachen"]`} />
+<Register art="spalten" caption="Arten von Messabweichungen" columns={[{key:'a',label:'Art'},{key:'b',label:'Ursache'}]} rows={[{a:'Systematische Messabweichung',b:'Beruht auf erfassten Ursachen'},{a:'Zufällige Messabweichung',b:'Beruht auf nicht erfassten Ursachen'},{a:'Grobe Messabweichung',b:'Beruht auf vermeidbaren Ursachen'}]} />
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 97 · gedruckte Folie(n) 103 · V2.0, Oktober 2025</SourceNote>
 
@@ -3405,15 +3176,13 @@ Fehlerfreies Messen ist nicht möglich. Einflussfaktoren führen zu Abweichungen
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 98 · gedruckte Folie(n) 104 · V2.0, Oktober 2025</SourceNote>
 
-<Diagram title={"Bestandteile des vollständigen Messergebnisses"} height={360} minWidth={950} chart={`flowchart TB
- W["Durch Messung gewonnener Wert, der einer Messgröße zugeordnet ist"] --> S["Bekannte systematische Messabweichung u_s"]
- W --> X["Mittelwert der Einzelmessung x̄"]
- W --> U["Abgeschätzte Messunsicherheit u_x"]
- S --> M["Vollständiges Messergebnis"]
- X --> M
- U --> M`} />
+<Buehne art="bild">
+
+<Faecher title="Bestandteile des vollständigen Messergebnisses" wurzel="Durch Messung gewonnener Wert, der einer Messgröße zugeordnet ist" zweige={[['x̄','Mittelwert der Einzelmessung'],['u_s','Bekannte systematische Messabweichung'],['u_x','Abgeschätzte Messunsicherheit']]} ziel="Vollständiges Messergebnis" />
 
 <Formula title={"Vollständiges Messergebnis"} expr={"M=\\bar{x}-u_s\\pm u_x"} />
+
+</Buehne>
 
 <Callout type="warn" title="Abweichende Folienüberschrift">Die Quelle überschreibt PDF-Seite 99 mit „Grobe Messabweichungen (Fehler)“, zeigt darunter aber die Bestandteile des **vollständigen Messergebnisses**. Die Formel wird entsprechend dem dargestellten Inhalt wiedergegeben.</Callout>
 
@@ -3425,90 +3194,81 @@ Fehlerfreies Messen ist nicht möglich. Einflussfaktoren führen zu Abweichungen
 
 ## Management und Mitwelt
 
-<Diagram title={"Gliederung der Managementaufgaben"} height={440} minWidth={1050} chart={`flowchart TB
- M["Management = Unternehmensführung"] --> P["Führungspersonal"]
- P --> P1["Top-Management"]
- P --> P2["Upper-Management"]
- P --> P3["Middle-Management"]
- P --> P4["Lower-Management"]
- M --> A["Alle Aufgaben der Führung des Unternehmens und wichtiger Teilbereiche"]
- A --> A1["Ressourcen-Management"]
- A --> A2["Produkt-Management"]
- A --> A3["Personal-Management"]
- A --> A4["Qualitäts-Management"]`} />
+<Buehne>
+
+<Stufen title="Management = Unternehmensführung: Führungspersonal" ebenen={[['Top-Management'],['Upper-Management'],['Middle-Management'],['Lower-Management']]} />
+
+<Faecher title="Gliederung der Managementaufgaben" wurzel="Alle Aufgaben der Führung des Unternehmens und wichtiger Teilbereiche" zweige={[['Ressourcen-Management'],['Produkt-Management'],['Personal-Management'],['Qualitäts-Management']]} />
+
+</Buehne>
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 100 · gedruckte Folie(n) 107 · V2.0, Oktober 2025</SourceNote>
 
-<Card title={"Einführung eines umfassenden Qualitätsmanagements"} tone="neutral">
+<Buehne>
+
+<Rand title={"Einführung eines umfassenden Qualitätsmanagements"}>
 
 Die Unternehmensleitung will die Qualität ihrer Leistungen – Produkte und Dienstleistungen – verbessern sowie die interne Struktur und Ablauforganisation optimieren, um weiterhin auf dem Markt bestehen zu können. Dafür beschließt sie die Einführung eines umfassenden Qualitätsmanagements.
 
-</Card>
+</Rand>
 
-<Diagram title={"TQM über Management und Funktionsbereichen"} height={400} minWidth={950} chart={`flowchart TB
- T["Top-Management"] --> M["Mittleres Management"] --> Q["Qualitätssicherung"]
- subgraph F["Funktionsbereiche"]
- A["F & E"] --> B["Beschaffung"] --> C["Fertigung"] --> D["Vertrieb"] --> E["Marketing"]
- end
- Q --- F
- TQM["TQM · umfassender Ansatz"] --> T
- TQM --> M
- TQM --> Q`} />
+<Stufen title="TQM über Management und Funktionsbereichen" ebenen={[['Top-Management'],['Mittleres Management'],['Qualitätssicherung'],['Funktionsbereiche','F & E → Beschaffung → Fertigung → Vertrieb → Marketing']]} rueck="TQM · umfassender Ansatz: wirkt auf Top-Management, mittleres Management und Qualitätssicherung" />
+
+</Buehne>
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 101 · gedruckte Folie(n) 108 · V2.0, Oktober 2025</SourceNote>
 
-<Card title={"Strategisches Management"} tone="neutral">
+<Rand title={"Strategisches Management"}>
 
 Mittlere der drei Managementebenen. Die Organisation entwickelt Vorgehensweisen, um die im normativen Management definierten Leitsätze zu verfolgen und Ziele zu erreichen. Nötige Teilkonzepte werden entwickelt und verfeinert; Strategien werden projektiert und in Pläne umgewandelt. Ziel ist, die angestrebten Unternehmensziele so effektiv wie möglich zu erreichen.
 
-</Card>
+</Rand>
 
-<Diagram title={"Prozessablauf des strategischen Managements"} height={230} minWidth={1200} chart={`flowchart LR
- A["Strategische Zielplanung"] --> B["Strategische Analyse"] --> C["Strategieentwicklung"] --> D["Bewertung und Auswahl"] --> E["Strategieimplementierung"] --> F["Kontrolle"]`} />
+<Kette title="Prozessablauf des strategischen Managements" schritte={[['Strategische Zielplanung'],['Strategische Analyse'],['Strategieentwicklung'],['Bewertung und Auswahl'],['Strategieimplementierung'],['Kontrolle']]} />
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 102 · gedruckte Folie(n) 109 · V2.0, Oktober 2025</SourceNote>
 
-<Card title={"Strategisches Beispiel · neue TQM-Abteilung"} tone="neutral">
+<Buehne>
+
+<Rand title={"Strategisches Beispiel · neue TQM-Abteilung"}>
 
 Der Qualitätsmanagementbeauftragte der Unternehmensleitung baut mit Unterstützung eines Unternehmensberaters eine neue Abteilung „TQM“ (Total Quality Management) auf. Sie identifiziert Problemzonen, Defizite und Verbesserungspotenziale. Anschließend wird mit geeigneten Projektplänen der Verbesserungsprozess gestartet.
 
-</Card>
+</Rand>
 
-<Diagram title={"TQM unter Qualitätspolitik, Führungsverhalten und Wertesystem"} height={350} minWidth={850} chart={`flowchart TB
- P["Qualitätspolitik · Führungsverhalten · Wertesystem"] --- T["TQM"]
- T --> B["Beschaffung / Einkauf"]
- T --> PR["Produktion"]
- T --> F["F & E"]
- T --> V["Vertrieb"]
- T --> A["Administration"]`} />
+<Faecher title="TQM unter Qualitätspolitik, Führungsverhalten und Wertesystem" wurzel="TQM" zweige={[['Beschaffung / Einkauf'],['Produktion'],['F & E'],['Vertrieb'],['Administration']]} />
+
+</Buehne>
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 103 · gedruckte Folie(n) 110 · V2.0, Oktober 2025</SourceNote>
 
-<Diagram title={"Operatives Management · interne Prozesse verbessern"} height={340} minWidth={850} chart={`flowchart TB
- A["Abteilungsleiterebene"] --> B["Prozessteams initiieren · paritätisch besetzt"]
- B --> C["Vorhandene Prozesse eigenverantwortlich analysieren"] --> D["Prozesse restrukturieren und dokumentieren"] --> E["Wirkungsgrad der Prozesse verbessern"]`} />
+<Buehne art="bild">
+
+<Kette title="Operatives Management · interne Prozesse verbessern" schritte={[['Abteilungsleiterebene'],['Prozessteams initiieren','paritätisch besetzt'],['Vorhandene Prozesse eigenverantwortlich analysieren'],['Prozesse restrukturieren und dokumentieren'],['Wirkungsgrad der Prozesse verbessern']]} />
 
 Das operative Management ist die unterste der drei Managementebenen. Im Beispiel liegt ein wesentliches Verbesserungspotenzial bei den internen Prozessen.
 
+</Buehne>
+
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 104 · gedruckte Folie(n) 111 · V2.0, Oktober 2025</SourceNote>
 
-<DefinitionBox term="Mitwelt">Die Mitwelt stellt eine charakteristische Konfiguration von Umgebungsfaktoren dar.</DefinitionBox>
+<Begriff term="Mitwelt">Die Mitwelt stellt eine charakteristische Konfiguration von Umgebungsfaktoren dar.</Begriff>
 
 <SchematicFigure title={"Mitwelt · Fischgrätenschema"} width={1290} height={680} minWidth={1290} elements={[{"kind": "line", "x1": 75, "y1": 320, "x2": 1120, "y2": 320, "arrowEnd": true}, {"kind": "rect", "x": 1125, "y": 290, "width": 120, "height": 60}, {"kind": "text", "x": 1185, "y": 326, "text": "Mitwelt", "anchor": "middle"}, {"kind": "rect", "x": 100, "y": 35, "width": 220, "height": 45, "tone": "accent", "fill": true}, {"kind": "text", "x": 210, "y": 63, "text": "Kommunikation", "anchor": "middle"}, {"kind": "line", "x1": 190, "y1": 85, "x2": 295, "y2": 320, "arrowEnd": true}, {"kind": "line", "x1": 110, "y1": 110, "x2": 201.17021276595744, "y2": 110, "arrowEnd": true}, {"kind": "text", "x": 105, "y": 105, "text": "Infosystem", "fontSize": 13}, {"kind": "line", "x1": 110, "y1": 140, "x2": 214.5744680851064, "y2": 140, "arrowEnd": true}, {"kind": "text", "x": 105, "y": 135, "text": "Technik", "fontSize": 13}, {"kind": "line", "x1": 110, "y1": 170, "x2": 227.97872340425533, "y2": 170, "arrowEnd": true}, {"kind": "text", "x": 105, "y": 165, "text": "Normen", "fontSize": 13}, {"kind": "line", "x1": 110, "y1": 200, "x2": 241.38297872340425, "y2": 200, "arrowEnd": true}, {"kind": "text", "x": 105, "y": 195, "text": "Gesetze", "fontSize": 13}, {"kind": "line", "x1": 110, "y1": 230, "x2": 254.7872340425532, "y2": 230, "arrowEnd": true}, {"kind": "text", "x": 105, "y": 225, "text": "Verbesserungspotenzial", "fontSize": 13}, {"kind": "rect", "x": 430, "y": 35, "width": 220, "height": 45, "tone": "accent", "fill": true}, {"kind": "text", "x": 540, "y": 63, "text": "Umwelt", "anchor": "middle"}, {"kind": "line", "x1": 520, "y1": 85, "x2": 625, "y2": 320, "arrowEnd": true}, {"kind": "line", "x1": 440, "y1": 110, "x2": 531.1702127659574, "y2": 110, "arrowEnd": true}, {"kind": "text", "x": 435, "y": 105, "text": "Luftverschmutzung", "fontSize": 13}, {"kind": "line", "x1": 440, "y1": 140, "x2": 544.5744680851063, "y2": 140, "arrowEnd": true}, {"kind": "text", "x": 435, "y": 135, "text": "U-Veränderungen", "fontSize": 13}, {"kind": "line", "x1": 440, "y1": 170, "x2": 557.9787234042553, "y2": 170, "arrowEnd": true}, {"kind": "text", "x": 435, "y": 165, "text": "Umweltwissen", "fontSize": 13}, {"kind": "line", "x1": 440, "y1": 200, "x2": 571.3829787234042, "y2": 200, "arrowEnd": true}, {"kind": "text", "x": 435, "y": 195, "text": "Emissionen", "fontSize": 13}, {"kind": "line", "x1": 440, "y1": 230, "x2": 584.7872340425532, "y2": 230, "arrowEnd": true}, {"kind": "text", "x": 435, "y": 225, "text": "…", "fontSize": 13}, {"kind": "rect", "x": 760, "y": 35, "width": 220, "height": 45, "tone": "accent", "fill": true}, {"kind": "text", "x": 870, "y": 63, "text": "Messeinflüsse", "anchor": "middle"}, {"kind": "line", "x1": 850, "y1": 85, "x2": 955, "y2": 320, "arrowEnd": true}, {"kind": "line", "x1": 770, "y1": 110, "x2": 861.1702127659574, "y2": 110, "arrowEnd": true}, {"kind": "text", "x": 765, "y": 105, "text": "Temperatur", "fontSize": 13}, {"kind": "line", "x1": 770, "y1": 140, "x2": 874.5744680851063, "y2": 140, "arrowEnd": true}, {"kind": "text", "x": 765, "y": 135, "text": "Luftfeuchtigkeit", "fontSize": 13}, {"kind": "line", "x1": 770, "y1": 170, "x2": 887.9787234042553, "y2": 170, "arrowEnd": true}, {"kind": "text", "x": 765, "y": 165, "text": "Lichteinfall", "fontSize": 13}, {"kind": "line", "x1": 770, "y1": 200, "x2": 901.3829787234042, "y2": 200, "arrowEnd": true}, {"kind": "text", "x": 765, "y": 195, "text": "Schmutz", "fontSize": 13}, {"kind": "line", "x1": 770, "y1": 230, "x2": 914.7872340425532, "y2": 230, "arrowEnd": true}, {"kind": "text", "x": 765, "y": 225, "text": "Schwingungen", "fontSize": 13}, {"kind": "line", "x1": 770, "y1": 260, "x2": 928.1914893617021, "y2": 260, "arrowEnd": true}, {"kind": "text", "x": 765, "y": 255, "text": "EMV*", "fontSize": 13}, {"kind": "rect", "x": 100, "y": 555, "width": 220, "height": 45, "tone": "accent", "fill": true}, {"kind": "text", "x": 210, "y": 583, "text": "Arbeitsumgebung", "anchor": "middle"}, {"kind": "line", "x1": 190, "y1": 550, "x2": 295, "y2": 320, "arrowEnd": true}, {"kind": "line", "x1": 110, "y1": 370, "x2": 272.17391304347825, "y2": 370, "arrowEnd": true}, {"kind": "text", "x": 105, "y": 365, "text": "Räumlichkeiten", "fontSize": 13}, {"kind": "line", "x1": 110, "y1": 400, "x2": 258.47826086956525, "y2": 400, "arrowEnd": true}, {"kind": "text", "x": 105, "y": 395, "text": "Beleuchtung", "fontSize": 13}, {"kind": "line", "x1": 110, "y1": 430, "x2": 244.7826086956522, "y2": 430, "arrowEnd": true}, {"kind": "text", "x": 105, "y": 425, "text": "Lüftung", "fontSize": 13}, {"kind": "line", "x1": 110, "y1": 460, "x2": 231.08695652173913, "y2": 460, "arrowEnd": true}, {"kind": "text", "x": 105, "y": 455, "text": "Klima", "fontSize": 13}, {"kind": "line", "x1": 110, "y1": 490, "x2": 217.3913043478261, "y2": 490, "arrowEnd": true}, {"kind": "text", "x": 105, "y": 485, "text": "…", "fontSize": 13}, {"kind": "rect", "x": 430, "y": 555, "width": 220, "height": 45, "tone": "accent", "fill": true}, {"kind": "text", "x": 540, "y": 583, "text": "Benchmark", "anchor": "middle"}, {"kind": "line", "x1": 520, "y1": 550, "x2": 625, "y2": 320, "arrowEnd": true}, {"kind": "line", "x1": 440, "y1": 370, "x2": 602.1739130434783, "y2": 370, "arrowEnd": true}, {"kind": "text", "x": 435, "y": 365, "text": "Innovation", "fontSize": 13}, {"kind": "line", "x1": 440, "y1": 400, "x2": 588.4782608695652, "y2": 400, "arrowEnd": true}, {"kind": "text", "x": 435, "y": 395, "text": "Korrekturmaßnahmen", "fontSize": 13}, {"kind": "line", "x1": 440, "y1": 430, "x2": 574.7826086956521, "y2": 430, "arrowEnd": true}, {"kind": "text", "x": 435, "y": 425, "text": "Vorbeugungsmaßnahmen", "fontSize": 13}, {"kind": "line", "x1": 440, "y1": 460, "x2": 561.0869565217391, "y2": 460, "arrowEnd": true}, {"kind": "text", "x": 435, "y": 455, "text": "Verbesserungspotenzial", "fontSize": 13}, {"kind": "rect", "x": 760, "y": 555, "width": 220, "height": 45, "tone": "accent", "fill": true}, {"kind": "text", "x": 870, "y": 583, "text": "Ökonomie", "anchor": "middle"}, {"kind": "line", "x1": 850, "y1": 550, "x2": 955, "y2": 320, "arrowEnd": true}, {"kind": "line", "x1": 770, "y1": 370, "x2": 932.1739130434783, "y2": 370, "arrowEnd": true}, {"kind": "text", "x": 765, "y": 365, "text": "Verkehr", "fontSize": 13}, {"kind": "line", "x1": 770, "y1": 400, "x2": 918.4782608695652, "y2": 400, "arrowEnd": true}, {"kind": "text", "x": 765, "y": 395, "text": "Rohstoffe", "fontSize": 13}, {"kind": "line", "x1": 770, "y1": 430, "x2": 904.7826086956521, "y2": 430, "arrowEnd": true}, {"kind": "text", "x": 765, "y": 425, "text": "Energie", "fontSize": 13}, {"kind": "line", "x1": 770, "y1": 460, "x2": 891.0869565217391, "y2": 460, "arrowEnd": true}, {"kind": "text", "x": 765, "y": 455, "text": "Infrastruktur", "fontSize": 13}, {"kind": "line", "x1": 770, "y1": 490, "x2": 877.3913043478261, "y2": 490, "arrowEnd": true}, {"kind": "text", "x": 765, "y": 485, "text": "Recycling", "fontSize": 13}, {"kind": "line", "x1": 770, "y1": 520, "x2": 863.695652173913, "y2": 520, "arrowEnd": true}, {"kind": "text", "x": 765, "y": 515, "text": "…", "fontSize": 13}, {"kind": "text", "x": 80, "y": 640, "text": "* EMV = Elektromagnetische Verträglichkeit"}]} />
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 105 · gedruckte Folie(n) 112 · V2.0, Oktober 2025</SourceNote>
 
-<Card title={"Beispiel Eyjafjallajökull"} tone="neutral">
+<Rand title={"Beispiel Eyjafjallajökull"}>
 
 Der Ausbruch des Vulkans in Island erzeugte eine Aschewolke, die sich in kurzer Zeit über große Gebiete Europas verbreitete. Große Teile des europäischen Luftraums wurden wegen der Gefährdung des Luftverkehrs gesperrt. **Sicherheit**, das wichtigste Qualitätsmerkmal der Luftfahrt, wurde durch mineralische Partikel wie Silizium und andere Elemente beeinträchtigt.
 
 Vulkanfoto und Karte der Ascheausbreitung werden gemäß Auftrag textlich erklärt; die Quelle wird nicht um zusätzliche betroffene Regionen ergänzt.
 
-</Card>
+</Rand>
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 106 · gedruckte Folie(n) 113 · V2.0, Oktober 2025</SourceNote>
 
-<Card title={"Schädigungsverlauf"} tone="neutral">
+<Rand title={"Schädigungsverlauf"}>
 
 - Partikel auf Messwerterfassungen können die zum Führen eines Flugzeugs benötigten Navigationsinstrumente ausfallen lassen.
 - Triebwerke können bis zum Ausfall beeinträchtigt werden; die Quelle nennt die Boeing 747-200 der British Airways im Jahr 1982.
@@ -3516,7 +3276,7 @@ Vulkanfoto und Karte der Ascheausbreitung werden gemäß Auftrag textlich erklä
 - Bei bis zu **2000 °C** in der Brennkammer schmelzen mineralische Partikel. Sie verkleben anschließend Turbinenbauteile und beeinträchtigen den Brennvorgang. Innerhalb einiger Minuten können Triebwerke ausfallen.
 - Die Fotos zeigen vulkanische Partikel und die beschädigte Oberfläche einer Triebwerksschaufel.
 
-</Card>
+</Rand>
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 107 · gedruckte Folie(n) 114 · V2.0, Oktober 2025</SourceNote>
 
@@ -3550,29 +3310,31 @@ Vorgaben: **mindestens 4 Seiten**; Primärliteratur (Bibliothek/Online-Bibliothe
 
 Um die qualitätsbezogene Gesamtleistung eines Unternehmens nachvollziehbar beurteilen zu können, müssen seine Bestandteile treffsicher bewertet werden.
 
-<Diagram title={"Bewertungssegmente"} height={380} minWidth={1100} chart={`flowchart LR
- B["Bewertungssegmente"] --> P["Produkt"] --> P1["Teile messen, testen, …"]
- B --> PR["Prozess"] --> PR1["Kennzahlen, Prozessfähigkeit, Wirkleistung, …"]
- B --> S["System"] --> S1["Qualitätsmanagementsystem, Unternehmensführung, …"]
- B --> M["Managementbewertung"] --> M1["Wirksamkeit des Qualitätsmanagementsystems"]`} />
+<Register art="spalten" caption="Bewertungssegmente" columns={[{key:'a',label:'Segment'},{key:'b',label:'Bewertung'}]} rows={[{a:'Produkt',b:'Teile messen, testen, …'},{a:'Prozess',b:'Kennzahlen, Prozessfähigkeit, Wirkleistung, …'},{a:'System',b:'Qualitätsmanagementsystem, Unternehmensführung, …'},{a:'Managementbewertung',b:'Wirksamkeit des Qualitätsmanagementsystems'}]} />
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 111 · gedruckte Folie(n) 118 · V2.0, Oktober 2025</SourceNote>
 
-<Diagram title={"Bewertung der erreichten Qualität"} height={430} minWidth={1100} chart={`flowchart TB
- H["Harte Merkmale · z. B. Längenmaß · Forderung 20 mm"] --> M["Merkmale messen · Istmaß 19 mm"] --> P["Merkmale prüfen · 19 ist kleiner als 20 · nicht i. O. · Fehleranteil bewerten"] --> G["Merkmale gewichten · Skala z. B. in %"]
- W["Weiche Merkmale · z. B. gut aussehen"] --> B["Merkmale bewerten · Skala z. B. von 1–10"] --> WG["Merkmale gewichten · Skala z. B. in %"]
- G --> Z["Gesamtbewertung · Summe aller gewichteten Bewertungen"]
- WG --> Z`} />
+<Buehne>
+
+<Kette title="Harte Merkmale · z. B. Längenmaß · Forderung 20 mm" schritte={[['Merkmale messen','Istmaß 19 mm'],['Merkmale prüfen','19 ist kleiner als 20 · nicht i. O. · Fehleranteil bewerten'],['Merkmale gewichten','Skala z. B. in %']]} kreis="Gesamtbewertung · Summe aller gewichteten Bewertungen" />
+
+<Kette title="Weiche Merkmale · z. B. gut aussehen" schritte={[['Merkmale bewerten','Skala z. B. von 1–10'],['Merkmale gewichten','Skala z. B. in %']]} kreis="Gesamtbewertung · Summe aller gewichteten Bewertungen" />
+
+</Buehne>
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 112 · gedruckte Folie(n) 119 · V2.0, Oktober 2025</SourceNote>
 
-<Card title={"Individuelle Beurteilungskriterien"} tone="neutral">
+<Buehne>
+
+<Rand title={"Individuelle Beurteilungskriterien"}>
 
 Bewertungskriterien können individuell festgelegt werden. Teilkriterien werden anhand eines Gewichtungsschlüssels bewertet; die errechnete Punktzahl ergibt die Gesamteinstufung des Lieferanten.
 
-</Card>
+</Rand>
 
-<DataTable caption={"Qualität · Gewichtung der Teilleistungen"} columns={[{"key": "0", "label": "Teilkriterium"}, {"key": "1", "label": "Gewichtung"}]} rows={[{"0": "QZ1 – Anzahl Serie", "1": "0,5"}, {"0": "QZ2 – ppm Serie", "1": "0,3"}, {"0": "QZ3 – Zertifizierung", "1": "0,1"}, {"0": "QZ4 – Muster (Prototypen und Erstmuster)", "1": "0,1"}]} />
+<Register art="wert" caption={"Qualität · Gewichtung der Teilleistungen"} columns={[{"key": "0", "label": "Teilkriterium"}, {"key": "1", "label": "Gewichtung"}]} rows={[{"0": "QZ1 – Anzahl Serie", "1": "0,5"}, {"0": "QZ2 – ppm Serie", "1": "0,3"}, {"0": "QZ3 – Zertifizierung", "1": "0,1"}, {"0": "QZ4 – Muster (Prototypen und Erstmuster)", "1": "0,1"}]} />
+
+</Buehne>
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 113 · gedruckte Folie(n) 120 · V2.0, Oktober 2025</SourceNote>
 
@@ -3598,7 +3360,7 @@ Nur **berechtigte Beanstandungen** werden berücksichtigt. Rückmeldungen der Li
 
 <Formula title={"QZ2 – ppm-Serie"} expr={"QZ2=100-E\\cdot B\\cdot\\frac{\\mathrm{ppm}}{1000}\\quad[\\text{Punkte}]"} />
 
-<DataTable caption={"Faktoren der Qualitätszahl"} columns={[{"key": "0", "label": "Faktor"}, {"key": "1", "label": "Standardwert"}, {"key": "2", "label": "Bedeutung"}]} rows={[{"0": "E – Entwicklungsfaktor", "1": "1", "2": "Legt Forderungen an die Qualitätsfähigkeit fest; kann bei Bedarf verschärft werden."}, {"0": "B – Branchenfaktor", "1": "4", "2": "Berücksichtigt produktgruppenspezifische Qualitätsabweichungen."}]} />
+<Register art="spalten" caption={"Faktoren der Qualitätszahl"} columns={[{"key": "0", "label": "Faktor"}, {"key": "1", "label": "Standardwert"}, {"key": "2", "label": "Bedeutung"}]} rows={[{"0": "E – Entwicklungsfaktor", "1": "1", "2": "Legt Forderungen an die Qualitätsfähigkeit fest; kann bei Bedarf verschärft werden."}, {"0": "B – Branchenfaktor", "1": "4", "2": "Berücksichtigt produktgruppenspezifische Qualitätsabweichungen."}]} />
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 116 · gedruckte Folie(n) 123 · V2.0, Oktober 2025</SourceNote>
 
@@ -3606,7 +3368,7 @@ Nur **berechtigte Beanstandungen** werden berücksichtigt. Rückmeldungen der Li
 
 Der Stand des QM-Systems des Zulieferers dokumentiert die Sicherheit, mit der Zulieferteile produziert werden. Die historischen Normbezeichnungen der Folie bleiben erhalten.
 
-<DataTable caption={"QM-Systemnachweise der Lieferanten"} columns={[{"key": "0", "label": "Nachweis"}, {"key": "1", "label": "Punkte"}]} rows={[{"0": "ISO/TS 16949, VDA 6.1, AVSQ94", "1": 100}, {"0": "ISO 9000:2005 plus ISO 14001 oder EMAS", "1": 90}, {"0": "ISO/TS 16949, VDA 6.1", "1": 80}, {"0": "ISO 9001:2008", "1": 70}, {"0": "Prozessaudit nach VDA 6.3", "1": 60}, {"0": "Kundenaudit", "1": 30}, {"0": "Kein QM-System vorhanden oder Zertifikat abgelaufen", "1": 1}, {"0": "Nicht bewertet", "1": 0}]} />
+<Register art="wert" caption={"QM-Systemnachweise der Lieferanten"} columns={[{"key": "0", "label": "Nachweis"}, {"key": "1", "label": "Punkte"}]} rows={[{"0": "ISO/TS 16949, VDA 6.1, AVSQ94", "1": 100}, {"0": "ISO 9000:2005 plus ISO 14001 oder EMAS", "1": 90}, {"0": "ISO/TS 16949, VDA 6.1", "1": 80}, {"0": "ISO 9001:2008", "1": 70}, {"0": "Prozessaudit nach VDA 6.3", "1": 60}, {"0": "Kundenaudit", "1": 30}, {"0": "Kein QM-System vorhanden oder Zertifikat abgelaufen", "1": 1}, {"0": "Nicht bewertet", "1": 0}]} />
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 117 · gedruckte Folie(n) 124 · V2.0, Oktober 2025</SourceNote>
 
@@ -3624,9 +3386,13 @@ Mithilfe der Muster wird die Qualität der Serienvorbereitung geprüft.
 
 ### Gesamtbewertung und Klassen
 
-<DataTable caption={"Gewichtungsschlüssel für die Gesamteinstufung"} columns={[{"key": "0", "label": "Einzelbewertung"}, {"key": "1", "label": "Gewichtung"}]} rows={[{"0": "Qualität", "1": "0,65"}, {"0": "Logistik", "1": "0,35"}]} />
+<Buehne>
 
-<DataTable caption={"Gesamteinstufung · Grenznotation aus PDF-Seite 120 präzisiert"} columns={[{"key": "0", "label": "Punkte"}, {"key": "1", "label": "Einstufung / Quellfarbe"}]} rows={[{"0": "100 ≥ QZ ≥ 90", "1": "A · Grün"}, {"0": "90 > QZ ≥ 80", "1": "AB · Gelb"}, {"0": "80 > QZ ≥ 60", "1": "B · Rot"}, {"0": "60 > QZ > 0", "1": "C · Schwarz"}]} />
+<Register art="wert" caption={"Gewichtungsschlüssel für die Gesamteinstufung"} columns={[{"key": "0", "label": "Einzelbewertung"}, {"key": "1", "label": "Gewichtung"}]} rows={[{"0": "Qualität", "1": "0,65"}, {"0": "Logistik", "1": "0,35"}]} />
+
+<Register art="wert" caption={"Gesamteinstufung · Grenznotation aus PDF-Seite 120 präzisiert"} columns={[{"key": "0", "label": "Punkte"}, {"key": "1", "label": "Einstufung / Quellfarbe"}]} rows={[{"0": "100 ≥ QZ ≥ 90", "1": "A · Grün"}, {"0": "90 > QZ ≥ 80", "1": "AB · Gelb"}, {"0": "80 > QZ ≥ 60", "1": "B · Rot"}, {"0": "60 > QZ > 0", "1": "C · Schwarz"}]} />
+
+</Buehne>
 
 Die abschließende Beurteilung verwendet vier Klassen; bei der Auftragsvergabe werden die **A-Lieferanten** herangezogen. PDF-Seite 119 schreibt für Klasse B verkürzt „kleiner 80 bis 60“ und für C „kleiner 60“; das Formular auf PDF-Seite 120 präzisiert die Grenzen. Die Behandlung von null Punkten ist dort nicht angegeben.
 
@@ -3636,16 +3402,18 @@ Die abschließende Beurteilung verwendet vier Klassen; bei der Auftragsvergabe w
 
 Der Einkauf der Maschinen AG führt gemeinsam mit dem Qualitätsmanagement nach Konzernrichtlinie/Verfahrensanweisung eine fortlaufende Lieferantenbewertung durch. Die Achslagerwerk GmbH liefert Achslager und ist laut Fließtext nach **ISO 9001:2008 und ISO 14001** zertifiziert.
 
-<DataTable caption={"Stammdaten des Originalformulars"} columns={[{"key": "0", "label": "Feld"}, {"key": "1", "label": "Eintrag"}]} rows={[{"0": "Bewertungsperiode", "1": "2009/01 bis 2010/12"}, {"0": "Lieferantennummer", "1": "456 587.C"}, {"0": "Materialgruppe", "1": "Komponenten"}, {"0": "Lieferant", "1": "Achslagerwerk GmbH, 23456 Überall"}]} />
+<Register art="blatt" caption={"Stammdaten des Originalformulars"} columns={[{"key": "0", "label": "Feld"}, {"key": "1", "label": "Eintrag"}]} rows={[{"0": "Bewertungsperiode", "1": "2009/01 bis 2010/12"}, {"0": "Lieferantennummer", "1": "456 587.C"}, {"0": "Materialgruppe", "1": "Komponenten"}, {"0": "Lieferant", "1": "Achslagerwerk GmbH, 23456 Überall"}]} />
 
-<DataTable caption={"Bewertungsgrundlage · gedruckte Werte"} columns={[{"key": "0", "label": "Position"}, {"key": "1", "label": "Wert"}]} rows={[{"0": "Liefermenge (Stück, t, kg, Meter)", "1": 100867}, {"0": "Beanstandete Menge (Stück, t, kg, Meter)", "1": 349}, {"0": "Anzahl Mängelrüge Serie", "1": 123}, {"0": "Anzahl Mängelrüge Muster", "1": 6}, {"0": "Anzahl Muster", "1": 402}, {"0": "Rechtzeitige Lieferungen", "1": 464}, {"0": "Lieferungen gesamt", "1": 483}, {"0": "ppm (beanstandete Liefermenge/Gesamtliefermenge) × 10⁶", "1": 3460}]} />
+<Register art="wert" caption={"Bewertungsgrundlage · gedruckte Werte"} columns={[{"key": "0", "label": "Position"}, {"key": "1", "label": "Wert"}]} rows={[{"0": "Liefermenge (Stück, t, kg, Meter)", "1": 100867}, {"0": "Beanstandete Menge (Stück, t, kg, Meter)", "1": 349}, {"0": "Anzahl Mängelrüge Serie", "1": 123}, {"0": "Anzahl Mängelrüge Muster", "1": 6}, {"0": "Anzahl Muster", "1": 402}, {"0": "Rechtzeitige Lieferungen", "1": 464}, {"0": "Lieferungen gesamt", "1": 483}, {"0": "ppm (beanstandete Liefermenge/Gesamtliefermenge) × 10⁶", "1": 3460}]} />
 
-<DataTable caption={"Qualitätszahlen · unveränderte Formularwerte"} columns={[{"key": "0", "label": "Qualitätszahl"}, {"key": "1", "label": "Ergebnis"}, {"key": "2", "label": "Wichtung"}, {"key": "3", "label": "Punkte"}]} rows={[{"0": "QZ1 – Serie", "1": "97,56", "2": "0,5", "3": "48,78"}, {"0": "QZ2 – ppm-Serie", "1": "86,16", "2": "0,3", "3": "25,85"}, {"0": "QZ3 – Zertifizierung (Tabelle 2.4)", "1": "90,00", "2": "0,1", "3": "09,00"}, {"0": "QZ4 – Muster", "1": "85,07", "2": "0,1", "3": "08,50"}, {"0": "Wertungspunktzahl", "1": "", "2": "", "3": "92,13"}, {"0": "Logistik", "1": "", "2": "", "3": "96,06"}]} />
+<Register art="leiter" caption={"Qualitätszahlen · unveränderte Formularwerte"} columns={[{"key": "0", "label": "Qualitätszahl"}, {"key": "1", "label": "Ergebnis"}, {"key": "2", "label": "Wichtung"}, {"key": "3", "label": "Punkte"}]} rows={[{"0": "QZ1 – Serie", "1": "97,56", "2": "0,5", "3": "48,78"}, {"0": "QZ2 – ppm-Serie", "1": "86,16", "2": "0,3", "3": "25,85"}, {"0": "QZ3 – Zertifizierung (Tabelle 2.4)", "1": "90,00", "2": "0,1", "3": "09,00"}, {"0": "QZ4 – Muster", "1": "85,07", "2": "0,1", "3": "08,50"}, {"0": "Wertungspunktzahl", "1": "", "2": "", "3": "92,13"}, {"0": "Logistik", "1": "", "2": "", "3": "96,06"}]} />
 
-<DataTable caption={"Gesamtbewertung des Formulars"} columns={[{"key": "0", "label": "Bereich"}, {"key": "1", "label": "Ergebnis"}, {"key": "2", "label": "Wichtung"}, {"key": "3", "label": "Punkte"}]} rows={[{"0": "Qualität", "1": "92,13", "2": "0,65", "3": "59,88"}, {"0": "Logistik", "1": "96,06", "2": "0,35", "3": "33,62"}, {"0": "QZ – Gesamtpunktzahl", "1": "", "2": "", "3": "93,50"}, {"0": "Q-Einstufung", "1": "", "2": "", "3": "A"}]} />
+<Register art="leiter" caption={"Gesamtbewertung des Formulars"} columns={[{"key": "0", "label": "Bereich"}, {"key": "1", "label": "Ergebnis"}, {"key": "2", "label": "Wichtung"}, {"key": "3", "label": "Punkte"}]} rows={[{"0": "Qualität", "1": "92,13", "2": "0,65", "3": "59,88"}, {"0": "Logistik", "1": "96,06", "2": "0,35", "3": "33,62"}, {"0": "QZ – Gesamtpunktzahl", "1": "", "2": "", "3": "93,50"}, {"0": "Q-Einstufung", "1": "", "2": "", "3": "A"}]} />
 
 <Callout type="warn" title="Quellwidersprüche des Rechenbeispiels">Der Fließtext nennt eine Einstufung „im Jahr 2009“, das Formular dagegen **2009/01 bis 2010/12**. Der gedruckte QZ1-Wert **97,56** passt bei S = 2000 zum Nenner **Liefermenge 100867**, nicht zum vorher definierten Nenner **Lieferungen gesamt 483**. Mit 483 wäre das Ergebnis etwa −409,32; mit 100867 etwa 97,56 (beide Kontrollrechnungen aus den Quellangaben abgeleitet). Der gedruckte gewichtete QZ4-Wert **8,50** weicht von 85,07 × 0,1 ≈ **8,51** ab. Die Originalzahlen und die Einstufung A bleiben unverändert; die Quelle wird nicht still nachgerechnet oder korrigiert.</Callout>
 
 <SourceNote>Qualitätsmanagement · Kapitel 2 · PDF-Seite(n) 120 · gedruckte Folie(n) 127 · V2.0, Oktober 2025</SourceNote>
 
 </section>
+
+</QmTopic>

@@ -1,0 +1,21 @@
+/* Teil 7 · Führer und Folger rechnen auf versetzten Bahnen */
+.v2-io1-bahnen { display: grid; gap: .4rem; }
+.v2-io1-bahn { min-width: 0; }
+.v2-io1-bahn__wer { font-weight: 650; font-size: 1.02rem; }
+.v2-io1-uebergabe { display: flex; align-items: center; gap: .8rem; margin-block: .4rem; font-size: .9rem; font-weight: 600; color: var(--color-text-primary); }
+.v2-io1-uebergabe::before, .v2-io1-uebergabe::after { content: ''; flex: 1; height: 2px; background: var(--io-line); }
+.v2-io1-uebergabe > span { max-width: 26rem; }
+.v2-io1-paare { list-style: none; margin: .4rem 0 0; padding: 0; }
+.v2-io1-paare li { display: grid; grid-template-columns: minmax(0, 1fr) 2rem minmax(0, 1fr); padding: .45rem 0; border-top: 1px solid var(--io-line); }
+.v2-io1-paare li:first-child { border-top: 0; }
+.v2-io1-paare li span:first-child { text-align: right; }
+.v2-io1-paare li span:nth-child(2) { text-align: center; color: var(--io-soft); }
+.v2-io1-wechsel { display: grid; gap: .35rem; font-size: 1.1rem; }
+.v2-io1-wechsel p { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; margin: 0; }
+.v2-io1-wechsel small { flex: 0 0 9rem; font-size: .85rem; color: var(--io-soft); }
+.v2-io1-wechsel strong { font-size: 1.3rem; }
+
+@media (min-width: 860px) {
+  .v2-io1-bahn.is-fuehrer { margin-right: 20%; }
+  .v2-io1-bahn.is-folger { margin-left: 20%; }
+}

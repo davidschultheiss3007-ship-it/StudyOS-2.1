@@ -1261,6 +1261,126 @@ export const questions = [
     "source": "Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 8 · Folien 50–57"
   },
   {
+    "id": "wr-ref-q01",
+    "topicId": "wr-gesetzestexte-und-definitionen",
+    "source": "Wirtschaftsrecht 2 · Relevante Gesetzestexte und Definitionen · WS 2026/2027 · S. 11 · § 13 BGB",
+    "type": "single",
+    "question": "Welche Angabe ist nach § 13 BGB im Nachschlagewerk für die Einordnung als Verbraucher entscheidend?",
+    "options": [
+      "Ob der Kaufpreis eine bestimmte Grenze unterschreitet.",
+      "Ob eine natürliche Person überwiegend zu privaten Zwecken handelt.",
+      "Ob das Geschäft telefonisch abgeschlossen wird.",
+      "Ob der Vertrag ausschließlich sofort bezahlt wird."
+    ],
+    "correctAnswer": 1,
+    "explanation": "§ 13 BGB stellt auf die natürliche Person und den überwiegenden Zweck des Rechtsgeschäfts ab. Gewerbliche oder selbständige berufliche Zwecke dürfen nicht überwiegen."
+  },
+  {
+    "id": "wr-ref-q02",
+    "topicId": "wr-gesetzestexte-und-definitionen",
+    "source": "Wirtschaftsrecht 2 · Relevante Gesetzestexte und Definitionen · WS 2026/2027 · S. 26 · § 150 Abs. 2 BGB",
+    "type": "single",
+    "question": "Ein Angebot wird nur unter einer inhaltlichen Änderung angenommen. Welche Folge beschreibt § 150 Abs. 2 BGB?",
+    "options": [
+      "Der ursprüngliche Vertrag kommt ohne Änderung zustande.",
+      "Die Änderung gilt stets als bloße unverbindliche Nachfrage.",
+      "Mit Zugang der geänderten Annahme gilt der Vertrag automatisch in der neuen Fassung.",
+      "Das ursprüngliche Angebot wird abgelehnt und zugleich ein neuer Antrag gestellt."
+    ],
+    "correctAnswer": 3,
+    "explanation": "Eine Annahme mit Erweiterungen, Einschränkungen oder sonstigen Änderungen verbindet die Ablehnung des bisherigen Antrags mit einem neuen Antrag."
+  },
+  {
+    "id": "wr-ref-q03",
+    "topicId": "wr-gesetzestexte-und-definitionen",
+    "source": "Wirtschaftsrecht 2 · Relevante Gesetzestexte und Definitionen · WS 2026/2027 · S. 29 · § 164 Abs. 1 BGB",
+    "type": "single",
+    "question": "Welche Wirkung hat eine Willenserklärung innerhalb der Vertretungsmacht im Namen des Vertretenen nach § 164 Abs. 1 BGB?",
+    "options": [
+      "Sie wirkt unmittelbar für und gegen den Vertretenen.",
+      "Sie bindet zunächst ausschließlich den Vertreter.",
+      "Sie wirkt erst nach einer zusätzlichen schriftlichen Bestätigung.",
+      "Sie bindet stets beide als gemeinsame Vertragspartner."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Bei Handeln in fremdem Namen innerhalb der Vertretungsmacht tritt die Wirkung unmittelbar beim Vertretenen ein. Das Handeln in fremdem Namen kann sich auch aus den Umständen ergeben."
+  },
+  {
+    "id": "wr-ref-q04",
+    "topicId": "wr-gesetzestexte-und-definitionen",
+    "source": "Wirtschaftsrecht 2 · Relevante Gesetzestexte und Definitionen · WS 2026/2027 · S. 31 · § 167 Abs. 1 BGB",
+    "type": "single",
+    "question": "Gegenüber wem kann eine Vollmacht nach § 167 Abs. 1 BGB erklärt werden?",
+    "options": [
+      "Ausschließlich gegenüber dem zuständigen Registergericht.",
+      "Nur gegenüber der Person, die bevollmächtigt werden soll.",
+      "Gegenüber dem zu Bevollmächtigenden oder dem Dritten, dem gegenüber die Vertretung stattfinden soll.",
+      "Ausschließlich gegenüber dem späteren Vertragspartner."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Das Nachschlagewerk nennt beide Erklärungswege. Die Vollmacht kann intern gegenüber dem Bevollmächtigten oder nach außen gegenüber dem Dritten erteilt werden."
+  },
+  {
+    "id": "wr-ref-q05",
+    "topicId": "wr-gesetzestexte-und-definitionen",
+    "source": "Wirtschaftsrecht 2 · Relevante Gesetzestexte und Definitionen · WS 2026/2027 · S. 33 · § 177 Abs. 1 BGB",
+    "type": "single",
+    "question": "Ein Vertreter schließt im Namen eines anderen ohne Vertretungsmacht einen Vertrag. Wovon hängt nach § 177 Abs. 1 BGB die Wirksamkeit für und gegen den Vertretenen ab?",
+    "options": [
+      "Von der späteren Selbsteinschätzung des Vertreters.",
+      "Von der Genehmigung des Vertretenen.",
+      "Von der Höhe des vereinbarten Preises.",
+      "Allein von der Zustimmung des Vertragspartners zur Vertretung."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Die Norm knüpft die Wirksamkeit für und gegen den Vertretenen an dessen Genehmigung. Damit unterscheidet sich der Fall von einer Erklärung innerhalb bestehender Vertretungsmacht."
+  },
+  {
+    "id": "wr-ref-q06",
+    "topicId": "wr-gesetzestexte-und-definitionen",
+    "source": "Wirtschaftsrecht 2 · Relevante Gesetzestexte und Definitionen · WS 2026/2027 · S. 310 · § 3 Abs. 1 AktG",
+    "type": "single",
+    "question": "Welche Aussage über die Aktiengesellschaft ergibt sich aus § 3 Abs. 1 AktG im Skript?",
+    "options": [
+      "Sie gilt auch ohne Betrieb eines Handelsgewerbes als Handelsgesellschaft.",
+      "Sie gilt nur bei Börsennotierung als Handelsgesellschaft.",
+      "Sie gilt nur bei Überschreiten einer bestimmten Umsatzgrenze als Handelsgesellschaft.",
+      "Sie muss dazu zunächst in eine Personengesellschaft umgewandelt werden."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Die gesetzliche Einordnung als Handelsgesellschaft folgt hier aus der Rechtsform. Die Börsennotierung behandelt § 3 Abs. 2 gesondert."
+  },
+  {
+    "id": "wr-ref-q07",
+    "topicId": "wr-gesetzestexte-und-definitionen",
+    "source": "Wirtschaftsrecht 2 · Relevante Gesetzestexte und Definitionen · WS 2026/2027 · S. 318 · § 5 Abs. 1 MarkenG",
+    "type": "single",
+    "question": "Welche beiden Kategorien nennt § 5 Abs. 1 MarkenG als geschäftliche Bezeichnungen?",
+    "options": [
+      "Patente und Gebrauchsmuster",
+      "Firma und Handelsregisternummer",
+      "Geschäftsgeheimnisse und Erfindungen",
+      "Unternehmenskennzeichen und Werktitel"
+    ],
+    "correctAnswer": 3,
+    "explanation": "§ 5 Abs. 1 MarkenG fasst Unternehmenskennzeichen und Werktitel unter dem Oberbegriff der geschäftlichen Bezeichnungen zusammen."
+  },
+  {
+    "id": "wr-ref-q08",
+    "topicId": "wr-gesetzestexte-und-definitionen",
+    "source": "Wirtschaftsrecht 2 · Relevante Gesetzestexte und Definitionen · WS 2026/2027 · S. 354 · § 3 HRV",
+    "type": "single",
+    "question": "Welche Zuordnung zu den Abteilungen des Handelsregisters entspricht § 3 HRV im Nachschlagewerk?",
+    "options": [
+      "Abteilung A für die GmbH und Abteilung B für die OHG.",
+      "Abteilung A für die AG und Abteilung B für die KG.",
+      "Abteilung A für die OHG und Abteilung B für die GmbH.",
+      "Abteilung A für die GmbH und Abteilung B für Einzelkaufleute."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Abteilung A erfasst unter anderem Einzelkaufleute, OHG und KG. AG und GmbH werden in Abteilung B eingetragen."
+  },
+  {
     "id": "wr9-q01",
     "topicId": "wr-verein-ag-und-se",
     "type": "single",

@@ -1,0 +1,177 @@
+/* Vorlesung 6 · Rüge-Zeitachse */
+
+.wr6-time__chart {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.wr6-time__axis {
+  position: relative;
+  height: 1.2rem;
+  margin: 0 0.5rem;
+  border-bottom: 1px solid var(--learning-axis-line);
+}
+
+.wr6-time__tick {
+  position: absolute;
+  bottom: 0.2rem;
+  transform: translateX(-50%);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.wr6-time__tick:first-child {
+  transform: none;
+}
+
+.wr6-time__lane {
+  padding: 0.7rem 0.75rem 0.75rem;
+  border: 1px solid var(--learning-inset-border);
+  border-radius: var(--radius-md);
+  background: var(--learning-inset-bg);
+}
+
+.wr6-time__lane-label {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: 650;
+  color: var(--color-text-primary);
+}
+
+.wr6-time__track {
+  position: relative;
+  height: 4.6rem;
+  margin: 0 0.25rem;
+}
+
+.wr6-time__track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px dashed var(--learning-axis-line);
+}
+
+.wr6-time__span {
+  position: absolute;
+  top: calc(50% - 4px);
+  height: 8px;
+  border-radius: 4px;
+}
+
+.wr6-time__span--late {
+  background: color-mix(in srgb, var(--color-error) 30%, transparent);
+}
+
+.wr6-time__span--risk {
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-warning) 45%, transparent) 0 4px, transparent 4px 7px);
+}
+
+.wr6-time__span--ok {
+  min-width: 8px;
+  background: var(--color-success);
+}
+
+.wr6-time__ev {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  max-width: 11rem;
+  font-size: var(--font-size-xs);
+  line-height: 1.3;
+  color: var(--color-text-secondary);
+}
+
+.wr6-time__ev::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 2px solid var(--color-bg-card);
+  background: var(--color-accent);
+}
+
+.wr6-time__ev b {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+}
+
+.wr6-time__ev--up {
+  bottom: calc(50% - 5px);
+  padding: 0 0 0.85rem 0.45rem;
+}
+
+.wr6-time__ev--up::before {
+  bottom: 0;
+}
+
+.wr6-time__ev--down {
+  top: calc(50% - 5px);
+  padding: 0.85rem 0 0 0.45rem;
+}
+
+.wr6-time__ev--down::before {
+  top: 0;
+}
+
+.wr6-time__ev--right {
+  transform: translateX(-100%);
+  align-items: flex-end;
+  text-align: right;
+  padding-left: 0;
+  padding-right: 0.45rem;
+}
+
+.wr6-time__ev--right::before {
+  left: auto;
+  right: -5px;
+}
+
+.wr6-time__ev--bad::before { background: var(--color-error); }
+.wr6-time__ev--good::before { background: var(--color-success); }
+.wr6-time__ev--muted::before { background: var(--color-text-muted); }
+
+.wr6-time__res {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 640px) {
+  .wr6-time__axis { display: none; }
+  .wr6-time__track {
+    height: auto;
+    display: grid;
+    gap: 0.4rem;
+    margin: 0.5rem 0;
+  }
+  .wr6-time__track::before,
+  .wr6-time__span { display: none; }
+  .wr6-time__ev,
+  .wr6-time__ev--right {
+    position: relative;
+    left: auto !important;
+    top: auto;
+    bottom: auto;
+    transform: none;
+    max-width: none;
+    align-items: flex-start;
+    text-align: left;
+    padding: 0 0 0 1rem;
+  }
+  .wr6-time__ev::before,
+  .wr6-time__ev--right::before {
+    left: 0;
+    right: auto;
+    top: 0.3rem;
+    bottom: auto;
+  }
+}

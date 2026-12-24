@@ -1,99 +1,37 @@
+import { Fall, Normen, Naht, Kette, Spruch, Dreieck, Fazit, Tafel, Register, Frage } from './studio-wr2/Bausteine.jsx';
+import { Rechnung, Schreiben } from './studio-wr1/Studio.jsx';
+import { Path, Auftakt, Merkhilfe, Sortierer, Compare } from '../components/Recht.jsx';
+import { ProkuraArten, KoennenDuerfen, Vertretungspyramide } from '../components/ProkuraFiguren.jsx';
+
 <section id="wr4-einstieg">
 
 ## Rückblick und Lernziele
 
-<Callout type="info" title="Quellenstand">
-
-Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. Normverweise und Falllösungen beziehen sich auf diese Quelle.
-
-</Callout>
-
 {/* source: VL4 Folie 1 */}
 
-<Card title="Leitfrage und Lernweg" tone="accent">
+<Frage frage={"Wer darf für Annas GmbH Verträge schließen, wie weit reicht seine Macht, und was passiert, wenn er sie überschreitet?"} weg={[["§ 48", "Erteilung"], ["§ 49", "Reichweite"], ["§ 50", "Grenzen"], ["§ 51", "Zeichnung"], ["§ 52/53", "Erlöschen"], ["§ 54", "Handlungsvollmacht"], ["§ 55", "Außendienst"], ["§ 56", "Laden"], ["Gesamtfall", "Unterschrift"]]}>
 
-<p>Leitfrage: Wer darf für Annas GmbH Verträge schließen, wie weit reicht seine Macht, und was passiert, wenn er sie überschreitet? Annas Weg: § 48 → § 49 → § 50 → § 51 → § 52/53 → § 54 → § 55 → § 56 → Gesamtfall</p>
+Annas Weg durch das Gesetz · Folie 1. Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. Normverweise und Falllösungen beziehen sich auf diese Quelle.
 
-</Card>
+</Frage>
 
 {/* source: VL4 Folie 2 */}
-
-### Rückblick · Learnings aus Vorlesung 3
-
-<Card title="Merksätze 1 bis 4 von 12">
-
-
-
-<p>1. Die Firma ist der Name, unter dem der Kaufmann seine Geschäfte betreibt; Marke und Domain sind keine Firma. (§ 17 Abs. 1 HGB)</p>
-
-<p>2. Jede Firmenart ist zulässig: Personen-, Sach-, Fantasie- oder Mischfirma. (§ 18 Abs. 1 HGB, § 4 GmbHG)</p>
-
-<p>3. Die Firma muss zur Kennzeichnung geeignet sein und Unterscheidungskraft besitzen; ein bloßer Branchenbegriff genügt nicht. (§ 18 Abs. 1 HGB)</p>
-
-<p>4. Die Firma darf über wesentliche geschäftliche Verhältnisse nicht irreführen; die Eignung zur Irreführung genügt. (§ 18 Abs. 2 HGB)</p>
-
-</Card>
-
 {/* source: VL4 Folie 3 */}
-
-### Rückblick · Learnings aus Vorlesung 3
-
-<Card title="Merksätze 5 bis 8 von 12">
-
-
-
-<p>5. Die Firma muss die Rechtsform und eine Haftungsbeschränkung offenlegen. (§ 4 GmbHG, § 19 HGB)</p>
-
-<p>6. Eine neue Firma muss sich von den am selben Ort eingetragenen Firmen deutlich unterscheiden. (§ 30 Abs. 1 HGB)</p>
-
-<p>7. Ein Rechtsträger führt nur eine Firma; eine Zweigniederlassung braucht bei gleicher Firma am Ort einen unterscheidenden Zusatz. (§ 17 Abs. 1, § 30 Abs. 3 HGB)</p>
-
-<p>8. Die geänderte Firma gilt erst ab Eintragung; auf jeden Geschäftsbrief gehören die Pflichtangaben. (§ 54 Abs. 3, § 35a GmbHG)</p>
-
-</Card>
-
 {/* source: VL4 Folie 4 */}
 
 ### Rückblick · Learnings aus Vorlesung 3
 
-<Card title="Merksätze 9 bis 12 von 12">
-
-
-
-<p>9. Die Firma kann nicht ohne das Handelsgeschäft veräußert werden. (§ 23 HGB)</p>
-
-<p>10. Wer ein Handelsgeschäft erwirbt, darf die Firma mit ausdrücklicher Einwilligung fortführen; der Rechtsformzusatz muss stimmen. (§ 22 Abs. 1 HGB, § 4 GmbHG)</p>
-
-<p>11. Wer ein Handelsgeschäft unter der bisherigen Firma fortführt, haftet für die Altschulden, wenn kein Ausschluss eingetragen oder mitgeteilt ist. (§ 25 Abs. 1, 2 HGB)</p>
-
-<p>12. Was eingetragen ist, muss der Vertragspartner gegen sich gelten lassen; das Register geht Visitenkarte und Briefkopf vor. (§ 15 Abs. 2 HGB, § 177 BGB)</p>
-
-</Card>
+<Register titel={"Zwölf Merksätze zum Firmenrecht · Folien 2–4"} gruppen={[{"thema": "Begriff und Bildung", "saetze": ["1. Die Firma ist der Name, unter dem der Kaufmann seine Geschäfte betreibt; Marke und Domain sind keine Firma. (§ 17 Abs. 1 HGB)", "2. Jede Firmenart ist zulässig: Personen-, Sach-, Fantasie- oder Mischfirma. (§ 18 Abs. 1 HGB, § 4 GmbHG)", "3. Die Firma muss zur Kennzeichnung geeignet sein und Unterscheidungskraft besitzen; ein bloßer Branchenbegriff genügt nicht. (§ 18 Abs. 1 HGB)"]}, {"thema": "Grenzen und Öffentlichkeit", "saetze": ["4. Die Firma darf über wesentliche geschäftliche Verhältnisse nicht irreführen; die Eignung zur Irreführung genügt. (§ 18 Abs. 2 HGB)", "5. Die Firma muss die Rechtsform und eine Haftungsbeschränkung offenlegen. (§ 4 GmbHG, § 19 HGB)", "6. Eine neue Firma muss sich von den am selben Ort eingetragenen Firmen deutlich unterscheiden. (§ 30 Abs. 1 HGB)", "7. Ein Rechtsträger führt nur eine Firma; eine Zweigniederlassung braucht bei gleicher Firma am Ort einen unterscheidenden Zusatz. (§ 17 Abs. 1, § 30 Abs. 3 HGB)", "8. Die geänderte Firma gilt erst ab Eintragung; auf jeden Geschäftsbrief gehören die Pflichtangaben. (§ 54 Abs. 3, § 35a GmbHG)"]}, {"thema": "Fortführung und Haftung", "saetze": ["9. Die Firma kann nicht ohne das Handelsgeschäft veräußert werden. (§ 23 HGB)", "10. Wer ein Handelsgeschäft erwirbt, darf die Firma mit ausdrücklicher Einwilligung fortführen; der Rechtsformzusatz muss stimmen. (§ 22 Abs. 1 HGB, § 4 GmbHG)", "11. Wer ein Handelsgeschäft unter der bisherigen Firma fortführt, haftet für die Altschulden, wenn kein Ausschluss eingetragen oder mitgeteilt ist. (§ 25 Abs. 1, 2 HGB)", "12. Was eingetragen ist, muss der Vertragspartner gegen sich gelten lassen; das Register geht Visitenkarte und Briefkopf vor. (§ 15 Abs. 2 HGB, § 177 BGB)"]}]} />
 
 {/* source: VL4 Folie 5 */}
 
-### Heute · Annas Weg und unsere Lernziele
+<Auftakt source="Folie 5" goals={["Erteilung, Umfang und gesetzliche Grenzen der Prokura bestimmen", "Innen- und Außenverhältnis trennen und den Missbrauch der Vertretungsmacht erkennen", "Handlungsvollmacht, Abschlussvertreter und Ladenangestellte von der Prokura abgrenzen", "Zeichnung, Widerruf und Erlöschen der Prokura mit dem Registerrecht verbinden"]}>
 
-<Columns count={2}>
-<Card>
+Die Weber Digital Studio GmbH wächst, und Anna kann nicht mehr alles selbst unterschreiben. Bernd und Carla erhalten Prokura, Dana leitet die Niederlassung in Hamburg, Eva, Tom und Fiona bekommen kleinere Vollmachten, Max verkauft im Außendienst, und im neuen Laden steht Lea an der Kasse.
 
-<p>Annas Fall heute · Die Weber Digital Studio GmbH wächst, und Anna kann nicht mehr alles selbst unterschreiben. Bernd und Carla erhalten Prokura, Dana leitet die Niederlassung in Hamburg, Eva, Tom und Fiona bekommen kleinere Vollmachten, Max verkauft im Außendienst, und im neuen Laden steht Lea an der Kasse. Bei jedem Geschäft fragen wir: Wer durfte für die GmbH handeln – und wie weit?</p>
+Bei jedem Geschäft fragen wir: Wer durfte für die GmbH handeln – und wie weit?
 
-</Card>
-<Card>
-
-<p>Heute lernen Sie …</p>
-
-<ul>
-<li>Erteilung, Umfang und gesetzliche Grenzen der Prokura bestimmen</li>
-<li>Innen- und Außenverhältnis trennen und den Missbrauch der Vertretungsmacht erkennen</li>
-<li>Handlungsvollmacht, Abschlussvertreter und Ladenangestellte von der Prokura abgrenzen</li>
-<li>Zeichnung, Widerruf und Erlöschen der Prokura mit dem Registerrecht verbinden</li>
-</ul>
-
-</Card>
-</Columns>
-
+</Auftakt>
 
 <SourceNote>Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 4 · Folien 1–5</SourceNote>
 </section>
@@ -106,25 +44,9 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 ### Station 1 · „Ab morgen hast du Prokura“: Erteilung der Prokura
 
-<Card title="Sachverhalt der Quelle" tone="accent">
+<Fall station={"1"} form={"zeit"} zeilen={[["GmbH", "Weber Digital Studio GmbH: 40 Mitarbeiter; Anna ist Alleingesellschafterin und einzige Geschäftsführerin, viel unterwegs; jeder größere Vertrag wartet auf ihre Unterschrift"], ["Bernd", "Bernd Berger: Annas erster Mitarbeiter, vor drei Jahren zurückgekehrt; leitet „Design & Operations“"], ["Montag", "Montagsmeeting, vor dem ganzen Team: „Bernd, ab morgen hast du Prokura.“"], ["Dienstag", "Dienstag: Bernd unterschreibt „ppa. Bernd Berger“ im Namen der GmbH einen Rahmenvertrag über 40.000 € mit der CodeBase GmbH"], ["Register", "Anmeldung zum Handelsregister erst zwei Wochen später"], ["Carla", "Carla Conrad (Buchhaltung) unterschreibt seit Monaten Leasingverträge mit „i.V.“, zuletzt mit der LeaseOne GmbH über zwölf Firmenfahrzeuge; Anna weiß es und lässt sie gewähren; Prokura hat Carla nie erhalten"]]}>
 
-
-
-<p>Weber Digital Studio GmbH: 40 Mitarbeiter; Anna ist Alleingesellschafterin und einzige Geschäftsführerin, viel unterwegs; jeder größere Vertrag wartet auf ihre Unterschrift</p>
-
-<p>Bernd Berger: Annas erster Mitarbeiter, vor drei Jahren zurückgekehrt; leitet „Design &amp; Operations“</p>
-
-<p>Montagsmeeting, vor dem ganzen Team: „Bernd, ab morgen hast du Prokura.“</p>
-
-<p>Dienstag: Bernd unterschreibt „ppa. Bernd Berger“ im Namen der GmbH einen Rahmenvertrag über 40.000 € mit der CodeBase GmbH</p>
-
-<p>Anmeldung zum Handelsregister erst zwei Wochen später</p>
-
-<p>Carla Conrad (Buchhaltung) unterschreibt seit Monaten Leasingverträge mit „i.V.“, zuletzt mit der LeaseOne GmbH über zwölf Firmenfahrzeuge; Anna weiß es und lässt sie gewähren; Prokura hat Carla nie erhalten</p>
-
-</Card>
-
-<Exercise title="Station 1 · „Ab morgen hast du Prokura“: Erteilung der Prokura · Folie 6" question="Frage A: War Bernd am Dienstag Prokurist? Frage B: Ist Carla durch Annas Duldung Prokuristin geworden?">
+<Exercise title="Station 1 · „Ab morgen hast du Prokura“: Erteilung der Prokura · Folie 6" question={<><p>{"Frage A: War Bernd am Dienstag Prokurist?"}</p><p>{"Frage B: Ist Carla durch Annas Duldung Prokuristin geworden?"}</p></>}>
 
 <p>A: Bernd ist am Dienstag bereits Prokurist: Anna hat als Geschäftsführerin ausdrücklich Prokura erteilt (§ 48 Abs. 1 HGB). Die Anmeldung nach § 53 HGB ist erforderlich, die Eintragung aber nur deklaratorisch. Ein Gesellschafterbeschluss nach § 46 Nr. 7 GmbHG betrifft das Innenverhältnis.</p>
 
@@ -132,78 +54,39 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 </Exercise>
 
+</Fall>
+
 {/* source: VL4 Folie 7 */}
 
-### Station 1 · Die Normen
-
-<Diagram title="§ 48 Abs. 1 HGB" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 7 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 48 Abs. 1 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Inhaber des Handelsgeschäfts ·<br/>Kaufmann, hier die GmbH\"]\nC0_1[\"Erteilung durch ihn oder seinen<br/>gesetzlichen Vertreter · bei<br/>der GmbH der Geschäftsführer\"]\nC0_0 ~~~ C0_1\nC0_2[\"ausdrückliche Erklärung · Wort<br/>„Prokura“ nicht nötig, aber<br/>unmissverständlich; keine<br/>Duldung\"]\nC0_1 ~~~ C0_2\nend\nend\nR[\"Rechtsfolge Prokura erteilt\"]\nG --> R"} />
-
-<Diagram title="§ 53 Abs. 1 HGB" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 7 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 53 Abs. 1 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Erteilung der Prokura · auch<br/>Art der Prokura\"]\nend\nend\nR[\"Rechtsfolge zur Eintragung<br/>anzumelden; Eintragung<br/>deklaratorisch\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 4 · Folie 7"} normen={[{"norm": "§ 48 Abs. 1 HGB", "tb": ["Inhaber des Handelsgeschäfts · Kaufmann, hier die GmbH", "Erteilung durch ihn oder seinen gesetzlichen Vertreter · bei der GmbH der Geschäftsführer", "ausdrückliche Erklärung · Wort „Prokura“ nicht nötig, aber unmissverständlich; keine Duldung"], "folge": "Prokura erteilt", "plus": "·"}, {"norm": "§ 53 Abs. 1 HGB", "tb": ["Erteilung der Prokura · auch Art der Prokura"], "folge": "zur Eintragung anzumelden; Eintragung deklaratorisch", "plus": "·"}]} />
 
 {/* source: VL4 Folie 8 */}
 
-### Station 1 · Erteilung der Prokura
+#### Lösungsskizze · Erteilung der Prokura
 
-<Diagram title="Station 1 · Erteilung der Prokura" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 8" minWidth="content" height={190} chart={"flowchart LR\nN0[\"Inhaber des Handelsgeschäfts<br/>(GmbH, durch Geschäftsführerin)\"]\nN1[\"ausdrückliche Erklärung („ab<br/>morgen hast du Prokura“)\"]\nN2[\"natürliche Person, nicht selbst<br/>Organ\"]\nN3[\"Prokura wirksam\"]\nN0 ~~~ N1\nN1 ~~~ N2\nN2 --> N3"} />
+<Kette titel={"Bernd: ausdrücklich erteilt"} schritte={["Inhaber des Handelsgeschäfts (GmbH, durch Geschäftsführerin)", "ausdrückliche Erklärung („ab morgen hast du Prokura“)", "natürliche Person, nicht selbst Organ", "Prokura wirksam"]} fuegung={["+", "+", "→"]} />
 
-<Columns count={2}>
-<Card>
+- **Eintragung (§ 53):** anzumelden, aber deklaratorisch – Bernd ist schon am Dienstag Prokurist
+- **Gesellschafterbeschluss (§ 46 Nr. 7 GmbHG):** nur Innenverhältnis
 
-<p>Eintragung (§ 53): anzumelden, aber deklaratorisch Bernd ist schon am Dienstag Prokurist</p>
+<Kette titel={"Carla: Anna duldet ihr Auftreten"} quelle={"Wirtschaftsrecht 2 · Vorlesung 4 · Folie 8"} schritte={["keine ausdrückliche Erklärung", "keine Prokura (§ 48 Abs. 1)", "aber: Duldungsvollmacht (BGB) für die geduldeten Geschäfte"]} fuegung={["→", "→"]} />
 
-</Card>
-<Card>
+<Callout type="info" title="Zwei Fragen trennen">
 
-<p>Gesellschafterbeschluss (§ 46 Nr. 7 GmbHG) nur Innenverhältnis</p>
+Außenverhältnis = Können (Vertretungsmacht) · Innenverhältnis = Dürfen (Arbeitsvertrag)
 
-</Card>
-</Columns>
-
-<Diagram title="Station 1 · Erteilung der Prokura" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 8" minWidth="content" height={190} chart={"flowchart LR\nN0[\"keine ausdrückliche Erklärung\"]\nN1[\"keine Prokura (§ 48 Abs. 1)\"]\nN2[\"aber: Duldungsvollmacht (BGB)<br/>für die geduldeten Geschäfte\"]\nN0 --> N1\nN1 --> N2"} />
-
-<p>Carla: Anna duldet ihr Auftreten</p>
-<p>Außenverhältnis = Können (Vertretungsmacht) · Innenverhältnis = Dürfen (Arbeitsvertrag)</p>
+</Callout>
 
 {/* source: VL4 Folie 9 */}
 
-
-<Callout type="merksatz">
-
-<p>Prokura ist Chefsache und Wortsache: Nur der Inhaber erteilt sie, und nur ausdrücklich (§ 48 Abs. 1 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Die Eintragung macht die Prokura nicht wirksam; sie gibt sie nur wieder (deklaratorisch, § 53 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Duldung schafft keine Prokura, aber unter Umständen eine Duldungsvollmacht im Umfang des gesetzten Scheins.</p>
-
-</Callout>
-
-
+<Fazit saetze={["Prokura ist Chefsache und Wortsache: Nur der Inhaber erteilt sie, und nur ausdrücklich (§ 48 Abs. 1 HGB).", "Die Eintragung macht die Prokura nicht wirksam; sie gibt sie nur wieder (deklaratorisch, § 53 HGB).", "Duldung schafft keine Prokura, aber unter Umständen eine Duldungsvollmacht im Umfang des gesetzten Scheins."]} form={"leit"} />
 {/* source: VL4 Folie 10 */}
 
 ### Station 2 · Vier Augen: Einzel-, Gesamt- und gemischte Prokura
 
-<Card title="Sachverhalt der Quelle" tone="accent">
+<Fall station={"2"} form={"zeit"} zeilen={[["Protokoll", "Protokoll: „Bernd Berger und Carla Conrad erhalten Prokura. Sie vertreten die Gesellschaft gemeinschaftlich.“ So angemeldet und eingetragen"], ["Drei Wochen später", "drei Wochen später: Carla im Urlaub"], ["SoftLab", "SoftLab GmbH drängt: Sonderpreis nur bis Freitag"], ["Unterschrift", "Bernd unterschreibt den Lizenzvertrag über 60.000 € allein mit „ppa. Bernd Berger“"], ["Register", "SoftLab hat nicht ins Register geschaut"], ["Anna", "Anna überlegt: Soll Bernd künftig auch „zusammen mit ihr als Geschäftsführerin“ handeln können, wenn Carla nicht da ist?"]]}>
 
-
-
-<p>Protokoll: „Bernd Berger und Carla Conrad erhalten Prokura. Sie vertreten die Gesellschaft</p>
-
-<p>gemeinschaftlich.“ So angemeldet und eingetragen – drei Wochen später: Carla im Urlaub – SoftLab GmbH drängt: Sonderpreis nur bis Freitag – Bernd unterschreibt den Lizenzvertrag über 60.000 € allein mit „ppa. Bernd Berger“ – SoftLab hat nicht ins Register geschaut – Anna überlegt: Soll Bernd künftig auch „zusammen mit ihr als Geschäftsführerin“ handeln können,</p>
-
-<p>wenn Carla nicht da ist?</p>
-
-</Card>
-
-<Exercise title="Station 2 · Vier Augen: Einzel-, Gesamt- und gemischte Prokura · Folie 10" question="Frage A: Ist der Lizenzvertrag für die GmbH verbindlich? Frage B: Kann Anna Bernd an ihre eigene Mitwirkung als Geschäftsführerin binden?">
+<Exercise title="Station 2 · Vier Augen: Einzel-, Gesamt- und gemischte Prokura · Folie 10" question={<><p>{"Frage A: Ist der Lizenzvertrag für die GmbH verbindlich?"}</p><p>{"Frage B: Kann Anna Bernd an ihre eigene Mitwirkung als Geschäftsführerin binden?"}</p></>}>
 
 <p>A: Bernd durfte bei eingetragener Gesamtprokura nicht allein handeln (§ 48 Abs. 2 HGB, § 15 Abs. 2 HGB). Der 60.000-€-Lizenzvertrag ist nach § 177 BGB schwebend unwirksam; Carla oder Anna können genehmigen. Andernfalls kommt § 179 BGB in Betracht.</p>
 
@@ -211,45 +94,19 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 </Exercise>
 
+</Fall>
+
 {/* source: VL4 Folie 11 */}
 
-### Station 2 · Die Normen
-
-<Diagram title="§ 48 Abs. 2 HGB" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 11 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 48 Abs. 2 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"mehrere Personen ·<br/>gemeinschaftlich bestellt\"]\nC0_1[\"gemeinschaftlich handeln ·<br/>jeder nur zusammen mit dem<br/>anderen\"]\nC0_0 ~~~ C0_1\nend\nend\nR[\"Rechtsfolge Gesamtprokura;<br/>einzeln: ohne Vertretungsmacht\"]\nG --> R"} />
-
-<Diagram title="§ 177 Abs. 1 BGB" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 11 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 177 Abs. 1 BGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Vertrag im Namen eines anderen<br/>· Handeln als Vertreter\"]\nC0_1[\"ohne Vertretungsmacht ·<br/>Vollmacht fehlt oder reicht<br/>nicht\"]\nC0_0 ~~~ C0_1\nend\nend\nR[\"Rechtsfolge schwebend<br/>unwirksam; Genehmigung möglich\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 4 · Folie 11"} normen={[{"norm": "§ 48 Abs. 2 HGB", "tb": ["mehrere Personen · gemeinschaftlich bestellt", "gemeinschaftlich handeln · jeder nur zusammen mit dem anderen"], "folge": "Gesamtprokura; einzeln: ohne Vertretungsmacht", "plus": "·"}, {"norm": "§ 177 Abs. 1 BGB", "tb": ["Vertrag im Namen eines anderen · Handeln als Vertreter", "ohne Vertretungsmacht · Vollmacht fehlt oder reicht nicht"], "folge": "schwebend unwirksam; Genehmigung möglich", "plus": "·"}]} />
 
 {/* source: VL4 Folie 12 */}
 
-### Station 2 · Einzel-, Gesamt- und gemischte Prokura
+#### Lösungsskizze · Einzel-, Gesamt- und gemischte Prokura
 
-<Columns count={3}>
-<Card>
+<ProkuraArten />
 
-<p>Einzelprokura allein</p>
-
-</Card>
-<Card>
-
-<p>Gesamtprokura (allseitig) nur gemeinsam</p>
-
-</Card>
-<Card>
-
-<p>halbseitig A allein, B nur mit A</p>
-
-</Card>
-<Card>
-
-<p>gemischt Prokurist nur mit Geschäftsführer</p>
-
-</Card>
-</Columns>
-
-<Diagram title="Station 2 · Einzel-, Gesamt- und gemischte Prokura" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 12" minWidth="content" height={190} chart={"flowchart LR\nN0[\"Gesamtprokura eingetragen (§ 15<br/>Abs. 2)\"]\nN1[\"Bernd ohne Vertretungsmacht\"]\nN2[\"Vertrag schwebend unwirksam (§<br/>177)\"]\nN0 --> N1\nN1 --> N2"} />
-
-<Diagram title="Station 2 · Einzel-, Gesamt- und gemischte Prokura" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 12" minWidth="content" height={190} chart={"flowchart LR\nN0[\"Genehmigung durch Carla oder<br/>Anna\"]\nN1[\"sonst: Bernd haftet (§ 179)\"]\nN0 --> N1"} />
+<Path title={"Bernd unterschreibt allein trotz Gesamtprokura"} steps={["Gesamtprokura eingetragen (§ 15 Abs. 2)", "Bernd ohne Vertretungsmacht", "Vertrag schwebend unwirksam (§ 177)", ["Genehmigung durch Carla oder Anna", "sonst: Bernd haftet (§ 179)"]]} joins={["→", "→", "→"]} resultLast={false} source={"Wirtschaftsrecht 2 · Vorlesung 4 · Folie 12"} />
 
 <Callout type="merksatz">
 
@@ -257,30 +114,9 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 </Callout>
 
-<p>Bernd unterschreibt allein trotz Gesamtprokura</p>
-
 {/* source: VL4 Folie 13 */}
 
-
-<Callout type="merksatz">
-
-<p>Bei der Gesamtprokura hat keiner allein Vertretungsmacht (§ 48 Abs. 2 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Wer allein unterschreibt, handelt ohne Vertretungsmacht, bis der andere oder der Inhaber genehmigt (§ 177 BGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Der Prokurist darf an den Geschäftsführer gebunden werden, der einzige Geschäftsführer nicht an den Prokuristen.</p>
-
-</Callout>
-
-
+<Fazit saetze={["Bei der Gesamtprokura hat keiner allein Vertretungsmacht (§ 48 Abs. 2 HGB).", "Wer allein unterschreibt, handelt ohne Vertretungsmacht, bis der andere oder der Inhaber genehmigt (§ 177 BGB).", "Der Prokurist darf an den Geschäftsführer gebunden werden, der einzige Geschäftsführer nicht an den Prokuristen."]} form={"leit"} />
 <SourceNote>Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 4 · Folien 6–13</SourceNote>
 </section>
 
@@ -292,17 +128,9 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 ### Station 3 · 3D-Drucker und Kreditlinie: der Umfang der Prokura
 
-<Card title="Sachverhalt der Quelle" tone="accent">
+<Dreieck titel={"Zwei Verträge für die Agentur"} lede={"mit Webdesign hat das nichts zu tun; so etwas hat die GmbH noch nie gekauft · Anna entsetzt: „Wir sind eine Digitalagentur, keine Maschinenfabrik. Dafür war die Prokura nicht gedacht.“"} oben={{"name": "Weber Digital Studio GmbH", "rolle": "Bernd und Carla gemeinsam auf einer Messe; begeistert von einem industriellen 3D-Drucksystem für Prototypen von Hardware-Kunden"}} links={{"name": "PrintTech GmbH", "rolle": "Hersteller"}} rechts={{"name": "Isar Bank AG", "rolle": "Hausbank"}} kanten={{"links": {"weg": "Kauf", "text": "Kaufvertrag mit dem Hersteller PrintTech GmbH über 120.000 €, gemeinsam „ppa.“ im Namen der GmbH"}, "rechts": {"weg": "Finanzierung", "text": "zur Finanzierung: Betriebsmittelkreditlinie über 250.000 € mit der Hausbank Isar Bank AG"}}} />
 
-
-
-<p>Bernd und Carla gemeinsam auf einer Messe; begeistert von einem industriellen 3D-Drucksystem für</p>
-
-<p>Prototypen von Hardware-Kunden – Kaufvertrag mit dem Hersteller PrintTech GmbH über 120.000 €, gemeinsam „ppa.“ im Namen der GmbH – mit Webdesign hat das nichts zu tun; so etwas hat die GmbH noch nie gekauft – zur Finanzierung: Betriebsmittelkreditlinie über 250.000 € mit der Hausbank Isar Bank AG – Anna entsetzt: „Wir sind eine Digitalagentur, keine Maschinenfabrik. Dafür war die Prokura nicht gedacht.“</p>
-
-</Card>
-
-<Exercise title="Station 3 · 3D-Drucker und Kreditlinie: der Umfang der Prokura · Folie 14" question="Frage A: Ist der Kaufvertrag über das 3D-Drucksystem für die GmbH verbindlich? Frage B: Ist die Kreditlinie für die GmbH verbindlich?">
+<Exercise title="Station 3 · 3D-Drucker und Kreditlinie: der Umfang der Prokura · Folie 14" question={<><p>{"Frage A: Ist der Kaufvertrag über das 3D-Drucksystem für die GmbH verbindlich?"}</p><p>{"Frage B: Ist die Kreditlinie für die GmbH verbindlich?"}</p></>}>
 
 <p>A: Der gemeinsame Kauf des 3D-Drucksystems für 120.000 € ist gedeckt. § 49 Abs. 1 HGB umfasst Geschäfte irgendeines Handelsgewerbes, auch branchenfremde und außergewöhnliche Geschäfte.</p>
 
@@ -312,14 +140,11 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 {/* source: VL4 Folie 15 */}
 
-### Station 3 · Die Normen
-
-<Diagram title="§ 49 Abs. 1 HGB" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 15 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 49 Abs. 1 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Prokura erteilt · § 48 HGB\"]\nC0_1[\"Geschäfte und Rechtshandlungen<br/>· gerichtlich und<br/>außergerichtlich\"]\nC0_0 ~~~ C0_1\nC0_2[\"Betrieb eines Handelsgewerbes ·<br/>irgendeines, nicht nur dieses<br/>Handelsgewerbes\"]\nC0_1 ~~~ C0_2\nend\nend\nR[\"Rechtsfolge Prokurist ist<br/>vertretungsbefugt\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 4 · Folie 15"} normen={[{"norm": "§ 49 Abs. 1 HGB", "tb": ["Prokura erteilt · § 48 HGB", "Geschäfte und Rechtshandlungen · gerichtlich und außergerichtlich", "Betrieb eines Handelsgewerbes · irgendeines, nicht nur dieses Handelsgewerbes"], "folge": "Prokurist ist vertretungsbefugt", "plus": "·"}]} />
 
 {/* source: VL4 Folie 16 */}
 
-### Station 3 · Der Umfang der Prokura
+#### Lösungsskizze · Der Umfang der Prokura
 
 <Callout type="merksatz">
 
@@ -327,51 +152,20 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 </Callout>
 
-<DataTable caption="Folie 16 · Fallprüfung" columns={[{"key": "c0", "label": "Sachverhalt"}, {"key": "c1", "label": "Prüfung"}, {"key": "c2", "label": "Ergebnis"}]} rows={[{"c0": "3D-Drucker, 120.000 €", "c1": "branchenfremd, außergewöhnlich, aber in irgendeinem Handelsgewerbe üblich", "c2": "gedeckt"}, {"c0": "Kreditlinie, 250.000 €", "c1": "Darlehen für den Betrieb (anders § 54 Abs. 2)", "c2": "gedeckt"}, {"c0": "„Dafür war die Prokura nicht gedacht“", "c1": "Absicht des Chefs = Innenverhältnis", "c2": "unerheblich"}]} />
+<Spruch titel={"Folie 16 · Fallprüfung"} form={"spalten"} zeilen={[["3D-Drucker, 120.000 €", "branchenfremd, außergewöhnlich, aber in irgendeinem Handelsgewerbe üblich", "gedeckt"], ["Kreditlinie, 250.000 €", "Darlehen für den Betrieb (anders § 54 Abs. 2)", "gedeckt"], ["„Dafür war die Prokura nicht gedacht“", "Absicht des Chefs = Innenverhältnis", "unerheblich"]]} />
 
 <p>Nicht gedeckt: Privatgeschäfte · Grundlagengeschäfte (Station 6) · Veräußerung und Belastung von Grundstücken (Station 4)</p>
 
 {/* source: VL4 Folie 17 */}
 
-
-<Callout type="merksatz">
-
-<p>Die Prokura reicht so weit wie der Betrieb irgendeines Handelsgewerbes, nicht nur so weit wie das eigene Geschäft (§ 49 Abs. 1 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Auch branchenfremde und außergewöhnliche Geschäfte, Darlehen und Prozesse sind gedeckt.</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Was der Chef sich dabei gedacht hat, entscheidet nur das Innenverhältnis.</p>
-
-</Callout>
-
-
+<Fazit saetze={["Die Prokura reicht so weit wie der Betrieb irgendeines Handelsgewerbes, nicht nur so weit wie das eigene Geschäft (§ 49 Abs. 1 HGB).", "Auch branchenfremde und außergewöhnliche Geschäfte, Darlehen und Prozesse sind gedeckt.", "Was der Chef sich dabei gedacht hat, entscheidet nur das Innenverhältnis."]} form={"spalten"} />
 {/* source: VL4 Folie 18 */}
 
 ### Station 4 · Das Loft in Schwabing: Grundstücksgeschäfte
 
-<Card title="Sachverhalt der Quelle" tone="accent">
+<Fall station={"4"} form={"szenen"} zeilen={[["Objekt", "Bernd und Carla finden ein Loft in Schwabing"], ["Kauf", "gemeinsam als Gesamtprokuristen beim Notar: Kaufvertrag über 900.000 €; Verkäuferin Schwabing Wohnbau GmbH, Käuferin die GmbH"], ["Bank", "Isar Bank AG finanziert nur gegen eine Grundschuld am Loft; Bernd und Carla bewilligen sie im selben Termin"], ["Verkauf", "für Eigenkapital: Verkauf der Lagerhalle der GmbH in Freising an die Spedition Maier KG (vor zwei Jahren für Hardware gekauft)"], ["Befugnis", "eine besondere Befugnis für Grundstücksgeschäfte hat Anna den beiden nie erteilt"]]} />
 
-
-
-<p>Bernd und Carla finden ein Loft in Schwabing – gemeinsam als Gesamtprokuristen beim Notar: Kaufvertrag über 900.000 €; Verkäuferin Schwabing</p>
-
-<p>Wohnbau GmbH, Käuferin die GmbH – Isar Bank AG finanziert nur gegen eine Grundschuld am Loft; Bernd und Carla bewilligen sie im</p>
-
-<p>selben Termin – für Eigenkapital: Verkauf der Lagerhalle der GmbH in Freising an die Spedition Maier KG (vor zwei</p>
-
-<p>Jahren für Hardware gekauft) – eine besondere Befugnis für Grundstücksgeschäfte hat Anna den beiden nie erteilt</p>
-
-</Card>
-
-<Exercise title="Station 4 · Das Loft in Schwabing: Grundstücksgeschäfte · Folie 18" question="Frage A: Bindet der Kauf des Lofts die GmbH? Frage B: Binden die Grundschuld und der Verkauf der Lagerhalle die GmbH?">
+<Exercise title="Station 4 · Das Loft in Schwabing: Grundstücksgeschäfte · Folie 18" question={<><p>{"Frage A: Bindet der Kauf des Lofts die GmbH?"}</p><p>{"Frage B: Binden die Grundschuld und der Verkauf der Lagerhalle die GmbH?"}</p></>}>
 
 <p>A: Der Erwerb des Lofts für 900.000 € ist nach § 49 Abs. 1 HGB gedeckt.</p>
 
@@ -381,14 +175,11 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 {/* source: VL4 Folie 19 */}
 
-### Station 4 · Die Normen
-
-<Diagram title="§ 49 Abs. 2 HGB" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 19 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 49 Abs. 2 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Veräußerung eines Grundstücks ·<br/>Verkauf und Übereignung\"]\nC0_1[\"Belastung eines Grundstücks ·<br/>z. B. Grundschuld\"]\nC0_0 ~~~ C0_1\nC0_2[\"keine besondere Befugnis ·<br/>Grundstücksermächtigung fehlt\"]\nC0_1 ~~~ C0_2\nend\nend\nR[\"Rechtsfolge von der Prokura<br/>nicht gedeckt; Erwerb stets<br/>gedeckt\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 4 · Folie 19"} normen={[{"norm": "§ 49 Abs. 2 HGB", "tb": ["Veräußerung eines Grundstücks · Verkauf und Übereignung", "Belastung eines Grundstücks · z. B. Grundschuld", "keine besondere Befugnis · Grundstücksermächtigung fehlt"], "folge": "von der Prokura nicht gedeckt; Erwerb stets gedeckt", "plus": "·"}]} />
 
 {/* source: VL4 Folie 20 */}
 
-### Station 4 · Grundstücksgeschäfte
+#### Lösungsskizze · Grundstücksgeschäfte
 
 <Callout type="merksatz">
 
@@ -396,32 +187,11 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 </Callout>
 
-<DataTable caption="Folie 20 · Fallprüfung" columns={[{"key": "c0", "label": "Sachverhalt"}, {"key": "c1", "label": "Prüfung"}, {"key": "c2", "label": "Ergebnis"}]} rows={[{"c0": "Kauf des Lofts (Erwerb)", "c1": "§ 49 Abs. 1", "c2": "gedeckt"}, {"c0": "Grundschuld (Belastung)", "c1": "§ 49 Abs. 2; Ausnahme für Kaufpreisfinanzierung umstritten", "c2": "nicht gedeckt"}, {"c0": "Verkauf der Lagerhalle (Veräußerung)", "c1": "§ 49 Abs. 2", "c2": "nicht gedeckt"}]} />
-
-<p>Folge: § 177 BGB, Genehmigung durch Anna · Grundstücksermächtigung ist eintragungsfähig (Nachweis gegenüber Notar und Grundbuchamt)</p>
+<Spruch titel={"Folie 20 · Fallprüfung"} note={"Folge: § 177 BGB, Genehmigung durch Anna · Grundstücksermächtigung ist eintragungsfähig (Nachweis gegenüber Notar und Grundbuchamt)"} form={"spalten"} zeilen={[["Kauf des Lofts (Erwerb)", "§ 49 Abs. 1", "gedeckt"], ["Grundschuld (Belastung)", "§ 49 Abs. 2; Ausnahme für Kaufpreisfinanzierung umstritten", "nicht gedeckt"], ["Verkauf der Lagerhalle (Veräußerung)", "§ 49 Abs. 2", "nicht gedeckt"]]} />
 
 {/* source: VL4 Folie 21 */}
 
-
-<Callout type="merksatz">
-
-<p>Grundstücke kaufen darf der Prokurist; verkaufen und belasten nur mit besonderer Befugnis (§ 49 Abs. 2 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Die Grundstücksermächtigung ist eintragungsfähig und erleichtert den Nachweis beim Notar.</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Fehlt die Befugnis, ist das Geschäft schwebend unwirksam; der Inhaber kann genehmigen.</p>
-
-</Callout>
-
-
+<Fazit saetze={["Grundstücke kaufen darf der Prokurist; verkaufen und belasten nur mit besonderer Befugnis (§ 49 Abs. 2 HGB).", "Die Grundstücksermächtigung ist eintragungsfähig und erleichtert den Nachweis beim Notar.", "Fehlt die Befugnis, ist das Geschäft schwebend unwirksam; der Inhaber kann genehmigen."]} form={"spalten"} />
 <SourceNote>Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 4 · Folien 14–21</SourceNote>
 </section>
 
@@ -433,21 +203,11 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 ### Station 5 · „Nur bis 50.000 Euro“: Beschränkung und Missbrauch der Prokura
 
-<Card title="Sachverhalt der Quelle" tone="accent">
+<Rechnung cap={"Welche Bedeutung hat die interne Wertgrenze?"} max={120} rows={[{"z": "50.000 €", "l": "Grenze laut Intranet", "von": 0, "bis": 50, "tone": "a"}, {"z": "120.000 €", "l": "Lohmann IT GmbH · Hardware", "von": 0, "bis": 120, "tone": "t"}, {"z": "90.000 €", "l": "Mertens Rack GmbH · Serverschränke", "von": 0, "bis": 90, "tone": "o"}]} />
 
+<Fall station={"5"} form={"protokoll"} lage={"links"} zeilen={[["Intranet", "Intranet: „Prokuristen dürfen Verträge nur bis 50.000 € abschließen. Darüber entscheidet die Geschäftsführung.“"], ["Eine Woche später", "eine Woche später: Bernd und Carla kaufen bei der Lohmann IT GmbH (Lieferant L) Hardware für 120.000 €; L kennt die interne Regel nicht"], ["Bestellung", "außerdem: Bestellung von Serverschränken für 90.000 € bei der Mertens Rack GmbH (Lieferant M)"], ["Vertrieb", "Ms Vertriebsleiter ist Carlas Schwager; er kennt die Wertgrenze und weiß, dass Anna die Bestellung ausdrücklich abgelehnt hat"], ["Absprache", "er zu Carla: „Das kriegen wir hin, Anna merkt das erst nach der Lieferung.“"]]}>
 
-
-<p>Intranet: „Prokuristen dürfen Verträge nur bis 50.000 € abschließen. Darüber entscheidet die</p>
-
-<p>Geschäftsführung.“ – eine Woche später: Bernd und Carla kaufen bei der Lohmann IT GmbH (Lieferant L) Hardware für 120.000</p>
-
-<p>€; L kennt die interne Regel nicht – außerdem: Bestellung von Serverschränken für 90.000 € bei der Mertens Rack GmbH (Lieferant M) – Ms Vertriebsleiter ist Carlas Schwager; er kennt die Wertgrenze und weiß, dass Anna die Bestellung</p>
-
-<p>ausdrücklich abgelehnt hat – er zu Carla: „Das kriegen wir hin, Anna merkt das erst nach der Lieferung.“</p>
-
-</Card>
-
-<Exercise title="Station 5 · „Nur bis 50.000 Euro“: Beschränkung und Missbrauch der Prokura · Folie 22" question="Frage A: Sind die Bestellungen bei den Lieferanten L und M für die GmbH verbindlich? Frage B: Was droht Bernd und Carla?">
+<Exercise title="Station 5 · „Nur bis 50.000 Euro“: Beschränkung und Missbrauch der Prokura · Folie 22" question={<><p>{"Frage A: Sind die Bestellungen bei den Lieferanten L und M für die GmbH verbindlich?"}</p><p>{"Frage B: Was droht Bernd und Carla?"}</p></>}>
 
 <p>A: Die Bestellung bei L für 120.000 € bindet: Die interne Grenze von 50.000 € ist im Außenverhältnis unbeachtlich (§ 50 Abs. 1 HGB). Bei M liegt bewusstes Zusammenwirken zum Nachteil der GmbH vor; Kollusion führt nach § 138 Abs. 1 BGB zur Nichtigkeit. Hilfsweise schließt evidenter Missbrauch die Berufung auf Vertretungsmacht nach § 242 BGB aus; §§ 177 ff. BGB gelten analog.</p>
 
@@ -455,79 +215,33 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 </Exercise>
 
+</Fall>
+
 {/* source: VL4 Folie 23 */}
 
-### Station 5 · Die Normen
-
-<Diagram title="§ 50 Abs. 1 HGB" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 23 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 50 Abs. 1 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Beschränkung des Umfangs der<br/>Prokura · z. B. Wertgrenze,<br/>Weisung\"]\nC0_1[\"gegenüber Dritten ·<br/>Außenverhältnis\"]\nC0_0 ~~~ C0_1\nend\nend\nR[\"Rechtsfolge unwirksam\"]\nG --> R"} />
-
-<Diagram title="Missbrauch (§§ 138, 242 BGB)" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 23 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"Missbrauch (§§ 138, 242 BGB)\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Kollusion · bewusstes<br/>Zusammenwirken zum Nachteil des<br/>Vertretenen\"]\nC0_1[\"oder evidenter Missbrauch ·<br/>Überschreitung für den Dritten<br/>offensichtlich\"]\nC0_0 ~~~ C0_1\nend\nend\nR[\"Rechtsfolge keine Bindung des<br/>Vertretenen\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 4 · Folie 23"} normen={[{"norm": "§ 50 Abs. 1 HGB", "tb": ["Beschränkung des Umfangs der Prokura · z. B. Wertgrenze, Weisung", "gegenüber Dritten · Außenverhältnis"], "folge": "unwirksam", "plus": "·"}, {"norm": "Missbrauch (§§ 138, 242 BGB)", "tb": ["Kollusion · bewusstes Zusammenwirken zum Nachteil des Vertretenen", "oder evidenter Missbrauch · Überschreitung für den Dritten offensichtlich"], "folge": "keine Bindung des Vertretenen", "plus": "·"}]} />
 
 {/* source: VL4 Folie 24 */}
 
-### Station 5 · Beschränkung und Missbrauch
+#### Lösungsskizze · Beschränkung und Missbrauch
 
-<Columns count={2}>
-<Card>
+<KoennenDuerfen />
 
-<p>Außenverhältnis „nur bis 50.000 €“ ist Dritten gegenüber unwirksam (§ 50 Abs. 1)</p>
+- **Außenverhältnis:** „nur bis 50.000 €“ ist Dritten gegenüber unwirksam (§ 50 Abs. 1)
+- **Innenverhältnis:** Pflichtverletzung: Schadensersatz (§ 280), Abmahnung, Widerruf (§ 52)
 
-</Card>
-<Card>
-
-<p>Innenverhältnis Pflichtverletzung: Schadensersatz (§ 280), Abmahnung, Widerruf (§ 52)</p>
-
-</Card>
-</Columns>
-
-<DataTable caption="Folie 24 · Fallprüfung" columns={[{"key": "c0", "label": "Sachverhalt"}, {"key": "c1", "label": "Prüfung"}, {"key": "c2", "label": "Ergebnis"}]} rows={[{"c0": "Lieferant L kennt Grenze nicht", "c1": "Beschränkung unbeachtlich", "c2": "bindet"}, {"c0": "Lieferant M: Schwager, bewusste Umgehung", "c1": "Kollusion → § 138 Abs. 1 nichtig", "c2": "nichtig"}, {"c0": "Hilfsweise: Missbrauch evident", "c1": "§ 242: keine Berufung auf Vertretungsmacht → §§ 177 ff. analog", "c2": "nicht bindend"}]} />
-
-<p>Vergleich: Handlungsvollmacht (§ 54 Abs. 3) – Beschränkung wirkt, wenn der Dritte sie kannte oder kennen musste</p>
+<Naht titel={"Folie 24 · Fallprüfung"} note={"Vergleich: Handlungsvollmacht (§ 54 Abs. 3) – Beschränkung wirkt, wenn der Dritte sie kannte oder kennen musste"} koepfe={["Sachverhalt", "Prüfung"]} zeilen={[["Lieferant L kennt Grenze nicht", "Beschränkung unbeachtlich", "bindet", "neutral"], ["Lieferant M: Schwager, bewusste Umgehung", "Kollusion → § 138 Abs. 1 nichtig", "nichtig", "neutral"], ["Hilfsweise: Missbrauch evident", "§ 242: keine Berufung auf Vertretungsmacht → §§ 177 ff. analog", "nicht bindend", "neutral"]]} />
 
 {/* source: VL4 Folie 25 */}
 
-
-<Callout type="merksatz">
-
-<p>Was der Kaufmann intern begrenzt, gilt nach außen nicht (§ 50 Abs. 1 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Wer mit dem Prokuristen bewusst gegen den Kaufmann zusammenwirkt, wird nicht geschützt: Kollusion (§ 138 BGB), evidenter Missbrauch (§ 242 BGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Der Prokurist kann mehr, als er darf; die Überschreitung ahndet das Innenverhältnis.</p>
-
-</Callout>
-
-
+<Fazit saetze={["Was der Kaufmann intern begrenzt, gilt nach außen nicht (§ 50 Abs. 1 HGB).", "Wer mit dem Prokuristen bewusst gegen den Kaufmann zusammenwirkt, wird nicht geschützt: Kollusion (§ 138 BGB), evidenter Missbrauch (§ 242 BGB).", "Der Prokurist kann mehr, als er darf; die Überschreitung ahndet das Innenverhältnis."]} form={"spalten"} />
 {/* source: VL4 Folie 26 */}
 
 ### Station 6 · Bernds Wochenende: Grundlagen-, Prinzipal- und Insichgeschäfte
 
-<Card title="Sachverhalt der Quelle" tone="accent">
+<Fall station={"6"} form={"zeit"} zeilen={[["Urlaub", "Anna zwei Wochen auf einer Konferenz in Singapur; Bernd hat vor ihrer Abreise Einzelprokura erhalten, eingetragen"], ["Freitag", "Freitag: Bernd unterschreibt den Jahresabschluss und meldet beim Notar die neue Firma „Weber & Berger Digital GmbH“ an"], ["Samstag", "Samstag: Bernd verkauft seinen privaten Wagen an die GmbH; er unterschreibt als Verkäufer für sich und als Prokurist für die GmbH als Käuferin"], ["Sonntag", "Sonntag: Bernd liest von drohender Zahlungsunfähigkeit eines Großkunden und bereitet vorsorglich einen Insolvenzantrag für die GmbH vor"]]}>
 
-
-
-<p>Anna zwei Wochen auf einer Konferenz in Singapur; Bernd hat vor ihrer Abreise Einzelprokura</p>
-
-<p>erhalten, eingetragen – Freitag: Bernd unterschreibt den Jahresabschluss und meldet beim Notar die neue Firma</p>
-
-<p>„Weber &amp; Berger Digital GmbH“ an – Samstag: Bernd verkauft seinen privaten Wagen an die GmbH; er unterschreibt als Verkäufer</p>
-
-<p>für sich und als Prokurist für die GmbH als Käuferin – Sonntag: Bernd liest von drohender Zahlungsunfähigkeit eines Großkunden und bereitet</p>
-
-<p>vorsorglich einen Insolvenzantrag für die GmbH vor</p>
-
-</Card>
-
-<Exercise title="Station 6 · Bernds Wochenende: Grundlagen-, Prinzipal- und Insichgeschäfte · Folie 26" question="Frage A: Durfte Bernd den Jahresabschluss unterschreiben und die Änderung der Firma anmelden? Frage B: Bindet der Verkauf seines Wagens an die GmbH, und kann er den Insolvenzantrag für die GmbH stellen?">
+<Exercise title="Station 6 · Bernds Wochenende: Grundlagen-, Prinzipal- und Insichgeschäfte · Folie 26" question={<><p>{"Frage A: Durfte Bernd den Jahresabschluss unterschreiben und die Änderung der Firma anmelden?"}</p><p>{"Frage B: Bindet der Verkauf seines Wagens an die GmbH, und kann er den Insolvenzantrag für die GmbH stellen?"}</p></>}>
 
 <p>A: Nein. Der Jahresabschluss ist ein Prinzipalgeschäft (§ 245 HGB); die Firmenänderung ist ein Grundlagengeschäft bzw. eine Satzungsänderung (§§ 53, 78 GmbHG). Prokura vermittelt betriebliche Vertretungsmacht, kein Organisationsrecht.</p>
 
@@ -535,20 +249,15 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 </Exercise>
 
+</Fall>
+
 {/* source: VL4 Folie 27 */}
 
-### Station 6 · Die Normen
-
-<Diagram title="Grenzen der Prokura" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 27 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"Grenzen der Prokura\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Grundlagengeschäft · betrifft<br/>die Organisation des<br/>Unternehmens, z. B.<br/>Firmenänderung\"]\nC0_1[\"Prinzipalgeschäft · gesetzlich<br/>dem Inhaber vorbehalten, z. B.<br/>§ 245 HGB\"]\nC0_0 ~~~ C0_1\nend\nend\nR[\"Rechtsfolge nicht gedeckt\"]\nG --> R"} />
-
-<Diagram title="§ 181 BGB" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 27 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 181 BGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Vertreter · hier Bernd als<br/>Prokurist\"]\nC0_1[\"Rechtsgeschäft mit sich selbst<br/>· Vertreter auf beiden Seiten\"]\nC0_0 ~~~ C0_1\nC0_2[\"nicht gestattet · keine<br/>Befreiung\"]\nC0_1 ~~~ C0_2\nC0_3[\"keine bloße Erfüllung · einer<br/>Verbindlichkeit\"]\nC0_2 ~~~ C0_3\nend\nend\nR[\"Rechtsfolge schwebend unwirksam<br/>(entspr. § 177 BGB)\"]\nG --> R"} />
-
-<Diagram title="§ 15 Abs. 1 InsO" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 27 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 15 Abs. 1 InsO\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Antrag für eine juristische<br/>Person · z. B. GmbH\"]\nend\nend\nR[\"Rechtsfolge berechtigt: jedes<br/>Mitglied des Vertretungsorgans,<br/>nicht der Prokurist\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 4 · Folie 27"} normen={[{"norm": "Grenzen der Prokura", "tb": ["Grundlagengeschäft · betrifft die Organisation des Unternehmens, z. B. Firmenänderung", "Prinzipalgeschäft · gesetzlich dem Inhaber vorbehalten, z. B. § 245 HGB"], "folge": "nicht gedeckt", "plus": "·"}, {"norm": "§ 181 BGB", "tb": ["Vertreter · hier Bernd als Prokurist", "Rechtsgeschäft mit sich selbst · Vertreter auf beiden Seiten", "nicht gestattet · keine Befreiung", "keine bloße Erfüllung · einer Verbindlichkeit"], "folge": "schwebend unwirksam (entspr. § 177 BGB)", "plus": "·"}, {"norm": "§ 15 Abs. 1 InsO", "tb": ["Antrag für eine juristische Person · z. B. GmbH"], "folge": "berechtigt: jedes Mitglied des Vertretungsorgans, nicht der Prokurist", "plus": "·"}]} />
 
 {/* source: VL4 Folie 28 */}
 
-### Station 6 · Grundlagen-, Prinzipal- und Insichgeschäfte
+#### Lösungsskizze · Grundlagen-, Prinzipal- und Insichgeschäfte
 
 <Callout type="merksatz">
 
@@ -556,45 +265,18 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 </Callout>
 
-<DataTable caption="Folie 28 · Fallprüfung" columns={[{"key": "c0", "label": "Sachverhalt"}, {"key": "c1", "label": "Prüfung"}, {"key": "c2", "label": "Ergebnis"}]} rows={[{"c0": "Jahresabschluss unterschreiben", "c1": "Prinzipalgeschäft (§ 245 HGB)", "c2": "nein"}, {"c0": "Firma ändern", "c1": "Grundlagengeschäft; Satzungsänderung (§§ 53, 78 GmbHG)", "c2": "nein"}, {"c0": "Eigenes Auto an die GmbH verkaufen", "c1": "Insichgeschäft (§ 181 BGB) → Genehmigung möglich", "c2": "nein"}, {"c0": "Insolvenzantrag stellen", "c1": "nur Organmitglieder (§ 15 Abs. 1 InsO)", "c2": "nein"}]} />
-
-<p>Prokura erteilen: nein (§ 48) · Handlungsvollmacht erteilen: ja</p>
+<Spruch titel={"Folie 28 · Fallprüfung"} note={"Prokura erteilen: nein (§ 48) · Handlungsvollmacht erteilen: ja"} form={"spalten"} zeilen={[["Jahresabschluss unterschreiben", "Prinzipalgeschäft (§ 245 HGB)", "nein"], ["Firma ändern", "Grundlagengeschäft; Satzungsänderung (§§ 53, 78 GmbHG)", "nein"], ["Eigenes Auto an die GmbH verkaufen", "Insichgeschäft (§ 181 BGB) → Genehmigung möglich", "nein"], ["Insolvenzantrag stellen", "nur Organmitglieder (§ 15 Abs. 1 InsO)", "nein"]]} />
 
 {/* source: VL4 Folie 29 */}
 
-
-<Callout type="merksatz">
-
-<p>Die Prokura ist eine Vertretungsmacht für den Betrieb, kein Recht, das Unternehmen umzubauen.</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Grundlagen- und Prinzipalgeschäfte bleiben Chefsache: Jahresabschluss, Satzung, Firma, Prokura, Insolvenzantrag.</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Mit sich selbst kontrahieren darf der Prokurist nur, wenn es ihm gestattet ist (§ 181 BGB).</p>
-
-</Callout>
-
-
+<Fazit saetze={["Die Prokura ist eine Vertretungsmacht für den Betrieb, kein Recht, das Unternehmen umzubauen.", "Grundlagen- und Prinzipalgeschäfte bleiben Chefsache: Jahresabschluss, Satzung, Firma, Prokura, Insolvenzantrag.", "Mit sich selbst kontrahieren darf der Prokurist nur, wenn es ihm gestattet ist (§ 181 BGB)."]} form={"leit"} />
 {/* source: VL4 Folie 30 */}
 
 ### Station 7 · Dana in Hamburg: Filialprokura
 
-<Card title="Sachverhalt der Quelle" tone="accent">
+<Fall station={"7"} form={"protokoll"} zeilen={[["Standort", "Zweigniederlassung: „Weber Digital Studio GmbH, Zweigniederlassung Hamburg – Hosting“; Leiterin Dana Dietz"], ["Aufgabe", "Dana soll unterschreiben können, ohne dass jeder Vertrag nach München muss"], ["Erteilung", "Anna erteilt ihr Prokura „beschränkt auf den Betrieb der Zweigniederlassung Hamburg“; angemeldet und eingetragen"], ["Miete", "Dana mietet für Hamburg zusätzliche Büroflächen von der HafenCity Büro GmbH"], ["Kauf", "Dana kauft „ppa.“ bei der Nordtech GmbH Arbeitsplatzrechner für die Münchner Zentrale, weil sie gute Konditionen ausgehandelt hat"], ["Variante", "Abwandlung: die Hamburger Niederlassung tritt ohne Zusatz unter der Firma der Zentrale auf"]]}>
 
-
-
-<p>Zweigniederlassung: „Weber Digital Studio GmbH, Zweigniederlassung Hamburg – Hosting“; Leiterin Dana Dietz – Dana soll unterschreiben können, ohne dass jeder Vertrag nach München muss – Anna erteilt ihr Prokura „beschränkt auf den Betrieb der Zweigniederlassung Hamburg“; angemeldet und eingetragen – Dana mietet für Hamburg zusätzliche Büroflächen von der HafenCity Büro GmbH – Dana kauft „ppa.“ bei der Nordtech GmbH Arbeitsplatzrechner für die Münchner Zentrale, weil sie gute Konditionen ausgehandelt hat – Abwandlung: die Hamburger Niederlassung tritt ohne Zusatz unter der Firma der Zentrale auf</p>
-
-</Card>
-
-<Exercise title="Station 7 · Dana in Hamburg: Filialprokura · Folie 30" question="Frage A: Welche der beiden Verträge binden die GmbH? Frage B: Was wäre, wenn die Hamburger Niederlassung ohne Zusatz unter der Firma der Zentrale aufträte?">
+<Exercise title="Station 7 · Dana in Hamburg: Filialprokura · Folie 30" question={<><p>{"Frage A: Welche der beiden Verträge binden die GmbH?"}</p><p>{"Frage B: Was wäre, wenn die Hamburger Niederlassung ohne Zusatz unter der Firma der Zentrale aufträte?"}</p></>}>
 
 <p>A: Die Filialbeschränkung wirkt nach außen, weil die Niederlassung unter einer durch Zusatz verschiedenen Firma auftritt (§ 50 Abs. 3 HGB). Die Büroflächen in Hamburg sind gedeckt; der Rechnerkauf für die Münchner Zentrale ist es nicht (§ 177, gegebenenfalls § 179 BGB).</p>
 
@@ -602,57 +284,38 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 </Exercise>
 
+</Fall>
+
 {/* source: VL4 Folie 31 */}
 
-### Station 7 · Die Normen
-
-<Diagram title="§ 50 Abs. 3 HGB" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 31 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 50 Abs. 3 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Beschränkung auf den Betrieb<br/>einer Niederlassung ·<br/>Filialprokura\"]\nC0_1[\"verschiedene Firmen · Zusatz<br/>der Zweigniederlassung genügt\"]\nC0_0 ~~~ C0_1\nend\nend\nR[\"Rechtsfolge Beschränkung wirkt<br/>auch nach außen\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 4 · Folie 31"} normen={[{"norm": "§ 50 Abs. 3 HGB", "tb": ["Beschränkung auf den Betrieb einer Niederlassung · Filialprokura", "verschiedene Firmen · Zusatz der Zweigniederlassung genügt"], "folge": "Beschränkung wirkt auch nach außen", "plus": "·"}]} />
 
 {/* source: VL4 Folie 32 */}
 
-### Station 7 · Filialprokura
+#### Lösungsskizze · Filialprokura
 
-<Diagram title="Station 7 · Filialprokura" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 32" minWidth="content" height={190} chart={"flowchart LR\nN0[\"Prokura beschränkt auf eine von<br/>mehreren Niederlassungen\"]\nN1[\"Niederlassungen unter<br/>verschiedenen Firmen (Zusatz<br/>genügt)\"]\nN2[\"Beschränkung nach außen wirksam\"]\nN0 ~~~ N1\nN1 --> N2"} />
+<Kette titel={"Station 7 · Filialprokura"} quelle={"Wirtschaftsrecht 2 · Vorlesung 4 · Folie 32"} schritte={["Prokura beschränkt auf eine von mehreren Niederlassungen", "Niederlassungen unter verschiedenen Firmen (Zusatz genügt)", "Beschränkung nach außen wirksam"]} fuegung={["+", "→"]} />
 
-<Columns count={2}>
-<Card>
+**Firma:** „Weber Digital Studio GmbH, Zweigniederlassung Hamburg – Hosting“ → verschieden
 
-<p>Firma</p>
-
-</Card>
-<Card>
-
-<p>„Weber Digital Studio GmbH, Zweigniederlassung Hamburg – Hosting“ → verschieden</p>
-
-</Card>
-</Columns>
-
-<DataTable caption="Folie 32 · Fallprüfung" columns={[{"key": "c0", "label": "Sachverhalt"}, {"key": "c1", "label": "Prüfung"}, {"key": "c2", "label": "Ergebnis"}]} rows={[{"c0": "Büroflächen in Hamburg", "c1": "Betrieb der Zweigniederlassung", "c2": "gedeckt"}, {"c0": "Rechner für die Zentrale München", "c1": "außerhalb → § 177, ggf. § 179", "c2": "nicht gedeckt"}]} />
-
-<p>Ohne Zusatz: keine verschiedenen Firmen → Beschränkung unwirksam → beide Verträge binden</p>
+<Spruch titel={"Folie 32 · Fallprüfung"} note={"Ohne Zusatz: keine verschiedenen Firmen → Beschränkung unwirksam → beide Verträge binden"} form={"spalten"} zeilen={[["Büroflächen in Hamburg", "Betrieb der Zweigniederlassung", "gedeckt"], ["Rechner für die Zentrale München", "außerhalb → § 177, ggf. § 179", "nicht gedeckt"]]} />
 
 {/* source: VL4 Folie 33 */}
 
+<Fazit saetze={["Eine Prokura lässt sich nach außen auf eine Filiale beschränken, wenn die Filiale unter eigener Firma auftritt (§ 50 Abs. 3 HGB).", "Ein Zweigniederlassungszusatz genügt für die Verschiedenheit der Firmen.", "Ohne Zusatz bleibt es bei § 50 Abs. 1 HGB: Die örtliche Beschränkung ist nach außen unwirksam."]} form={"spalten"} />
+#### Selbsttest · Reicht die Prokura?
 
-<Callout type="merksatz">
-
-<p>Eine Prokura lässt sich nach außen auf eine Filiale beschränken, wenn die Filiale unter eigener Firma auftritt (§ 50 Abs. 3 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Ein Zweigniederlassungszusatz genügt für die Verschiedenheit der Firmen.</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Ohne Zusatz bleibt es bei § 50 Abs. 1 HGB: Die örtliche Beschränkung ist nach außen unwirksam.</p>
-
-</Callout>
-
+<Sortierer title="Neun Geschäfte aus den Stationen 3, 4, 6 und 7" lede="Ordnen Sie jedes Geschäft ein, bevor Sie die Lösung sehen. Ergebnisse und Begründungen stammen aus den Fallprüfungen der Folien 16, 20, 28 und 32; „nein“ der Folie 28 erscheint hier als „nicht gedeckt“ (Folie 27: Grenzen der Prokura → nicht gedeckt)." options={["gedeckt", "nicht gedeckt"]} items={[
+  { fact: "3D-Drucker, 120.000 €", answer: "gedeckt", reason: "branchenfremd, außergewöhnlich, aber in irgendeinem Handelsgewerbe üblich", source: "Folie 16" },
+  { fact: "Kreditlinie, 250.000 €", answer: "gedeckt", reason: "Darlehen für den Betrieb (anders § 54 Abs. 2)", source: "Folie 16" },
+  { fact: "Kauf des Lofts (Erwerb)", answer: "gedeckt", reason: "§ 49 Abs. 1", source: "Folie 20" },
+  { fact: "Grundschuld (Belastung)", answer: "nicht gedeckt", reason: "§ 49 Abs. 2; Ausnahme für Kaufpreisfinanzierung umstritten", source: "Folie 20" },
+  { fact: "Verkauf der Lagerhalle (Veräußerung)", answer: "nicht gedeckt", reason: "§ 49 Abs. 2", source: "Folie 20" },
+  { fact: "Jahresabschluss unterschreiben", answer: "nicht gedeckt", reason: "Prinzipalgeschäft (§ 245 HGB)", source: "Folien 27–28" },
+  { fact: "Firma ändern", answer: "nicht gedeckt", reason: "Grundlagengeschäft; Satzungsänderung (§§ 53, 78 GmbHG)", source: "Folien 27–28" },
+  { fact: "Dana: Büroflächen in Hamburg", answer: "gedeckt", reason: "Betrieb der Zweigniederlassung", source: "Folie 32" },
+  { fact: "Dana: Rechner für die Zentrale München", answer: "nicht gedeckt", reason: "außerhalb → § 177, ggf. § 179", source: "Folie 32" }
+]} />
 
 <SourceNote>Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 4 · Folien 22–33</SourceNote>
 </section>
@@ -665,17 +328,9 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 ### Station 8 · „ppa.“ oder nicht: die Zeichnung des Prokuristen
 
-<Card title="Sachverhalt der Quelle" tone="accent">
+<Schreiben titel={"Anna prüft drei Verträge, die Bernd unterschrieben hat"} kopf={[["Vertrag 1", "Vertrag 1, Briefbogen der GmbH: „Weber Digital Studio GmbH, ppa. Bernd Berger“"], ["Vertrag 2", "Vertrag 2, ebenfalls Briefbogen der GmbH: „Bernd Berger, Prokurist“; ohne Firma, ohne „ppa.“"], ["Vertrag 3", "Vertrag 3: Bestellung über 8.000 € per E-Mail von Bernds privater Adresse, unterschrieben „Bernd“; kein Hinweis auf die GmbH"]]} />
 
-
-
-<p>Anna prüft drei Verträge, die Bernd unterschrieben hat – Vertrag 1, Briefbogen der GmbH: „Weber Digital Studio GmbH, ppa. Bernd Berger“ – Vertrag 2, ebenfalls Briefbogen der GmbH: „Bernd Berger, Prokurist“; ohne Firma, ohne „ppa.“ – Vertrag 3: Bestellung über 8.000 € per E-Mail von Bernds privater Adresse, unterschrieben</p>
-
-<p>„Bernd“; kein Hinweis auf die GmbH</p>
-
-</Card>
-
-<Exercise title="Station 8 · „ppa.“ oder nicht: die Zeichnung des Prokuristen · Folie 34" question="Frage A: Wer ist bei Vertrag 1 und bei Vertrag 2 Vertragspartner geworden – die GmbH oder Bernd persönlich? Frage B: Wer ist bei Vertrag 3 Vertragspartner geworden?">
+<Exercise title="Station 8 · „ppa.“ oder nicht: die Zeichnung des Prokuristen · Folie 34" question={<><p>{"Frage A: Wer ist bei Vertrag 1 und bei Vertrag 2 Vertragspartner geworden – die GmbH oder Bernd persönlich?"}</p><p>{"Frage B: Wer ist bei Vertrag 3 Vertragspartner geworden?"}</p></>}>
 
 <p>A: Vertrag 1 verpflichtet die GmbH. Auch bei Vertrag 2 ist die Vertretung durch den Briefbogen und den Zusatz Prokurist aus den Umständen erkennbar (§ 164 Abs. 1 Satz 2 BGB). § 51 HGB verlangt Firma, Namen und Prokurazusatz ppa., ist aber eine Ordnungsvorschrift.</p>
 
@@ -685,16 +340,11 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 {/* source: VL4 Folie 35 */}
 
-### Station 8 · Die Normen
-
-<Diagram title="§ 51 HGB" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 35 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 51 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Firma · der Gesellschaft\"]\nC0_1[\"Name · des Prokuristen\"]\nC0_0 ~~~ C0_1\nC0_2[\"„ppa.“ · Prokurazusatz\"]\nC0_1 ~~~ C0_2\nend\nend\nR[\"Rechtsfolge Ordnungsvorschrift;<br/>Verstoß macht nicht unwirksam\"]\nG --> R"} />
-
-<Diagram title="§ 164 Abs. 1, 2 BGB" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 35 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 164 Abs. 1, 2 BGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"eigene Willenserklärung ·<br/>Vertreter, kein Bote\"]\nC0_1[\"im Namen des Vertretenen ·<br/>ausdrücklich oder aus den<br/>Umständen (Abs. 1 S. 2)\"]\nC0_0 ~~~ C0_1\nC0_2[\"mit Vertretungsmacht · z. B.<br/>Prokura\"]\nC0_1 ~~~ C0_2\nend\nend\nR[\"Rechtsfolge wirkt für den<br/>Vertretenen; sonst<br/>Eigengeschäft (Abs. 2)\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 4 · Folie 35"} normen={[{"norm": "§ 51 HGB", "tb": ["Firma · der Gesellschaft", "Name · des Prokuristen", "„ppa.“ · Prokurazusatz"], "folge": "Ordnungsvorschrift; Verstoß macht nicht unwirksam", "plus": "·"}, {"norm": "§ 164 Abs. 1, 2 BGB", "tb": ["eigene Willenserklärung · Vertreter, kein Bote", "im Namen des Vertretenen · ausdrücklich oder aus den Umständen (Abs. 1 S. 2)", "mit Vertretungsmacht · z. B. Prokura"], "folge": "wirkt für den Vertretenen; sonst Eigengeschäft (Abs. 2)", "plus": "·"}]} />
 
 {/* source: VL4 Folie 36 */}
 
-### Station 8 · Die Zeichnung des Prokuristen
+#### Lösungsskizze · Die Zeichnung des Prokuristen
 
 <Callout type="merksatz">
 
@@ -702,55 +352,18 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 </Callout>
 
-<DataTable caption="Folie 36 · Fallprüfung" columns={[{"key": "c0", "label": "Sachverhalt"}, {"key": "c1", "label": "Prüfung"}, {"key": "c2", "label": "Ergebnis"}]} rows={[{"c0": "„Weber Digital Studio GmbH, ppa. Bernd Berger“", "c1": "korrekt", "c2": "GmbH"}, {"c0": "„Bernd Berger, Prokurist“ auf Briefbogen", "c1": "Vertretung aus Umständen erkennbar (§ 164 Abs. 1 S. 2)", "c2": "GmbH"}, {"c0": "private E-Mail, nur „Bernd“", "c1": "kein Bezug zur GmbH → Eigengeschäft (§ 164 Abs. 2)", "c2": "Bernd"}]} />
-
-<p>Unternehmensbezogenes Geschäft: im Zweifel wird der Unternehmensträger Vertragspartner Fehlender Rechtsformzusatz: Rechtsscheinhaftung analog § 179 BGB (Vorlesung 3)</p>
+<Spruch titel={"Folie 36 · Fallprüfung"} note={"Unternehmensbezogenes Geschäft: im Zweifel wird der Unternehmensträger Vertragspartner · Fehlender Rechtsformzusatz: Rechtsscheinhaftung analog § 179 BGB (Vorlesung 3)"} form={"liste"} zeilen={[["„Weber Digital Studio GmbH, ppa. Bernd Berger“", "korrekt", "GmbH"], ["„Bernd Berger, Prokurist“ auf Briefbogen", "Vertretung aus Umständen erkennbar (§ 164 Abs. 1 S. 2)", "GmbH"], ["private E-Mail, nur „Bernd“", "kein Bezug zur GmbH → Eigengeschäft (§ 164 Abs. 2)", "Bernd"]]} />
 
 {/* source: VL4 Folie 37 */}
 
-
-<Callout type="merksatz">
-
-<p>„ppa.“ gehört auf jede Unterschrift des Prokuristen: Firma, Name, Prokurazusatz (§ 51 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Fehlt der Zusatz, entscheidet § 164 BGB: Ist das Handeln für die Firma erkennbar, wird die Firma verpflichtet.</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Ist es nicht erkennbar, haftet der Prokurist selbst (§ 164 Abs. 2 BGB).</p>
-
-</Callout>
-
-
+<Fazit saetze={["„ppa.“ gehört auf jede Unterschrift des Prokuristen: Firma, Name, Prokurazusatz (§ 51 HGB).", "Fehlt der Zusatz, entscheidet § 164 BGB: Ist das Handeln für die Firma erkennbar, wird die Firma verpflichtet.", "Ist es nicht erkennbar, haftet der Prokurist selbst (§ 164 Abs. 2 BGB)."]} form={"spalten"} />
 {/* source: VL4 Folie 38 */}
 
 ### Station 9 · Widerruf per E-Mail: Erlöschen der Prokura
 
-<Card title="Sachverhalt der Quelle" tone="accent">
+<Fall station={"9"} form={"zeit"} zeilen={[["Anlass", "Anna erfährt: Ms Vertriebsleiter ist Carlas Schwager und hatte die Bestellung mit ihr abgesprochen (Station 5)"], ["Montag", "Montag: Anna widerruft Carlas Einzelprokura per E-Mail an Carla und kündigt fristlos"], ["Löschung", "Anmeldung der Löschung beim Notar verzögert sich um drei Wochen"], ["Dienstag", "Dienstag: Carla unterschreibt allein „ppa. Carla Conrad“ einen Wartungsvertrag mit der Service-IT GmbH (S)"], ["Kenntnis", "S hat vor einigen Wochen einen Registerauszug mit Carlas Prokura abgerufen; vom Widerruf weiß S nichts"], ["Bernd", "Bernd: „Was ist mit meiner Prokura, wenn Anna etwas zustößt? Kann ich sie dann an Eva weitergeben?“"]]}>
 
-
-
-<p>Anna erfährt: Ms Vertriebsleiter ist Carlas Schwager und hatte die Bestellung mit ihr abgesprochen (Station 5)</p>
-
-<p>Montag: Anna widerruft Carlas Einzelprokura per E-Mail an Carla und kündigt fristlos</p>
-
-<p>Anmeldung der Löschung beim Notar verzögert sich um drei Wochen</p>
-
-<p>Dienstag: Carla unterschreibt allein „ppa. Carla Conrad“ einen Wartungsvertrag mit der Service-IT GmbH (S)</p>
-
-<p>S hat vor einigen Wochen einen Registerauszug mit Carlas Prokura abgerufen; vom Widerruf weiß S nichts</p>
-
-<p>Bernd: „Was ist mit meiner Prokura, wenn Anna etwas zustößt? Kann ich sie dann an Eva weitergeben?“</p>
-
-</Card>
-
-<Exercise title="Station 9 · Widerruf per E-Mail: Erlöschen der Prokura · Folie 38" question="Frage A: Bindet der Wartungsvertrag die GmbH? Frage B: Was gilt für Bernds Prokura, wenn Anna stirbt, und kann Bernd seine Prokura an Eva weitergeben?">
+<Exercise title="Station 9 · Widerruf per E-Mail: Erlöschen der Prokura · Folie 38" question={<><p>{"Frage A: Bindet der Wartungsvertrag die GmbH?"}</p><p>{"Frage B: Was gilt für Bernds Prokura, wenn Anna stirbt, und kann Bernd seine Prokura an Eva weitergeben?"}</p></>}>
 
 <p>A: Carlas Prokura endet mit dem formfreien Widerruf (§ 52 Abs. 1 HGB). Das Erlöschen ist anzumelden (§ 53 Abs. 2 HGB); gegenüber S ohne positive Kenntnis kann die nicht eingetragene Tatsache nach § 15 Abs. 1 HGB nicht entgegengehalten werden. Der Wartungsvertrag bindet.</p>
 
@@ -758,64 +371,31 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 </Exercise>
 
+</Fall>
+
 {/* source: VL4 Folie 39 */}
 
-### Station 9 · Die Normen
-
-<Diagram title="§ 52 HGB" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 39 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 52 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Widerruf · jederzeit, formfrei<br/>(Abs. 1)\"]\nC0_1[\"Übertragung · ausgeschlossen<br/>(Abs. 2)\"]\nC0_0 ~~~ C0_1\nC0_2[\"Tod des Inhabers · kein<br/>Erlöschen (Abs. 3)\"]\nC0_1 ~~~ C0_2\nend\nend\nR[\"Rechtsfolge Prokura erlischt<br/>mit dem Widerruf\"]\nG --> R"} />
-
-<Diagram title="§ 15 Abs. 1 HGB" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 39 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 15 Abs. 1 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"einzutragende Tatsache ·<br/>Erlöschen der Prokura (§ 53<br/>Abs. 2)\"]\nC0_1[\"nicht eingetragen und<br/>bekanntgemacht · Register<br/>schweigt\"]\nC0_0 ~~~ C0_1\nC0_2[\"Dritter ohne Kenntnis · nur<br/>positive Kenntnis schadet\"]\nC0_1 ~~~ C0_2\nend\nend\nR[\"Rechtsfolge Erlöschen kann<br/>nicht entgegengesetzt werden\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 4 · Folie 39"} normen={[{"norm": "§ 52 HGB", "tb": ["Widerruf · jederzeit, formfrei (Abs. 1)", "Übertragung · ausgeschlossen (Abs. 2)", "Tod des Inhabers · kein Erlöschen (Abs. 3)"], "folge": "Prokura erlischt mit dem Widerruf", "plus": "·"}, {"norm": "§ 15 Abs. 1 HGB", "tb": ["einzutragende Tatsache · Erlöschen der Prokura (§ 53 Abs. 2)", "nicht eingetragen und bekanntgemacht · Register schweigt", "Dritter ohne Kenntnis · nur positive Kenntnis schadet"], "folge": "Erlöschen kann nicht entgegengesetzt werden", "plus": "·"}]} />
 
 {/* source: VL4 Folie 40 */}
 
-### Station 9 · Erlöschen der Prokura
+#### Lösungsskizze · Erlöschen der Prokura
 
-<Diagram title="Station 9 · Erlöschen der Prokura" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 40" minWidth="content" height={190} chart={"flowchart LR\nN0[\"Montag: Widerruf per E-Mail<br/>(formfrei, § 52 Abs. 1) +<br/>Kündigung\"]\nN1[\"Löschung nicht eingetragen (§ 53<br/>Abs. 2)\"]\nN2[\"Dienstag: S ohne Kenntnis → § 15<br/>Abs. 1 → Vertrag bindet\"]\nN0 --> N1\nN1 --> N2"} />
+<Kette titel={"Station 9 · Erlöschen der Prokura"} quelle={"Wirtschaftsrecht 2 · Vorlesung 4 · Folie 40"} schritte={["Montag: Widerruf per E-Mail (formfrei, § 52 Abs. 1) + Kündigung", "Löschung nicht eingetragen (§ 53 Abs. 2)", "Dienstag: S ohne Kenntnis → § 15 Abs. 1 → Vertrag bindet"]} fuegung={["→", "→"]} />
 
-<Columns count={2}>
-<Card>
-
-<p>erlischt: Widerruf · Ende Arbeitsvertrag (§ 168) · Tod/Verzicht des Prokuristen · Insolvenz des Inhabers (§ 117 InsO)</p>
-
-</Card>
-<Card>
-
-<p>erlischt nicht: Tod des Inhabers (§ 52 Abs. 3)</p>
-
-</Card>
-</Columns>
+<Tafel titel={"Wann endet die Prokura?"} spalten={["", "Gründe laut Folie 40"]} zeilen={[["erlischt", "Widerruf · Ende Arbeitsvertrag (§ 168) · Tod/Verzicht des Prokuristen · Insolvenz des Inhabers (§ 117 InsO)"], ["erlischt nicht", "Tod des Inhabers (§ 52 Abs. 3)"]]} />
 
 <Callout type="merksatz">
 
 <p>§ 52 Abs. 2: nicht übertragbar – keine „Unterprokura“ an Eva</p>
 
-</Callout>
+Stattdessen: Anna erteilt Eva selbst Prokura oder Handlungsvollmacht; Bernd kann Handlungsvollmacht erteilen
 
-<p>Stattdessen: Anna erteilt Eva selbst Prokura oder Handlungsvollmacht; Bernd kann Handlungsvollmacht erteilen</p>
+</Callout>
 
 {/* source: VL4 Folie 41 */}
 
-
-<Callout type="merksatz">
-
-<p>Die Prokura endet mit dem Widerruf, der Rechtsschein erst mit der Eintragung (§§ 52, 53 Abs. 2, 15 Abs. 1 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Die Prokura überlebt den Tod des Inhabers (§ 52 Abs. 3 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Weitergeben kann man sie nicht (§ 52 Abs. 2 HGB); möglich ist nur eine neue Vollmacht.</p>
-
-</Callout>
-
-
+<Fazit saetze={["Die Prokura endet mit dem Widerruf, der Rechtsschein erst mit der Eintragung (§§ 52, 53 Abs. 2, 15 Abs. 1 HGB).", "Die Prokura überlebt den Tod des Inhabers (§ 52 Abs. 3 HGB).", "Weitergeben kann man sie nicht (§ 52 Abs. 2 HGB); möglich ist nur eine neue Vollmacht."]} form={"leit"} />
 <SourceNote>Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 4 · Folien 34–41</SourceNote>
 </section>
 
@@ -827,15 +407,11 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 ### Station 10 · Eva, Tom und Fiona: die Handlungsvollmacht
 
-<Card title="Sachverhalt der Quelle" tone="accent">
+<Rechnung cap={"Evas Vollmacht · drei Geschäfte und eine interne Grenze"} max={30} rows={[{"z": "20.000 €", "l": "Interne Bestellgrenze", "von": 0, "bis": 20, "tone": "a"}, {"z": "15.000 €", "l": "Miete · Großkopierer", "von": 0, "bis": 15, "tone": "t"}, {"z": "25.000 €", "l": "Kauf · Software", "von": 0, "bis": 25, "tone": "o"}, {"z": "30.000 €", "l": "Darlehen · Bildschirme", "von": 0, "bis": 30, "tone": "p"}]} />
 
+<Fall station={"10"} form={"szenen"} zeilen={[["Eva", "Eva Engel (Projektmanagement): Vollmacht für „alle Geschäfte, die der laufende Betrieb unserer Agentur gewöhnlich mit sich bringt“; intern: Bestellungen nur bis 20.000 €"], ["Miete", "Eva mietet bei der Copy Süd GmbH einen Großkopierer für 15.000 €"], ["Software", "Eva kauft Software für 25.000 € bei einem Händler, der die interne Grenze nicht kennt"], ["Bank", "Eva nimmt bei der Isar Bank AG ein Darlehen über 30.000 € für neue Bildschirme auf"], ["Tom", "Werkstudent Tom darf „Standard-Hardware wie Notebooks, Mäuse und Monitore einkaufen“; er bestellt einen Serverschrank für 80.000 €"], ["Fiona", "externe Beraterin Fiona Frank: schriftliche Vollmacht „zum Abschluss des Rahmenvertrags mit der Stadtwerke AG“; sie unterschreibt „i.A. Fiona Frank“"]]} />
 
-
-<p>Eva Engel (Projektmanagement): Vollmacht für „alle Geschäfte, die der laufende Betrieb unserer Agentur gewöhnlich mit sich bringt“; intern: Bestellungen nur bis 20.000 € – Eva mietet bei der Copy Süd GmbH einen Großkopierer für 15.000 € – Eva kauft Software für 25.000 € bei einem Händler, der die interne Grenze nicht kennt – Eva nimmt bei der Isar Bank AG ein Darlehen über 30.000 € für neue Bildschirme auf – Werkstudent Tom darf „Standard-Hardware wie Notebooks, Mäuse und Monitore einkaufen“; er bestellt einen Serverschrank für 80.000 € – externe Beraterin Fiona Frank: schriftliche Vollmacht „zum Abschluss des Rahmenvertrags mit der Stadtwerke AG“; sie unterschreibt „i.A. Fiona Frank“</p>
-
-</Card>
-
-<Exercise title="Station 10 · Eva, Tom und Fiona: die Handlungsvollmacht · Folie 42" question="Frage A: Binden Evas drei Geschäfte – Kopierer, Software, Darlehen – die GmbH? Frage B: Binden Toms Bestellung des Serverschranks und der von Fiona mit „i.A.“ unterschriebene Rahmenvertrag die GmbH?">
+<Exercise title="Station 10 · Eva, Tom und Fiona: die Handlungsvollmacht · Folie 42" question={<><p>{"Frage A: Binden Evas drei Geschäfte – Kopierer, Software, Darlehen – die GmbH?"}</p><p>{"Frage B: Binden Toms Bestellung des Serverschranks und der von Fiona mit „i.A.“ unterschriebene Rahmenvertrag die GmbH?"}</p></>}>
 
 <p>A: Eva hat Generalhandlungsvollmacht. Kopierermiete für 15.000 € und Softwarekauf für 25.000 € sind gewöhnliche Geschäfte; die unbekannte interne Grenze von 20.000 € wirkt nicht (§ 54 Abs. 3 HGB). Das Darlehen über 30.000 € erfordert eine besondere Befugnis (§ 54 Abs. 2 HGB) und ist nicht gedeckt.</p>
 
@@ -845,71 +421,24 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 {/* source: VL4 Folie 43 */}
 
-### Station 10 · Die Normen
-
-<Diagram title="§ 54 Abs. 1 HGB" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 43 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 54 Abs. 1 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Vollmacht ohne Prokura · zum<br/>Betrieb des Handelsgewerbes, zu<br/>einer Art von Geschäften oder<br/>zu einzelnen Geschäften\"]\nC0_1[\"gewöhnlich · was ein derartiges<br/>Handelsgewerbe oder derartige<br/>Geschäfte mit sich bringen\"]\nC0_0 ~~~ C0_1\nend\nend\nR[\"Rechtsfolge Vertretungsmacht im<br/>gewöhnlichen Rahmen\"]\nG --> R"} />
-
-<Diagram title="§ 54 Abs. 2, 3 HGB" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 43 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 54 Abs. 2, 3 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"besondere Befugnis ·<br/>Grundstücke, Wechsel, Darlehen,<br/>Prozesse\"]\nC0_1[\"sonstige Beschränkung · wirkt<br/>nur, wenn der Dritte sie kannte<br/>oder kennen musste\"]\nC0_0 ~~~ C0_1\nend\nend\nR[\"Rechtsfolge ohne Befugnis:<br/>nicht gedeckt\"]\nG --> R"} />
-
-<Diagram title="§ 57 HGB" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 43 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 57 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Handlungsbevollmächtigter<br/>zeichnet · mit Zusatz, der die<br/>Vollmacht ausdrückt, z. B.<br/>„i.V.“; kein „ppa.“\"]\nend\nend\nR[\"Rechtsfolge Ordnungsvorschrift;<br/>„i.A.“: Auslegung\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 4 · Folie 43"} normen={[{"norm": "§ 54 Abs. 1 HGB", "tb": ["Vollmacht ohne Prokura · zum Betrieb des Handelsgewerbes, zu einer Art von Geschäften oder zu einzelnen Geschäften", "gewöhnlich · was ein derartiges Handelsgewerbe oder derartige Geschäfte mit sich bringen"], "folge": "Vertretungsmacht im gewöhnlichen Rahmen", "plus": "·"}, {"norm": "§ 54 Abs. 2, 3 HGB", "tb": ["besondere Befugnis · Grundstücke, Wechsel, Darlehen, Prozesse", "sonstige Beschränkung · wirkt nur, wenn der Dritte sie kannte oder kennen musste"], "folge": "ohne Befugnis: nicht gedeckt", "plus": "·"}, {"norm": "§ 57 HGB", "tb": ["Handlungsbevollmächtigter zeichnet · mit Zusatz, der die Vollmacht ausdrückt, z. B. „i.V.“; kein „ppa.“"], "folge": "Ordnungsvorschrift; „i.A.“: Auslegung", "plus": "·"}]} />
 
 {/* source: VL4 Folie 44 */}
 
-### Station 10 · Die Handlungsvollmacht
+#### Lösungsskizze · Die Handlungsvollmacht
 
-<DataTable caption="Folie 44 · Fallprüfung" columns={[{"key": "c0", "label": "Sachverhalt"}, {"key": "c1", "label": "Prüfung"}, {"key": "c2", "label": "Ergebnis"}]} rows={[{"c0": "Generalhandlungsvollmacht Eva: ganzer Betrieb", "c1": "Arthandlungsvollmacht Tom: Standard-Hardware", "c2": "Spezialhandlungsvollmacht Fiona: ein Rahmenvertrag"}, {"c0": "Eva: Kopierer, Software 25.000 €", "c1": "gewöhnlich; Grenze 20.000 € unbekannt → § 54 Abs. 3", "c2": "bindet"}, {"c0": "Eva: Darlehen 30.000 €", "c1": "§ 54 Abs. 2: besondere Befugnis fehlt", "c2": "nicht"}, {"c0": "Tom: Serverschrank 80.000 €", "c1": "keine Standard-Hardware", "c2": "nicht"}, {"c0": "Fiona: Rahmenvertrag, „i.A.“", "c1": "Spezialvollmacht; Vertretung erkennbar; besser „i.V.“ (§ 57)", "c2": "bindet"}]} />
+<Tafel titel={"Drei Arten der Handlungsvollmacht · Folie 44"} spalten={["Art", "Person", "Reichweite"]} zeilen={[["Generalhandlungsvollmacht", "Eva", "ganzer Betrieb"], ["Arthandlungsvollmacht", "Tom", "Standard-Hardware"], ["Spezialhandlungsvollmacht", "Fiona", "ein Rahmenvertrag"]]} />
 
+<Spruch titel={"Folie 44 · Fallprüfung"} form={"spalten"} zeilen={[["Eva: Kopierer, Software 25.000 €", "gewöhnlich; Grenze 20.000 € unbekannt → § 54 Abs. 3", "bindet"], ["Eva: Darlehen 30.000 €", "§ 54 Abs. 2: besondere Befugnis fehlt", "nicht"], ["Tom: Serverschrank 80.000 €", "keine Standard-Hardware", "nicht"], ["Fiona: Rahmenvertrag, „i.A.“", "Spezialvollmacht; Vertretung erkennbar; besser „i.V.“ (§ 57)", "bindet"]]} />
 
 {/* source: VL4 Folie 45 */}
 
-
-<Callout type="merksatz">
-
-<p>Die Handlungsvollmacht deckt das Gewöhnliche eines derartigen Betriebs, die Prokura auch das Ungewöhnliche.</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Darlehen, Wechsel, Prozesse und Grundstücke brauchen beim Handlungsbevollmächtigten eine besondere Befugnis (§ 54 Abs. 2 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Interne Grenzen wirken, wenn der Dritte sie kannte oder kennen musste (§ 54 Abs. 3 HGB); gezeichnet wird mit „i.V.“ (§ 57 HGB).</p>
-
-</Callout>
-
-
+<Fazit saetze={["Die Handlungsvollmacht deckt das Gewöhnliche eines derartigen Betriebs, die Prokura auch das Ungewöhnliche.", "Darlehen, Wechsel, Prozesse und Grundstücke brauchen beim Handlungsbevollmächtigten eine besondere Befugnis (§ 54 Abs. 2 HGB).", "Interne Grenzen wirken, wenn der Dritte sie kannte oder kennen musste (§ 54 Abs. 3 HGB); gezeichnet wird mit „i.V.“ (§ 57 HGB)."]} form={"spalten"} />
 {/* source: VL4 Folie 46 */}
 
 ### Prokura und Handlungsvollmacht im Vergleich
 
-<Card title="Zusammenfassung der Stationen 1 bis 10">
-
-
-
-<p>Prokura (§§ 48 ff. HGB) Handlungsvollmacht (§§ 54 ff. HGB)</p>
-
-<p>Erteilung nur Inhaber oder gesetzlicher Vertreter; ausdrücklich auch Prokurist oder Handlungsbevollmächtigter; formfrei, auch stillschweigend</p>
-
-<p>Register anzumelden (§ 53); deklaratorisch nicht eintragungsfähig</p>
-
-<p>Umfang alle Geschäfte, die der Betrieb eines Handelsgewerbes mit sich bringt (§ 49 Abs. 1)</p>
-
-<p>gewöhnliche Geschäfte eines derartigen Handelsgewerbes oder derartiger Geschäfte (§ 54 Abs. 1)</p>
-
-<p>Gesetzliche Grenzen Veräußerung und Belastung von Grundstücken (§ 49 Abs. 2)</p>
-
-<p>zusätzlich Darlehen, Wechsel, Prozessführung (§ 54 Abs. 2)</p>
-
-<p>Sonstige Beschränkungen nach außen unwirksam (§ 50 Abs. 1) wirksam, wenn der Dritte sie kannte oder kennen musste (§ 54 Abs. 3)</p>
-
-<p>Zeichnung „ppa.“ (§ 51) „i.V.“, kein Prokurazusatz (§ 57)</p>
-
-</Card>
+<Tafel titel={"Zusammenfassung der Stationen 1 bis 10 · Folie 46"} spalten={["", "Prokura (§§ 48 ff. HGB)", "Handlungsvollmacht (§§ 54 ff. HGB)"]} zeilen={[["Erteilung", "nur Inhaber oder gesetzlicher Vertreter; ausdrücklich", "auch Prokurist oder Handlungsbevollmächtigter; formfrei, auch stillschweigend"], ["Register", "anzumelden (§ 53); deklaratorisch", "nicht eintragungsfähig"], ["Umfang", "alle Geschäfte, die der Betrieb eines Handelsgewerbes mit sich bringt (§ 49 Abs. 1)", "gewöhnliche Geschäfte eines derartigen Handelsgewerbes oder derartiger Geschäfte (§ 54 Abs. 1)"], ["Gesetzliche Grenzen", "Veräußerung und Belastung von Grundstücken (§ 49 Abs. 2)", "zusätzlich Darlehen, Wechsel, Prozessführung (§ 54 Abs. 2)"], ["Sonstige Beschränkungen", "nach außen unwirksam (§ 50 Abs. 1)", "wirksam, wenn der Dritte sie kannte oder kennen musste (§ 54 Abs. 3)"], ["Zeichnung", "„ppa.“ (§ 51)", "„i.V.“, kein Prokurazusatz (§ 57)"]]} />
 
 <SourceNote>Wirtschaftsrecht 2 · WS 2026/2027 · Vorlesung 4 · Folien 42–46</SourceNote>
 </section>
@@ -922,15 +451,9 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 ### Station 11 · Max unterwegs: der Abschlussvertreter
 
-<Card title="Sachverhalt der Quelle" tone="accent">
+<Schreiben titel={"Kundenbesuch bei der Bäckerei Huber"} kopf={[["Max", "Max Möller: selbständiger Handelsvertreter, arbeitet für mehrere Softwarehäuser und seit Kurzem für die Weber Digital Studio GmbH"], ["Vertrieb", "besucht mittelständische Kunden in ganz Bayern; darf im Namen der GmbH Standardverträge über Website-Pakete abschließen"], ["Bäckerei", "Bäckerei Huber e.K. (Inhaber Josef Huber): Max schließt einen solchen Vertrag"], ["Folgebesuch", "Folgebesuch zwei Wochen später: Herr Huber bittet um 60 statt der vereinbarten 14 Tage Zahlungsziel; Max stimmt zu"], ["Übergabe", "Herr Huber gibt Max 2.000 € Anzahlung in bar"], ["Beschwerde", "Herr Huber beschwert sich bei Max: die gelieferte Kassen-Schnittstelle funktioniert nicht"]]} />
 
-
-
-<p>Max Möller: selbständiger Handelsvertreter, arbeitet für mehrere Softwarehäuser und seit Kurzem für die Weber Digital Studio GmbH – besucht mittelständische Kunden in ganz Bayern; darf im Namen der GmbH Standardverträge über Website-Pakete abschließen – Bäckerei Huber e.K. (Inhaber Josef Huber): Max schließt einen solchen Vertrag – Folgebesuch zwei Wochen später: Herr Huber bittet um 60 statt der vereinbarten 14 Tage Zahlungsziel; Max stimmt zu – Herr Huber gibt Max 2.000 € Anzahlung in bar – Herr Huber beschwert sich bei Max: die gelieferte Kassen-Schnittstelle funktioniert nicht</p>
-
-</Card>
-
-<Exercise title="Station 11 · Max unterwegs: der Abschlussvertreter · Folie 47" question="Frage A: Ist die GmbH an das neue Zahlungsziel gebunden, und hat Herr Huber mit der Barzahlung an Max erfüllt? Frage B: Ist die Mängelrüge bei der GmbH angekommen?">
+<Exercise title="Station 11 · Max unterwegs: der Abschlussvertreter · Folie 47" question={<><p>{"Frage A: Ist die GmbH an das neue Zahlungsziel gebunden, und hat Herr Huber mit der Barzahlung an Max erfüllt?"}</p><p>{"Frage B: Ist die Mängelrüge bei der GmbH angekommen?"}</p></>}>
 
 <p>A: Max darf abschließen, aber das Zahlungsziel nicht nachträglich von 14 auf 60 Tage ändern (§ 55 Abs. 2 HGB). Ohne Inkassovollmacht erfüllt die Zahlung von 2.000 € an Max die Schuld nicht (§ 55 Abs. 3 HGB).</p>
 
@@ -940,14 +463,11 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 {/* source: VL4 Folie 48 */}
 
-### Station 11 · Die Normen
-
-<Diagram title="§ 55 HGB" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 48 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 55 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Abschlussvertreter ·<br/>Handelsvertreter oder<br/>Außendienst mit<br/>Abschlussvollmacht (Abs. 1)\"]\nC0_1[\"keine Vertragsänderung · Abs. 2\"]\nC0_0 ~~~ C0_1\nend\nsubgraph ROW1[\" \"]\ndirection LR\nC1_0[\"keine Zahlungsannahme · nur mit<br/>Inkassovollmacht (Abs. 3)\"]\nC1_1[\"Mängelanzeige · darf er<br/>entgegennehmen (Abs. 4)\"]\nC1_0 ~~~ C1_1\nend\nROW0 ~~~ ROW1\nend\nR[\"Rechtsfolge § 54 HGB mit diesen<br/>Besonderheiten\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 4 · Folie 48"} normen={[{"norm": "§ 55 HGB", "tb": ["Abschlussvertreter · Handelsvertreter oder Außendienst mit Abschlussvollmacht (Abs. 1)", "keine Vertragsänderung · Abs. 2", "keine Zahlungsannahme · nur mit Inkassovollmacht (Abs. 3)", "Mängelanzeige · darf er entgegennehmen (Abs. 4)"], "folge": "§ 54 HGB mit diesen Besonderheiten", "plus": "·"}]} />
 
 {/* source: VL4 Folie 49 */}
 
-### Station 11 · Der Abschlussvertreter
+#### Lösungsskizze · Der Abschlussvertreter
 
 <Callout type="merksatz">
 
@@ -955,51 +475,20 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 </Callout>
 
-<DataTable caption="Folie 49 · Fallprüfung" columns={[{"key": "c0", "label": "Sachverhalt"}, {"key": "c1", "label": "Prüfung"}, {"key": "c2", "label": "Ergebnis"}]} rows={[{"c0": "60 Tage Zahlungsziel nachträglich", "c1": "§ 55 Abs. 2: keine Vertragsänderung", "c2": "nicht"}, {"c0": "2.000 € bar an Max", "c1": "§ 55 Abs. 3: keine Inkassovollmacht → keine Erfüllung", "c2": "nicht"}, {"c0": "Mängelrüge gegenüber Max", "c1": "§ 55 Abs. 4: gilt als empfangsermächtigt", "c2": "zugegangen"}]} />
+<Spruch titel={"Folie 49 · Fallprüfung"} form={"spalten"} zeilen={[["60 Tage Zahlungsziel nachträglich", "§ 55 Abs. 2: keine Vertragsänderung", "nicht"], ["2.000 € bar an Max", "§ 55 Abs. 3: keine Inkassovollmacht → keine Erfüllung", "nicht"], ["Mängelrüge gegenüber Max", "§ 55 Abs. 4: gilt als empfangsermächtigt", "zugegangen"]]} />
 
-<p>Merkhilfe: abschließen ja · nachverhandeln nein · kassieren nein · Beschwerden annehmen ja Brücke zu Vorlesung 5: der Handelsvertreter (§§ 84 ff. HGB)</p>
+<Merkhilfe title="Merkhilfe der Folie 49 · Abschlussvertreter" items={[["abschließen", "ja", "positive"], ["nachverhandeln", "nein", "negative"], ["kassieren", "nein", "negative"], ["Beschwerden annehmen", "ja", "positive"]]} source="Brücke zu Vorlesung 5: der Handelsvertreter (§§ 84 ff. HGB) · In der Lösung zu Folie 47 präzisiert die Quelle: kassieren nur mit Inkassovollmacht." />
 
 {/* source: VL4 Folie 50 */}
 
-
-<Callout type="merksatz">
-
-<p>Der Abschlussvertreter darf abschließen, aber keine abgeschlossenen Verträge ändern (§ 55 Abs. 2 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Kassieren darf er nur mit Inkassovollmacht (§ 55 Abs. 3 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Mängelrügen darf er immer entgegennehmen (§ 55 Abs. 4 HGB).</p>
-
-</Callout>
-
-
+<Fazit saetze={["Der Abschlussvertreter darf abschließen, aber keine abgeschlossenen Verträge ändern (§ 55 Abs. 2 HGB).", "Kassieren darf er nur mit Inkassovollmacht (§ 55 Abs. 3 HGB).", "Mängelrügen darf er immer entgegennehmen (§ 55 Abs. 4 HGB)."]} form={"spalten"} />
 {/* source: VL4 Folie 51 */}
 
 ### Station 12 · Der Weber Digital Store: Ladenangestellte
 
-<Card title="Sachverhalt der Quelle" tone="accent">
+<Fall station={"12"} form={"szenen"} zeilen={[["Laden", "Weber Digital Store in der Münchner Innenstadt: Notebooks, Zubehör, Einrichtungspakete für kleine Büros"], ["Team", "Lea: Verkäuferin; Tim: Kasse; samstags hilft Annas Neffe Paul aus, ohne Arbeitsvertrag, mit Annas Einverständnis"], ["Lea", "Lea verkauft ein Notebook und kassiert den Kaufpreis"], ["Tim", "Tim gewährt einem Stammkunden spontan 15 % Rabatt auf eine Bestellung über 3.000 €; üblich sind höchstens 3 %"], ["Paul", "Paul kauft einem Kunden dessen gebrauchtes Notebook für 400 € aus der Kasse ab: „Das können wir aufbereiten und weiterverkaufen.“"]]} />
 
-
-
-<p>Weber Digital Store in der Münchner Innenstadt: Notebooks, Zubehör, Einrichtungspakete für kleine Büros – Lea: Verkäuferin; Tim: Kasse; samstags hilft Annas Neffe Paul aus, ohne Arbeitsvertrag, mit Annas</p>
-
-<p>Einverständnis – Lea verkauft ein Notebook und kassiert den Kaufpreis – Tim gewährt einem Stammkunden spontan 15 % Rabatt auf eine Bestellung über 3.000 €; üblich sind</p>
-
-<p>höchstens 3 % – Paul kauft einem Kunden dessen gebrauchtes Notebook für 400 € aus der Kasse ab: „Das können wir</p>
-
-<p>aufbereiten und weiterverkaufen.“</p>
-
-</Card>
-
-<Exercise title="Station 12 · Der Weber Digital Store: Ladenangestellte · Folie 51" question="Frage A: Binden Leas Verkauf mit Zahlungsempfang und Tims Rabatt von 15 Prozent die GmbH? Frage B: Bindet Pauls Ankauf des gebrauchten Notebooks die GmbH?">
+<Exercise title="Station 12 · Der Weber Digital Store: Ladenangestellte · Folie 51" question={<><p>{"Frage A: Binden Leas Verkauf mit Zahlungsempfang und Tims Rabatt von 15 Prozent die GmbH?"}</p><p>{"Frage B: Bindet Pauls Ankauf des gebrauchten Notebooks die GmbH?"}</p></>}>
 
 <p>A: Lea gilt nach § 56 HGB als ermächtigt zu üblichen Verkäufen und Empfangnahmen; Verkauf und Kassieren binden. Tims Rabatt von 15 % bei üblichen höchstens 3 % ist ungewöhnlich und nicht gedeckt (§ 177 BGB; Auslegung nach § 139 BGB).</p>
 
@@ -1009,60 +498,24 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 {/* source: VL4 Folie 52 */}
 
-### Station 12 · Die Normen
-
-<Diagram title="§ 56 HGB" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 52 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 56 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"in einem Laden angestellt · mit<br/>Wissen und Wollen des Inhabers<br/>tätig\"]\nC0_1[\"Verkäufe und Empfangnahmen ·<br/>keine Ankäufe\"]\nC0_0 ~~~ C0_1\nC0_2[\"gewöhnlich · übliche<br/>Konditionen\"]\nC0_1 ~~~ C0_2\nend\nend\nR[\"Rechtsfolge gilt als ermächtigt\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 4 · Folie 52"} normen={[{"norm": "§ 56 HGB", "tb": ["in einem Laden angestellt · mit Wissen und Wollen des Inhabers tätig", "Verkäufe und Empfangnahmen · keine Ankäufe", "gewöhnlich · übliche Konditionen"], "folge": "gilt als ermächtigt", "plus": "·"}]} />
 
 {/* source: VL4 Folie 53 */}
 
-### Station 12 · Ladenangestellte
+#### Lösungsskizze · Ladenangestellte
 
-<Diagram title="Station 12 · Ladenangestellte" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 53" minWidth="content" height={190} chart={"flowchart LR\nN0[\"Laden oder offenes Warenlager\"]\nN1[\"„angestellt“ = mit Wissen und<br/>Wollen des Inhabers tätig\"]\nN2[\"übliche Verkäufe und<br/>Empfangnahmen\"]\nN3[\"Vertretungsmacht fingiert\"]\nN0 ~~~ N1\nN1 ~~~ N2\nN2 --> N3"} />
+<Kette titel={"Station 12 · Ladenangestellte"} quelle={"Wirtschaftsrecht 2 · Vorlesung 4 · Folie 53"} schritte={["Laden oder offenes Warenlager", "„angestellt“ = mit Wissen und Wollen des Inhabers tätig", "übliche Verkäufe und Empfangnahmen", "Vertretungsmacht fingiert"]} fuegung={["+", "+", "→"]} />
 
-<DataTable caption="Folie 53 · Fallprüfung" columns={[{"key": "c0", "label": "Sachverhalt"}, {"key": "c1", "label": "Prüfung"}, {"key": "c2", "label": "Ergebnis"}]} rows={[{"c0": "Lea: Notebook verkauft, kassiert", "c1": "Verkauf und Empfang des Kaufpreises", "c2": "bindet"}, {"c0": "Tim: 15 % Rabatt (üblich 3 %)", "c1": "nicht gewöhnlich → § 177; Auslegung (§ 139)", "c2": "nicht"}, {"c0": "Paul: gebrauchtes Notebook angekauft", "c1": "Ankauf ist kein Verkauf", "c2": "nicht"}]} />
-
-<p>Außerhalb des Ladens: § 55 · Onlineshop: kein § 56</p>
+<Spruch titel={"Folie 53 · Fallprüfung"} note={"Außerhalb des Ladens: § 55 · Onlineshop: kein § 56"} form={"spalten"} zeilen={[["Lea: Notebook verkauft, kassiert", "Verkauf und Empfang des Kaufpreises", "bindet"], ["Tim: 15 % Rabatt (üblich 3 %)", "nicht gewöhnlich → § 177; Auslegung (§ 139)", "nicht"], ["Paul: gebrauchtes Notebook angekauft", "Ankauf ist kein Verkauf", "nicht"]]} />
 
 {/* source: VL4 Folie 54 */}
 
-
-<Callout type="merksatz">
-
-<p>Wer im Laden mit Wissen des Inhabers arbeitet, gilt als ermächtigt zu üblichen Verkäufen und zum Kassieren (§ 56 HGB).</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Ungewöhnliche Konditionen sind nicht gedeckt.</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Einkaufen für den Inhaber darf der Ladenangestellte nicht.</p>
-
-</Callout>
-
-
+<Fazit saetze={["Wer im Laden mit Wissen des Inhabers arbeitet, gilt als ermächtigt zu üblichen Verkäufen und zum Kassieren (§ 56 HGB).", "Ungewöhnliche Konditionen sind nicht gedeckt.", "Einkaufen für den Inhaber darf der Ladenangestellte nicht."]} form={"spalten"} />
 {/* source: VL4 Folie 55 */}
 
 ### Station 13 · Gesamtfall: Wer darf für die GmbH unterschreiben?
 
-<Card title="Sachverhalt der Quelle" tone="accent">
-
-
-
-<p>die GmbH will das Loft (Station 4) modernisieren – Isar Bank AG bietet ein Darlehen über 500.000 €, gesichert durch eine Grundschuld am Loft;</p>
-
-<p>Vertragsentwurf liegt vor – Anna ist im Urlaub; die Bank fragt: „Wer unterschreibt?“ – zur Verfügung: Bernd (Einzelprokura, ohne Grundstücksermächtigung), Dana (Filialprokura</p>
-
-<p>Hamburg), Eva (Generalhandlungsvollmacht) – außerdem: Max (Handelsvertreter mit Abschlussvollmacht), Lea (Ladenangestellte); Anna</p>
-
-<p>selbst ist Geschäftsführerin</p>
-
-</Card>
+<Fall station={"13"} form={"protokoll"} zeilen={[["Vorhaben", "die GmbH will das Loft (Station 4) modernisieren"], ["Bank", "Isar Bank AG bietet ein Darlehen über 500.000 €, gesichert durch eine Grundschuld am Loft; Vertragsentwurf liegt vor"], ["Anna", "Anna ist im Urlaub; die Bank fragt: „Wer unterschreibt?“"], ["Vertretung", "zur Verfügung: Bernd (Einzelprokura, ohne Grundstücksermächtigung), Dana (Filialprokura Hamburg), Eva (Generalhandlungsvollmacht)"], ["Vertrieb", "außerdem: Max (Handelsvertreter mit Abschlussvollmacht), Lea (Ladenangestellte); Anna selbst ist Geschäftsführerin"]]}>
 
 <Exercise title="Station 13 · Gesamtfall: Wer darf für die GmbH unterschreiben? · Folie 55" question="Frage: Wer kann den Darlehensvertrag und die Grundschuld für die GmbH unterschreiben?">
 
@@ -1072,82 +525,46 @@ Die Darstellung folgt dem Vorlesungsskript für das Wintersemester 2026/2027. No
 
 </Exercise>
 
+</Fall>
+
 {/* source: VL4 Folie 56 */}
 
-### Station 13 · Die Normen
-
-<Diagram title="§ 35 Abs. 1 GmbHG" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 56 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 35 Abs. 1 GmbHG\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Geschäftsführer · Organ der<br/>GmbH\"]\nend\nend\nR[\"Rechtsfolge unbeschränkte<br/>Vertretung\"]\nG --> R"} />
-
-<Diagram title="§ 49 HGB" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 56 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 49 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Prokura · ohne<br/>Grundstücksermächtigung\"]\nend\nend\nR[\"Rechtsfolge Darlehen ja,<br/>Grundschuld nein\"]\nG --> R"} />
-
-<Diagram title="§ 54 HGB" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 56 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§ 54 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Handlungsvollmacht · ohne<br/>besondere Befugnis\"]\nend\nend\nR[\"Rechtsfolge weder Darlehen noch<br/>Grundschuld\"]\nG --> R"} />
-
-<Diagram title="§§ 55, 56 HGB" source="Wirtschaftsrecht 2 · Vorlesung 4 · Folie 56 · Normenraster der Quelle" minWidth="content" height={270} chart={"flowchart LR\nsubgraph G[\"§§ 55, 56 HGB\"]\ndirection TB\nsubgraph ROW0[\" \"]\ndirection LR\nC0_0[\"Abschlussvertreter,<br/>Ladenangestellte · nur<br/>Kundengeschäfte\"]\nend\nend\nR[\"Rechtsfolge weder Darlehen noch<br/>Grundschuld\"]\nG --> R"} />
-
+<Normen titel={"Die Normen"} quelle={"Wirtschaftsrecht 2 · Vorlesung 4 · Folie 56"} normen={[{"norm": "§ 35 Abs. 1 GmbHG", "tb": ["Geschäftsführer · Organ der GmbH"], "folge": "unbeschränkte Vertretung", "plus": "·"}, {"norm": "§ 49 HGB", "tb": ["Prokura · ohne Grundstücksermächtigung"], "folge": "Darlehen ja, Grundschuld nein", "plus": "·"}, {"norm": "§ 54 HGB", "tb": ["Handlungsvollmacht · ohne besondere Befugnis"], "folge": "weder Darlehen noch Grundschuld", "plus": "·"}, {"norm": "§§ 55, 56 HGB", "tb": ["Abschlussvertreter, Ladenangestellte · nur Kundengeschäfte"], "folge": "weder Darlehen noch Grundschuld", "plus": "·"}]} />
 
 {/* source: VL4 Folie 57 */}
 
-### Station 13 · Gesamtfall: Wer darf unterschreiben?
+#### Lösungsskizze · Gesamtfall: Wer darf unterschreiben?
 
-<Card title="Station 13, der Bankkredit · §§ 48 bis 57 HGB · § 35 GmbHG">
+<Vertretungspyramide />
 
+<Compare caption="Station 13, der Bankkredit · §§ 48 bis 57 HGB · § 35 GmbHG · Folie 57" columns={["Person", "Grundlage", "Darlehen", "Grundschuld"]} verdicts={[2, 3]} rows={[
+  ["Anna", "Geschäftsführerin (§ 35 GmbHG)", "ja", "ja"],
+  ["Bernd", "Einzelprokura (§ 49)", "ja", "nein (§ 49 Abs. 2)"],
+  ["Dana", "Filialprokura Hamburg (§ 50 Abs. 3)", "nein", "nein"],
+  ["Eva", "Generalhandlungsvollmacht (§ 54)", "nein (§ 54 Abs. 2)", "nein"],
+  ["Max", "Abschlussvertreter (§ 55)", "nein", "nein"],
+  ["Lea", "Ladenangestellte (§ 56)", "nein", "nein"]
+]} />
 
+<Callout type="tip" title="Lösung der Folie 57">
 
-<p>Person Grundlage Darlehen Grundschuld</p>
+Bernd unterschreibt das Darlehen; die Grundschuld Anna oder Bernd mit Grundstücksermächtigung
 
-<p>Anna Geschäftsführerin (§ 35 GmbHG) ja ja</p>
-
-<p>Bernd Einzelprokura (§ 49) ja nein (§ 49 Abs. 2)</p>
-
-<p>Dana Filialprokura Hamburg (§ 50 Abs. 3) nein nein</p>
-
-<p>Eva Generalhandlungsvollmacht (§ 54) nein (§ 54 Abs. 2) nein</p>
-
-<p>Max Abschlussvertreter (§ 55) nein nein</p>
-
-<p>Lea Ladenangestellte (§ 56) nein nein</p>
-
-<p>Lösung: Bernd unterschreibt das Darlehen; die Grundschuld Anna oder Bernd mit Grundstücksermächtigung</p>
-
-</Card>
+</Callout>
 
 {/* source: VL4 Folie 58 */}
 
-
-<Callout type="merksatz">
-
-<p>Je höher in der Pyramide, desto weiter die Macht: Organ – Prokura – Handlungsvollmacht – Abschlussvertreter – Ladenangestellte.</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Wer unterschreiben lässt, prüft zuerst die Stufe, dann die gesetzliche Grenze.</p>
-
-</Callout>
-
-<Callout type="merksatz">
-
-<p>Prokura und Organe stehen im Register, Handlungsvollmachten nicht.</p>
-
-</Callout>
-
-
+<Fazit saetze={["Je höher in der Pyramide, desto weiter die Macht: Organ – Prokura – Handlungsvollmacht – Abschlussvertreter – Ladenangestellte.", "Wer unterschreiben lässt, prüft zuerst die Stufe, dann die gesetzliche Grenze.", "Prokura und Organe stehen im Register, Handlungsvollmachten nicht."]} form={"spalten"} />
 {/* source: VL4 Folie 59 */}
 
 ### Ausblick · Handelsvertreter und Handelsmakler (Vorlesung 5)
 
 <Card title="Was als Nächstes kommt">
 
-
-
-<p>– Max war heute der Erste, der für die GmbH Geschäfte machte, ohne ihr Angestellter zu sein. Nächste Vorlesung: Wer ist Handelsvertreter (§ 84 HGB), wie unterscheidet er sich vom Angestellten und vom Handelsmakler (§ 93 HGB)?</p>
-
-<p>– Was schulden sich Unternehmen und Handelsvertreter gegenseitig (§§ 86, 86a HGB), wann verdient der Vertreter Provision (§§ 87 ff. HGB), und was steht ihm zu, wenn der Vertrag endet (Ausgleichsanspruch, § 89b HGB)?</p>
-
-<p>– Eines der Softwarehäuser, für die Max außerdem arbeitet, wird Annas direkter Konkurrent; Anna will den Vertrag mit Max kündigen; Max verlangt einen Ausgleich für die Kunden, die er gewonnen hat</p>
-
-<p>– Vorbereitung: §§ 84, 86, 87, 89, 89b und 93 HGB einmal lesen; Frage mitbringen: Kennen Sie jemanden, der als freier Handelsvertreter arbeitet?</p>
+- Max war heute der Erste, der für die GmbH Geschäfte machte, ohne ihr Angestellter zu sein. Nächste Vorlesung: Wer ist Handelsvertreter (§ 84 HGB), wie unterscheidet er sich vom Angestellten und vom Handelsmakler (§ 93 HGB)?
+- Was schulden sich Unternehmen und Handelsvertreter gegenseitig (§§ 86, 86a HGB), wann verdient der Vertreter Provision (§§ 87 ff. HGB), und was steht ihm zu, wenn der Vertrag endet (Ausgleichsanspruch, § 89b HGB)?
+- Eines der Softwarehäuser, für die Max außerdem arbeitet, wird Annas direkter Konkurrent; Anna will den Vertrag mit Max kündigen; Max verlangt einen Ausgleich für die Kunden, die er gewonnen hat
+- Vorbereitung: §§ 84, 86, 87, 89, 89b und 93 HGB einmal lesen; Frage mitbringen: Kennen Sie jemanden, der als freier Handelsvertreter arbeitet?
 
 </Card>
 

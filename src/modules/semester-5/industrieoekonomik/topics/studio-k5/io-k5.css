@@ -1,0 +1,224 @@
+/* Teil 5 · Cournot. Zwei Seiten, ein gemeinsamer Markt. */
+.io-k5 {
+  --io-k5-eins: var(--color-on-accent-subtle);
+  --io-k5-zwei: var(--color-on-success-subtle);
+  --io-k5-mono: var(--color-on-error-subtle);
+  --io-k5-warn: var(--color-on-warning-subtle);
+  --io-k5-soft: var(--color-text-secondary);
+  --io-k5-line: var(--color-border-strong);
+  --io-k5-tint: var(--learning-inset-bg);
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.2rem, 5vw, 3.6rem);
+  min-width: 0;
+  color: var(--color-text-primary);
+  overflow-wrap: break-word;
+}
+.io-k5 > *, .io-k5 :where(div, figure, aside, li, dd) { min-width: 0; }
+.io-k5 :where(p, h4, h5, ol, ul, dl, dd, figure) { margin: 0; }
+.io-k5 .io-k5-u1 { color: var(--io-k5-eins); }
+.io-k5 .io-k5-u2 { color: var(--io-k5-zwei); }
+
+/* ---- Schrift ---- */
+.io-k5 .io-k5-titel { font-size: 1.2rem; font-weight: 650; line-height: 1.25; letter-spacing: -.015em; text-wrap: balance; }
+.io-k5 .io-k5-klausur {
+  display: inline-block; vertical-align: .12em; margin-inline-start: .35rem; padding: .1rem .45rem; border-radius: 99px;
+  background: var(--learning-purple-surface); color: var(--learning-purple-text); font-size: .72rem; font-weight: 600; line-height: 1.4; letter-spacing: 0;
+}
+.io-k5 .io-k5-gross { font-size: clamp(1.4rem, 3.3cqi, 2.15rem); font-weight: 400; line-height: 1.25; letter-spacing: -.025em; text-wrap: pretty; }
+.io-k5 .io-k5-gross :where(p) { font: inherit; letter-spacing: inherit; color: inherit; line-height: inherit; }
+.io-k5 .io-k5-text { display: grid; gap: .8rem; max-width: 66ch; line-height: 1.65; }
+
+/* ---- Formeln ---- */
+.io-k5 .io-k5-formel { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; align-content: start; }
+.io-k5 .io-k5-formel__kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .5rem; font-weight: 600; line-height: 1.35; }
+.io-k5 .io-k5-nr { color: var(--io-k5-soft); font-weight: 500; font-variant-numeric: tabular-nums; }
+.io-k5 .io-k5-formel__text { line-height: 1.6; max-width: 58ch; }
+.io-k5 .io-k5-tex__fenster { position: relative; overflow: auto hidden; padding-block: .4rem; }
+.io-k5 .io-k5-tex .katex-display { margin: 0; text-align: left; }
+.io-k5 .io-k5-tex .katex-display > .katex { text-align: left; font-size: 1.08em; }
+.io-k5 .is-gross .katex-display > .katex { font-size: clamp(1.12em, 3cqi, 1.7em); }
+
+/* ---- Grafiken ---- */
+.io-k5 .io-k5-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.io-k5 .io-k5-svg text { fill: currentColor; font-family: var(--font-family); }
+.io-k5 .io-k5-bild { width: 100%; }
+.io-k5 .io-k5-bild figcaption { margin-top: .7rem; font-size: .84rem; line-height: 1.5; color: var(--io-k5-soft); }
+.io-k5 .io-k5-original > figure { margin: 0; border: 0; border-radius: 0; }
+.io-k5 .io-k5-original > figure > figcaption { padding: 0 0 .5rem; border: 0; font-size: 1rem; font-weight: 600; }
+.io-k5 .io-k5-original > figure > :is(p, div) { padding-inline: 0; }
+.io-k5 .io-k5-original > figure > p { border: 0; }
+
+/* ---- Einordnung der Quelle: Randspalte statt Warnkasten ---- */
+.io-k5 .io-k5-kritik { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; font-size: .94rem; line-height: 1.6; }
+.io-k5 .io-k5-kritik__titel { color: var(--io-k5-warn); font-weight: 650; line-height: 1.35; text-wrap: balance; }
+
+/* ---- Übungen als Fragenbogen ---- */
+.io-k5 .io-k5-fragen { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 3rem; }
+.io-k5 .io-k5-fragen > div:not(.io-k5-formel) { margin: 0; border-width: 1px 0 0; border-color: var(--io-k5-line); border-radius: 0; background: none; }
+.io-k5 .io-k5-fragen > div:not(.io-k5-formel) > :is(div, button) { padding-inline: 0; }
+.io-k5 .io-k5-fragen > div:not(.io-k5-formel) > button { border-top: 0; }
+.io-k5 .io-k5-fragen > div:not(.io-k5-formel) > div:last-child { border-top: 0; padding: .9rem 1rem 1.1rem; }
+.io-k5 .io-k5-fragen > .io-k5-formel { border-top: 1px solid var(--io-k5-line); padding-block: 1rem; }
+.io-k5 .io-k5-loesung { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; margin-top: 1rem; }
+
+/* ---- 1 · Modelle ---- */
+.io-k5 .io-k5-auftakt, .io-k5 .io-k5-szene, .io-k5 .io-k5-herleitung, .io-k5 .io-k5-diagramm,
+.io-k5 .io-k5-verschiebung, .io-k5 .io-k5-dreieck, .io-k5 .io-k5-befund, .io-k5 .io-k5-lineal {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem;
+}
+.io-k5 .io-k5-stapel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.3rem; align-content: start; }
+.io-k5 .io-k5-vorausdenken { display: grid; gap: .9rem; margin-top: 1rem; }
+.io-k5 .io-k5-vorausdenken li { max-width: 60ch; padding: 0; line-height: 1.6; }
+.io-k5 .io-k5-vorausdenken li:first-child { max-width: 18ch; font-size: clamp(1.9rem, 5.2cqi, 3.3rem); line-height: 1.08; letter-spacing: -.04em; margin-bottom: .6rem; }
+.io-k5 .io-k5-vorausdenken li:first-child strong { font-weight: 700; }
+.io-k5 .io-k5-abseits { align-self: end; }
+
+.io-k5 .io-k5-wahl { width: 100%; border-collapse: collapse; }
+.io-k5 .io-k5-wahl caption { caption-side: bottom; padding-top: .7rem; text-align: left; font-size: .84rem; color: var(--io-k5-soft); }
+.io-k5 .io-k5-wahl :is(th, td) { padding: .8rem .5rem; text-align: left; vertical-align: bottom; }
+.io-k5 .io-k5-wahl :is(th, td):first-child { padding-left: 0; }
+.io-k5 .io-k5-wahl thead th { font-size: clamp(.8rem, 1.7cqi, .95rem); font-weight: 500; line-height: 1.3; }
+.io-k5 .io-k5-wahl tbody :is(th, td) { border-top: 1px solid var(--io-k5-line); vertical-align: middle; padding-block: 1.1rem; font-size: clamp(.95rem, 2.5cqi, 1.45rem); line-height: 1.2; letter-spacing: -.015em; }
+.io-k5 .io-k5-wahl tbody th { font-weight: 650; }
+.io-k5 .io-k5-wahl .is-hier { background: var(--color-text-primary); color: var(--learning-sheet-bg); font-weight: 700; }
+.io-k5 .io-k5-takt { width: min(5.6rem, 100%); margin-bottom: .55rem; }
+
+.io-k5 .io-k5-annahmen { list-style: none; padding: 0; counter-reset: k5; display: grid; gap: 1.15rem; margin-top: 1.4rem; }
+.io-k5 .io-k5-annahmen > li { counter-increment: k5; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: .85rem; line-height: 1.55; font-size: 1.05rem; }
+.io-k5 .io-k5-annahmen > li::before {
+  content: counter(k5); width: 1.75rem; height: 1.75rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--color-text-primary); color: var(--learning-sheet-bg); font-size: .9rem; font-weight: 650;
+}
+.io-k5 .io-k5-kapazitaet { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem 3rem; line-height: 1.65; }
+.io-k5 .io-k5-branchen { font-size: 1rem; }
+.io-k5 .io-k5-branchen strong { display: block; margin-top: .2rem; font-size: clamp(1.5rem, 4.6cqi, 2.9rem); line-height: 1.12; letter-spacing: -.035em; font-weight: 650; }
+
+/* ---- 2 · Herleitung ---- */
+.io-k5 .io-k5-zutaten { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem 3rem; }
+.io-k5 .io-k5-legende { display: grid; gap: .5rem; font-size: .95rem; line-height: 1.5; }
+.io-k5 .io-k5-legende > div { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr); }
+.io-k5 .io-k5-legende dt { font-style: italic; font-weight: 650; }
+.io-k5 .io-k5-rechenweg { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.6rem; align-content: start; }
+.io-k5 .io-k5-rechenweg > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+
+.io-k5 .io-k5-bahnen { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+.io-k5 .io-k5-bahnen > * { padding-top: 1rem; border-top: 4px solid var(--io-k5-eins); }
+.io-k5 .io-k5-bahnen > :nth-child(2) { border-top-color: var(--io-k5-zwei); }
+
+/* ---- 3 · Reaktionen ---- */
+.io-k5 .io-k5-dreieck { align-items: center; }
+.io-k5 .io-k5-verschiebung { gap: 3rem; }
+
+/* ---- 4 · Gleichgewicht ---- */
+.io-k5 .io-k5-fluss { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+.io-k5 .io-k5-weiche { display: none; }
+.io-k5 .io-k5-weiche path { fill: none; stroke-width: 4; vector-effect: non-scaling-stroke; }
+.io-k5 .io-k5-markt { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.8rem 3rem; padding: clamp(1.1rem, 3cqi, 2rem); background: var(--io-k5-tint); }
+
+/* ---- 5 · Marktformen ---- */
+.io-k5 .io-k5-formen { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem 2.6rem; }
+.io-k5 .io-k5-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-content: start; }
+.io-k5 .io-k5-kaestchen { max-width: 18rem; }
+.io-k5 .io-k5-zaehlung { max-width: 72ch; font-size: .9rem; line-height: 1.55; color: var(--io-k5-soft); }
+.io-k5 .io-k5-befund { align-items: start; }
+
+/* ---- 6 · Rechenbeispiel ---- */
+.io-k5 .io-k5-gegeben { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 1.6rem; }
+.io-k5 .io-k5-gegeben > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.io-k5 .io-k5-gegeben dt { font-size: .88rem; line-height: 1.4; color: var(--io-k5-soft); }
+.io-k5 .io-k5-gegeben dd { font-size: clamp(2.6rem, 8cqi, 4.8rem); font-weight: 650; line-height: 1.05; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.io-k5 .io-k5-gegeben .is-wort { font-size: 1.15rem; line-height: 1.3; letter-spacing: -.01em; font-weight: 550; }
+
+.io-k5 .io-k5-labor { --markt-ink: var(--io-k5-eins); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: clamp(1rem, 3.5cqi, 2.4rem); background: var(--io-k5-tint); }
+.io-k5 .io-k5-labor .markt-test { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem 2.6rem; align-items: center; line-height: 1.6; }
+.io-k5 .io-k5-labor .markt-test > div { min-width: 0; }
+.io-k5 .io-k5-labor .markt-test svg:not(.lucide) { display: block; width: 100%; height: auto; }
+.io-k5 .io-k5-labor :is(label, output) { display: block; margin-block: 1rem; }
+.io-k5 .io-k5-labor output { font-size: clamp(1.4rem, 4cqi, 2.3rem); font-weight: 400; line-height: 1.2; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.io-k5 .io-k5-labor output b { color: var(--io-k5-eins); font-weight: 700; }
+.io-k5 .io-k5-labor input { display: block; width: 100%; min-height: 2.75rem; accent-color: var(--io-k5-eins); }
+.io-k5 .io-k5-labor .markt-test > div:last-child > button { margin-top: 1rem; min-height: 2.75rem; padding: .55rem 1.1rem; border-radius: .4rem; background: var(--io-k5-eins); color: var(--color-text-inverse); font-weight: 600; cursor: pointer; }
+.io-k5 .io-k5-labor :is(input, button):focus-visible { outline: 3px solid var(--color-accent-ring); outline-offset: 3px; }
+
+.io-k5 .io-k5-ergebnis, .io-k5 .io-k5-ergebnis :is(tbody, tr, th, td, caption) { display: block; width: 100%; text-align: left; }
+.io-k5 .io-k5-ergebnis thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.io-k5 .io-k5-ergebnis { position: relative; }
+.io-k5 .io-k5-ergebnis caption { padding-bottom: .8rem; font-size: .9rem; line-height: 1.45; color: var(--io-k5-soft); }
+.io-k5 .io-k5-ergebnis tbody tr { padding-block: 1rem; border-top: 1px solid var(--io-k5-line); }
+.io-k5 .io-k5-ergebnis tbody th { font-weight: 650; }
+.io-k5 .io-k5-ergebnis td { padding-top: .8rem; }
+.io-k5 .io-k5-ergebnis__form { display: block; font-size: .85rem; color: var(--io-k5-soft); }
+.io-k5 .io-k5-ergebnis__wert { display: block; font-size: 1.5rem; line-height: 1.25; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+.io-k5 .io-k5-ergebnis__wert small { display: inline-block; font-size: .82rem; letter-spacing: 0; color: var(--io-k5-soft); }
+.io-k5 .io-k5-balken { display: block; height: .55rem; margin-top: .4rem; }
+.io-k5 .io-k5-balken i { display: block; height: 100%; min-width: 2px; background: var(--io-k5-soft); print-color-adjust: exact; }
+.io-k5 .io-k5-ergebnis td:nth-child(2) i { background: var(--io-k5-eins); }
+.io-k5 .io-k5-ergebnis td:nth-child(3) i { background: var(--io-k5-mono); }
+
+/* ---- 7 · Wohlfahrt ---- */
+.io-k5 .io-k5-ablesen { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.8rem; align-content: center; }
+.io-k5 .io-k5-ablesen > div { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 1rem; align-items: start; line-height: 1.55; }
+.io-k5 .io-k5-ablesen p + p { margin-top: .35rem; }
+.io-k5 .io-k5-lineal { align-items: center; }
+
+@container (min-width: 40rem) {
+  .io-k5 .io-k5-zutaten { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .io-k5 .io-k5-bahnen { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem; }
+  .io-k5 .io-k5-kapazitaet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .io-k5 .io-k5-kapazitaet > :is(h5, .io-k5-branchen) { grid-column: 1 / -1; }
+  .io-k5 .io-k5-kritik { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 2rem; }
+  .io-k5 .io-k5-kritik.is-schmal, .io-k5 .io-k5-schmal .io-k5-kritik { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  .io-k5 .io-k5-gegeben { grid-template-columns: 1.2fr 1.1fr 1fr 1fr; align-items: end; }
+  .io-k5 .io-k5-weiche { display: block; width: 100%; height: 3.6rem; margin-block: -.4rem -1.4rem; }
+  .io-k5 .io-k5-markt + .io-k5-weiche { margin-block: -1.4rem -1.4rem; }
+  .io-k5 .io-k5-markt { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .io-k5 .io-k5-fluss .io-k5-bahnen > * { border-top: 0; }
+
+  .io-k5 .io-k5-ergebnis { display: table; table-layout: fixed; border-collapse: collapse; }
+  .io-k5 .io-k5-ergebnis caption { display: table-caption; }
+  .io-k5 .io-k5-ergebnis thead { display: table-header-group; position: static; clip-path: none; }
+  .io-k5 .io-k5-ergebnis tbody { display: table-row-group; }
+  .io-k5 .io-k5-ergebnis tr { display: table-row; }
+  .io-k5 .io-k5-ergebnis :is(th, td) { display: table-cell; width: auto; padding: 1rem 1.4rem 1rem 0; vertical-align: top; }
+  .io-k5 .io-k5-ergebnis thead th { font-size: .92rem; font-weight: 550; vertical-align: bottom; }
+  .io-k5 .io-k5-ergebnis tbody th { padding-top: 1.35rem; }
+  .io-k5 .io-k5-ergebnis__form { display: none; }
+  .io-k5 .io-k5-ergebnis__wert { min-height: 3.4rem; }
+  .io-k5 .io-k5-ergebnis__wert small { display: block; }
+}
+
+@container (min-width: 54rem) {
+  .io-k5 .io-k5-auftakt { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 4rem; }
+  .io-k5 .io-k5-szene { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 4.5rem; align-items: center; }
+  .io-k5 .io-k5-herleitung { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 3.5rem; }
+  .io-k5 .io-k5-herleitung > figure { position: sticky; top: 6rem; align-self: start; }
+  .io-k5 .io-k5-fragen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .io-k5 .io-k5-fragen.is-einzeln { grid-template-columns: minmax(0, 1fr); }
+  .io-k5 .io-k5-fragen.is-folge > :is(:first-child, :last-child) { grid-column: 1 / -1; }
+  .io-k5 .io-k5-diagramm { grid-template-columns: minmax(0, 17fr) minmax(0, 9fr); gap: 3rem; align-items: center; }
+  .io-k5 .io-k5-dreieck { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3.5rem; }
+  .io-k5 .io-k5-verschiebung { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .io-k5 .io-k5-verschiebung > div { grid-template-rows: subgrid; grid-row: span 2; row-gap: 1.3rem; }
+  .io-k5 .io-k5-verschiebung .io-k5-bild { align-self: end; }
+  .io-k5 .io-k5-formen { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); row-gap: 1.1rem; }
+  .io-k5 .io-k5-form { grid-row: span 5; grid-template-rows: subgrid; }
+  .io-k5 .io-k5-befund { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4rem; }
+  .io-k5 .io-k5-labor .markt-test { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); }
+  .io-k5 .io-k5-labor .markt-test > div { grid-column: 1; }
+  .io-k5 .io-k5-labor .markt-test > div:last-child { grid-column: 2; grid-row: 1 / span 2; }
+  .io-k5 .io-k5-lineal { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem; }
+}
+
+@media print {
+  .io-k5 { container-type: normal; display: block; }
+  .io-k5 > * + * { margin-top: 1.6rem; }
+  .io-k5 :is(.io-k5-bild, .io-k5-formel, .io-k5-kritik, .io-k5-form, .io-k5-wahl tr, .io-k5-ergebnis tr) { break-inside: avoid; }
+  .io-k5 .io-k5-titel { break-after: avoid; }
+  .io-k5 .io-k5-bild { max-width: 11cm !important; }
+  .io-k5 .io-k5-tex__fenster { overflow: visible; }
+  .io-k5 .io-k5-tex .katex-display > .katex, .io-k5 .is-gross .katex-display > .katex { font-size: 1em; }
+  .io-k5 .io-k5-labor :is(input, button) { display: none; }
+  .io-k5 .io-k5-svg, .io-k5 .is-hier, .io-k5 .io-k5-annahmen > li::before { print-color-adjust: exact; }
+}

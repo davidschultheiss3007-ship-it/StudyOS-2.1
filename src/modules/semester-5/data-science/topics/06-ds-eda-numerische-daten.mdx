@@ -1,48 +1,79 @@
+import { GrafikAtlas, Kennform, Dotplot, HistAnatomie, Klassen, TrinkgeldHistogramm, Formen, WurzelAbbildung, MuenzTreppe, BillEcdf, LageLineal, Noten, QuadratLineal, Einkauf, ZLineal, Streubild, BoxAnatomie, GeschlechtBox, GeschlechtMittel, Modellwechsel, GruppenProfil, RestBalken } from './studio-ds2/Eda.jsx';
+
 <section id="ds-eda-num-ueberblick">
 
 ## Grafiken und Kennzahlen im Überblick; Dotplot
 
-<Columns count={2}>
-<Card title="Grafiken" tone="accent">
+<div className="v2-ds2-split" style={{ '--l': '1.55fr' }}>
+<div>
 
-- **Säulen- / Balkendiagramm:** Häufigkeiten von Merkmalsausprägungen (nominal, ordinal, metrisch diskret).
-- **Dotplot:** Häufigkeiten von Merkmalsausprägungen (nominal, ordinal, metrisch).
-- **Histogramm:** Häufigkeit von **gruppierten** Merkmalsausprägungen (metrisch).
-- **Boxplot:** Median, oberes und unteres Quartil, Minimum und Maximum, Ausreißer (metrisch).
-- **Streudiagramm / Scatterplot:** zwei i. d. R. metrische Merkmale als Punkte (bei kategorialen oder metrisch diskreten Merkmalen ggf. verwackeln, engl. *jitter*).
-- **Liniendiagramm:** Verlauf der Merkmalsausprägung eines Merkmals.
+<GrafikAtlas />
 
-</Card>
-<Card title="Kennzahlen" tone="purple">
+</div>
+<div>
+
+<Kennform />
 
 - **Lagemaß:** beschreibt u. a. die **zentrale Tendenz** einer Verteilung.
 - **Streumaß:** beschreibt die Verteilung der Daten (häufig **um das Lagemaß**).
 - **Schiefe:** beschreibt die **Form** der Verteilung.
 
-</Card>
-</Columns>
+<p className="v2-ds2-source">Verteilung im Bild: Rechnungshöhe total_bill aus tips, Klassenbreite 2,50 $ (eigene Zeichnung).</p>
+
+</div>
+</div>
 
 ### Dotplot
 
 Ein **Dotplot** zeigt die Häufigkeiten der einzelnen Ausprägungen an – je Beobachtung ein Punkt.
 
+<div className="v2-ds2-multi" style={{ '--n': 3 }}>
+<div className="v2-ds2-fluss">
+
+<div className="v2-ds2-run">
+
 ```r
 gf_dotplot( ~ size, data = tips)
 ```
 
-Die Skalierung an der y-Achse ist dabei **nicht sinnvoll**; sie lässt sich verbergen:
+</div>
+
+<Dotplot achse />
+
+</div>
+<div className="v2-ds2-fluss">
+
+<div className="v2-ds2-run">
 
 ```r
 gf_dotplot( ~ size, data = tips) %>%
   gf_theme(scale_y_continuous(NULL, breaks = NULL))
 ```
 
-Für **stetige** Merkmale werden Bereiche in **Intervalle (Klassen)** zusammengefasst; die Breite legt `binwidth =` fest:
+</div>
+
+<Dotplot />
+
+Die Skalierung an der y-Achse ist dabei **nicht sinnvoll**; sie lässt sich verbergen.
+
+</div>
+<div className="v2-ds2-fluss">
+
+<div className="v2-ds2-run">
 
 ```r
 gf_dotplot( ~ total_bill, data = tips, binwidth = 2) %>%
   gf_theme(scale_y_continuous(NULL, breaks = NULL))
 ```
+
+</div>
+
+<Dotplot von="total_bill" />
+
+Für **stetige** Merkmale werden Bereiche in **Intervalle (Klassen)** zusammengefasst; die Breite legt `binwidth =` fest.
+
+</div>
+</div>
 
 <SourceNote>Analyse von Finanzdaten & Data Science · Kapitel 4.3 · Folien 140–143</SourceNote>
 </section>
@@ -51,20 +82,28 @@ gf_dotplot( ~ total_bill, data = tips, binwidth = 2) %>%
 
 ## Histogramm
 
+<div className="v2-ds2-split" style={{ '--l': '1.9fr' }}>
+<div>
+
+<HistAnatomie />
+
+<p className="v2-ds2-source">Folie 144 · Säulenhöhen 17, 130, 65, 22, 9 und 1 (Summe 244; Klasse bis 10 $ bestätigt durch F_n(10) = 0,0697 auf Folie 161)</p>
+
+</div>
+<div>
+
 Ein **Histogramm** visualisiert die **gruppierte Verteilung** einer numerischen Variable. Der **Flächeninhalt** der Rechtecke entspricht der **relativen Häufigkeit** der Beobachtungen im Intervall (Klasse).
+
+<div className="v2-ds2-run">
 
 ```r
 gf_histogram( ~ total_bill, data = tips, binwidth = 10, center = 5)
 ```
 
-<DataChart type="bar" title="Histogramm der Rechnungshöhe total_bill, Klassenbreite 10 $" source="Folie 144 · Säulenhöhen aus dem Diagramm abgelesen (Summe 244; Klasse bis 10 $ bestätigt durch F_n(10) = 0,0697 auf Folie 161)" height={280} barCategoryGap={1} xKey="klasse" xLabel="total_bill in $" yLabel="count" data={[
-  { klasse: '0–10', count: 17 },
-  { klasse: '10–20', count: 130 },
-  { klasse: '20–30', count: 65 },
-  { klasse: '30–40', count: 22 },
-  { klasse: '40–50', count: 9 },
-  { klasse: '50–60', count: 1 },
-]} series={[{ key: 'count', name: 'Anzahl', color: 'var(--color-module-blue)' }]} />
+</div>
+
+</div>
+</div>
 
 <Exercise title="Histogramm" question="Welche Aussage stimmt?" options={['Die meisten Werte sind ≤ 10.', 'Die meisten Werte sind > 10 und ≤ 20.', 'Die meisten Werte sind > 20 und ≤ 30.', 'Die meisten Werte sind > 30 und ≤ 40.', 'Die meisten Werte sind > 40 und ≤ 50.', 'Die meisten Werte sind > 50.']} answer={1}>
 
@@ -74,8 +113,14 @@ gf_histogram( ~ total_bill, data = tips, binwidth = 10, center = 5)
 
 ### Klassen festlegen: binwidth, center, bins
 
-<Columns count={2}>
-<Card title="Mit center: Klassen 0–5, 5–10, …" tone="accent">
+<div className="v2-ds2-multi">
+<div className="v2-ds2-fluss">
+
+**Mit center: Klassen 0–5, 5–10, …** Die orangen Marken liegen auf den Klassengrenzen.
+
+<Klassen width={5} center={2.5} />
+
+<div className="v2-ds2-run">
 
 ```r
 gf_histogram( ~ total_bill, data = tips,
@@ -83,18 +128,61 @@ gf_histogram( ~ total_bill, data = tips,
   center = 2.5)   # Klassen 0–5, 5–10, …
 ```
 
-</Card>
-<Card title="Ohne center: Klassenmitten 5, 10, 15, …" tone="purple">
+</div>
+
+</div>
+<div className="v2-ds2-fluss">
+
+**Ohne center: Klassenmitten 5, 10, 15, …** Die orangen Marken liegen auf den Säulenmitten.
+
+<Klassen width={5} mitten />
+
+<div className="v2-ds2-run">
 
 ```r
 gf_histogram( ~ total_bill, data = tips,
   binwidth = 5)   # Breite einer Säule entspricht 5 $
 ```
 
-</Card>
-</Columns>
+</div>
 
-Mit `bins =` wird stattdessen die **Anzahl der Klassen** festgelegt. Folie 148 vergleicht `bins = 2`, `10`, `20` und `50`: Mit **2 Klassen** geht die Form verloren, mit **50 Klassen** wird das Bild zerklüftet; 10 bis 20 Klassen zeigen die rechtsschiefe Form gut.
+</div>
+</div>
+
+Mit `bins =` wird stattdessen die **Anzahl der Klassen** festgelegt. Folie 148 vergleicht `bins = 2`, `10`, `20` und `50`:
+
+<div className="v2-ds2-multi" style={{ '--n': 4 }}>
+<div>
+
+`bins = 2`: Die Form geht **verloren**.
+
+<Klassen bins={2} h={150} />
+
+</div>
+<div>
+
+`bins = 10`: zeigt die rechtsschiefe Form **gut**.
+
+<Klassen bins={10} h={150} />
+
+</div>
+<div>
+
+`bins = 20`: zeigt die rechtsschiefe Form **gut**.
+
+<Klassen bins={20} h={150} />
+
+</div>
+<div>
+
+`bins = 50`: Das Bild wird **zerklüftet**.
+
+<Klassen bins={50} h={150} />
+
+</div>
+</div>
+
+<p className="v2-ds2-source">Alle Klassenbilder sind aus dem Datensatz tips nachgerechnet. Jedes hat eine eigene Höhenskala, verglichen wird nur die Form.</p>
 
 <Exercise title="Verteilung Trinkgeld" question="Erstellen Sie ein Histogramm für die Variable tip. Wählen Sie geeignete Klassenbreiten.">
 
@@ -103,6 +191,8 @@ Eine mögliche Lösung:
 ```r
 gf_histogram( ~ tip, binwidth = 0.5, center = 0.25, data = tips)
 ```
+
+<TrinkgeldHistogramm />
 
 Das Ergebnis auf Folie 150: höchste Säule bei 2 bis 2,50 \$, danach fallen die Säulen nach rechts flach ab; einzelne Trinkgelder reichen bis 10 \$.
 
@@ -117,13 +207,7 @@ Das Ergebnis auf Folie 150: höchste Säule bei 2 bis 2,50 \$, danach fallen die
 
 Die **Verteilung** gibt an, wie häufig bzw. wahrscheinlich bestimmte Werte oder Wertebereiche sind.
 
-<CompareCard items={[
-  { title: 'Symmetrisch (Normal)', accent: 'accent', points: ['Die Daten verteilen sich symmetrisch um eine zentrale Lage.'] },
-  { title: 'Rechtsschief (linkssteil)', accent: 'purple', points: ['Mehr Werte im unteren Wertebereich; nach rechts ein langer, flacher Ausläufer.'] },
-  { title: 'Linksschief (rechtssteil)', accent: 'neutral', points: ['Mehr Werte im oberen Wertebereich; nach links ein langer Ausläufer.'] },
-  { title: 'Bimodal / multimodal', accent: 'neutral', points: ['Mehrgipflig: mehr als ein Zentrum, um das die Werte streuen.'] },
-  { title: 'Gleichverteilung', accent: 'neutral', points: ['Alle Säulen sind etwa gleich hoch.'] },
-]} />
+<Formen />
 
 <Exercise title="Verteilungsform" question="Welche Aussage stimmt vermutlich für die Verteilung des Einkommens?" options={['Das Einkommen ist gleichverteilt.', 'Das Einkommen ist multimodal.', 'Das Einkommen ist normalverteilt.', 'Das Einkommen ist linksschief.', 'Das Einkommen ist rechtsschief.']} answer={4}>
 
@@ -145,7 +229,12 @@ Die Rechnungshöhe hat **eine Spitze**, ist also **unimodal**. Sie **fällt nach
 
 ### Variablentransformation
 
+<div className="v2-ds2-split" style={{ '--r': '1.25fr' }}>
+<div>
+
 Ggf. können Variablen durch **Transformationen** (z. B. $\sqrt{\;}$, $\ln$) in Richtung einer **symmetrischen Normalverteilung** transformiert werden. In R: $\sqrt{\;}$ mit `sqrt()`, $\ln$ mit `log()`.
+
+<div className="v2-ds2-run">
 
 ```r
 gf_histogram( ~ sqrt(total_bill),  # Quadratwurzel der Variable
@@ -157,7 +246,19 @@ tips$wurzel_bill <- sqrt(tips$total_bill)
 gf_histogram( ~ wurzel_bill, bins = 10, data = tips)
 ```
 
+</div>
+
 Das Histogramm von `sqrt(total_bill)` auf Folie 159 ist **deutlich symmetrischer** als das der ursprünglichen Rechnungshöhe.
+
+</div>
+<div>
+
+<WurzelAbbildung />
+
+<p className="v2-ds2-source">Die Linien verbinden Rechnungshöhen mit ihren Wurzeln: Große Werte rücken stärker zusammen. Nachbau aus tips, die Zuordnungslinien sind ergänzt.</p>
+
+</div>
+</div>
 
 <SourceNote>Analyse von Finanzdaten & Data Science · Kapitel 4.3 · Folien 151–159</SourceNote>
 </section>
@@ -166,22 +267,34 @@ Das Histogramm von `sqrt(total_bill)` auf Folie 159 ist **deutlich symmetrischer
 
 ## Empirische Verteilungsfunktion
 
+<div className="v2-ds2-split is-mitte">
+<div className="v2-ds2-math is-gross">
+
 <Formula title="Empirische Verteilungsfunktion" expr="F_n(x) = \frac{\text{Anzahl Beobachtungen} \le x}{n}" />
+
+</div>
+<div>
 
 $F_n(x)$ gibt an, **wie viele der $n$ Beobachtungen kleiner oder gleich $x$** sind. Neben der empirischen gibt es auch eine **theoretische** Verteilungsfunktion $F(x)$.
 
-<Columns count={2}>
-<Card title="Diskrete Verteilung" tone="accent">
+</div>
+</div>
 
-Beispiel der Folie: **10-facher Münzwurf** (Anzahl Kopf). Die Verteilungsfunktion ist eine **Treppenfunktion**: Sie springt an jeder möglichen Ausprägung und steigt von 0 auf 1.
+<div className="v2-ds2-split" style={{ '--l': '.85fr', '--r': '1.3fr' }}>
+<div>
 
-</Card>
-<Card title="Stetige Verteilung" tone="purple">
+<MuenzTreppe />
 
-Beispiel der Folie: **Verteilungsfunktion der Rechnungshöhe**. Sie steigt als **glatte S-Kurve** von 0 auf 1; am steilsten dort, wo viele Beobachtungen liegen (zwischen etwa 10 und 25 \$).
+**Diskret:** Beispiel der Folie ist der **10-fache Münzwurf** (Anzahl Kopf). Die Verteilungsfunktion ist eine **Treppenfunktion**: Sie springt an jeder möglichen Ausprägung und steigt von 0 auf 1.
 
-</Card>
-</Columns>
+</div>
+<div>
+
+<BillEcdf />
+
+**Stetig:** Beispiel der Folie ist die **Verteilungsfunktion der Rechnungshöhe**. Sie steigt als **glatte S-Kurve** von 0 auf 1; am steilsten dort, wo viele Beobachtungen liegen (zwischen etwa 10 und 25 \$, blau hinterlegt).
+
+<div className="v2-ds2-run is-paar">
 
 ```r
 pdata( ~ total_bill, q = 10, data = tips)
@@ -190,6 +303,11 @@ pdata( ~ total_bill, q = 10, data = tips)
 ```text
 [1] 0.06967213
 ```
+
+</div>
+
+</div>
+</div>
 
 <Exercise title="Verteilungsfunktion" question="Für die Rechnungshöhe gilt F_n(10) = 0,07. Welche Aussage stimmt?" options={['Die relative Häufigkeit einer Rechnungshöhe von 10 $ liegt bei 0,07.', 'Die relative Häufigkeit einer Rechnungshöhe von mindestens 10 $ liegt bei 0,07.', 'Die relative Häufigkeit einer Rechnungshöhe von höchstens 10 $ liegt bei 0,07.']} answer={2}>
 
@@ -206,33 +324,44 @@ Die (empirische) Verteilungsfunktion sagt aus, wie groß der Anteil der Beobacht
 
 Lagemaße sollen u. a. die **zentrale Tendenz** der Daten beschreiben.
 
-<DataTable caption="Lagemaße (Folie 163, Wiederholung Statistik)" columns={[
-  { key: 'mass', label: 'Lagemaß' },
-  { key: 'def', label: 'Definition' },
-]} rows={[
-  { mass: 'Minimum / Maximum', def: 'Kleinste bzw. größte Merkmalsausprägung' },
-  { mass: 'Modus / Modalwert', def: 'Häufigste Merkmalsausprägung' },
-  { mass: 'Median / Zentralwert', def: 'Merkmalsausprägung, die bei aufsteigend sortierten Beobachtungen in der Mitte liegt' },
-  { mass: 'Arithmetischer Mittelwert (mean)', def: 'Summe aller Werte geteilt durch die Anzahl (daneben gibt es geometrischen und harmonischen Mittelwert)' },
-  { mass: 'p-Quantil', def: 'Wert, der von p Prozent der Werte nicht überschritten wird' },
-  { mass: 'Quartile', def: 'Q1 = 25 %-Quantil, Q2 = 50 %-Quantil, Q3 = 75 %-Quantil' },
-]} />
-
-<Formula title="Arithmetischer Mittelwert" expr="\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i" />
-
 ### Beispielrechnung
 
 **Daten:** 20; 18; 24; 40; 24; 22; 21; 23; 20; 28 ($n = 10$). Sortiert: 18; 20; 20; 21; **22; 23**; 24; 24; 28; 40.
 
-<KpiGrid items={[
-  { value: '18 / 40', label: 'Minimum / Maximum' },
-  { value: '20 und 24', label: 'Modus (beide kommen zweimal vor)' },
-  { value: '22,5', label: 'Median: (22 + 23) / 2', accent: 'accent' },
-  { value: '24', label: 'Mittelwert: 240 / 10', accent: 'accent' },
-  { value: '20', label: '25 %-Quantil' },
-]} />
+<LageLineal />
+
+<figure className="v2-ds2-tabelle is-text">
+<table>
+<thead><tr><th>Lagemaß</th><th>Im Beispiel</th><th>Definition</th></tr></thead>
+<tbody>
+<tr><th>Minimum / Maximum</th><td>18 / 40</td><td>Kleinste bzw. größte Merkmalsausprägung</td></tr>
+<tr><th>Modus / Modalwert</th><td>20 und 24 (beide kommen zweimal vor)</td><td>Häufigste Merkmalsausprägung</td></tr>
+<tr><th>Median / Zentralwert</th><td>(22 + 23) / 2 = <strong>22,5</strong></td><td>Merkmalsausprägung, die bei aufsteigend sortierten Beobachtungen in der Mitte liegt</td></tr>
+<tr><th>Arithmetischer Mittelwert (mean)</th><td>240 / 10 = <strong>24</strong></td><td>Summe aller Werte geteilt durch die Anzahl (daneben gibt es geometrischen und harmonischen Mittelwert)</td></tr>
+<tr><th>p-Quantil</th><td>25 %-Quantil: 20</td><td>Wert, der von p Prozent der Werte nicht überschritten wird</td></tr>
+<tr><th>Quartile</th><td>Q2 = Median = 22,5</td><td>Q1 = 25 %-Quantil, Q2 = 50 %-Quantil, Q3 = 75 %-Quantil</td></tr>
+</tbody>
+</table>
+<p className="v2-ds2-source">Definitionen: Folie 163, Wiederholung Statistik</p>
+</figure>
+
+<div className="v2-ds2-math">
+
+<Formula title="Arithmetischer Mittelwert" expr="\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i" />
+
+</div>
 
 ### Quantil mit R
+
+<div className="v2-ds2-split" style={{ '--l': '1.4fr' }}>
+<div>
+
+<BillEcdf richtung="p" />
+
+</div>
+<div>
+
+<div className="v2-ds2-run">
 
 ```r
 qdata( ~ total_bill, p = 0.9, data = tips)
@@ -243,8 +372,13 @@ qdata( ~ total_bill, p = 0.9, data = tips)
 32.235
 ```
 
+</div>
+
 - **90 %** der Rechnungen sind **kleiner oder gleich 32,24 \$**.
 - $1 - 90\,\% = 10\,\%$ der Rechnungen sind **größer oder gleich** 32,24 \$.
+
+</div>
+</div>
 
 <Exercise title="Lagemaße" question="Stimmt die Aussage: Es gilt immer F_n(x̄) = 0,5?" options={['Ja.', 'Nein.']} answer={1}>
 
@@ -254,7 +388,18 @@ qdata( ~ total_bill, p = 0.9, data = tips)
 
 ### Der Mittelwert als „Modell“
 
+<div className="v2-ds2-split" style={{ '--r': '1.2fr' }}>
+<div>
+
+<div className="v2-ds2-math is-gross">
+
 <Formula title="Idee: Daten = Modell + Rest" expr="x_i = \bar{x} + (x_i - \bar{x})" />
+
+</div>
+
+Der **„Rest“ (Residuum)** $x_i - \bar{x}$ zeigt die Abweichung der Beobachtung zum Mittelwert $\bar{x}$ – hier dem „Modell“.
+
+<div className="v2-ds2-run is-paar">
 
 ```r
 mean( ~ total_bill, data = tips)
@@ -264,21 +409,25 @@ mean( ~ total_bill, data = tips)
 [1] 19.78594
 ```
 
-Der **„Rest“ (Residuum)** $x_i - \bar{x}$ zeigt die Abweichung der Beobachtung zum Mittelwert $\bar{x}$ – hier dem „Modell“.
+</div>
 
-<DataChart type="scatter" title="Abweichungen vom Mittelwert: vier Noten, MW = 2,33" source="Folien 169 und 172 · Werte aus den Abweichungsquadraten der Folie 172 rekonstruiert" height={280} tooltip={false} data={[
-  { x: 1, y: 2.0 }, { x: 2, y: 2.7 }, { x: 3, y: 3.1 }, { x: 4, y: 1.5 },
-]} series={[{ key: 'noten', name: 'Note', color: 'var(--color-text-primary)' }]} xTicks={[{ value: 1, label: '1' }, { value: 2, label: '2' }, { value: 3, label: '3' }, { value: 4, label: '4' }]} xDomain={[0.5, 4.5]} yDomain={[1, 4]} xLabel="Beobachtung" yLabel="Note" referenceLines={[
-  { y: 2.33, label: 'MW = 2,33', labelPosition: 'insideTopLeft', color: 'var(--color-text-secondary)', strokeWidth: 1.5 },
-  { segment: [{ x: 1, y: 2.0 }, { x: 1, y: 2.33 }], color: 'var(--color-module-blue)', dashed: false },
-  { segment: [{ x: 2, y: 2.7 }, { x: 2, y: 2.33 }], color: 'var(--color-module-orange)' },
-  { segment: [{ x: 3, y: 3.1 }, { x: 3, y: 2.33 }], color: 'var(--color-module-orange)' },
-  { segment: [{ x: 4, y: 1.5 }, { x: 4, y: 2.33 }], color: 'var(--color-module-blue)', dashed: false },
-]} />
+</div>
+<div>
+
+**Abweichungen vom Mittelwert: vier Noten.** Durchgezogen: **negative** Abweichung (unter dem Mittelwert); gestrichelt: **positive** Abweichung.
+
+<Noten />
+
+<p className="v2-ds2-source">Folien 169 und 172 · Werte aus den Abweichungsquadraten der Folie 172 rekonstruiert</p>
+
+</div>
+</div>
+
+<div className="v2-ds2-math">
 
 <Formula title="Die Abweichungen vom Mittelwert summieren sich zu null" expr="\sum_{i=1}^{n}(x_i - \bar{x}) = \sum_{i=1}^{n} x_i - \sum_{i=1}^{n}\bar{x} = n\cdot\bar{x} - n\cdot\bar{x} = 0" />
 
-Durchgezogen: **negative** Abweichung (unter dem Mittelwert); gestrichelt: **positive** Abweichung.
+</div>
 
 <SourceNote>Analyse von Finanzdaten & Data Science · Kapitel 4.3 · Folien 163–169 · Wiederholung Statistik</SourceNote>
 </section>
@@ -289,69 +438,91 @@ Durchgezogen: **negative** Abweichung (unter dem Mittelwert); gestrichelt: **pos
 
 Streuungsmaße sollen die **Streuung / Variation** der Daten beschreiben.
 
-<Columns count={2}>
-<Card title="Varianz" tone="accent">
+<div className="v2-ds2-split" style={{ '--l': '1.25fr' }}>
+<div>
+
+**Beispielrechnung:** 20; 18; 24; 40; 24; 22; 21; 23; 20; 28 ($n = 10$, $\bar{x} = 24$)
+
+<QuadratLineal />
+
+<p className="v2-ds2-source">Daten und Ergebnisse: Folien 170–171. Quadratflächen: Herleitung. Seitenlänge = Abstand zum Mittelwert, Fläche = Abweichungsquadrat.</p>
+
+</div>
+<div>
 
 $$s^2 = \frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2$$
 
-Durchschnittliche **quadratische** Abweichung zum Mittelwert. **Andere Einheit** als die Daten (Daten in €, Varianz in €²). Durch das Quadrieren werden Abweichungen nach oben und unten **gleich behandelt** und **größere Abweichungen stärker gewichtet**.
+**Varianz:** durchschnittliche **quadratische** Abweichung zum Mittelwert. **Andere Einheit** als die Daten (Daten in €, Varianz in €²). Durch das Quadrieren werden Abweichungen nach oben und unten **gleich behandelt** und **größere Abweichungen stärker gewichtet**: Allein der Wert 40 liefert 256 von 354 (72 %).
 
-</Card>
-<Card title="Standardabweichung, IQR, Spannweite" tone="purple">
+- **Standardabweichung** (sd): $sd = s = \sqrt{s^2}$, hier $\sqrt{39{,}33} \approx$ **6,27**
+- **Interquartilsabstand** (IQR): Q3 − Q1, hier 24 − 20 = **4**
+- **Spannweite** (range): Maximum − Minimum, hier 40 − 18 = **22**
 
-- **Standardabweichung** (sd): $sd = s = \sqrt{s^2}$
-- **Interquartilsabstand** (IQR): Q3 − Q1
-- **Spannweite** (range): Maximum − Minimum
+</div>
+</div>
 
-</Card>
-</Columns>
+$$16+36+0+256+0+4+9+1+16+16 = 354$$
 
-<p className="text-xs text-muted-foreground">Zum Nenner (Fußnote Folie 170): 1/n ist nicht im eigentlichen Sinne falsch. 1/(n − 1) ist besser, wenn von einer Stichprobe auf die Varianz der Population (σ²) verallgemeinert werden soll; bei großem n ist der Unterschied klein.</p>
-
-### Beispielrechnung
-
-**Daten:** 20; 18; 24; 40; 24; 22; 21; 23; 20; 28 ($n = 10$, $\bar{x} = 24$)
+<div className="v2-ds2-math">
 
 <Formula title="Varianz" expr="s^2 = \frac{1}{10-1}\big((20-24)^2 + (18-24)^2 + \dots + (28-24)^2\big) = \frac{354}{9} \approx 39{,}33" />
 
-<KpiGrid items={[
-  { value: '6,27', label: 'Standardabweichung: √39,33', accent: 'accent' },
-  { value: '4', label: 'IQR: 24 − 20' },
-  { value: '22', label: 'Spannweite: 40 − 18' },
-]} />
+</div>
+
+<div className="v2-ds2-note">
+
+**Zum Nenner (Fußnote Folie 170).** 1/n ist nicht im eigentlichen Sinne falsch. 1/(n − 1) ist besser, wenn von einer Stichprobe auf die Varianz der Population (σ²) verallgemeinert werden soll; bei großem n ist der Unterschied klein.
+
+</div>
 
 ### Varianz und sd als „Abweichungsquadrate“
 
-<DataTable caption="Die vier Noten aus dem Beispiel oben: Abweichungsquadrate (Folie 172)" columns={[
-  { key: 'i', label: 'Beobachtung', align: 'right' },
-  { key: 'richtung', label: 'Richtung' },
-  { key: 'q', label: '(x_i − x̄)²', align: 'right' },
-]} rows={[
-  { i: '1', richtung: 'negativ', q: '0,106' },
-  { i: '2', richtung: 'positiv', q: '0,141' },
-  { i: '3', richtung: 'positiv', q: '0,601' },
-  { i: '4', richtung: 'negativ', q: '0,681' },
-]} />
+<div className="v2-ds2-split" style={{ '--l': '1.35fr' }}>
+<div>
 
-<Formula title="Varianz der vier Noten" expr="s^2 \approx \frac{1}{4-1}\cdot(0{,}106 + 0{,}141 + 0{,}601 + 0{,}681) = 0{,}509" />
+<Noten quadrat />
 
-<Formula title="Quadratsumme des Restes" expr="\sum_{i=1}^{n}(x_i - \bar{x})^2 = (n-1)\cdot s^2 = (n-1)\cdot sd^2" />
+<p className="v2-ds2-source">Die vier Noten aus dem Beispiel oben, Folie 172. Blau: negative Richtung (Beobachtung 1 und 4), orange: positive Richtung (2 und 3).</p>
 
-<p className="text-xs text-muted-foreground">Hinweis zu Folie 172: Im Diagramm ist das zweite Abweichungsquadrat mit 0,414 beschriftet, in der Formel darunter mit 0,141. Nur 0,141 ergibt die Varianz 0,509 und passt zu den übrigen Werten.</p>
+</div>
+<div className="v2-ds2-math">
+
+<Formula title="Varianz der vier Noten" expr="\begin{aligned}s^2 &\approx \frac{1}{4-1}\cdot(0{,}106 + 0{,}141\\ &\quad + 0{,}601 + 0{,}681) = 0{,}509\end{aligned}" />
+
+<Formula title="Quadratsumme des Restes" expr="\begin{aligned}\sum_{i=1}^{n}(x_i - \bar{x})^2 &= (n-1)\cdot s^2\\ &= (n-1)\cdot sd^2\end{aligned}" />
+
+<div className="v2-ds2-note">
+
+**Hinweis zu Folie 172.** Im Diagramm ist das zweite Abweichungsquadrat mit 0,414 beschriftet, in der Formel darunter mit 0,141. Nur 0,141 ergibt die Varianz 0,509 und passt zu den übrigen Werten.
+
+</div>
+
+</div>
+</div>
 
 ### Beispiel: Abwanderungserkennung
 
-<DataChart type="scatter" title="Einkaufszeitpunkte von Max und Moni" source="Folie 173 · Punktpositionen aus der Folie übernommen" height={220} tooltip={false} series={[
-  { key: 'max', name: 'Max', color: 'var(--color-module-blue)', data: [{ x: 13, y: 2 }, { x: 28, y: 2 }, { x: 42, y: 2 }, { x: 56, y: 2 }, { x: 72, y: 2 }, { x: 87, y: 2 }, { x: 102, y: 2 }, { x: 117, y: 2 }, { x: 133, y: 2 }, { x: 149, y: 2 }] },
-  { key: 'moni', name: 'Moni', color: 'var(--color-module-orange)', data: [{ x: 5, y: 1 }, { x: 30, y: 1 }, { x: 32, y: 1 }, { x: 35, y: 1 }, { x: 65, y: 1 }, { x: 80, y: 1 }, { x: 85, y: 1 }, { x: 104, y: 1 }, { x: 139, y: 1 }, { x: 149, y: 1 }] },
-]} yTicks={[{ value: 1, label: 'Moni' }, { value: 2, label: 'Max' }]} xDomain={[0, 155]} yDomain={[0.5, 2.5]} xLabel="Zeitpunkte" />
+<Einkauf />
 
 - Max kauft **sehr regelmäßig** ein (kleine Streuung), Moni **genauso oft, aber unregelmäßiger**.
 - Beide waren **seit 30 Tagen** nicht mehr einkaufen: Aufgrund der **größeren Streuung** ihrer Kaufintervalle ist das bei **Moni üblicher** als bei Max.
 
+<p className="v2-ds2-source">Einkaufszeitpunkte: Folie 173, Punktpositionen aus der Folie übernommen; Bögen ergänzt.</p>
+
 ### z-Transformation
 
+<div className="v2-ds2-split is-mitte">
+<div className="v2-ds2-math is-gross">
+
 <Formula title="z-Transformation (Studentisierung): Verteilung mit z̄ = 0 und sd_z = 1" expr="z_i = \frac{x_i - \bar{x}}{sd_x}" />
+
+</div>
+<div>
+
+<ZLineal />
+
+</div>
+</div>
 
 <Exercise title="z-Wert" question="Kunde A hat bei 30 Tagen nicht einkaufen einen z-Wert von 1, Kunde B einen von 2. Welcher Kunde ist abwanderungsgefährdeter?" options={['A.', 'B.', 'Kann mit der gegebenen Information nicht entschieden werden.']} answer={1}>
 
@@ -363,21 +534,41 @@ Durchschnittliche **quadratische** Abweichung zum Mittelwert. **Andere Einheit**
 
 Folie 176 zeigt drei Histogramme mit **unterschiedlich skalierten x-Achsen**:
 
-<DataChart type="bar" title="Abbildung A" source="Folie 176 · aus der Vektorgrafik der Folie abgelesen" height={180} barCategoryGap={0} xKey="x" yLabel="count" data={[
-  { x: '−2,2', n: 7 }, { x: '−1,9', n: 12 }, { x: '−1,7', n: 21 }, { x: '−1,4', n: 30 }, { x: '−1,2', n: 63 }, { x: '−1,0', n: 55 }, { x: '−0,7', n: 77 }, { x: '−0,5', n: 83 }, { x: '−0,3', n: 106 }, { x: '0,0', n: 112 }, { x: '0,2', n: 106 }, { x: '0,5', n: 78 }, { x: '0,7', n: 64 }, { x: '1,0', n: 63 }, { x: '1,2', n: 38 }, { x: '1,4', n: 30 }, { x: '1,6', n: 17 }, { x: '1,9', n: 13 }, { x: '2,1', n: 10 }, { x: '2,4', n: 7 }, { x: '2,6', n: 10 },
-]} series={[{ key: 'n', name: 'Anzahl', color: 'var(--color-module-blue)' }]} />
+<div className="v2-ds2-multi" style={{ '--n': 3 }}>
+<div>
 
-<DataChart type="bar" title="Abbildung B" source="Folie 176 · aus der Vektorgrafik der Folie abgelesen" height={180} barCategoryGap={0} xKey="x" yLabel="count" data={[
-  { x: '−4,3', n: 7 }, { x: '−3,8', n: 13 }, { x: '−3,4', n: 19 }, { x: '−2,9', n: 42 }, { x: '−2,4', n: 40 }, { x: '−1,9', n: 69 }, { x: '−1,4', n: 96 }, { x: '−0,9', n: 92 }, { x: '−0,5', n: 104 }, { x: '0,0', n: 96 }, { x: '0,5', n: 69 }, { x: '1,0', n: 82 }, { x: '1,5', n: 75 }, { x: '2,0', n: 63 }, { x: '2,4', n: 46 }, { x: '2,9', n: 31 }, { x: '3,4', n: 28 }, { x: '3,9', n: 17 }, { x: '4,3', n: 7 }, { x: '4,8', n: 9 }, { x: '5,3', n: 7 },
-]} series={[{ key: 'n', name: 'Anzahl', color: 'var(--color-module-blue)' }]} />
+**Abbildung A**
 
-<DataChart type="bar" title="Abbildung C" source="Folie 176 · aus der Vektorgrafik der Folie abgelesen" height={180} barCategoryGap={0} xKey="x" yLabel="count" data={[
-  { x: '−5,8', n: 26 }, { x: '−5,4', n: 41 }, { x: '−4,9', n: 37 }, { x: '−4,4', n: 40 }, { x: '−3,9', n: 40 }, { x: '−3,4', n: 53 }, { x: '−2,9', n: 32 }, { x: '−2,4', n: 41 }, { x: '−2,0', n: 47 }, { x: '−1,5', n: 42 }, { x: '−1,0', n: 37 }, { x: '−0,5', n: 40 }, { x: '0,0', n: 32 }, { x: '0,5', n: 40 }, { x: '1,0', n: 35 }, { x: '1,5', n: 40 }, { x: '2,0', n: 38 }, { x: '2,4', n: 47 }, { x: '2,9', n: 56 }, { x: '3,4', n: 32 }, { x: '3,9', n: 49 }, { x: '4,4', n: 49 }, { x: '4,9', n: 38 }, { x: '5,4', n: 44 }, { x: '5,9', n: 26 },
-]} series={[{ key: 'n', name: 'Anzahl', color: 'var(--color-module-blue)' }]} />
+<Streubild name="A" />
+
+</div>
+<div>
+
+**Abbildung B**
+
+<Streubild name="B" />
+
+</div>
+<div>
+
+**Abbildung C**
+
+<Streubild name="C" />
+
+</div>
+</div>
+
+<p className="v2-ds2-source">Folie 176 · aus der Vektorgrafik der Folie abgelesen</p>
 
 <Exercise title="Vergleich Streuung" question="Bei welcher Abbildung ist die Standardabweichung sd wohl am größten?" options={['Abbildung A.', 'Abbildung B.', 'Abbildung C.']} answer={2}>
 
 **c)** – hier liegen **mehr Beobachtungen weiter vom Mittelwert entfernt** als bei B. (Die Beobachtungen in B streuen auch mehr als die Werte in A.) **Relevant ist die Variation der Werte (x-Achse), nicht die Häufigkeit (y-Achse).**
+
+Auf einer gemeinsamen x-Achse wird das direkt sichtbar:
+
+<Streubild name="A" gemeinsam />
+<Streubild name="B" gemeinsam />
+<Streubild name="C" gemeinsam />
 
 </Exercise>
 
@@ -389,6 +580,8 @@ Folie 176 zeigt drei Histogramme mit **unterschiedlich skalierten x-Achsen**:
 ## Kennzahlen mit R und Boxplot
 
 `inspect()` **inspiziert** den Datensatz und gibt eine Übersicht über wesentliche Kennzahlen:
+
+<div className="v2-ds2-run">
 
 ```r
 inspect(tips)
@@ -409,6 +602,8 @@ quantitative variables:
 3       size integer 1.00  2.0000  2.000  3.0000  6.00  2.569672 0.9510998 244       0
 ```
 
+</div>
+
 <Exercise title="Metrische Variablen" question="Wie viele metrische Variablen liegen vor?" options={['2', '3', '4', '7', '244']} answer={1}>
 
 Es liegen **3** metrische (numerische) Variablen vor (`total_bill`, `tip`, `size`); die anderen sind kategoriale (bzw. nominalskalierte) Variablen. **7** ist die Gesamtzahl an Variablen, **244** die Anzahl der Beobachtungen.
@@ -416,6 +611,8 @@ Es liegen **3** metrische (numerische) Variablen vor (`total_bill`, `tip`, `size
 </Exercise>
 
 ### Kennzahlen der Rechnungshöhe
+
+<div className="v2-ds2-run">
 
 ```r
 favstats( ~ total_bill, data = tips)
@@ -425,6 +622,8 @@ favstats( ~ total_bill, data = tips)
  min      Q1 median      Q3   max     mean       sd   n missing
 3.07 13.3475 17.795 24.1275 50.81 19.78594 8.902412 244       0
 ```
+
+</div>
 
 <Exercise title="Kennzahlen" question="In welchem Bereich liegen 50 % der Beobachtungen der Rechnungshöhe?">
 
@@ -436,28 +635,41 @@ Die **mittleren 50 %** liegen im Bereich **Q1 bis Q3** (13,35 \$ bis 24,13 \$) �
 
 Der **Boxplot** visualisiert die Verteilung von deskriptiven Kennzahlen und mögliche **Ausreißer** einer numerischen Variable.
 
-```r
-gf_boxplot(tip ~ 1, data = tips)   # vertikaler Boxplot
-gf_boxplot(~ tip, data = tips)     # horizontaler Boxplot
+<div className="v2-ds2-split" style={{ '--l': '1.6fr' }}>
+<div>
+
+<BoxAnatomie />
+
+<div className="v2-ds2-run">
+
+```text
+ min  Q1 median  Q3   max mean   sd   n missing
+0.11 1.3   2.36 3.4 12.63 2.96 2.65 100       0
 ```
 
-<Card title="Struktur eines Boxplots" tone="accent">
+</div>
+
+<p className="v2-ds2-source">Übungs-Boxplot einer Variable x (n = 100) · Folien 186–187 · Kennzahlen laut Folie; Antennenende und Ausreißer aus der Vektorgrafik abgelesen (ca.)</p>
+
+</div>
+<div>
 
 - Die **untere Linie** der Box ist das **untere Quartil** (25 %-Quantil, Q1), die **obere Linie** das **obere Quartil** (75 %-Quantil, Q3).
 - Die **Linie in der Box** (gelegentlich auch ein Punkt) ist der **Median**.
 - **Maximale Reichweite der Antennen:** bis zu der Beobachtung, die **maximal 1,5 · IQR** vom oberen bzw. unteren Quartil entfernt liegt. Ist das Maximum der Daten kleiner bzw. das Minimum größer, wird dieses genommen (Definition nicht immer einheitlich).
 - **Punkte außerhalb der Antennen** sind **mögliche Ausreißer**.
 
-</Card>
+<div className="v2-ds2-run">
 
-<BoxPlot title="Übungs-Boxplot einer Variable x (n = 100)" source="Folien 186–187 · Kennzahlen laut Folie; Antennenende und Ausreißer aus der Vektorgrafik abgelesen (ca.)" domain={[0, 13]} ticks={[0, 2.5, 5, 7.5, 10, 12.5]} xLabel="x" groups={[
-  { label: 'x', low: 0.11, q1: 1.3, median: 2.36, q3: 3.4, high: 6.3, outliers: [6.7, 7.4, 8.1, 8.3, 8.5, 9.8, 10.4, 12.0, 12.63] },
-]} />
-
-```text
- min  Q1 median  Q3   max mean   sd   n missing
-0.11 1.3   2.36 3.4 12.63 2.96 2.65 100       0
+```r
+gf_boxplot(tip ~ 1, data = tips)   # vertikaler Boxplot
+gf_boxplot(~ tip, data = tips)     # horizontaler Boxplot
 ```
+
+</div>
+
+</div>
+</div>
 
 <Exercise title="Boxplot: Ausreißer" question="Verknüpfe Abbildung und Kennzahlen. Ab wann ist eine Beobachtung ein potenzieller Ausreißer nach oben?">
 
@@ -469,18 +681,34 @@ gf_boxplot(~ tip, data = tips)     # horizontaler Boxplot
 
 ### Rechnungshöhe abhängig vom Geschlecht
 
+<div className="v2-ds2-split" style={{ '--l': '.8fr', '--r': '1.6fr' }}>
+<div>
+
+<div className="v2-ds2-run">
+
 ```r
 gf_boxplot(total_bill ~  # abhängige Variable
            sex,          # unabhängige Variable
            data = tips)
 ```
 
-<BoxPlot title="Boxplot der Rechnungshöhe nach Geschlecht" source="Folie 188 · Quartile und Median laut favstats (Folie 191); Antennenenden und Ausreißer aus dem Diagramm abgelesen (ca.)" domain={[0, 55]} ticks={[0, 10, 20, 30, 40, 50]} xLabel="total_bill in $" groups={[
-  { label: 'Female', low: 3.07, q1: 12.75, median: 16.4, q3: 21.52, high: 30.0, outliers: [34.8, 35.8, 43.1, 44.3] },
-  { label: 'Male', low: 7.25, q1: 14.0, median: 18.35, q3: 24.71, high: 40.4, outliers: [41.1, 45.3, 48.1, 50.81] },
-]} />
+</div>
 
-<p className="text-xs text-muted-foreground">Die Folie zeigt die Boxplots vertikal (total_bill auf der y-Achse); hier sind sie zur besseren Lesbarkeit liegend gezeichnet.</p>
+<div className="v2-ds2-note">
+
+Die Folie zeigt die Boxplots vertikal (`total_bill` auf der y-Achse); hier sind sie zur besseren Lesbarkeit liegend gezeichnet.
+
+</div>
+
+</div>
+<div>
+
+<GeschlechtBox />
+
+<p className="v2-ds2-source">Folie 188 · Quartile und Median laut favstats (Folie 191); Antennenenden und Ausreißer aus dem Datensatz tips berechnet</p>
+
+</div>
+</div>
 
 <Exercise title="Boxplot" question="Welche Aussage stimmt nach der Abbildung?" options={['Der Mittelwert der Rechnungshöhe ist bei den Männern unter 20 $.', 'Der Mittelwert der Rechnungshöhe ist bei den Männern über 20 $.', 'Der Median der Rechnungshöhe ist bei den Männern unter 20 $.', 'Der Median der Rechnungshöhe ist bei den Männern über 20 $.']} answer={2}>
 
@@ -489,6 +717,8 @@ Die **Mittelwerte werden in diesen Boxplots nicht ausgegeben**, daher können a)
 </Exercise>
 
 ### Kennzahlen und Diagramm gruppiert nach Geschlecht
+
+<div className="v2-ds2-run">
 
 ```r
 favstats(total_bill ~ sex, data = tips)
@@ -500,19 +730,33 @@ favstats(total_bill ~ sex, data = tips)
 2   Male 7.25 14.00  18.35 24.71 50.81 20.74408 9.246469 157       0
 ```
 
+</div>
+
+<div className="v2-ds2-split" style={{ '--l': '1.5fr' }}>
+<div>
+
+<GeschlechtMittel />
+
+</div>
+<div>
+
+<div className="v2-ds2-run">
+
 ```r
 gf_point(total_bill ~ sex, stat = "summary", size = 5, data = tips)
 # mit color = "blue" wird es bunt
 ```
 
-<DataChart type="bar" title="Mittelwert der Rechnungshöhe je Geschlecht" source="Folie 191 · Werte laut favstats; die Folie zeigt sie mit gf_point als Punkte (y-Achse 17 bis 21)" height={240} xKey="sex" yLabel="mean total_bill in $" yDomain={[0, 25]} data={[
-  { sex: 'Female', mean: 18.06 },
-  { sex: 'Male', mean: 20.74 },
-]} series={[{ key: 'mean', name: 'Mittelwert', color: 'var(--color-module-blue)' }]} />
+</div>
 
-<Callout type="warn" title="Achsenausschnitt beachten">
-Auf Folie 191 beginnt die y-Achse bei 17 – der Unterschied der Mittelwerte (18,06 \$ vs. 20,74 \$) wirkt dort groß. Mit y-Achse ab 0 (oben) erscheint er kleiner. Der Boxplot zeigt zusätzlich: Die Verteilungen beider Gruppen **überlappen stark**.
-</Callout>
+<div className="v2-ds2-note">
+
+**Achsenausschnitt beachten.** Auf Folie 191 beginnt die y-Achse bei 17 – der Unterschied der Mittelwerte (18,06 \$ vs. 20,74 \$) wirkt dort groß. Mit y-Achse ab 0 (Balken) erscheint er kleiner. Der Boxplot zeigt zusätzlich: Die Verteilungen beider Gruppen **überlappen stark**.
+
+</div>
+
+</div>
+</div>
 
 <SourceNote>Analyse von Finanzdaten & Data Science · Kapitel 4.3 · Folien 178–191</SourceNote>
 </section>
@@ -521,86 +765,69 @@ Auf Folie 191 beginnt die y-Achse bei 17 – der Unterschied der Mittelwerte (18
 
 ## Modellierung: Daten = Modell + Rest
 
-<Columns count={2}>
-<Card title="Modell 1: Gesamtmittelwert · total_bill ~ 1" tone="accent">
+<div className="v2-ds2-multi">
+<div className="v2-ds2-fluss">
 
-Keine Variable modelliert die Rechnungshöhe – das Modell ist der **Gesamtmittelwert** $\bar{x}$.
+**Modell 1: Gesamtmittelwert.** Keine Variable modelliert die Rechnungshöhe – das Modell ist der **Gesamtmittelwert** $\bar{x}$.
+
+<div className="v2-ds2-run">
 
 ```r
 favstats(total_bill ~ 1, data = tips)
 ```
 
-$$\sum_{i=1}^{n}(x_i - \bar{x})^2 = (244-1)\cdot 8{,}902412^2 = 19258{,}46$$
+</div>
 
-</Card>
-<Card title="Modell 2: Mittelwert je Anzahl Personen · total_bill ~ size" tone="purple">
+</div>
+<div className="v2-ds2-fluss">
 
-Die Rechnungshöhe wird durch die **Anzahl Personen** $j = 1, \dots, 6$ modelliert – Modell ist der **Gruppenmittelwert** $\bar{x}_j$.
+**Modell 2: Mittelwert je Anzahl Personen.** Die Rechnungshöhe wird durch die **Anzahl Personen** $j = 1, \dots, 6$ modelliert – Modell ist der **Gruppenmittelwert** $\bar{x}_j$.
+
+<div className="v2-ds2-run">
 
 ```r
 favstats(total_bill ~ size, data = tips)
 ```
 
-$$\sum_{j=1}^{K}\sum_{i=1}^{n_j}(x_{i,j} - \bar{x}_j)^2 = \sum_{j=1}^{K}(n_j - 1)\cdot sd_j^2 = 12110{,}54$$
+</div>
 
-</Card>
-</Columns>
+</div>
+</div>
 
-<DataTable caption="favstats(total_bill ~ size, data = tips) (Folie 193)" columns={[
-  { key: 'size', label: 'size', align: 'right' },
-  { key: 'min', label: 'min', align: 'right' },
-  { key: 'median', label: 'median', align: 'right' },
-  { key: 'max', label: 'max', align: 'right' },
-  { key: 'mean', label: 'mean', align: 'right' },
-  { key: 'sd', label: 'sd', align: 'right' },
-  { key: 'n', label: 'n', align: 'right' },
-]} rows={[
-  { size: '1', min: '3.07', median: '7.915', max: '10.07', mean: '7.24250', sd: '3.010729', n: '4' },
-  { size: '2', min: '5.75', median: '15.370', max: '40.55', mean: '16.44801', sd: '6.043729', n: '156' },
-  { size: '3', min: '10.33', median: '20.365', max: '50.81', mean: '23.27763', sd: '9.407065', n: '38' },
-  { size: '4', min: '16.49', median: '25.890', max: '48.33', mean: '28.61351', sd: '8.608603', n: '37' },
-  { size: '5', min: '20.69', median: '29.850', max: '41.19', mean: '30.06800', sd: '7.340396', n: '5' },
-  { size: '6', min: '27.05', median: '32.050', max: '48.17', mean: '34.83000', sd: '9.382000', n: '4' },
-]} />
+Folie 194 veranschaulicht den Wechsel am **reduzierten Datensatz** mit nur 1 oder 6 Personen am Tisch (je vier Rechnungen). Links bleibt **relativ viel**, rechts **relativ wenig(er) Residualstreuung**:
 
-<Callout type="merksatz" title="Weniger Rest, aber weniger Freiheitsgrade">
-Bei der Analyse `total_bill ~ size` ist der **Rest kleiner** als bei `total_bill ~ 1` (12110,54 statt 19258,46). Dafür wird ein **Preis** gezahlt: In den einzelnen Gruppen sind **weniger Beobachtungen** – weniger **Freiheitsgrade** (engl. *degrees of freedom*, df).
-</Callout>
+<Modellwechsel />
 
-Folie 194 veranschaulicht das am **reduzierten Datensatz** mit nur 1 oder 6 Personen am Tisch (je vier Rechnungen):
+<div className="v2-ds2-note">
 
-<Columns count={2}>
-<DataChart type="scatter" title="total_bill ~ 1: relativ viel Residualstreuung" source="Folie 194 · Werte aus favstats (Folie 193) rekonstruiert" height={280} tooltip={false} series={[
-  { key: 'alle', name: 'Rechnung', color: 'var(--color-module-blue)', data: [{ x: 1, y: 3.07 }, { x: 2, y: 10.07 }, { x: 3, y: 7.25 }, { x: 4, y: 29.8 }, { x: 5, y: 34.3 }, { x: 6, y: 27.05 }, { x: 7, y: 48.17 }, { x: 8, y: 8.58 }] },
-]} xDomain={[0.5, 8.5]} yDomain={[0, 50]} xLabel="Rechnung" yLabel="total_bill" xTicks={[1, 2, 3, 4, 5, 6, 7, 8].map(v => ({ value: v, label: String(v) }))} referenceLines={[
-  { y: 21.04, label: 'Ø 21,04', labelPosition: 'insideTopRight', color: 'var(--color-module-blue)', dashed: false },
-  { segment: [{ x: 1, y: 3.07 }, { x: 1, y: 21.04 }], color: 'var(--color-module-blue)', dashed: false, strokeWidth: 1 },
-  { segment: [{ x: 2, y: 10.07 }, { x: 2, y: 21.04 }], color: 'var(--color-module-blue)', dashed: false, strokeWidth: 1 },
-  { segment: [{ x: 3, y: 7.25 }, { x: 3, y: 21.04 }], color: 'var(--color-module-blue)', dashed: false, strokeWidth: 1 },
-  { segment: [{ x: 4, y: 29.8 }, { x: 4, y: 21.04 }], color: 'var(--color-module-blue)', dashed: false, strokeWidth: 1 },
-  { segment: [{ x: 5, y: 34.3 }, { x: 5, y: 21.04 }], color: 'var(--color-module-blue)', dashed: false, strokeWidth: 1 },
-  { segment: [{ x: 6, y: 27.05 }, { x: 6, y: 21.04 }], color: 'var(--color-module-blue)', dashed: false, strokeWidth: 1 },
-  { segment: [{ x: 7, y: 48.17 }, { x: 7, y: 21.04 }], color: 'var(--color-module-blue)', dashed: false, strokeWidth: 1 },
-  { segment: [{ x: 8, y: 8.58 }, { x: 8, y: 21.04 }], color: 'var(--color-module-blue)', dashed: false, strokeWidth: 1 },
-]} />
-<DataChart type="scatter" title="total_bill ~ size: relativ wenig(er) Residualstreuung" source="Folie 194 · Werte aus favstats (Folie 193) rekonstruiert" height={280} tooltip={false} series={[
-  { key: 's1', name: 'size = 1', color: 'var(--color-module-orange)', data: [{ x: 1, y: 3.07 }, { x: 2, y: 10.07 }, { x: 3, y: 7.25 }, { x: 8, y: 8.58 }] },
-  { key: 's6', name: 'size = 6', color: 'var(--color-module-blue)', data: [{ x: 4, y: 29.8 }, { x: 5, y: 34.3 }, { x: 6, y: 27.05 }, { x: 7, y: 48.17 }] },
-]} xDomain={[0.5, 8.5]} yDomain={[0, 50]} xLabel="Rechnung" yLabel="total_bill" xTicks={[1, 2, 3, 4, 5, 6, 7, 8].map(v => ({ value: v, label: String(v) }))} referenceLines={[
-  { y: 7.24, label: 'Ø 7,24', labelPosition: 'insideTopRight', color: 'var(--color-module-orange)', dashed: false },
-  { y: 34.83, label: 'Ø 34,83', labelPosition: 'insideTopRight', color: 'var(--color-module-blue)', dashed: false },
-  { segment: [{ x: 1, y: 3.07 }, { x: 1, y: 7.24 }], color: 'var(--color-module-orange)', dashed: false, strokeWidth: 1 },
-  { segment: [{ x: 2, y: 10.07 }, { x: 2, y: 7.24 }], color: 'var(--color-module-orange)', dashed: false, strokeWidth: 1 },
-  { segment: [{ x: 3, y: 7.25 }, { x: 3, y: 7.24 }], color: 'var(--color-module-orange)', dashed: false, strokeWidth: 1 },
-  { segment: [{ x: 8, y: 8.58 }, { x: 8, y: 7.24 }], color: 'var(--color-module-orange)', dashed: false, strokeWidth: 1 },
-  { segment: [{ x: 4, y: 29.8 }, { x: 4, y: 34.83 }], color: 'var(--color-module-blue)', dashed: false, strokeWidth: 1 },
-  { segment: [{ x: 5, y: 34.3 }, { x: 5, y: 34.83 }], color: 'var(--color-module-blue)', dashed: false, strokeWidth: 1 },
-  { segment: [{ x: 6, y: 27.05 }, { x: 6, y: 34.83 }], color: 'var(--color-module-blue)', dashed: false, strokeWidth: 1 },
-  { segment: [{ x: 7, y: 48.17 }, { x: 7, y: 34.83 }], color: 'var(--color-module-blue)', dashed: false, strokeWidth: 1 },
-]} />
-</Columns>
+**Rekonstruktion (Ergänzung).** Aus min, Q1, median, Q3 und max der Folie 193 ergeben sich für je vier Werte eindeutig size = 1: 3,07 / 7,25 / 8,58 / 10,07 und size = 6: 27,05 / 29,80 / 34,30 / 48,17. Die Mittelwerte 7,2425 und 34,83 stimmen mit der Folie überein.
 
-<p className="text-xs text-muted-foreground">Rekonstruktion (Ergänzung): Aus min, Q1, median, Q3 und max der Folie 193 ergeben sich für je vier Werte eindeutig size = 1: 3,07 / 7,25 / 8,58 / 10,07 und size = 6: 27,05 / 29,80 / 34,30 / 48,17. Die Mittelwerte 7,2425 und 34,83 stimmen mit der Folie überein.</p>
+</div>
+
+### Der Rest im vollständigen Datensatz
+
+<GruppenProfil />
+
+<RestBalken />
+
+<div className="v2-ds2-multi">
+<div>
+
+$$\begin{aligned}\sum_{i=1}^{n}(x_i - \bar{x})^2 &= (244-1)\cdot 8{,}902412^2\\ &= 19258{,}46\end{aligned}$$
+
+</div>
+<div>
+
+$$\begin{aligned}\sum_{j=1}^{K}\sum_{i=1}^{n_j}(x_{i,j} - \bar{x}_j)^2 &= \sum_{j=1}^{K}(n_j - 1)\cdot sd_j^2\\ &= 12110{,}54\end{aligned}$$
+
+</div>
+</div>
+
+<div className="v2-ds2-merk">
+
+**Weniger Rest, aber weniger Freiheitsgrade.** Bei der Analyse `total_bill ~ size` ist der **Rest kleiner** als bei `total_bill ~ 1` (12110,54 statt 19258,46). Dafür wird ein **Preis** gezahlt: In den einzelnen Gruppen sind **weniger Beobachtungen** – weniger **Freiheitsgrade** (engl. *degrees of freedom*, df).
+
+</div>
 
 <SourceNote>Analyse von Finanzdaten & Data Science · Kapitel 4.3 · Folien 192–194</SourceNote>
 </section>

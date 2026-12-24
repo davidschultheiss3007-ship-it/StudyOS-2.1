@@ -12,10 +12,14 @@ const GESTURE_REVEAL_TYPES = new Set([
   'table-task', 'transfer', 'explain-graphic', 'fill-in-blank',
 ]);
 
-export function ExamTask({ task, index, showSolutions, revealMode }) {
+export function ExamTask({ task, index, showSolutions, revealMode, paper }) {
   const [localSolutionVisible, setLocalSolutionVisible] = useState(false);
   const solutionVisible = showSolutions || localSolutionVisible;
   const useGestureReveal = revealMode === 'gesture' && GESTURE_REVEAL_TYPES.has(task.type);
+
+  const statement = paper && task.type.endsWith('-choice') && typeof task.task === 'string'
+    ? task.task.split(/ (?=[A-Z]: )/)
+    : task.task;
 
   return (
     <article className="rounded-lg border border-border bg-card p-5">
@@ -31,7 +35,7 @@ export function ExamTask({ task, index, showSolutions, revealMode }) {
       </div>
 
       <div className="mt-3 flex flex-col gap-2 text-sm leading-relaxed text-foreground [&_p]:text-foreground">
-        {renderTextBlock(task.task)}
+        {renderTextBlock(statement)}
       </div>
 
       {task.sourceRef && <p className="mt-2 text-xs text-muted-foreground">{task.sourceRef}</p>}

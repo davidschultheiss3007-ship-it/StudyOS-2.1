@@ -1,0 +1,12 @@
+.v2-qm2-werk { margin-block:2rem; min-width:0; container-type:inline-size }
+.v2-qm2-werk > header { display:flex; flex-wrap:wrap; align-items:baseline; gap:.6rem 1rem; padding:.7rem 0; border-top:2px solid var(--color-module-teal); break-after:avoid }
+.v2-qm2-werk > header span { font-size:.84rem; font-weight:650; color:var(--learning-teal-text) }
+.v2-qm2-werk > header h4 { font-size:1.24rem; font-weight:600; line-height:1.25; color:var(--color-text-primary) }
+.v2-qm2-werk > div { min-width:0; display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:.75rem }
+.v2-qm2-werk > div > * { min-width:0 }
+@container (min-width:52rem) {
+ .v2-qm2-werk > div:has(> :nth-child(2):last-child),.v2-qm2-werk > div:has(> :nth-child(4):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)) }
+ .v2-qm2-werk > div:has(> :nth-child(3):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)) }
+ .v2-qm2-werk > div:has(> :nth-child(3):last-child) > :last-child { grid-column:1/-1 }
+}
+@media print { .v2-qm2-werk { container-type:normal } .v2-qm2-werk > div { display:block } }

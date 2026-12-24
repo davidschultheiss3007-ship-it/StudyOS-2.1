@@ -1,17 +1,38 @@
+import { ContractTimeline, LemonsMarket } from '../components/GovernanceVisuals.jsx';
+import { Entry, Record, Foot, Scenarios, Milestones } from './studio-cf2/Reading.jsx';
+import { Ledger } from './studio-cf2/kit.jsx';
+
 <section id="cfm-pa-finanzierungstheorien">
 
 ## Finanzierungslehre und Institutionen
 
-<DefinitionBox term="Traditionelle Finanzierungslehre" source="Folie 2">
-Wie sollte sich ein Unternehmen **optimal finanzieren**, und welche **Finanzierungsalternativen** bieten sich? Die Auswahl berücksichtigt Herkunft und Fristigkeit, Kapital- und Transaktionskosten, Vorschriften, Kontroll- und Mitspracherechte, Risiken sowie die steuerliche und rechtliche Behandlung.
-</DefinitionBox>
+<div className="v2-cf2-page" data-topic="07">
 
-<CompareCard items={[
+<Entry term="Traditionelle Finanzierungslehre" source="Folie 2">
+Wie sollte sich ein Unternehmen **optimal finanzieren**, und welche **Finanzierungsalternativen** bieten sich? Die Auswahl berücksichtigt Herkunft und Fristigkeit, Kapital- und Transaktionskosten, Vorschriften, Kontroll- und Mitspracherechte, Risiken sowie die steuerliche und rechtliche Behandlung.
+</Entry>
+
+<div className="cf-lens" data-kind="balance">
+
+<div><strong>Finanzierungsformen</strong><span>Welche Mittel stehen zur Verfügung?</span></div>
+<div><strong>Verträge</strong><span>Wer trifft welche Entscheidung mit welchem Wissen?</span></div>
+
+</div>
+
+<div className="cf-spread" style={{ '--ratio': 'minmax(0, 1.6fr) minmax(0, 1fr)' }}>
+
+<div className="cf-cell">
+
+<Scenarios items={[
 {title:'Neoklassische Finanzierungstheorie',accent:'accent',points:['Finanzierungsvorgänge durch Zahlungsströme (Cashflows) beschreiben: Finanzierung als Spiegelbild der Investition.','Kapitalmarkt als zentrale Institution; vollkommener Markt mit unbegrenztem Zugang, Transparenz, einheitlichem Zins und ohne Transaktionskosten.','Risikoscheue Investoren übernehmen Risiken nur bei höherer erwarteter Rendite als bei sicherer Anlage; sie verlangen eine Risikoprämie.','Modelle untersuchen die gerechtfertigte Risikoprämie: Markowitz, CAPM und Modigliani-Miller.']},
 {title:'In der Realität',accent:'warning',points:['Der Kapitalmarkt ist nicht vollkommen; es existieren Intermediäre.','Intermediäre helfen bei Fristen-, Risiko-, Losgrößen- und Informationsproblemen.']}
 ]} />
 
-<Card title="Neue Institutionenökonomie" tone="teal">
+</div>
+
+<div className="cf-cell">
+
+<Record title="Neue Institutionenökonomie" tone="teal">
 
 - Marktteilnehmer handeln mit **Opportunismus**, **begrenzter Rationalität** und **unvollkommenen bzw. asymmetrischen Informationen**.
 - Grundlage sind Austauschbeziehungen zwischen zwei oder mehreren Parteien.
@@ -20,18 +41,27 @@ Wie sollte sich ein Unternehmen **optimal finanzieren**, und welche **Finanzieru
 - Institutionen, die Transaktionen fördern, Kooperationsanreize setzen und Unsicherheit senken, steigern die Wohlfahrt.
 - Für die Finanzwirtschaft besonders relevant: **Principal-Agent-Theorie**.
 
-</Card>
+</Record>
+
+</div>
+
+</div>
+
+</div>
 
 <SourceNote>Corporate Financial Management · Kapitel 2.4 · Folien 1–4 · V26-11-04. Copyrightzeilen 2025; historische Quellenbeschreibung.</SourceNote>
+
 </section>
 
 <section id="cfm-pa-beziehung">
 
 ## Prinzipal und Agent
 
-<DefinitionBox term="Principal-Agent-Beziehung" source="Folie 6">
+<div className="v2-cf2-page" data-topic="07">
+
+<Entry term="Principal-Agent-Beziehung" source="Folie 6">
 Der **Prinzipal überträgt Aufgaben auf einen Agenten**, um sie nicht selbst zu erledigen. Der Agent besitzt einen **Informationsvorsprung**; sein Handeln beeinflusst den eigenen Nutzen und den Nutzen des Prinzipals. Ziel ist ein **Arrangement von Anreizen**, das den Agenten zum Handeln im Interesse des Prinzipals bewegt.
-</DefinitionBox>
+</Entry>
 
 <Diagram title="Auftrag, Leistung und eigene Interessen · Folie 6" minWidth="content" chart={`flowchart LR
 I["Asymmetrische Informationen"]
@@ -46,32 +76,44 @@ A -->|Nutzenmaximierung| A`} source="Topologischer Nachbau der Quellabbildung; g
 
 ### Beispiel der Quelle: Autoreparatur
 
+<div className="cf-lens" data-kind="balance">
+
+<div><strong>Auftraggeber</strong><span>Kann die Qualität nur bedingt beurteilen</span></div>
+<div><strong>Auftragnehmer</strong><span>Hat den Informationsvorsprung</span></div>
+
+</div>
+
 <DataChart type="bar" title="Information about car repair" data={[{person:'Buyer',information:77},{person:'Seller',information:382}]} series={[{key:'information',name:'Informationsniveau (schematisch)'}]} xKey="person" yDomain={[0,524]} yTicks={[]} height={260} tooltip={false} showGrid={false} source="Folie 5 · symbolische Balkengeometrie aus Quellpixeln rekonstruiert: gemeinsame Basis y = 742, Oberkanten ca. 665/360. Keine empirischen Informationsmengen oder erfundenen Skalenwerte; Quellachse ohne Zahlenticks." />
 
-<CompareCard items={[
+<Scenarios items={[
 {title:'Principal / Käufer',accent:'neutral',points:['Weniger Information über die Autoreparatur.','Anreiz im Quellbild: Fix car cheaply – günstig reparieren lassen.']},
 {title:'Agent / Verkäufer',accent:'accent',points:['Mehr Information über die Autoreparatur.','Anreiz im Quellbild: Charge more $$$ – mehr berechnen.']}
 ]} />
 
+</div>
+
 <SourceNote>Corporate Financial Management · Kapitel 2.4 · Folien 5–6. Die illustrative Auto-/Personendekoration entfällt, die Informationsbalken und Anreizzuordnung bleiben nachgebaut. Videoverweis der Folie: <a href="https://www.youtube.com/watch?v=r9pN90skOxs" target="_blank" rel="noreferrer">Principal-Agency-Theory</a>; zum Verständnis ist kein Videoabruf nötig.</SourceNote>
+
 </section>
 
 <section id="cfm-pa-hidden-information">
 
 ## Hidden Information und Adverse Selection
 
-<DefinitionBox term="Hidden Information: vor Vertragsabschluss" source="Folie 7">
-Zwischen Agent (Management) und Investor besteht Informationsasymmetrie. Der Agent gibt Informationen vor Vertragsabschluss nicht preis. Investoren befürchten, **überbewertete Forderungen zu kaufen**. Die Problematik heißt **Adverse Selection**.
-</DefinitionBox>
+<div className="v2-cf2-page" data-topic="07">
 
-<Card title="Was Investoren nicht vollständig wissen">
+<Entry term="Hidden Information: vor Vertragsabschluss" source="Folie 7">
+Zwischen Agent (Management) und Investor besteht Informationsasymmetrie. Der Agent gibt Informationen vor Vertragsabschluss nicht preis. Investoren befürchten, **überbewertete Forderungen zu kaufen**. Die Problematik heißt **Adverse Selection**.
+</Entry>
+
+<Record title="Was Investoren nicht vollständig wissen">
 
 - Geschäftsaussichten der Firma.
 - Unternehmenswert bzw. Wert der Aktiva.
 - Werthaltigkeit verpfändeter Sicherheiten.
 - Weitere Umstände, die die Rentabilität des Investments beeinträchtigen können.
 
-</Card>
+</Record>
 
 ### Das Akerlof’sche Lemons-Modell
 
@@ -82,81 +124,156 @@ P --> R["Verkäufer guter Wagen ziehen sich zurück"]
 R --> L["Übrig bleiben Lemons"]
 L --> M["Marktversagen"]`} source="Inhaltlicher Prozess gemäß Folie 9." />
 
+<LemonsMarket />
+
 Übertragen auf Corporate Finance erklärt dies, **warum gute Unternehmen keinen fairen Zugang zum Kapitalmarkt erhalten**. Folie 10 nennt als Beispiele eine **negative Aktienkursreaktion** und die Finanzierungshierarchie.
 
 <SourceNote>Literaturhinweis der Quellfolie 8: George A. Akerlof (1970), The Market for “Lemons”: Quality Uncertainty and the Market Mechanism, The Quarterly Journal of Economics 84(3), S. 488–500; DOI 10.2307/1879431. Die Folie verweist auf den Wirtschaftsnobelpreis 2001.</SourceNote>
 
-<Timeline events={[
+<div className="cf-lens" data-kind="order">
+
+<div><strong>Vor Vertragsschluss</strong><span>Eigenschaften bleiben verborgen</span></div>
+<div><strong>Auswahl</strong><span>Schlechte Qualität verdrängt gute</span></div>
+<div><strong>Finanzierung</strong><span>Vertrauenswürdige Signale werden wertvoll</span></div>
+
+</div>
+
+<div className="cf-spread" style={{ '--ratio': 'minmax(0, 1fr) minmax(0, 1.6fr)' }}>
+
+<div className="cf-cell">
+
+<Milestones events={[
 {label:'1',title:'Interne Finanzierung'},
 {label:'2',title:'Fremdfinanzierung'},
 {label:'3',title:'Eigenkapitalfinanzierung'}
 ]} />
 
-<Callout type="merksatz" title="Pecking-Order-Hypothese">
-Die Quelle ordnet die Finanzierungswege in der Reihenfolge **interne Finanzierung → Fremdfinanzierung → Eigenkapitalfinanzierung**.
-</Callout>
+</div>
 
-<DataTable caption="Lösungsmöglichkeiten vor Vertragsschluss · Folie 10" columns={[{key:'m',label:'Maßnahme'},{key:'i',label:'Mechanismus der Quelle'}]} rows={[
+<div className="cf-cell">
+
+<Foot type="merksatz" title="Pecking-Order-Hypothese">
+Die Quelle ordnet die Finanzierungswege in der Reihenfolge **interne Finanzierung → Fremdfinanzierung → Eigenkapitalfinanzierung**.
+</Foot>
+
+</div>
+
+</div>
+
+<Ledger caption="Lösungsmöglichkeiten vor Vertragsschluss · Folie 10" columns={[{key:'m',label:'Maßnahme'},{key:'i',label:'Mechanismus der Quelle'}]} rows={[
 {m:'Screening',i:'Qualität durch einen Dritten oder den Prinzipal überprüfen.'},
 {m:'Self Selection',i:'Prinzipal bietet Alternativen; die Auswahl des Agenten ermöglicht eine Qualitätsklassifizierung.'},
 {m:'Signalling',i:'Agent signalisiert durch bestimmte Aktionen die Qualität des Gutes.'}
 ]} />
 
+</div>
+
 <SourceNote>Corporate Financial Management · Kapitel 2.4 · Folien 7–10. Akerlof-Verweis auf Folie 8; Pecking Order und Maßnahmen auf Folie 10.</SourceNote>
+
 </section>
 
 <section id="cfm-pa-hidden-action">
 
 ## Hidden Action und Moral Hazard
 
-<DefinitionBox term="Hidden Action: nach Vertragsabschluss" source="Folie 11">
-Handlungen des Agenten nach Vertragsabschluss sind für den Prinzipal **nicht oder nicht kostenlos beobachtbar**. Es entsteht ein Anreiz, den Informationsvorsprung zum eigenen Vorteil auszunutzen: **Moral Hazard**.
-</DefinitionBox>
+<div className="v2-cf2-page" data-topic="07">
 
-<CompareCard items={[
+<Entry term="Hidden Action: nach Vertragsabschluss" source="Folie 11">
+Handlungen des Agenten nach Vertragsabschluss sind für den Prinzipal **nicht oder nicht kostenlos beobachtbar**. Es entsteht ein Anreiz, den Informationsvorsprung zum eigenen Vorteil auszunutzen: **Moral Hazard**.
+</Entry>
+
+<div className="cf-lens" data-kind="balance">
+
+<div><strong>Monitoring</strong><span>Die Handlung beobachtbar machen</span></div>
+<div><strong>Anreize</strong><span>Die Interessen beider Seiten annähern</span></div>
+
+</div>
+
+<Scenarios items={[
 {title:'Monitoring',accent:'accent',points:['Kontrolle durch Vereinbarung von (Zwischen-)Zielen.']},
 {title:'Bonding',accent:'neutral',points:['Vertragsklauseln.']},
 {title:'Incentives',accent:'positive',points:['Geeignete Anreize setzen, zum Beispiel Prämien.']}
 ]} />
 
-<Columns count={2}>
-<Card title="Signalling in Finanzentscheidungen">
+<div className="cf-spread">
+
+<div className="cf-cell">
+
+<Record title="Signalling in Finanzentscheidungen">
 
 Kapitalstruktur- und Ausschüttungsentscheidungen können Signale senden. Die Quelle verweist dafür auf **Kapitel 5: Finanzierungspolitik**.
 
-</Card>
-<Card title="Wer kontrolliert?" tone="teal">
+</Record>
+
+</div>
+
+<div className="cf-cell">
+
+<Record title="Wer kontrolliert?" tone="teal">
 
 **Großaktionäre und Fremdkapitalgeber** übernehmen Monitoring. Damit leitet die Quelle zur Corporate Governance über.
 
-</Card>
-</Columns>
+</Record>
 
-<Callout type="pitfall" title="Zeitpunkt und Maßnahme zusammen denken">
+</div>
+
+</div>
+
+<ContractTimeline />
+
+<Foot type="pitfall" title="Zeitpunkt und Maßnahme zusammen denken">
 **Hidden Information vor** Vertragsabschluss führt zur Auswahlproblematik. **Hidden Action nach** Vertragsabschluss betrifft das nicht vollständig beobachtbare Handeln.
-</Callout>
+</Foot>
+
+</div>
 
 <SourceNote>Corporate Financial Management · Kapitel 2.4 · Folien 11–12.</SourceNote>
+
 </section>
 
 <section id="cfm-pa-governance">
 
 ## Corporate Governance und Kontrolle
 
-<DefinitionBox term="Corporate Governance: Ordnungsrahmen" source="Welge/Eulerich (2014), nach Folie 13">
+<div className="v2-cf2-page" data-topic="07">
+
+<div className="cf-spread">
+
+<div className="cf-cell">
+
+<Entry term="Corporate Governance: Ordnungsrahmen" source="Welge/Eulerich (2014), nach Folie 13">
 Der faktische und rechtliche Ordnungsrahmen eines Unternehmens soll eine gute und ordnungsgemäße **Unternehmensführung, -kontrolle und -überwachung** im Sinne aller **Shareholder und Stakeholder** gewährleisten und unterstützen.
-</DefinitionBox>
+</Entry>
 
-<DefinitionBox term="Corporate Governance: Führung und Kontrolle" source="Swiss Code of Best Practice for Corporate Governance (2002), nach Folie 13">
+</div>
+
+<div className="cf-cell">
+
+<Entry term="Corporate Governance: Führung und Kontrolle" source="Swiss Code of Best Practice for Corporate Governance (2002), nach Folie 13">
 Auf das Aktionärsinteresse ausgerichtete Grundsätze streben unter Wahrung von **Entscheidungsfähigkeit und Effizienz** auf der obersten Unternehmensebene **Transparenz** und ein **ausgewogenes Verhältnis von Führung und Kontrolle** an.
-</DefinitionBox>
+</Entry>
 
-<Columns count={2}>
-<Card title="Kapitalmarktziel" tone="accent">Shareholder Value erhöhen, zum Beispiel durch eine Kursprämie am Kapitalmarkt.</Card>
-<Card title="Verantwortungsziel">Soziale Verantwortung im globalen, gemeinwirtschaftlichen Sinn schaffen.</Card>
-</Columns>
+</div>
 
-<DataTable caption="Wesentliche Bestandteile im Skript · Folie 14" columns={[{key:'b',label:'Bestandteil'},{key:'i',label:'Inhalt der Quelle'}]} rows={[
+</div>
+
+<div className="cf-spread">
+
+<div className="cf-cell">
+
+<Record title="Kapitalmarktziel" tone="accent">Shareholder Value erhöhen, zum Beispiel durch eine Kursprämie am Kapitalmarkt.</Record>
+
+</div>
+
+<div className="cf-cell">
+
+<Record title="Verantwortungsziel">Soziale Verantwortung im globalen, gemeinwirtschaftlichen Sinn schaffen.</Record>
+
+</div>
+
+</div>
+
+<Ledger caption="Wesentliche Bestandteile im Skript · Folie 14" columns={[{key:'b',label:'Bestandteil'},{key:'i',label:'Inhalt der Quelle'}]} rows={[
 {b:'Rechte und Pflichten der Aktionäre',i:'Institutionelle und private Anleger gleich behandeln; One share – one vote.'},
 {b:'Übernahmeangebote',i:'Allein die Aktionäre entscheiden über Annahme oder Ablehnung; Vorstand und Aufsichtsrat legen Chancen und Risiken dar.'},
 {b:'Regelmäßige Kommunikation',i:'Vorstand und Aufsichtsrat kommunizieren einschließlich Risikolage und Risikomanagement.'},
@@ -164,19 +281,32 @@ Auf das Aktionärsinteresse ausgerichtete Grundsätze streben unter Wahrung von 
 {b:'Interessenkonflikte',i:'Vorstand legt sie offen; Wettbewerbsverbot, externe Organfunktionen bedürfen der Zustimmung des Aufsichtsrats.'}
 ]} />
 
+<div className="cf-lens" data-kind="order">
+
+<div><strong>Eigentümer</strong><span>Entscheidungen delegieren</span></div>
+<div><strong>Leitung</strong><span>Handlungsspielraum nutzen</span></div>
+<div><strong>Kontrolle</strong><span>Interessenkonflikte begrenzen</span></div>
+
+</div>
+
 ### Kontrolle durch Fremdkapitalgeber
 
-<CompareCard items={[
+<Scenarios items={[
 {title:'Potenzial der Hausbankenkontrolle',accent:'positive',points:['Finanzierende Hausbanken können Manager disziplinieren.','Skaleneffekte bei der Kontrolle und gute Informationsbasis durch Offenlegungspflichten der Kreditnehmer.','Besonders relevant bei künftigem Fremdkapitalbedarf oder zusätzlichem Eigenkapitalinvestment des Kreditinstituts.']},
 {title:'Anreizgrenzen und Konflikte',accent:'warning',points:['Verstärkte Kontrolle wird für den Gläubiger erst bei wachsender Gefahr ökonomischen Misserfolgs attraktiver.','Eigner-Gläubiger-Konflikte, etwa in der Ausschüttungspolitik.','Querverweis des Skripts auf Kapitel 5: Finanzierungspolitik.']}
 ]} />
 
+</div>
+
 <SourceNote>Corporate Financial Management · Kapitel 2.4 · Folien 13–15. Definitionen und Governance-Bestandteile geben den Quellenstand wieder; keine aktualisierte Rechtsauskunft.</SourceNote>
+
 </section>
 
 <section id="cfm-pa-finanzmaerkte">
 
 ## Finanzmärkte und Kapitalmärkte
+
+<div className="v2-cf2-page" data-topic="07">
 
 <Diagram title="Finanzmarktstruktur · Folie 16" minWidth="content" chart={`flowchart TD
 F["Finanzmärkte"] --> G["Geldmärkte"]
@@ -189,8 +319,11 @@ A --> D["Fremdkapitalmärkte"]
 O --> AK["Aktienmärkte"]
 O --> AN["Anleihenmärkte"]`} source="Topologischer Nachbau · Pape (2023), S. 12 und 14, nach Quelle." />
 
-<Columns count={2}>
-<Card title="Marktteilnehmer">
+<div className="cf-spread">
+
+<div className="cf-cell">
+
+<Record title="Marktteilnehmer">
 
 - Kreditinstitute.
 - Fondsgesellschaften.
@@ -198,15 +331,23 @@ O --> AN["Anleihenmärkte"]`} source="Topologischer Nachbau · Pape (2023), S. 1
 - Unternehmen.
 - Private und öffentliche Haushalte.
 
-</Card>
-<Card title="Funktionen der Finanzmärkte" tone="accent">
+</Record>
+
+</div>
+
+<div className="cf-cell">
+
+<Record title="Funktionen der Finanzmärkte" tone="accent">
 
 - Finanzielle Mittel **beschaffen**: Kapitalnehmer.
 - Finanzielle Mittel **anlegen**: Kapitalgeber.
 - Finanzielle Risiken **übernehmen und absichern**.
 
-</Card>
-</Columns>
+</Record>
+
+</div>
+
+</div>
 
 <Diagram title="Unternehmen und Kapitalmärkte · Folie 16" minWidth="content" chart={`flowchart LR
 U["Unternehmen"] -->|Erwartete Rendite| K["Kapitalmärkte"]
@@ -214,28 +355,59 @@ K -->|Kapitalbereitstellung| U
 U -.->|Informationen über Strategien und Erfolg| K
 K -.->|Informationen über Preise und Risiken| U`} source="Beide Zahlungs-/Leistungsrichtungen und beide Informationsrichtungen der Quelle; Pape (2023), S. 14." />
 
-<Callout type="merksatz" title="Drei Funktionen des Kapitalmarkts">
+<Foot type="merksatz" title="Drei Funktionen des Kapitalmarkts">
 **Allokationsfunktion**, **Bewertungsfunktion** und **Informationsfunktion**.
-</Callout>
+</Foot>
 
-<CompareCard items={[
+<div className="cf-lens" data-kind="balance">
+
+<div><strong>Primärmarkt</strong><span>Erstplatzierung beim Anleger</span></div>
+<div><strong>Sekundärmarkt</strong><span>Handel bereits ausgegebener Titel</span></div>
+
+</div>
+
+<div className="cf-spread">
+
+<div className="cf-cell">
+
+<Scenarios items={[
 {title:'Organisierter Kapitalmarkt',accent:'accent',points:['Wertpapierbörsen.','Standardisierte Wertpapiere.','Grundsätzlich hohe Fungibilität: Anteile theoretisch jederzeit zu geringen Transaktionskosten handelbar.']},
 {title:'Nicht organisierter / freier Kapitalmarkt',accent:'neutral',points:['Zum Beispiel Kredit- und Beteiligungstransaktionen.','Alle längerfristigen Finanzierungstransaktionen außerhalb des organisierten Kapitalmarkts.','Keine Standardisierung; hohe Transaktionskosten.']}
 ]} />
 
-<CompareCard items={[
+</div>
+
+<div className="cf-cell">
+
+<Scenarios items={[
 {title:'Primärmarkt / Emissionsmarkt',accent:'positive',points:['Neu herausgegebene Wertpapiere werden Investoren angeboten.','Mittelbereitstellungsfunktion.']},
 {title:'Sekundärmarkt / Zirkulationsmarkt',accent:'neutral',points:['Ersterwerber verkaufen neu emittierte Wertpapiere an neue Anleger weiter.']}
 ]} />
 
+</div>
+
+</div>
+
+</div>
+
 <SourceNote>Corporate Financial Management · Kapitel 2.4 · Folien 16–18 · Folie 16: Pape (2023), S. 12 und 14.</SourceNote>
+
 </section>
 
 <section id="cfm-pa-finanzierungsformen">
 
 ## Finanzierungsformen systematisieren
 
-<DataTable caption="Vier Kriterien der Quellübersicht · Folie 19" columns={[{key:'k',label:'Kriterium'},{key:'a',label:'Ausprägungen'}]} rows={[
+<div className="v2-cf2-page" data-topic="07">
+
+<div className="cf-lens" data-kind="balance">
+
+<div><strong>Mittelherkunft</strong><span>Innen oder außen?</span></div>
+<div><strong>Rechtsstellung</strong><span>Eigen- oder Fremdkapital?</span></div>
+
+</div>
+
+<Ledger caption="Vier Kriterien der Quellübersicht · Folie 19" columns={[{key:'k',label:'Kriterium'},{key:'a',label:'Ausprägungen'}]} rows={[
 {k:'Finanzierungsanlass',a:'Gründungsfinanzierung; Wachstumsfinanzierung; Finanzierung in der Reifephase; Refinanzierung; Sanierungsfinanzierung.'},
 {k:'Kapitalüberlassungsdauer',a:'Kurzfristig: bis 1 Jahr; mittelfristig: 1 bis 5 Jahre; langfristig: ab 5 Jahre (Grenzformulierungen der Quelle).'},
 {k:'Finanzmittelherkunft',a:'Außenfinanzierung; Innenfinanzierung.'},
@@ -256,9 +428,12 @@ UI["Finanzierung aus dem Umsatzprozess"] --> UI2["Einbehaltung von Gewinnen<br/>
 VI["Finanzierung aus Vermögensumschichtung"] --> VI2["Desinvestitionen<br/>Reduzierung der Kapitalbindung<br/>Sale-and-Lease-Back"]
 end`} source="Vollständiger Gruppen-/Instrumentenbaum; Pape (2018), S. 35 und 37, nach Quelle. Außenfinanzierung ist im Skript hervorgehoben." />
 
-<Callout type="pitfall" title="Zwei Kriterien nicht vermischen">
+<Foot type="pitfall" title="Zwei Kriterien nicht vermischen">
 **Außenfinanzierung** bezeichnet die Mittelherkunft. Sie kann **Eigenkapital, Hybridkapital oder Fremdkapital** umfassen; sie ist nicht gleichbedeutend mit Fremdfinanzierung.
-</Callout>
+</Foot>
+
+</div>
 
 <SourceNote>Corporate Financial Management · Kapitel 2.4 · Folie 19 · Pape (2018), S. 35 und 37. Grenzwerte und Instrumentenzuordnung wie im Skript.</SourceNote>
+
 </section>

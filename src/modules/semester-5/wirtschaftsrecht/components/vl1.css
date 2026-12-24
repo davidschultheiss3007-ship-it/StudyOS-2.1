@@ -1,0 +1,115 @@
+/* Vorlesung 1 · Statusweg */
+
+.wr1-dot {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 999px;
+  background: var(--color-text-muted);
+}
+
+.wr1-dot--act, .wr1-weg__item--act { --wr1-c: var(--color-accent); }
+.wr1-dot--reg, .wr1-weg__item--reg { --wr1-c: var(--color-module-teal); }
+.wr1-dot--form, .wr1-weg__item--form { --wr1-c: var(--color-module-purple); }
+.wr1-dot--trust, .wr1-weg__item--trust { --wr1-c: var(--color-warning); }
+.wr1-dot--none, .wr1-weg__item--none { --wr1-c: var(--color-text-muted); }
+
+.wr1-dot { background: var(--wr1-c); }
+
+.wr1-weg__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+.wr1-weg__list::before {
+  content: '';
+  position: absolute;
+  left: 6.35rem;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  border-left: 2px solid var(--learning-inset-border);
+}
+
+.wr1-weg__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5.6rem 1.5rem minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: start;
+  padding: 0.35rem 0;
+  transition: opacity var(--transition-fast);
+}
+
+.wr1-weg__item.is-dim {
+  opacity: 0.35;
+}
+
+.wr1-weg__station {
+  padding-top: 0.55rem;
+  text-align: right;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.wr1-weg__marker {
+  justify-self: center;
+  margin-top: 0.6rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 999px;
+  border: 3px solid var(--color-bg-card);
+  background: var(--wr1-c);
+  box-shadow: 0 0 0 1px var(--wr1-c);
+  z-index: 1;
+}
+
+.wr1-weg__body {
+  display: grid;
+  grid-template-columns: minmax(9rem, 0.8fr) 11.5rem minmax(0, 1.4fr);
+  gap: 0.2rem 0.9rem;
+  align-items: baseline;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--learning-inset-border);
+  border-radius: var(--radius-md);
+  background: var(--learning-inset-bg);
+  font-size: var(--font-size-sm);
+}
+
+.wr1-weg__art {
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.wr1-weg__norm {
+  font-weight: 600;
+  hyphens: auto;
+  overflow-wrap: normal;
+  color: var(--wr1-c);
+  filter: saturate(1.1);
+}
+
+.wr1-weg__item--none .wr1-weg__norm,
+.wr1-weg__item--trust .wr1-weg__norm {
+  color: var(--color-text-secondary);
+}
+
+.wr1-weg__effect {
+  color: var(--color-text-secondary);
+}
+
+.wr1-weg__kind {
+  grid-column: 1 / -1;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 640px) {
+  .wr1-weg__list::before { left: 0.7rem; }
+  .wr1-weg__item { grid-template-columns: 1.5rem minmax(0, 1fr); }
+  .wr1-weg__station { grid-column: 2; grid-row: 1; text-align: left; padding: 0; }
+  .wr1-weg__marker { grid-column: 1; grid-row: 1 / span 2; }
+  .wr1-weg__body { grid-column: 2; grid-template-columns: 1fr; }
+}

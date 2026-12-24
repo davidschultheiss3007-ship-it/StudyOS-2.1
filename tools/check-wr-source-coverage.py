@@ -37,6 +37,17 @@ def page_numbers(label):
     return result
 
 
+def paragraph(n):
+    parts = [n['norm'], n['heading'], *n['text']]
+    if n['defs']:
+        parts.append('Tatbestandsmerkmale und Definitionen')
+        parts.extend('– ' + k + (': ' + v if v else '') for k, v in n['defs'])
+    for key, label in [('refs', 'Wichtige Verweise'), ('purpose', 'Sinn und Zweck, Wissenswertes'), ('used', 'Gebraucht in')]:
+        if n[key]:
+            parts.append(label + ': ' + n[key])
+    return normalize(' '.join(parts))
+
+
 def main():
     report = []
     lecture_sources = [] if '--reference-only' in sys.argv else sorted(SOURCE.glob('Vorlesung*.pdf'))
@@ -55,11 +66,17 @@ def main():
         assert not covered - set(range(1, len(doc) + 1)), f'{topic_file}: out-of-bounds page labels'
         report.append({'lecture': number, 'pdf': pdf.name, 'pages': len(doc), 'sourceStations': len(stations), 'coveredStations': len(stations & topic_stations)})
 
-    # Compare every source norm with its generated static Card independently.
+    # Compare every source norm with its rendered fields, including definition order.
     companion = pymupdf.open(SOURCE / 'Wirtschaftsrecht_2_Relevante_Gesetzestexte_Definitionen.pdf')
     reference = (ROOT / '09-wr-gesetzestexte-und-definitionen.mdx').read_text(encoding='utf-8')
     cards = re.findall(r'<Card title=\{("(?:\\.|[^"\\])*")\}>(.*?)</Card>', reference, re.S)
-    assert len(cards) == 347, f'Expected introduction + 346 norms, got {len(cards)}'
+    assert len(cards) == 1, 'Expected one introduction'
+    js = (ROOT.parent / 'components/normen.data.js').read_text(encoding='utf-8')
+    data = json.loads(js[js.index('['):js.rindex(']') + 1])
+    assert re.findall(r'<NormSection id="([^"]+)"', reference) == [s['id'] for s in data]
+    norms = [n for s in data for n in s['norms']]
+    assert len(norms) == 346 and sum(len(n['defs']) for n in norms) == 803
+    assert any(n['norm'] == '§ 34 GG' and n.get('notes') for n in norms)
     card_index = 0
     for page in range(9, 357):
         if page == 321:
@@ -73,11 +90,14 @@ def main():
             text += '\n' + '\n'.join(continuation[:-1])
         if page != 9:
             text = text[text.index('§ '):]
-        heading, body = cards[card_index]
-        fragments = []
-        for match in re.finditer(r'\{("(?:\\.|[^"\\])*")\}|<h4>(.*?)</h4>', body, re.S):
-            fragments.append(json.loads(match[1]) if match[1] else match[2])
-        rendered = normalize(' '.join([json.loads(heading)] + fragments))
+        if page == 9:
+            heading, body = cards[card_index]
+            rendered = normalize('1 ' + json.loads(heading) + ' ' + body.split('<SourceNote>')[0].replace('**', ''))
+        else:
+            entry = norms[card_index - 1]
+            assert int(re.search(r'\d+', entry['page'])[0]) == page
+            assert sorted({int(x) for x in re.findall(r'Vorlesung (\d+)', entry['used'] or '')}) == entry['lectures']
+            rendered = paragraph(entry)
         assert normalize(text) == rendered, f'Companion text differs on PDF page {page}'
         card_index += 1
     result = {'result': 'PASS', 'lecturePages': sum(row['pages'] for row in report),

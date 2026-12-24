@@ -1,0 +1,145 @@
+/* Industrieökonomik, Teile 6 bis 9. Alles liegt unter .v2-io1. */
+.v2-io1 {
+  --io-1: var(--color-on-accent-subtle);
+  --io-2: var(--color-on-success-subtle);
+  --io-w: var(--color-on-warning-subtle);
+  --io-b: var(--color-on-error-subtle);
+  --io-soft: var(--color-text-secondary);
+  --io-line: var(--color-border-strong);
+  --io-serif: Georgia, 'Times New Roman', serif;
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-size: .95rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+.v2-io1 p { margin: 0; }
+.v2-io1 p + p { margin-top: .7rem; }
+
+/* Mathematik */
+.v2-io1-m { white-space: nowrap; }
+.v2-io1-eq { min-width: 0; max-width: 100%; }
+.v2-io1-eq__scroll { padding-block: .3rem; overflow-y: hidden; }
+.v2-io1-eq .katex-display { margin: 0; padding-inline: .1rem; }
+.v2-io1-eq.is-gross .katex { font-size: 1.4em; }
+.v2-io1-eq.is-links .katex-display, .v2-io1-eq.is-links .katex-display > .katex { text-align: left; }
+
+/* Seitenaufbau */
+.v2-io1-feld { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+.v2-io1-feld > * { min-width: 0; }
+.v2-io1-lead { max-width: 64ch; font-size: 1.0625rem; line-height: 1.7; color: var(--io-soft); }
+.v2-io1-kern { padding-block: .4rem; max-width: 50rem; }
+.v2-io1-kern > div { font-family: var(--io-serif); font-size: clamp(1.2rem, 2.3vw, 1.55rem); line-height: 1.42; letter-spacing: -.01em; }
+.v2-io1-kern > div p { line-height: inherit; color: var(--color-text-primary); }
+.v2-io1-kern__von { margin-bottom: .35rem !important; font-size: .82rem; font-weight: 600; color: var(--io-soft); }
+.v2-io1-rand { display: grid; gap: .25rem 1.5rem; padding-top: .75rem; border-top: 1px dashed var(--io-line); font-size: .875rem; line-height: 1.6; color: var(--io-soft); }
+.v2-io1-rand p { line-height: inherit; }
+.v2-io1-rand__titel { font-weight: 600; color: var(--io-w); }
+.v2-io1-rand__text { max-width: 76ch; }
+.v2-io1-folie { margin-left: .55rem; font-size: .76rem; font-weight: 400; font-variant-numeric: tabular-nums; color: var(--color-text-muted); white-space: nowrap; }
+
+/* Abbildungen stehen direkt auf dem Blatt */
+.v2-io1-abb { margin: 0; }
+.v2-io1-abb__titel { margin-bottom: .55rem; font-size: .95rem; font-weight: 600; line-height: 1.4; }
+.v2-io1-abb__bild { max-width: var(--v2-io1-breite, 100%); }
+.v2-io1-abb__notiz { margin-top: .5rem !important; max-width: 72ch; font-size: .78rem; line-height: 1.5; color: var(--color-text-muted); }
+.v2-io1-svg { display: block; width: 100%; height: auto; font-family: var(--font-family); }
+
+/* Rechenweg */
+.v2-io1-weg { list-style: none; margin: 0; padding: 0; }
+.v2-io1-schritt { position: relative; display: grid; gap: .35rem 1.75rem; padding: .9rem 0 .9rem 1.6rem; }
+.v2-io1-schritt::before { content: ''; position: absolute; left: .3rem; top: 0; bottom: 0; width: 1px; background: var(--io-line); }
+.v2-io1-schritt:first-child::before { top: 1.4rem; }
+.v2-io1-schritt:last-child::before { bottom: calc(100% - 1.4rem); }
+.v2-io1-schritt::after { content: ''; position: absolute; left: 0; top: 1.25rem; width: .65rem; height: .65rem; border-radius: 50%; border: 2px solid var(--io-soft); background: var(--learning-sheet-bg); }
+.v2-io1-schritt.is-ziel::after { background: var(--color-accent); border-color: var(--color-accent); }
+.v2-io1-schritt.is-bruch::after { border-radius: 2px; border-color: var(--color-warning); background: var(--color-warning); }
+.v2-io1-schritt__tun { font-size: .9rem; font-weight: 500; line-height: 1.45; padding-top: .15rem; }
+.v2-io1-schritt__nr { margin-right: .45rem; font-variant-numeric: tabular-nums; color: var(--io-1); }
+.v2-io1-schritt__zeile { min-width: 0; }
+.v2-io1-schritt__text { font-size: .875rem; color: var(--io-soft); max-width: 68ch; }
+.v2-io1-schritt.is-ziel .v2-io1-schritt__zeile { padding: .5rem .9rem; border-radius: .6rem; background: var(--color-accent-subtle); }
+
+/* Zuordnungsreihen: Bild, Bedingung und Folge auf einer Linie */
+.v2-io1-reihen { list-style: none; margin: 0; padding: 0; }
+.v2-io1-reihe { padding: 1rem 0; border-top: 1px solid var(--io-line); }
+.v2-io1-reihe:first-child { border-top: 0; padding-top: 0; }
+.v2-io1-reihe__kopf { font-weight: 600; line-height: 1.35; margin-bottom: .3rem !important; }
+.v2-io1-reihe ul { margin-top: .3rem; }
+.v2-io1-anteil { display: flex; height: 1.65rem; margin: .5rem 0; border-radius: .35rem; overflow: hidden; font-size: .78rem; font-weight: 600; line-height: 1.65rem; }
+.v2-io1-anteil > span { padding-inline: .6rem; white-space: nowrap; overflow: hidden; }
+.v2-io1-anteil > .u1 { background: color-mix(in srgb, var(--color-accent) 22%, var(--learning-sheet-bg)); }
+.v2-io1-anteil > .u2 { background: color-mix(in srgb, var(--color-success) 24%, var(--learning-sheet-bg)); }
+.v2-io1-anteil > span + span { border-left: 2px solid var(--learning-sheet-bg); }
+
+/* Streifen: Folge von Zuständen mit gemeinsamer Zeichnung */
+.v2-io1-streifen { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.v2-io1-streifen > li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .9rem; align-items: start; font-size: .9rem; line-height: 1.5; }
+.v2-io1-streifen__kopf { font-weight: 600; line-height: 1.35; margin-bottom: .25rem !important; }
+.v2-io1-streifen__text { color: var(--io-soft); }
+
+/* Gleichung in Worten */
+.v2-io1-rechnung { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem 1rem; }
+.v2-io1-rechnung > div { display: grid; }
+.v2-io1-rechnung .was { font-size: .8rem; line-height: 1.35; color: var(--io-soft); }
+.v2-io1-rechnung .wert { font-family: var(--io-serif); font-size: clamp(1.4rem, 3.5vw, 2.1rem); line-height: 1.25; font-variant-numeric: tabular-nums; }
+.v2-io1-rechnung .op { padding-bottom: 1.25rem; font-size: 1.4rem; color: var(--io-soft); }
+
+/* Vergleichstafel: waagerechte Lesart, keine Kästen */
+.v2-io1-tafel { width: 100%; border-collapse: collapse; font-size: .9rem; line-height: 1.5; }
+.v2-io1-tafel caption { caption-side: top; text-align: left; font-weight: 600; font-size: .95rem; padding-bottom: .6rem; }
+.v2-io1-tafel th, .v2-io1-tafel td { padding: .7rem 1rem .7rem 0; text-align: left; vertical-align: top; border-top: 1px solid var(--io-line); font-variant-numeric: tabular-nums; }
+.v2-io1-tafel thead th { border-top: 0; font-size: .82rem; font-weight: 600; color: var(--io-soft); vertical-align: bottom; }
+.v2-io1-tafel tbody th { font-weight: 600; }
+.v2-io1-tafel .is-an { background: var(--color-accent-subtle); padding-left: .7rem; }
+
+.v2-io1-tafel .v2-io1-m { white-space: normal; }
+p.v2-io1 { margin: 0; max-width: 72ch; color: var(--io-soft); }
+
+/* Rollen- und Zustandsfarben */
+.v2-io1-u1 { color: var(--io-1); font-weight: 600; }
+.v2-io1-u2 { color: var(--io-2); font-weight: 600; }
+.v2-io1-kopf { font-weight: 600; font-size: 1.02rem; line-height: 1.35; margin-bottom: .35rem !important; }
+.v2-io1-klein { font-size: .875rem; line-height: 1.55; color: var(--io-soft); }
+.v2-io1-klausur { display: inline-block; margin-inline: .15rem .4rem; padding: .05rem .45rem; border-radius: .3rem; font-family: var(--font-family); font-size: .72rem; font-weight: 600; line-height: 1.5; letter-spacing: 0; white-space: nowrap; background: var(--learning-purple-surface); color: var(--learning-purple-text); }
+
+@media (max-width: 859px) {
+  /* Operator links, Glied rechts: kein Rechenzeichen steht allein am Zeilenende */
+  .v2-io1-rechnung { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); align-items: start; gap: .5rem .75rem; }
+  .v2-io1-rechnung > div { grid-column: 2; }
+  .v2-io1-rechnung .op { grid-column: 1; padding-bottom: 0; line-height: 1.25; }
+  .v2-io1-tafel.is-stapel, .v2-io1-tafel.is-stapel tbody, .v2-io1-tafel.is-stapel tr, .v2-io1-tafel.is-stapel td, .v2-io1-tafel.is-stapel tbody th { display: block; }
+  .v2-io1-tafel.is-stapel thead { display: none; }
+  .v2-io1-tafel.is-stapel tr { padding-block: .8rem; border-top: 1px solid var(--io-line); }
+  .v2-io1-tafel.is-stapel tbody th, .v2-io1-tafel.is-stapel td { border: 0; padding: .15rem 0; }
+  .v2-io1-tafel.is-stapel tbody th { font-size: 1rem; }
+  .v2-io1-tafel.is-stapel td[data-k]::before { content: attr(data-k); display: block; font-size: .78rem; font-weight: 600; color: var(--color-text-muted); }
+  .v2-io1-tafel.is-stapel .is-an { padding: .4rem .7rem; border-radius: .4rem; }
+}
+
+@media (min-width: 860px) {
+  .v2-io1-feld { gap: 2rem 3.25rem; }
+  .v2-io1-feld.is-gleich { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v2-io1-feld.is-links { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .v2-io1-feld.is-rechts { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+  .v2-io1-feld.is-drei { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .v2-io1-feld.is-mitte { align-items: center; }
+  .v2-io1-rand { grid-template-columns: 13rem minmax(0, 1fr); }
+  .v2-io1-feld .v2-io1-rand, .v2-io1-rand:not(:has(.v2-io1-rand__titel)) { grid-template-columns: minmax(0, 1fr); }
+  .v2-io1-schritt { grid-template-columns: 14rem minmax(0, 1fr); align-items: center; }
+  .v2-io1-schritt::after { top: calc(50% - .32rem); }
+  .v2-io1-schritt:first-child::before { top: 50%; }
+  .v2-io1-schritt:last-child::before { bottom: 50%; }
+  .v2-io1-feld .v2-io1-schritt { grid-template-columns: minmax(0, 1fr); }
+  .v2-io1-feld .v2-io1-schritt::after { top: 1.25rem; }
+  .v2-io1-feld .v2-io1-schritt:first-child::before { top: 1.4rem; }
+  .v2-io1-feld .v2-io1-schritt:last-child::before { bottom: calc(100% - 1.4rem); }
+  .v2-io1-streifen { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .v2-io1-streifen > li { grid-template-columns: minmax(0, 1fr); align-content: start; gap: .6rem; }
+}
+
+@media print {
+  .v2-io1-abb, .v2-io1-schritt, .v2-io1-reihe, .v2-io1-streifen > li, .v2-io1-tafel tr { break-inside: avoid; }
+  .v2-io1-eq__scroll { overflow: visible; }
+  .v2-io1-svg { min-width: 0 !important; max-height: 180mm; }
+}

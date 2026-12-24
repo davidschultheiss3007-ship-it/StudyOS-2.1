@@ -28,6 +28,12 @@ export function getExamTaskCount(exam) {
   return getExamTasks(exam).length;
 }
 
+export function getWorkload(exam) {
+  // Leadership cases include a shared reading section and three alternative scenarios.
+  if (exam.id.startsWith('ml-probecase-')) return 'Einlesen und 1 von 3 Szenarien bearbeiten';
+  return `${getExamTaskCount(exam)} Aufgaben`;
+}
+
 export function getExamTotalPoints(exam) {
   return exam.totalPoints
     ?? (exam.sections ?? []).reduce((sum, section) => sum + (section.points ?? 0), 0)

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 
-function TopicLink({ direction, moduleId, topic }) {
+function TopicLink({ direction, moduleId, topic, subjectLabels }) {
   if (!topic) return <span aria-hidden="true" />;
   const isPrev = direction === 'prev';
   return (
@@ -11,7 +11,7 @@ function TopicLink({ direction, moduleId, topic }) {
     >
       {isPrev && <ArrowLeft className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />}
       <span className={`flex min-w-0 flex-col ${isPrev ? '' : 'ml-auto text-right'}`}>
-        <span className="text-xs text-muted-foreground">{isPrev ? 'Vorheriges Topic' : 'Nächstes Topic'}</span>
+        <span className="text-xs text-muted-foreground">{isPrev ? 'Vorheriges' : 'Nächstes'} {subjectLabels ? 'Thema' : 'Topic'}</span>
         <span className="truncate font-medium text-foreground">{topic.title}</span>
       </span>
       {!isPrev && <ArrowRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />}
@@ -19,15 +19,15 @@ function TopicLink({ direction, moduleId, topic }) {
   );
 }
 
-export function TopicNavigation({ moduleId, prevTopic, nextTopic, position = 'bottom' }) {
+export function TopicNavigation({ moduleId, prevTopic, nextTopic, position = 'bottom', subjectLabels = false }) {
   return (
     <nav
       className="flex flex-col gap-3 sm:flex-row"
       aria-label={`Topic-Navigation ${position === 'top' ? 'oben' : 'unten'}`}
     >
-      <TopicLink direction="prev" moduleId={moduleId} topic={prevTopic} />
+      <TopicLink subjectLabels={subjectLabels} direction="prev" moduleId={moduleId} topic={prevTopic} />
       {nextTopic ? (
-        <TopicLink direction="next" moduleId={moduleId} topic={nextTopic} />
+        <TopicLink subjectLabels={subjectLabels} direction="next" moduleId={moduleId} topic={nextTopic} />
       ) : (
         <Link
           to={`/quiz/${moduleId}`}

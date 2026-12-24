@@ -1,3 +1,4 @@
+import { ReadingWindow } from './ReadingWindow.jsx';
 import { useId } from 'react';
 
 // Schematic economics diagram (price–quantity space) drawn as inline SVG.
@@ -52,7 +53,7 @@ export function EconDiagram({
   return (
     <figure className="my-2 overflow-hidden rounded-xl border border-border bg-card">
       {title && <figcaption className="border-b border-border px-4 py-2.5 text-sm font-medium text-foreground">{title}</figcaption>}
-      <div className="overflow-x-auto p-4">
+      <ReadingWindow drawing className="overflow-x-auto p-4">
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={alt ?? title} className="block h-auto w-full" style={{ minWidth }}>
           <defs>
             <marker id={`${uid}-arrow`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -120,7 +121,7 @@ export function EconDiagram({
               stroke="var(--color-bg-card)" strokeWidth="3" paintOrder="stroke">{n.text}</text>
           ))}
         </svg>
-      </div>
+      </ReadingWindow>
       {source && <p className="border-t border-border px-4 py-2 text-xs italic text-muted-foreground">Quelle: {source}</p>}
     </figure>
   );

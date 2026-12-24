@@ -1,0 +1,86 @@
+/* Prüfungsgespräch, Literatur und Fallvergleich */
+.v2-ml2-daten { overflow-wrap:anywhere; hyphens:auto }
+.v2-ml2-daten,.v2-ml2-pruefung,.v2-ml2-werkgruppe,.v2-ml2-auftrag,.v2-ml2-auswertung { container-type:inline-size }
+.v2-ml2-daten figcaption,.v2-ml2-transfer figcaption { font-weight:640; color:var(--v-ink); padding:.75rem 0 }
+.v2-ml2-register section,.v2-ml2-firma,.v2-ml2-these { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,3fr); gap:1.25rem; padding:1rem 0; border-top:1px solid var(--v-line) }
+.v2-ml2-register h5,.v2-ml2-lesestueck h5,.v2-ml2-position h5,.v2-ml2-etappen h5,.v2-ml2-werkgruppe h5,.v2-ml2-kalender h5 { font:650 1.02rem/1.35 var(--font-family); color:var(--v-ink); margin:0 0 .45rem }
+.v2-ml2-register small,.v2-ml2-register dt,.v2-ml2-lesestueck h5 small,.v2-ml2-firma dt,.v2-ml2-werkgruppe small { display:block; font-size:.785rem; color:var(--v-sec); line-height:1.4; margin-bottom:.35rem; font-weight:500 }
+.v2-ml2-register section dl,.v2-ml2-firma dl,.v2-ml2-position,.v2-ml2-spalten,.v2-ml2-kalender,.v2-ml2-massstab,.v2-ml2-transfer ol,.v2-ml2-rentabilitaet,.v2-ml2-auswertung { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)) }
+.v2-ml2-register :is(section[data-focus],section[data-focus] h5),.v2-ml2-register h5 a,.v2-ml2-firma a { color:var(--v-tone-text) }
+.v2-ml2-register h5 a,.v2-ml2-firma a { text-decoration:underline; text-underline-offset:.2em }
+.v2-ml2-register section[data-focus] { background:var(--v-wash); padding-inline:.65rem }
+.v2-ml2-register dd,.v2-ml2-firma dd,.v2-ml2-kalender dd,.v2-ml2-massstab dd { margin:0 }
+.v2-ml2-daten:is([data-layout="ebene"],[data-layout="thesen"],[data-layout="seiten"],[data-layout="kompetenz"]) .v2-ml2-register { display:grid; gap:0 1.4rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)) }
+.v2-ml2-daten:is([data-layout="ebene"],[data-layout="thesen"],[data-layout="seiten"]) .v2-ml2-register h5 { font:500 1.5rem/1.1 var(--v-serif); color:var(--v-tone-text) }
+.v2-ml2-daten:is([data-layout="atlas"],[data-layout="fragen"],[data-layout="varianten"],[data-layout="teams"],[data-layout="kompetenz"]) .v2-ml2-register section { display:block; border-top:2px solid var(--v-tone) }
+.v2-ml2-daten:is([data-layout="atlas"],[data-layout="fragen"],[data-layout="varianten"],[data-layout="teams"]) .v2-ml2-register { display:grid; gap:0 1.5rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)) }
+.v2-ml2-daten:is([data-layout="atlas"],[data-layout="teams"]) dl { grid-template-columns:1fr }
+.v2-ml2-daten[data-layout="teams"] dl div:nth-child(2) { border-left:3px solid var(--v-teal); padding-left:.75rem; display:flex; gap:1rem; align-items:center }
+.v2-ml2-daten[data-layout="teams"] dl div:nth-child(2) dd { font:600 1.3rem var(--v-serif) }
+.v2-ml2-daten:is([data-layout="fehler"],[data-layout="offen"],[data-layout="profil"],[data-layout="pole"],[data-layout="methoden"]) dl > div:last-child { padding-left:.85rem; border-left:3px solid var(--v-teal) }
+.v2-ml2-daten[data-layout="profil"] dl > div:last-child { border-color:var(--v-warn) }
+.v2-ml2-daten[data-layout="vergleich"] dl { grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr)) }
+.v2-ml2-daten[data-layout="vergleich"] dl dt { font-weight:650; color:var(--v-tone-text) }
+.v2-ml2-massstab { gap:1px; border-block:1px solid var(--v-line); background:var(--v-hair) }
+.v2-ml2-massstab div { display:flex; flex-direction:column-reverse; justify-content:flex-end; background:var(--v-paper); padding:.9rem }
+.v2-ml2-massstab dd,.v2-ml2-these h5,.v2-ml2-firma h4 { font:600 1.5rem/1.18 var(--v-serif); color:var(--v-tone-text); margin-bottom:.45rem }
+.v2-ml2-massstab dt { font-size:.86rem }
+.v2-ml2-position,.v2-ml2-spalten { gap:1.45rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)) }
+.v2-ml2-position section { border-top:3px solid var(--v-tone); padding-top:.7rem }
+.v2-ml2-position section:nth-child(2n) { border-color:var(--v-teal) }
+.v2-ml2-position section > div:first-child,.v2-ml2-kalender h5,.v2-ml2-etappen li > span { font-weight:640; color:var(--v-tone-text); margin-bottom:.4rem }
+.v2-ml2-position[data-variant="mp-rollen"] section { padding:1rem; background:var(--v-wash) }
+.v2-ml2-position[data-variant="mp-rollen"] section:nth-child(2) { background:var(--v-teal-wash) }
+.v2-ml2-etappen li { display:grid; grid-template-columns:minmax(5rem,20%) 1fr; gap:1rem; padding-block:.8rem; border-top:1px solid var(--v-line) }
+.v2-ml2-etappen li > div { border-left:2px solid var(--v-teal); padding-left:.85rem }
+.v2-ml2-etappen[data-variant="kbc-formen"],.v2-ml2-etappen[data-variant="cip-finanzagentur"] { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)) }
+.v2-ml2-etappen[data-variant="kbc-formen"] li,.v2-ml2-etappen[data-variant="cip-finanzagentur"] li { display:block }
+.v2-ml2-etappen li > span { display:block; font-variant-numeric:tabular-nums }
+.v2-ml2-kalender section { padding:.85rem; background:var(--v-wash) }
+.v2-ml2-kalender dl div { padding:.65rem 0; border-top:1px solid var(--v-line) }
+.v2-ml2-kalender dt,.v2-ml2-firma footer,.v2-ml2-these small { font-size:.82rem }
+.v2-ml2-kalender dd { font-variant-numeric:tabular-nums; font-weight:600; color:var(--v-ink) }
+.v2-ml2-these { border-top:2px solid var(--v-tone); background:var(--v-wash); padding:1rem }
+.v2-ml2-these small { display:block; margin-top:.7rem }
+.v2-ml2-lesestueck { margin:0; border-top:1px solid var(--v-line); padding:.85rem 0 }
+.v2-ml2-lesestueck[data-tone="warning"] { border-color:var(--v-warn) }
+.v2-ml2-lesestueck[data-tone="accent"] { border-color:var(--v-tone) }
+.v2-ml2-lesestueck label,.v2-ml2-werkgruppe label { display:flex; align-items:baseline; gap:.6rem; padding:.6rem 0; cursor:pointer; border-bottom:1px solid var(--v-hair) }
+.v2-ml2-lesestueck label:has(:checked),.v2-ml2-werkgruppe label:has(:checked) { background:var(--v-teal-wash) }
+.v2-ml2-lesestueck input,.v2-ml2-werkgruppe input { flex:none; width:1rem; height:1rem; accent-color:var(--v-tone) }
+.v2-ml2-transfer ol { list-style:none; counter-reset:transfer; margin:0; padding:0 }
+.v2-ml2-transfer li { counter-increment:transfer; display:flex; gap:.65rem; padding:.6rem 0; border-top:2px solid var(--v-teal) }
+.v2-ml2-transfer li::before { content:counter(transfer,decimal-leading-zero); font:600 1.6rem/1.1 var(--v-serif); color:var(--v-tone-text) }
+.v2-ml2-firma { grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); border-top:2px solid var(--v-ink) }
+.v2-ml2-firma header p { margin-top:.85rem; font-weight:600 }
+.v2-ml2-firma footer { grid-column:1/-1 }
+.v2-ml2-firma dl div { padding-bottom:.5rem; border-bottom:1px solid var(--v-hair) }
+.v2-ml2-firma dd { font-weight:600; color:var(--v-ink) }
+.v2-ml2-rentabilitaet,.v2-ml2-auswertung { grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr)); align-items:start }
+.v2-ml2-pruefung,.v2-ml2-auftrag,.v2-ml2-werkgruppe { display:grid; gap:1.4rem; grid-template-columns:minmax(0,1fr) minmax(0,2.4fr); align-items:start }
+.v2-ml2-auftrag,.v2-ml2-werkgruppe { padding:1rem 0; border-top:2px solid var(--v-tone) }
+.v2-ml2-auftrag h4 { font-weight:650 }
+.v2-ml2-auftrag b { display:block; margin-bottom:.55rem; font:500 3.2rem/1 var(--v-serif); color:var(--v-tone-text) }
+.v2-ml2-auftrag aside { border-left:3px solid var(--v-teal); padding-left:.8rem; margin-top:.85rem }
+.v2-ml2-auftrag aside[data-gap="true"] { border-color:var(--v-warn) }
+.v2-ml2-werkgruppe { border-color:var(--v-line) }
+.v2-ml2-werkgruppe label { font-size:.875rem; border:0 }
+.v2-ml2-werkgruppe > div { display:grid; gap:.75rem; min-width:0 }
+.v2-ml2-werkgruppe h5 { font:600 1.38rem/1.2 var(--v-serif) }
+@container (max-width:38rem) {
+ .v2-ml2-register section { grid-template-columns:1fr; gap:.3rem }
+ .v2-ml2-daten:is([data-layout="thesen"],[data-layout="seiten"]) .v2-ml2-register section { grid-template-columns:4rem 1fr }
+}
+@media (max-width:850px) {
+ .v2-ml2-firma,.v2-ml2-auftrag,.v2-ml2-werkgruppe,.v2-ml2-these,.v2-ml2-pruefung { grid-template-columns:1fr; gap:.65rem }
+}
+@media print {
+ .v2-ml2-register section,.v2-ml2-firma,.v2-ml2-auftrag,.v2-ml2-transfer li,.v2-ml2-etappen li { break-inside:avoid }
+ .v2-ml2-daten,.v2-ml2-pruefung,.v2-ml2-werkgruppe,.v2-ml2-auftrag,.v2-ml2-auswertung { container-type:normal }
+}
+
+.v2-ml2-etappen li,.v2-ml2-these,.v2-ml2-these h5 { min-width:0; overflow-wrap:anywhere; hyphens:auto }
+.v2-ml2-etappen li > div,.v2-ml2-these > div { min-width:0 }
+@media (max-width:520px) {
+ .v2-ml2-etappen li { grid-template-columns: minmax(0,1fr); gap:.25rem }
+}

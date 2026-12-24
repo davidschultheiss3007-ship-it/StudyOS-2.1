@@ -1,14 +1,28 @@
+import { meta } from './09-ml-budgetverfahren-forecasts-und-kontrollanalysen.js';
+import { MlTopic } from '../design/MlTopic.jsx';
+import { MlVarianceArea } from '../design/figures.jsx';
+import { Notiz, Feld } from './studio-ml2/kit.jsx';
+import { Beweislast, Treppe, Niveaus, Phasen, Waage, BudgetWandel, Charakteristika, Achillesferse, Kopplung, KostenKurven, Verantwortung, Detailgrad, Stichprobenwege, Kernfeld, Literatur } from './studio-ml2/k09.jsx';
+
+<MlTopic meta={meta}>
+
 <section id="ml-bfk-zero-base">
 
 ## Zero-Base Budgeting: von Grund auf begründen
 
-<DefinitionBox term="Zero-Base Budgeting · ZBB">
-Analytische Aufgabenplanung, bei der jeder Manager sein Budget vollständig und detailliert **von Grund auf** begründen muss. Die Beweislast, warum überhaupt Kosten entstehen sollen, liegt beim Manager. Pyhrr entwickelte das Verfahren in den 1960er-Jahren bei Texas Instruments.
-</DefinitionBox>
+<Beweislast
+  term="Zero-Base Budgeting · ZBB"
+  def="Analytische Aufgabenplanung, bei der jeder Manager sein Budget vollständig und detailliert **von Grund auf** begründen muss. Die Beweislast, warum überhaupt Kosten entstehen sollen, liegt beim Manager. Pyhrr entwickelte das Verfahren in den 1960er-Jahren bei Texas Instruments."
+  aufgabe="Notwendige, sinnvolle und gewünschte Teilaufgaben benennen, ihr Leistungsniveau bestimmen und die Handlungsbausteine nach ihrem Nutzen-Kosten-Verhältnis ordnen. Die Wunschliste wird so weit realisiert, wie Mittel verfügbar sind."
+/>
 
-Notwendige, sinnvolle und gewünschte Teilaufgaben benennen, ihr Leistungsniveau bestimmen und die Handlungsbausteine nach ihrem Nutzen-Kosten-Verhältnis ordnen. Die Wunschliste wird so weit realisiert, wie Mittel verfügbar sind.
+<Niveaus items={[
+{title:'Leistungsniveau 1',text:'Minimalniveau: zwingend notwendige Arbeitsergebnisse für einen geordneten Arbeitsablauf.'},
+{title:'Leistungsniveau 2',text:'Durch Arbeitsanweisungen geregelte Ist-Arbeitsabläufe.'},
+{title:'Leistungsniveau 3',text:'Wünschenswerte Leistungen für kurz-, mittel- und langfristige Zukunftssicherung.'},
+]} schnitt="Für jede Entscheidungseinheit entsteht je Leistungsniveau ein Entscheidungspaket. Die Rangfolge der Pakete und der **Budgetschnitt** legen fest, was finanziert wird." />
 
-<SchematicFigure title="Abb. 11-27 · Die Schritte des Zero-Base Budgeting" width={1040} height={620} minWidth={900} description="Neun aufsteigende Stufen, von unten 1 bis oben 9. Die Abbildungsbeschriftungen bleiben gegenüber dem abweichenden Fließtext unverändert." source="PDF 35 / Buch S. 334 · in Anlehnung an Meyer-Piening 1994, S. 189" elements={[
+<Treppe title="Abb. 11-27 · Die Schritte des Zero-Base Budgeting" description="Neun aufsteigende Stufen, von unten 1 bis oben 9. Die Abbildungsbeschriftungen bleiben gegenüber dem abweichenden Fließtext unverändert." source="PDF 35 / Buch S. 334 · in Anlehnung an Meyer-Piening 1994, S. 189" steps={[
 'Festlegung der Unternehmensziele, verfügbaren Mittel und ZBB-Bereiche',
 'Festlegung der Entscheidungseinheiten und ihrer Teilziele',
 'Bestimmung des Leistungsniveaus',
@@ -18,41 +32,31 @@ Notwendige, sinnvolle und gewünschte Teilaufgaben benennen, ihr Leistungsniveau
 'Budgetschnitt',
 'Maßnahmenplanung und Budgetvorgabe',
 'Überwachung und Abweichungsermittlung',
-].flatMap((text,i)=>[
-{kind:'rect',x:20+i*16,y:550-i*60,width:980-i*16,height:46,tone:'muted',fill:true},
-{kind:'rect',x:20+i*16,y:550-i*60,width:34,height:46,tone:'accent',fill:true},
-{kind:'text',x:37+i*16,y:578-i*60,text:String(i+1),anchor:'middle',weight:700},
-{kind:'text',x:66+i*16,y:578-i*60,text,fontSize:15},
-])} />
+]} />
 
 ### Der neunphasige Fließtextablauf
 
-<DataTable columns={[{key:'s',label:'Stufe'},{key:'i',label:'Aufgabe nach dem Fließtext'}]} rows={[
+Aufgabe nach dem Fließtext, Stufe für Stufe. Wo die Abbildung an derselben Stelle etwas anderes nennt, steht ihre Beschriftung daneben.
+
+<Phasen rows={[
 {s:'1',i:'Vorbereitung: Team bilden und Analyseziele herausarbeiten.'},
 {s:'2',i:'Entscheidungseinheiten und Teilziele festlegen. Die Aktivitätenbündel entsprechen meist Kostenstellen oder Teilen davon und müssen hinreichend gemeinsame Merkmale aufweisen.'},
 {s:'3',i:'Ist-Analyse: Menge/Qualität der Arbeitsergebnisse auf gewöhnlich drei Leistungsniveaus bestimmen.'},
-{s:'4',i:'Für jedes Leistungsniveau das wirtschaftlichste Verfahren und Kostensenkungspotenziale ermitteln: manuell/maschinell, intern/extern, zentral/dezentral.'},
-{s:'5',i:'Ein Entscheidungspaket je Entscheidungseinheit und Leistungsniveau erstellen: Ergebnis, Verfahren, geprüfte Alternativen, Vorteile gegenüber niedrigerem Niveau, Folgen für andere Bereiche und Kosten.'},
-{s:'6',i:'Entscheidungspakete anhand von Kosten/Nutzen und Unternehmenszielen in eine Rangfolge bringen; intensive Diskussion auf allen Führungsebenen.'},
+{s:'4',i:'Für jedes Leistungsniveau das wirtschaftlichste Verfahren und Kostensenkungspotenziale ermitteln: manuell/maschinell, intern/extern, zentral/dezentral.',abb:'Festlegung der Entscheidungspakete'},
+{s:'5',i:'Ein Entscheidungspaket je Entscheidungseinheit und Leistungsniveau erstellen: Ergebnis, Verfahren, geprüfte Alternativen, Vorteile gegenüber niedrigerem Niveau, Folgen für andere Bereiche und Kosten.',abb:'Abteilungsweise Rangordnung der Entscheidungspakete'},
+{s:'6',i:'Entscheidungspakete anhand von Kosten/Nutzen und Unternehmenszielen in eine Rangfolge bringen; intensive Diskussion auf allen Führungsebenen.',abb:'Abteilungsübergreifende Rangordnung'},
 {s:'7',i:'Budgetschnitt: Unternehmensleitung entscheidet endgültige Rangfolge und genehmigt Ressourcen.'},
 {s:'8',i:'Zielvorgaben mit kontrollierbaren Maßnahmen verbinden; Prioritäten, Mittel, Ursachen und Wirkungen intensiv kommunizieren.'},
 {s:'9',i:'Maßnahmen und Gemeinkosten laufend kontrollieren.'},
 ]} />
 
-<Callout type="warn" title="Quellabweichung: Stufenzuordnung">
+<Notiz ton="warn" title="Quellabweichung: Stufenzuordnung">
+
 Abb. 11-27 nennt Entscheidungspakete bereits bei **4**, abteilungsweise Rangordnung bei **5** und abteilungsübergreifende Rangordnung bei **6**. Der Fließtext behandelt bei **4** die Verfahrenswahl, bei **5** die Pakete und bei **6** die Rangordnung insgesamt. Beide Originaldarstellungen bleiben erkennbar.
-</Callout>
 
-<Columns count={3}>
-<Card title="Leistungsniveau 1" tone="teal">Minimalniveau: zwingend notwendige Arbeitsergebnisse für einen geordneten Arbeitsablauf.</Card>
-<Card title="Leistungsniveau 2" tone="accent">Durch Arbeitsanweisungen geregelte Ist-Arbeitsabläufe.</Card>
-<Card title="Leistungsniveau 3" tone="purple">Wünschenswerte Leistungen für kurz-, mittel- und langfristige Zukunftssicherung.</Card>
-</Columns>
+</Notiz>
 
-<CompareCard items={[
-{title:'Zentrale Merkmale',accent:'positive',points:['Analytische Neuplanung „auf der grünen Wiese“ statt Fortschreibung.','Gemeinkosten in bisherigen Aufgabenfeldern abbauen und für strategisch bedeutsame Felder umverteilen.','Nutzen relativ als Rangreihe skalieren; unterschiedliche Abstände der Rangplätze werden vernachlässigt.','Verschiedene Gesamtbudgethöhen simulieren; kein prinzipiell unverrückbares Gesamtbudget.','Dezentrale Führungskräfte intensiv einbeziehen.']},
-{title:'Grenzen und gezielter Einsatz',accent:'warning',points:['Manager stellen eigene Leistungen nicht selbstverständlich infrage; Rangordnungen können zum politischen Spiel werden.','Vollständige detaillierte jährliche Durchführung verursacht sehr hohen, teils prohibitiv hohen Zeitaufwand.','Als fokussiertes Element von Better Budgeting kann ZBB den Aufwand begrenzen und fortschreibungsdominierte Budgetierung in dynamischen Kontexten ersetzen helfen.']},
-]} />
+<Waage a={{title:'Zentrale Merkmale',points:['Analytische Neuplanung „auf der grünen Wiese“ statt Fortschreibung.','Gemeinkosten in bisherigen Aufgabenfeldern abbauen und für strategisch bedeutsame Felder umverteilen.','Nutzen relativ als Rangreihe skalieren; unterschiedliche Abstände der Rangplätze werden vernachlässigt.','Verschiedene Gesamtbudgethöhen simulieren; kein prinzipiell unverrückbares Gesamtbudget.','Dezentrale Führungskräfte intensiv einbeziehen.']}} b={{title:'Grenzen und gezielter Einsatz',points:['Manager stellen eigene Leistungen nicht selbstverständlich infrage; Rangordnungen können zum politischen Spiel werden.','Vollständige detaillierte jährliche Durchführung verursacht sehr hohen, teils prohibitiv hohen Zeitaufwand.','Als fokussiertes Element von Better Budgeting kann ZBB den Aufwand begrenzen und fortschreibungsdominierte Budgetierung in dynamischen Kontexten ersetzen helfen.']}} />
 
 <SourceNote>Weber/Schäffer 2016 · 11.4.5 · PDF-Seiten 35–36 · Buch S. 334–335 · Abb. 11-27</SourceNote>
 </section>
@@ -61,42 +65,15 @@ Abb. 11-27 nennt Entscheidungspakete bereits bei **4**, abteilungsweise Rangordn
 
 ## Activity-based Budgeting: Aktivitäten und Ressourcen
 
-<DefinitionBox term="Activity-based Budgeting · ABB">
-Weiterentwicklung des Activity-based Costing bzw. der Prozesskostenrechnung: Budgets von den für Unternehmensziele nötigen **Outputs, Aktivitäten und Ressourcen** her analytisch planen. Im Mittelpunkt stehen Wirkungszusammenhänge zwischen Aktivitäten und strategischen Zielen.
-</DefinitionBox>
-
-<SchematicFigure title="Abb. 11-28 · Die Schritte des Activity-based Budgeting" width={1040} height={640} minWidth={900} description="Neun aufsteigende Stufen, von unten nach oben. Budget Review Panels synchronisieren die Aktivitätenbudgets und prüfen Zielkongruenz und Mittelverfügbarkeit; der Prozess kann mehrfach durchlaufen werden." source="PDF 37 / Buch S. 336" elements={[
-'Festlegung der Ziele des Unternehmens (gewünschte Outcomes)',
-'Identifikation der Outputs, um die angestrebten Outcomes zu erreichen',
-'Herunterbrechen der Outputs auf die für ihre Erstellung nötigen\nAktivitäten',
-'Ermittlung der »Unit Costs« jeder Aktivität',
-'Bestimmung des erforderlichen Outputniveaus pro Output',
-'Berechnung der für die gewollten Outputniveaus nötigen\nGesamt-Aktivitätszahlen',
-'»Budget Review Panels« zur Synchronisation, Kontrolle\nauf Zielkongruenz und Verbesserung des Verständnisses',
-'Budgetvergabe',
-'Überwachung und Abweichungsermittlung',
-].flatMap((text,i)=>[
-{kind:'rect',x:20+i*16,y:565-i*62,width:980-i*16,height:54,tone:'muted',fill:true},
-{kind:'rect',x:20+i*16,y:565-i*62,width:34,height:54,tone:'accent',fill:true},
-{kind:'text',x:37+i*16,y:595-i*62,text:String(i+1),anchor:'middle',weight:700},
-{kind:'text',x:66+i*16,y:587-i*62,text,fontSize:14},
-])} />
-
-<Callout type="info" title="Output- und Aktivitätsniveau">
-Der Fließtext beschreibt nach den Unit Costs das nötige **Aktivitätsniveau pro Output** und anschließend die Gesamt-Aktivitätszahlen. Abb. 11-28 beschriftet Schritt 5 dagegen mit „Outputniveau pro Output“; diese abweichende Formulierung ist oben wie gedruckt erhalten.
-</Callout>
+**Activity-based Budgeting · ABB** ist die Weiterentwicklung des Activity-based Costing bzw. der Prozesskostenrechnung: Budgets von den für Unternehmensziele nötigen **Outputs, Aktivitäten und Ressourcen** her analytisch planen. Im Mittelpunkt stehen Wirkungszusammenhänge zwischen Aktivitäten und strategischen Zielen.
 
 ### Kostenartenbudget in Aktivitäten übersetzen · Abb. 11-29
 
 Die Quelle erläutert den Vergleich an Backoffice-Operationen einer Bank zur Bearbeitung von Privatkundenkrediten. Die englischen Aktivitätsnamen und Zahlenformate der Abbildung bleiben erhalten.
 
-<DataTable caption="Traditional Budget · Expense Category / Budget ($)" columns={[{key:'a',label:'Expense Category'},{key:'b',label:'Budget ($)'}]} rows={[
+<BudgetWandel quelle="Weber/Schäffer 2016 · Abb. 11-29." alt={[
 {a:'Salaries',b:'500.000'},{a:'Benefits',b:'150.000'},{a:'Supplies',b:'40.000'},{a:'PC',b:'60.000'},{a:'Travel',b:'50.000'},{a:'Consulting',b:'70.000'},{a:'Telephone',b:'30.000'},{a:'Total',b:'930.000'},
-]} />
-
-<Diagram title="Überführung in Abb. 11-29" height={130} chart={'flowchart LR\nT["Traditional Budget · 930.000 Dollar"] --> A["Activity Budget · 930.000 Dollar"]'} minWidth="content" />
-
-<DataTable caption="Activity Budget · Originalwerte aus Abb. 11-29 (Quelle dort: Brimson/Antos 1999)" columns={[{key:'a',label:'Activity Description'},{key:'b',label:'Cost per Output ($)'},{key:'c',label:'Usage per Output'},{key:'d',label:'Activity Cost ($)'}]} rows={[
+]} neu={[
 {a:'Process mail',b:'0.25',c:'20.000',d:'5.000'},
 {a:'Initial review',b:'17.500',c:'20.000',d:'350.000'},
 {a:'Professional review',b:'50.00',c:'1.000',d:'50.000'},
@@ -107,27 +84,37 @@ Die Quelle erläutert den Vergleich an Backoffice-Operationen einer Bank zur Bea
 {a:'Litigate claims',b:'300.00',c:'500',d:'150.000'},
 {a:'Manage department',b:'',c:'',d:'21.000'},
 {a:'Total',b:'',c:'',d:'930.000'},
-]} />
+]}>
 
 <Formula title="Kontrollrechnung mit gedruckten Zahlen" expr="0{,}25\cdot20\,000=5\,000;\qquad\frac{350\,000}{20\,000}=17{,}50" />
-<Callout type="warn" title="Quellfehler: Initial review">
-Die Quelle druckt **17.500** als Cost per Output. Das passt nicht zu Usage 20.000 und Activity Cost 350.000. **17,50 Dollar** ist der aus den beiden anderen Druckwerten rechnerisch implizierte Einheitssatz, kein unverändert übernommener Quellwert. Die Tabelle behält die Originalzelle und ihre uneinheitliche Dezimalnotation.
-</Callout>
 
-<Card title="Fünf zentrale Charakteristika" tone="accent">
+**\* Quellfehler: Initial review.** Die Quelle druckt **17.500** als Cost per Output. Das passt nicht zu Usage 20.000 und Activity Cost 350.000. **17,50 Dollar** ist der aus den beiden anderen Druckwerten rechnerisch implizierte Einheitssatz, kein unverändert übernommener Quellwert. Die Tabelle behält die Originalzelle und ihre uneinheitliche Dezimalnotation.
 
-1. Primäre, direkt wertschaffende und sekundäre, unterstützende Aktivitäten unterscheiden. Unterstützende Aktivitäten sind **nicht automatisch unwichtig**; sie sollen primäre Aktivitäten wirksam unterstützen und keine besser anders einsetzbaren Ressourcen binden.
-2. Strategie mit Prozessen/Handlungen verknüpfen und ihre Rückwirkungen auf die Strategie analysieren.
-3. Target Costing für Verkaufspreise und Absatzprognosen einsetzen; Absatzmengen bestimmen die Aktivitätsauslastung. Der Verweis auf Kapitel 12.5.1 wird hier nicht zu einer unbelegten zusätzlichen Lehre ausgebaut.
-4. Feature Costing ordnet Kosten anhand von Produkteigenschaften zu; Kostentreiber erkennen, Volatilität begrenzen und Prognostizierbarkeit verbessern.
-5. Striktes Kapazitätsmanagement: Ressourcen reichen für erforderliche Aktivitäten, ohne Überkapazitäten zu schaffen.
+</BudgetWandel>
 
-</Card>
+### Vom Ziel zum Aktivitätenbudget · Abb. 11-28
 
-<CompareCard items={[
-{title:'Vorteile',accent:'positive',points:['Arbeitsbelastung und Einfluss gewünschter Service Levels realistischer einschätzen.','Überschüssige oder fehlende Kapazitäten leichter erkennen.','Nachfrage nach internen Aktivitäten und deren Ressourcenbedarf nachvollziehen.','Maßnahmenorientierte Ursachenanalyse von Abweichungen.','Prozessorientierung und Interdependenzen von Abteilungen sichtbar machen.']},
-{title:'Aufwand und Akzeptanz',accent:'warning',points:['Hoher, besonders jährlich wiederkehrender Aufwand ist die Achillesferse.','Auf erfolgsrelevante und sensitive Bereiche fokussieren.','Die Bezeichnungen value-added/non value-added können Beschäftigte abwerten; die Quelle empfiehlt für die Praxis andere Aktivitätstyp-Bezeichnungen.']},
+<Treppe title="Abb. 11-28 · Die Schritte des Activity-based Budgeting" description="Neun aufsteigende Stufen, von unten nach oben. Budget Review Panels synchronisieren die Aktivitätenbudgets und prüfen Zielkongruenz und Mittelverfügbarkeit; der Prozess kann mehrfach durchlaufen werden." source="PDF 37 / Buch S. 336" steps={[
+'Festlegung der Ziele des Unternehmens (gewünschte Outcomes)',
+'Identifikation der Outputs, um die angestrebten Outcomes zu erreichen',
+'Herunterbrechen der Outputs auf die für ihre Erstellung nötigen Aktivitäten',
+'Ermittlung der »Unit Costs« jeder Aktivität',
+'Bestimmung des erforderlichen Outputniveaus pro Output',
+'Berechnung der für die gewollten Outputniveaus nötigen Gesamt-Aktivitätszahlen',
+'»Budget Review Panels« zur Synchronisation, Kontrolle auf Zielkongruenz und Verbesserung des Verständnisses',
+'Budgetvergabe',
+'Überwachung und Abweichungsermittlung',
+]} randnotiz={{5:'**Output- und Aktivitätsniveau.** Der Fließtext beschreibt nach den Unit Costs das nötige **Aktivitätsniveau pro Output** und anschließend die Gesamt-Aktivitätszahlen. Abb. 11-28 beschriftet Schritt 5 dagegen mit „Outputniveau pro Output“; diese abweichende Formulierung ist hier wie gedruckt erhalten.'}} />
+
+<Charakteristika title="Fünf zentrale Charakteristika" items={[
+{k:'Primäre und sekundäre Aktivitäten',t:'Primäre, direkt wertschaffende und sekundäre, unterstützende Aktivitäten unterscheiden. Unterstützende Aktivitäten sind **nicht automatisch unwichtig**; sie sollen primäre Aktivitäten wirksam unterstützen und keine besser anders einsetzbaren Ressourcen binden.'},
+{k:'Strategie und Prozesse',t:'Strategie mit Prozessen/Handlungen verknüpfen und ihre Rückwirkungen auf die Strategie analysieren.'},
+{k:'Target Costing',t:'Target Costing für Verkaufspreise und Absatzprognosen einsetzen; Absatzmengen bestimmen die Aktivitätsauslastung. Der Verweis auf Kapitel 12.5.1 wird hier nicht zu einer unbelegten zusätzlichen Lehre ausgebaut.'},
+{k:'Feature Costing',t:'Feature Costing ordnet Kosten anhand von Produkteigenschaften zu; Kostentreiber erkennen, Volatilität begrenzen und Prognostizierbarkeit verbessern.'},
+{k:'Kapazitätsmanagement',t:'Striktes Kapazitätsmanagement: Ressourcen reichen für erforderliche Aktivitäten, ohne Überkapazitäten zu schaffen.'},
 ]} />
+
+<Achillesferse vorteile={{title:'Vorteile',points:['Arbeitsbelastung und Einfluss gewünschter Service Levels realistischer einschätzen.','Überschüssige oder fehlende Kapazitäten leichter erkennen.','Nachfrage nach internen Aktivitäten und deren Ressourcenbedarf nachvollziehen.','Maßnahmenorientierte Ursachenanalyse von Abweichungen.','Prozessorientierung und Interdependenzen von Abteilungen sichtbar machen.']}} aufwand={{title:'Aufwand und Akzeptanz',points:['Hoher, besonders jährlich wiederkehrender Aufwand ist die Achillesferse.','Auf erfolgsrelevante und sensitive Bereiche fokussieren.','Die Bezeichnungen value-added/non value-added können Beschäftigte abwerten; die Quelle empfiehlt für die Praxis andere Aktivitätstyp-Bezeichnungen.']}} />
 
 <SourceNote>Weber/Schäffer 2016 · 11.4.6 · PDF-Seiten 36–38 · Buch S. 335–337 · Abb. 11-28/11-29</SourceNote>
 </section>
@@ -136,9 +123,15 @@ Die Quelle druckt **17.500** als Cost per Output. Das passt nicht zu Usage 20.00
 
 ## Rolling Forecasts und jährliche Budgets
 
-<DefinitionBox term="Rolling Forecasts / rollierende Vorschaurechnungen">
-Quasi kontinuierlich aktualisierte Prognosen mit rollierendem **12- oder 18-Monatsausblick** ergänzen den Einjahresfokus der traditionellen Budgetierung. Wenige zentrale Größen, etwa Auftragseingänge, Umsatz, Kosten und Investitionsausgaben, halten die Prognose schnell und überschaubar.
-</DefinitionBox>
+<Kopplung definition={{term:'Rolling Forecasts / rollierende Vorschaurechnungen',text:'Quasi kontinuierlich aktualisierte Prognosen mit rollierendem **12- oder 18-Monatsausblick** ergänzen den Einjahresfokus der traditionellen Budgetierung. Wenige zentrale Größen, etwa Auftragseingänge, Umsatz, Kosten und Investitionsausgaben, halten die Prognose schnell und überschaubar.'}} prinzipien={[
+{title:'Big picture view',text:'Aggregierte, strategisch relevante und umweltsensitive Größen statt Zahlen-/Detailfülle. Ohne Fokussierung entstehen halbjährlich oder quartalsweise nur neue aufwendige Budgets.'},
+{title:'Automatisierung',text:'Vorlaufende und nachlaufende Indikatoren sowie geeignete Forecast-Software machen die Erstellung effizient.'},
+{title:'Verknüpfen und trennen',text:'Verständliche, budgetkompatible Größen; regelmäßige Feedback-Schleife zwischen Budget und Forecast; Exception Reporting lenkt Aufmerksamkeit auf Ausreißer.'},
+]} regel="Forecasts sollen **Prognose** leisten und mit Budgets verbunden sein, ohne mit deren Motivations-/Vergütungsfunktion vermengt zu werden. Sonst bleiben Anreize zur Informationsverzerrung bestehen. Richtig gestaltet können die häufigere Aktualisierung und geringere Verzerrungsanreize bessere Prognosen und eine engere Verbindung von Strategie und operativem Geschäft ermöglichen." />
+
+### Was sich am Kalender ändert
+
+Oben reicht jede Erwartung nur bis zum Ende des Budgetjahres. Unten wandert der Zwölfmonatsausblick mit dem relevanten Ist über die Jahresgrenze.
 
 <SchematicFigure title="Abb. 11-30 · Operative Budgetierung und rollierende Prognose im Vergleich" width={1120} height={650} minWidth={1050} description="Oben klassische Jahresbudgets mit Juli-/Oktober-Erwartungen; darunter fortlaufendes relevantes Ist und gestaffelte 12-Monats-Vorschauen über die Jahresgrenzen. Die geometrischen Abstände dienen dem schematischen Nachbau, nicht einer zusätzlichen Datumsbehauptung." source="PDF 39 / Buch S. 338 · historische Beschriftungen 2006/2007 wie in der Quelle" elements={[
 {kind:'text',x:15,y:60,text:'»Klassische«\noperative\nPlanung',fontSize:15,weight:700},
@@ -185,28 +178,6 @@ return [
 }),
 ]} />
 
-<Callout type="examfocus">
-Forecasts sollen **Prognose** leisten und mit Budgets verbunden sein, ohne mit deren Motivations-/Vergütungsfunktion vermengt zu werden. Sonst bleiben Anreize zur Informationsverzerrung bestehen. Richtig gestaltet können die häufigere Aktualisierung und geringere Verzerrungsanreize bessere Prognosen und eine engere Verbindung von Strategie und operativem Geschäft ermöglichen.
-</Callout>
-
-<Columns count={3}>
-<Card title="Big picture view" tone="accent">
-
-Aggregierte, strategisch relevante und umweltsensitive Größen statt Zahlen-/Detailfülle. Ohne Fokussierung entstehen halbjährlich oder quartalsweise nur neue aufwendige Budgets.
-
-</Card>
-<Card title="Automatisierung" tone="teal">
-
-Vorlaufende und nachlaufende Indikatoren sowie geeignete Forecast-Software machen die Erstellung effizient.
-
-</Card>
-<Card title="Verknüpfen und trennen" tone="purple">
-
-Verständliche, budgetkompatible Größen; regelmäßige Feedback-Schleife zwischen Budget und Forecast; Exception Reporting lenkt Aufmerksamkeit auf Ausreißer.
-
-</Card>
-</Columns>
-
 <SourceNote>Weber/Schäffer 2016 · 11.4.7 · PDF-Seiten 38–40 · Buch S. 337–339 · Abb. 11-30</SourceNote>
 </section>
 
@@ -214,11 +185,9 @@ Verständliche, budgetkompatible Größen; regelmäßige Feedback-Schleife zwisc
 
 ## Plan-, Soll- und Ist-Kosten unterscheiden
 
-<DefinitionBox term="Abweichungsanalyse als Ergebniskontrolle">
-Die im Rechnungswesen entstandene, aber nicht darauf beschränkte Methode unterscheidet Abweichungsarten, damit Ursachen und Konsequenzen beurteilt werden können. In der Plankostenrechnung bilden geplante Kostenfunktionen für eine Kostenstelle bzw. einen Verantwortungsbereich die Grundlage.
-</DefinitionBox>
+Die **Abweichungsanalyse als Ergebniskontrolle** ist im Rechnungswesen entstanden, aber nicht darauf beschränkt. Die Methode unterscheidet Abweichungsarten, damit Ursachen und Konsequenzen beurteilt werden können. In der Plankostenrechnung bilden geplante Kostenfunktionen für eine Kostenstelle bzw. einen Verantwortungsbereich die Grundlage.
 
-<DataTable columns={[{key:'a',label:'Größe / System'},{key:'b',label:'Bedeutung'}]} rows={[
+<KostenKurven unter={{title:'Beschäftigung unter Plan',text:'Es werden **zu wenige Fixkosten** verrechnet. Die Fixkosten fallen dennoch an.'}} ueber={{title:'Beschäftigung über Plan',text:'Bei der Vollkostenverrechnung werden **zu viele Fixkosten** verrechnet, weil jede zusätzliche Einheit den Vollkostensatz trägt.'}} groessen={[
 {a:'Plan-Kosten',b:'Ursprüngliche Kosten für die erwartete Plan-Beschäftigung; als Vergleich für die Ist-Beschäftigung nur eingeschränkt aussagefähig, aber Basis einer Kostenbudgetierung.'},
 {a:'Planverrechnungssatz',b:'Geplanter Kostensatz je Beschäftigungseinheit, etwa je Maschinenstunde.'},
 {a:'Verrechnete Plan-Kosten',b:'Über die Periode mit dem Verrechnungssatz auf die tatsächlich erbrachten Leistungen verrechnete Kosten.'},
@@ -228,18 +197,11 @@ Die im Rechnungswesen entstandene, aber nicht darauf beschränkte Methode unters
 {a:'Ist-Kosten',b:'Tatsächlich entstandene Kosten der Periode.'},
 ]} />
 
-<Columns count={2}>
-<Card title="Beschäftigung über Plan" tone="warning">
-Bei der Vollkostenverrechnung werden **zu viele Fixkosten** verrechnet, weil jede zusätzliche Einheit den Vollkostensatz trägt.
-</Card>
-<Card title="Beschäftigung unter Plan" tone="warning">
-Es werden **zu wenige Fixkosten** verrechnet. Die Fixkosten fallen dennoch an.
-</Card>
-</Columns>
+<Notiz ton="kern" title="Zwei Schritte vom verrechneten Plan zum Ist">
 
-<Callout type="merksatz">
 Der Übergang von verrechneten Plan-Kosten zu Soll-Kosten korrigiert den **Fixkostenproportionalisierungsfehler**. Die Differenz zwischen diesen beiden Größen heißt **Beschäftigungsabweichung**. Die verbleibende Ist-Soll-Differenz ist – abgesehen von Planungsfehlern – auf Preise und Faktorverbräuche zurückzuführen.
-</Callout>
+
+</Notiz>
 
 <SourceNote>Weber/Schäffer 2016 · 11.4.8 · PDF-Seiten 40–41 · Buch S. 339–340</SourceNote>
 </section>
@@ -248,30 +210,36 @@ Der Übergang von verrechneten Plan-Kosten zu Soll-Kosten korrigiert den **Fixko
 
 ## Preis, Verbrauch und Überschneidungen
 
+<MlVarianceArea />
+
 ### Vollständige algebraische Zerlegung der Quelle
+
+<Feld name="herleitung">
 
 <Formula title="Ausgangsgrößen" expr="K_i=m_i\,p_i,\qquad K_s=m_s\,p_s" legend={[{sym:'K_i,K_s',desc:'Ist-Kosten und Soll-Kosten'},{sym:'m_i,m_s',desc:'Ist- und Soll-Faktormenge'},{sym:'p_i,p_s',desc:'Ist- und Soll-Preis'}]} />
 <Formula title="Ist als Soll plus Differenz" expr="m_i=m_s+dm,\qquad p_i=p_s+dp,\qquad K_i=(m_s+dm)(p_s+dp)" legend={[{sym:'dm',desc:'Mengenabweichung / Mengendifferenz'},{sym:'dp',desc:'Preisdifferenz'}]} />
 <Formula title="Ist-Soll-Abweichung ansetzen" expr="A=(m_s+dm)(p_s+dp)-m_s p_s" />
 <Formula title="Ausmultiplizieren" expr="A=m_s p_s+m_s dp+dm\,p_s+dm\,dp-m_s p_s" />
 <Formula title="Gemeinsamen Sollkosten-Term kürzen" expr="A=\underbrace{m_s dp}_{Preis}+\underbrace{dm\,p_s}_{Verbrauch}+\underbrace{dm\,dp}_{\ddot Uberschneidung}" />
-
-<DataTable columns={[{key:'a',label:'Abweichung'},{key:'b',label:'Ursachen und Verantwortung'}]} rows={[
-{a:'Preisabweichung',b:'Beschaffungsmarktpreise, Wechselkurse, Lieferantenwechsel oder Konjunktur. Kostenstellenleiter kann diese meist nicht beeinflussen; nach dem Controllability-Prinzip dort nicht zu verantworten, allenfalls durch die Beschaffung.'},
-{a:'Verbrauchsabweichung',b:'Z. B. schlechte Personaleinsatzplanung, unnötige Überstunden, Ausschuss und Nacharbeit. Grundsätzlich im Verantwortungsbereich der Kostenstelle, aber Ursachen können auch schlechtere Materialqualität oder in anderen Bereichen veranlasste Abweichungen von optimaler Produktionsintensität sein.'},
-{a:'Abweichungsüberschneidung',b:'Das Produkt dm × dp entsteht gleichzeitig durch Preis- und Mengenänderung. Die hier beschriebene Plankostenrechnung ordnet es der Preisabweichung zu, damit Verbrauch möglichst nur kostenstellenbezogen verantwortbare Effekte ausweist.'},
-]} />
-
 <Formula title="Zuordnung der Überschneidung · aus der beschriebenen Konvention zusammengefasst" expr="A_{Preis}=m_s dp+dm\,dp=m_i dp,\qquad A_{Verbrauch}=dm\,p_s" />
 
-<Callout type="pitfall">
-Die Quelle bezeichnet den Überschneidungsterm als im Regelfall kleinen Betrag, weil zwei Differenzen multipliziert werden; sie liefert **keine konkreten Zahlen** dafür. Entscheidend für Verantwortung bleibt die tatsächliche **Beeinflussbarkeit**, nicht allein der Name der Abweichung. Ein eingeschobener dringender Kundenauftrag kann etwa den Mehrverbrauch einer bereits verplanten Kostenstelle verursachen.
-</Callout>
+</Feld>
 
-<CompareCard items={[
-{title:'Weitere Detaillierung',accent:'positive',points:['Intensitäts-, Losgrößen-, Verfahrens- und Ausbeuteabweichungen können Ursachen genauer erklären.']},
-{title:'Grenze der Detaillierung',accent:'warning',points:['Jede zusätzliche Einflussgröße muss erkannt, analysiert, gemessen und aufgezeichnet werden.','Erfassungs-/Kontrollkosten und Komplexität steigen; Nachvollziehbarkeit für Kontrollierte kann sinken.','Praktisch bleibt man deshalb häufig bei Beschäftigung, Preis und Verbrauch.']},
+### Vom Rechenterm zur Verantwortung
+
+<Verantwortung rows={[
+{term:'mₛ · dp',a:'Preisabweichung',b:'Beschaffungsmarktpreise, Wechselkurse, Lieferantenwechsel oder Konjunktur. Kostenstellenleiter kann diese meist nicht beeinflussen; nach dem Controllability-Prinzip dort nicht zu verantworten, allenfalls durch die Beschaffung.'},
+{term:'dm · pₛ',a:'Verbrauchsabweichung',b:'Z. B. schlechte Personaleinsatzplanung, unnötige Überstunden, Ausschuss und Nacharbeit. Grundsätzlich im Verantwortungsbereich der Kostenstelle, aber Ursachen können auch schlechtere Materialqualität oder in anderen Bereichen veranlasste Abweichungen von optimaler Produktionsintensität sein.'},
+{term:'dm · dp',a:'Abweichungsüberschneidung',b:'Das Produkt dm × dp entsteht gleichzeitig durch Preis- und Mengenänderung. Die hier beschriebene Plankostenrechnung ordnet es der Preisabweichung zu, damit Verbrauch möglichst nur kostenstellenbezogen verantwortbare Effekte ausweist.'},
 ]} />
+
+<Notiz ton="warn" title="Der Name der Abweichung klärt die Verantwortung noch nicht">
+
+Die Quelle bezeichnet den Überschneidungsterm als im Regelfall kleinen Betrag, weil zwei Differenzen multipliziert werden; sie liefert **keine konkreten Zahlen** dafür. Entscheidend für Verantwortung bleibt die tatsächliche **Beeinflussbarkeit**, nicht allein der Name der Abweichung. Ein eingeschobener dringender Kundenauftrag kann etwa den Mehrverbrauch einer bereits verplanten Kostenstelle verursachen.
+
+</Notiz>
+
+<Detailgrad mehr={{title:'Weitere Detaillierung',points:['Intensitäts-, Losgrößen-, Verfahrens- und Ausbeuteabweichungen können Ursachen genauer erklären.']}} grenze={{title:'Grenze der Detaillierung',points:['Jede zusätzliche Einflussgröße muss erkannt, analysiert, gemessen und aufgezeichnet werden.','Erfassungs-/Kontrollkosten und Komplexität steigen; Nachvollziehbarkeit für Kontrollierte kann sinken.','Praktisch bleibt man deshalb häufig bei Beschäftigung, Preis und Verbrauch.']}} />
 
 <SourceNote>Weber/Schäffer 2016 · 11.4.8 · PDF-Seiten 41–42 · Buch S. 340–341. Der bloße Verweis auf Übungsbuch A.14 enthält hier keine Aufgabenstellung oder Lösung.</SourceNote>
 </section>
@@ -280,18 +248,14 @@ Die Quelle bezeichnet den Überschneidungsterm als im Regelfall kleinen Betrag, 
 
 ## Stichproben: Kontrollnutzen und Kontrollkosten
 
-<DefinitionBox term="Stichprobenanalyse">
-Kontrollinstrument für den **Kontrollprozess**: Statt jeden potenziellen Tatbestand fortlaufend zu prüfen, wird eine Auswahl getroffen. Sie soll Kontrollkosten deutlich senken und den Kontrollnutzen möglichst wenig beeinträchtigen. Eine Totalkontrolle wäre zu teuer und könnte negative Verhaltenswirkungen auslösen.
-</DefinitionBox>
+Die **Stichprobenanalyse** ist ein Kontrollinstrument für den **Kontrollprozess**: Statt jeden potenziellen Tatbestand fortlaufend zu prüfen, wird eine Auswahl getroffen. Sie soll Kontrollkosten deutlich senken und den Kontrollnutzen möglichst wenig beeinträchtigen. Eine Totalkontrolle wäre zu teuer und könnte negative Verhaltenswirkungen auslösen.
 
-<CompareCard items={[
-{title:'Bewusste Auswahl / Urteilsstichprobe',accent:'accent',points:['Erfahrung und prüferisches Wissen bestimmen die Auswahl und die daraus abgeleitete Gesamtaussage über das Fehlervolumen.','Bevorzugt: fehlerkritische Prozesse, typische Handlungen und Sachverhalte mit erheblichen Fehlerfolgen.','Bei wenig bekannten Grunddaten kann dies schneller und besser als eine statistische Prüfung sein.','Ergebnisgüte ist nicht intersubjektiv nachprüfbar; Gefahr potenzieller Willkür.']},
-{title:'Statistisch basierte Stichprobe',accent:'teal',points:['Geeignet für oft wiederholte gleichartige, regelbasierte Standardhandlungen mit klar erkennbarem Gelingen/Misslingen, etwa in externer Rechnungslegung.','Verteilung der Grundgesamtheit zugrunde legen, kritisches Fehlermaß festlegen, Stichprobe danach beurteilen.','Unterschreitung: Gesamtheit als regelgerecht beurteilt; andernfalls als regelverstoßend. Ein statistisch bestimmbares Fehlerrisiko bleibt.','Objektive Aussagen und Aussagengüte sprechen dafür; hohe Anforderungen an die Kenntnis der Grundgesamtheit begrenzen die Anwendung.']},
-]} />
-
-<Callout type="examfocus">
-**Methodenvalidität garantiert keine Ergebnisvalidität**, wenn heroische Annahmen über unbekannte Grunddaten getroffen werden. Die Quelle empfiehlt, Urteilsstichproben und statistische Stichproben **parallel und kombiniert** einzusetzen. Stichprobenkontrollen sind typisch für die interne Revision.
-</Callout>
+<Stichprobenwege kopf={['Bewusste Auswahl / Urteilsstichprobe','Statistisch basierte Stichprobe']} zeilen={[
+{f:'Passt für',a:'Bevorzugt: fehlerkritische Prozesse, typische Handlungen und Sachverhalte mit erheblichen Fehlerfolgen.',b:'Geeignet für oft wiederholte gleichartige, regelbasierte Standardhandlungen mit klar erkennbarem Gelingen/Misslingen, etwa in externer Rechnungslegung.'},
+{f:'Weg zum Urteil',a:'Erfahrung und prüferisches Wissen bestimmen die Auswahl und die daraus abgeleitete Gesamtaussage über das Fehlervolumen.',b:'Verteilung der Grundgesamtheit zugrunde legen, kritisches Fehlermaß festlegen, Stichprobe danach beurteilen. Unterschreitung: Gesamtheit als regelgerecht beurteilt; andernfalls als regelverstoßend. Ein statistisch bestimmbares Fehlerrisiko bleibt.'},
+{f:'Dafür spricht',a:'Bei wenig bekannten Grunddaten kann dies schneller und besser als eine statistische Prüfung sein.',b:'Objektive Aussagen und Aussagengüte sprechen dafür.'},
+{f:'Dagegen spricht',a:'Ergebnisgüte ist nicht intersubjektiv nachprüfbar; Gefahr potenzieller Willkür.',b:'Hohe Anforderungen an die Kenntnis der Grundgesamtheit begrenzen die Anwendung.'},
+]} schluss="**Methodenvalidität garantiert keine Ergebnisvalidität**, wenn heroische Annahmen über unbekannte Grunddaten getroffen werden. Die Quelle empfiehlt, Urteilsstichproben und statistische Stichproben **parallel und kombiniert** einzusetzen. Stichprobenkontrollen sind typisch für die interne Revision." />
 
 <SourceNote>Weber/Schäffer 2016 · 11.4.9 · PDF-Seiten 42–43 · Buch S. 341–342</SourceNote>
 </section>
@@ -300,31 +264,19 @@ Kontrollinstrument für den **Kontrollprozess**: Statt jeden potenziellen Tatbes
 
 ## Fazit, Literatur und Quellgrenze
 
-<Card title="Operative Planung und Kontrolle als Controller-Kernarbeitsfeld" tone="accent">
-
-Die Ebene ist historisch und weiterhin das Kernarbeitsfeld von Controllern. Planung, Kontrolle und Informationsversorgung beanspruchen wesentliche Zeitanteile; die Instrumente sind stark monetär geprägt. Das folgende Fazit gibt den Stand des Lehrbuchs **2016** wieder.
-
-</Card>
-
-<Columns count={3}>
-<Card title="Prognose">Handeln im einjährigen Planungshorizont voraussehen.</Card>
-<Card title="Koordination" tone="teal">Führungskräfte und Bereiche auf abgestimmtes Verhalten ausrichten.</Card>
-<Card title="Motivation" tone="purple">Grundlage für die Motivation der Budgetverantwortlichen schaffen.</Card>
-</Columns>
-
-<Callout type="warn" title="Einfluss und Unabhängigkeit">
-Budgetkenntnis ermöglicht Controllern intensiven Managerkontakt und Einfluss auf die Mittelverteilung. Daraus können opportunistische „Lieblingsförderung“ und Interessenkonflikte entstehen. Wenn Manager den gesamten Planungs-/Kontrollprozess an Controller verlagern und diese alle Ansätze selbst planen und abstimmen, droht der Verlust ihrer Unabhängigkeit; dies entspricht laut Quelle **nicht ihrer grundsätzlichen Rolle**.
-</Callout>
-
-<Card title="Weiterentwicklung bleibt nötig">
-
-Globalisierung und dynamische Anforderungen erhöhen den Veränderungsdruck auf unflexible komplexe Budgetsysteme. Better/Beyond Budgeting bieten Ansätze, bringen aber ebenfalls Risiken und Nebenwirkungen. Die Quelle erwartet daher zunächst weiterhin traditionelle Budgetierung, allerdings entfeinert und vereinfacht; zahlreiche Unternehmen arbeiten fortlaufend an ihren Prozessen.
-
-</Card>
+<Kernfeld kern={{title:'Operative Planung und Kontrolle als Controller-Kernarbeitsfeld',text:'Die Ebene ist historisch und weiterhin das Kernarbeitsfeld von Controllern. Planung, Kontrolle und Informationsversorgung beanspruchen wesentliche Zeitanteile; die Instrumente sind stark monetär geprägt. Das folgende Fazit gibt den Stand des Lehrbuchs **2016** wieder.'}} funktionen={[
+{t:'Prognose',d:'Handeln im einjährigen Planungshorizont voraussehen.'},
+{t:'Koordination',d:'Führungskräfte und Bereiche auf abgestimmtes Verhalten ausrichten.'},
+{t:'Motivation',d:'Grundlage für die Motivation der Budgetverantwortlichen schaffen.'},
+]} spannung={{title:'Einfluss und Unabhängigkeit',kette:[
+'Budgetkenntnis ermöglicht Controllern intensiven Managerkontakt und Einfluss auf die Mittelverteilung.',
+'Daraus können opportunistische „Lieblingsförderung“ und Interessenkonflikte entstehen.',
+'Wenn Manager den gesamten Planungs-/Kontrollprozess an Controller verlagern und diese alle Ansätze selbst planen und abstimmen, droht der Verlust ihrer Unabhängigkeit; dies entspricht laut Quelle **nicht ihrer grundsätzlichen Rolle**.',
+]}} ausblick={{title:'Weiterentwicklung bleibt nötig',text:'Globalisierung und dynamische Anforderungen erhöhen den Veränderungsdruck auf unflexible komplexe Budgetsysteme. Better/Beyond Budgeting bieten Ansätze, bringen aber ebenfalls Risiken und Nebenwirkungen. Die Quelle erwartet daher zunächst weiterhin traditionelle Budgetierung, allerdings entfeinert und vereinfacht; zahlreiche Unternehmen arbeiten fortlaufend an ihren Prozessen.'}} />
 
 ### Weiterführende Literatur · sämtliche Kurzbelege von Buch S. 343
 
-<DataTable caption="PDF 44 · Kurzbelege der Quelle; keine ergänzten bibliografischen Angaben" columns={[{key:'a',label:'Thema'},{key:'b',label:'Literatur wie in der Quelle'}]} rows={[
+<Literatur caption="PDF 44 · Kurzbelege der Quelle; keine ergänzten bibliografischen Angaben" rows={[
 {a:'Begriffliche Grundlagen',b:'Pfaff 2002, Sp. 231–241; Hansen/Van der Stede 2004; Strauß/Zecher 2013; Rieg 2015.'},
 {a:'Traditionelle Budgetierung',b:'Covaleski et al. 2003; Hahn/Hungenberg 2001; Radke 1991; Weber/Linder 2008.'},
 {a:'Better Budgeting und Beyond Budgeting',b:'Becker/Messner/Schäffer 2016; Hansen/Otley/Van der Stede 2003; Hope/Fraser 2003b; Horváth/Gleich 2003; Libby/Lindsay 2010; Mahlendorf/Schäffer/Skiba 2015; Weber/Linder 2008.'},
@@ -340,9 +292,13 @@ Globalisierung und dynamische Anforderungen erhöhen den Veränderungsdruck auf 
 {a:'Stichprobenanalysen',b:'Hömberg 2002, Sp. 2287–2303; Kilger/Pampel/Vikas 2012, S. 355–365; Mochty 2003.'},
 ]} />
 
-<Callout type="info" title="Quellgrenze des Auszugs">
+<Notiz title="Quellgrenze des Auszugs">
+
 PDF 45 ist inhaltlich leer und enthält nur Verlags-/EBSCO-Randtext. PDF 46 zeigt ausschließlich den **Auftakt von Kapitel 12 „Taktische Planung und Kontrolle“** mit fünf Leitfragen und dem Beginn von 12.1. Dort wird taktische Planung als Bindeglied zwischen Strategie und operativer Planung eingeordnet; dieser einzelne Auftakt bildet **keine vollständige Grundlage für Kapitel 12**. Topic 09 erschließt fachlich 11.4.5 bis 11.5 auf PDF 35–44.
-</Callout>
+
+</Notiz>
 
 <SourceNote>Weber/Schäffer 2016 · 11.5 und weiterführende Literatur · PDF-Seiten 43–44 · Buch S. 342–343; Quellgrenze PDF 45–46 (Leerseite und Kapitel-12-Auftakt)</SourceNote>
 </section>
+
+</MlTopic>

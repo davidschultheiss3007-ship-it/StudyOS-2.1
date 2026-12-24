@@ -13,11 +13,12 @@ PDFs sind die Primärquelle; vorhandenes Markdown dient ausschließlich der Gege
 | `ioek-teil-5` | Industrieökonomik WS 26-27 Teil 5.pdf | 19 Seiten; Folien 109–127 | Teil 5: 1 Seite, 7 Aufgaben |
 | `ioek-teil-6` | Industrieökonomik WS 26-27 Teil 6.pdf | 40 Seiten; Folien 128–167 | Teil 6: 1 Seite, 4 Aufgaben |
 | `ioek-teil-7` | Industrieökonomik WS 26-27 Teil 7.pdf | 33 Seiten; Folien 168–200 | Teil 7: 1 Seite, 4 Aufgaben |
-| `ioek-teil-8` | Industrieökonomik WS 26-27 Teil 8.pdf | 24 Seiten; Folien 200–223 (Nummer 200 erneut vergeben) | Nicht vorhanden |
+| `ioek-teil-8` | Industrieökonomik WS 26-27 Teil 8.pdf | 24 Seiten; Folien 200–223 (Nummer 200 erneut vergeben) | Teil 8: 1 Seite, 5 Aufgaben |
+| `ioek-teil-9` | Industrieökonomik WS 26-27 Teil 9.pdf | 16 Seiten; Folien 224–239 | Nicht vorhanden |
 
-Alle 15 PDFs liegen unter `sources/semester-5/Industrieökonomik/`, die Vertiefungen im Unterordner `Übungsvertiefung/`. Seit der PDF-Entfernung aus der veröffentlichten App am 07.12.2026 bleiben die Originale ausschließlich lokal; die Modulquellen sind statische Angaben ohne Download-Import. Frühere Linktests unten dokumentieren den damaligen Stand.
+Alle 17 PDFs liegen unter `sources/semester-5/Industrieökonomik/`, die Vertiefungen im Unterordner `Übungsvertiefung/`. Seit der PDF-Entfernung aus der veröffentlichten App am 07.12.2026 bleiben die Originale ausschließlich lokal; die Modulquellen sind statische Angaben ohne Download-Import. Frühere Linktests unten dokumentieren den damaligen Stand.
 
-Die acht Vorlesungsteile decken Einführung, Propädeutik, Konkurrenz, Monopol, Preisdiskriminierung, monopolistische Konkurrenz, Cournot, Spieltheorie, Produktdifferenzierung, Stackelberg sowie den Preiskampf und seine Auswege ab. Teil 8 führt Kapitel 12d–12e bis Folie 223 fort; die doppelte Foliennummer 200 bezeichnet unterschiedliche Inhalte am Anschluss an Teil 7. Teil 9 ff. und Vertiefungen ab Teil 8 liegen nicht vor. Aus der Gesamtgliederung werden keine fehlenden Kapitel erfunden. Gedruckte Folien 26 und 30 fehlen in Teil 1.
+Die acht Vorlesungsteile decken Einführung, Propädeutik, Konkurrenz, Monopol, Preisdiskriminierung, monopolistische Konkurrenz, Cournot, Spieltheorie, Produktdifferenzierung, Stackelberg sowie den Preiskampf und seine Auswege ab. Teil 8 führt Kapitel 12d–12e bis Folie 223 fort; die doppelte Foliennummer 200 bezeichnet unterschiedliche Inhalte am Anschluss an Teil 7. Teil 9 eröffnet Gliederungsteil II mit Kapitel 13 und Kapitel 14 a–d (Folien 224–239); Kapitel 14 e–g und 15–17 sowie eine Vertiefung Teil 9 liegen nicht vor. Aus der Gesamtgliederung werden keine fehlenden Kapitel erfunden. Gedruckte Folien 26 und 30 fehlen in Teil 1.
 
 ## Abbildungstreue und Quellenprüfung
 
@@ -31,6 +32,7 @@ Vollständige seitenbezogene Inventare, die Begründung jedes Originalausschnitt
 - [Teil 6](IOEK_TEIL_6_BUILD_NOTES.md)
 - [Teil 7](IOEK_TEIL_7_BUILD_NOTES.md)
 - [Teil 8](IOEK_TEIL_8_BUILD_NOTES.md) · [Abschlussbericht](IOEK_TEIL_8_BUILD_REPORT.md)
+- [Teil 9 und Vertiefung Teil 8](IOEK_TEIL_9_BUILD_NOTES.md)
 
 Jeder Teil wurde einem eigenen PDF-Topic-Builder zugewiesen; die Integration und übergreifende Prüfung liegen beim Orchestrator. Die Builder führen nach dem Bau einen Quellenabgleich und eine lokale Qualitätsprüfung anhand der bestehenden spezialisierten Rollenregeln durch. Separat erstellte Wissenschecks werden ausschließlich in `questions.js` registriert. Ohne belegte Prüfungsform wird keine Klausurdauer oder offizielle Probeklausur vorgegeben.
 
@@ -72,3 +74,7 @@ Quellgrenzen bleiben sichtbar: keine Musterlösungen in den Vertiefungsblättern
 24 vollständig gesichtete PDF-Seiten als achtes Topic mit acht Sections, neun aus PDF-Vektoren rekonstruierten schematischen Diagrammen und vier neuen Wissenschecks integriert. Gesamtstand: acht Topics, 61 Sections, 32 Quizfragen. Kapitel 12d–12e schließt unmittelbar an Teil 7 an; keine Vertiefung Teil 8 vorhanden. Die doppelte Nummer 200, Reservationspreis-/Randbedingungen, Begriffsauffälligkeiten und γ-Grenzfälle sind sichtbar erläutert. Keine neuen Komponenten, Originalcrops oder PDF-Downloads.
 
 Die vier Rollenregeln wurden beim ersten Bau durch denselben Worker nacheinander angewendet; der anschließende [unabhängige Claude-Review](IOEK_TEIL_8_CLAUDE_REVIEW.md) wurde vollständig für H1/H2, M1–M7 und N1–N8 nachbearbeitet. Gedruckte Fehler auf Folien 201/215 sind erhalten und sichtbar erklärt; Bezugslinien und Zuordnungen ergänzt, natürliche Formeltitel und vier ausgewogene Quizfragen. Strukturprüfung, Lint, Build einschließlich PDF-Ausschluss und isolierter Produktionsbrowser bei 1440 px hell / 390 px dunkel bestanden, Quiz 32/32. Alle neun Diagramme erneut neben der Quelle geprüft; 560 px Mindestbreite mit internem Scrollen, Beschriftungen ab 13 px. Inventar und Detailprüfung: [Build-Notes](IOEK_TEIL_8_BUILD_NOTES.md); vollständiger QA-Abschluss, Nachweise und Grenzen: [Bericht](IOEK_TEIL_8_BUILD_REPORT.md).
+
+## Erweiterung Teil 9, Vertiefung Teil 8 und Gestaltung · 22.12.2026
+
+Teil 9 (16 Seiten, Folien 224–239) wurde als neuntes Topic mit sieben Sections integriert. Die einzige informative Quellabbildung, der gescannte Produktlebenszyklus auf Folie 228, ist als SVG nachgebaut; die Kurven wurden aus dem Quellraster abgetastet. Dazu kommen drei gekennzeichnete eigene Darstellungen: Preispolitik i–iv, Kreditkartenmarkt und Netzwerkeffekte. Die fünf Aufgaben der Vertiefung Teil 8 stehen in den passenden Teil-8-Sections; die Abbildung zu Aufgabe 4 d ist nachgebaut, Musterlösungen gibt es keine. Sechs neue Wissenschecks ergeben insgesamt 38 Fragen. Das ganze Fach nutzt lokale, tokenbasierte Komponenten (`topics/components/IoekVisuals.jsx`): natürliche Formeltitel in Teil 1–8, Kursroute, Fallleisten und eine Gamma-Skala als Ersatz für die abgeschnittene SpectrumAxis in Teil 7. Alle Texte bleiben erhalten. Einzelheiten und Prüfnachweise: [Teil-9-Notizen](IOEK_TEIL_9_BUILD_NOTES.md).

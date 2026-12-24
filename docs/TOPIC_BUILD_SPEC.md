@@ -144,6 +144,9 @@ For this module the PDFs are the primary source by explicit user instruction; Ma
 | 11 | `cfm-langfristige-fremdfinanzierung` | `11-CorpFM - Vorlesung - Kapital 4.3.pdf` | 1–22 |
 | 12 | `cfm-ratings` | `12-CorpFM - Vorlesung - Kapitel 4.4.pdf` | 1–23 |
 | 13 | `cfm-sonderformen-fremdfinanzierung` | `13-CorpFM - Vorlesung - Kapitel 4.5.pdf` | 1–56 |
+| 14 | `cfm-kapitalstrukturpolitik` | `14-CorpFM - Vorlesung - Kapital 5.pdf` | 1–36 |
+| 15 | `cfm-ausschuettungspolitik` | `14-CorpFM - Vorlesung - Kapital 5.pdf` | 37–51 |
+| 16 | `cfm-risikomanagement` | `15-CorpFM - Vorlesung - Kapitel 6.pdf` | 1–21 |
 
 No topic 06 is created: `6-CorpFM - Vorlesung - Kapitel 2.3.pdf` is fully covered by topic 03.
 Learning order places exercise 04 after topic 02 and exercise 05 after topic 03; existing IDs stay stable.

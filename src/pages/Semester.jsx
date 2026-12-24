@@ -1,3 +1,4 @@
+import { SemesterOpening, SubjectLink } from '@/components/navigation/SemesterFive.jsx';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getSemesterById, semesters } from '@/data/semesters.js';
@@ -24,6 +25,7 @@ export function Semester() {
 
   const modules = getModulesBySemester(semesterId);
   const filtered = filter === 'all' ? modules : modules.filter(m => m.status === filter);
+  const fifth = semesterId === 'semester-5';
   const semesterNum = semesterId.replace('semester-', '');
 
   return (
@@ -44,6 +46,7 @@ export function Semester() {
         ))}
       </nav>
 
+      {fifth ? <SemesterOpening modules={modules} semester={semester} /> : (
       <div className="mt-4 flex items-start justify-between gap-4">
         <div className="flex items-center gap-4">
           {/* Semester monogram tile — same identity system as module cards */}
@@ -59,6 +62,8 @@ export function Semester() {
           {semester.label}
         </Badge>
       </div>
+
+      )}
 
       {/* Filter row — shared segmented control */}
       <SegmentedControl
@@ -76,6 +81,10 @@ export function Semester() {
           <p className="rounded-xl border border-dashed border-border px-4 py-10 text-center text-sm text-muted-foreground">
             {modules.length === 0 ? 'In diesem Semester sind noch keine Module hinterlegt.' : 'Keine Module für diesen Filter.'}
           </p>
+        ) : fifth ? (
+          <div className="s5-shelf">
+            {filtered.map(mod => <SubjectLink key={mod.id} mod={mod} />)}
+          </div>
         ) : (
           <div className="grid items-stretch gap-4 lg:grid-cols-2">
             {filtered.map(mod => <ModuleCard key={mod.id} module={mod} />)}

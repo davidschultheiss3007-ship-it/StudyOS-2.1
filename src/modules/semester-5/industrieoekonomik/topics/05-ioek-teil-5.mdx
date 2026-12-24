@@ -1,93 +1,149 @@
+import { CournotVersuch } from './components/Marktversuche.jsx';
+import {
+  Achsenwechsel, BeideVerschieben, CournotMarkt, Differenzierung, Entscheidungsfeld, Ergebnis, Formel,
+  Gewinnflaeche, Gewinngipfel, Kritik, Mengenlineal, Muster, Titel, Weiche,
+} from './studio-k5/Teil5.jsx';
+
 <section id="ioek-5-modelle">
 
 ## Oligopolmodelle und Cournot-Annahmen
 
-<Columns count={2}>
-<Card title="Reaktionen vorausdenken" tone="accent">
+<div className="io-k5">
 
-- Oligopolisten teilen sich den Markt **ohne Absprache**.
-- Sie berücksichtigen die erwarteten Reaktionen ihrer Konkurrenten schon in der eigenen Optimierung.
-- Es gibt Ansätze für gewinnmaximale **Mengen** und für gewinnmaximale **Preise**.
-- Die Gleichgewichte unterscheiden sich von Situationen ohne Reaktionsverbundenheit.
-
-</Card>
-<Card title="Produktdifferenzierung">
+<div className="io-k5-auftakt">
+<div>
+<Titel>Reaktionen vorausdenken</Titel>
+<ul className="io-k5-vorausdenken">
+<li>Oligopolisten teilen sich den Markt <strong>ohne Absprache</strong>.</li>
+<li>Sie berücksichtigen die erwarteten Reaktionen ihrer Konkurrenten schon in der eigenen Optimierung.</li>
+<li>Es gibt Ansätze für gewinnmaximale <strong>Mengen</strong> und für gewinnmaximale <strong>Preise</strong>.</li>
+<li>Die Gleichgewichte unterscheiden sich von Situationen ohne Reaktionsverbundenheit.</li>
+</ul>
+</div>
+<div className="io-k5-stapel io-k5-abseits">
+<Differenzierung />
+<Titel>Produktdifferenzierung</Titel>
+<div className="io-k5-text">
 
 Unternehmen können Produkte mit besonderen Eigenschaften ausstatten. Diese **Produktdifferenzierung** soll sie unabhängiger von den Reaktionen ihrer Mitbewerber machen.
 
-</Card>
-</Columns>
+</div>
+</div>
+</div>
 
-<DataTable caption="Die zwei Entscheidungsdimensionen aus Folie 110" columns={[
-  { key: 'wahl', label: 'Was wird gewählt?' },
-  { key: 'simultan', label: 'Simultane Entscheidungen' },
-  { key: 'sequenziell', label: 'Sequenzielle Entscheidungen' },
-]} rows={[
-  { wahl: 'Menge', simultan: 'Cournot', sequenziell: 'Stackelberg-Mengenmodell' },
-  { wahl: 'Preis', simultan: 'Bertrand', sequenziell: 'Stackelberg-Preismodell' },
-]} />
+<div className="io-k5-stapel">
+<Titel>Was wird entschieden?</Titel>
+<Entscheidungsfeld />
+</div>
 
 ### Cournot: Annahmen und typische Branchen
 
-<Columns count={2}>
-<Card title="Modellannahmen" tone="purple" exam>
+<div className="io-k5-szene">
+<CournotMarkt />
+<div>
+<Titel tief klausur>Modellannahmen</Titel>
+<ol className="io-k5-annahmen">
+<li><span>Zwei Anbieter und viele Nachfrager.</span></li>
+<li><span>Hohe Markteintrittsbarrieren.</span></li>
+<li><span>Ein substituierbares Gut.</span></li>
+<li><span>Entscheidungen und Gewinne hängen von der Konkurrenz ab: <strong>Reaktionsverbundenheit</strong>.</span></li>
+<li><span>Der Preis ergibt sich als Resultat der Mengenentscheidungen.</span></li>
+</ol>
+</div>
+</div>
 
-- Zwei Anbieter und viele Nachfrager.
-- Hohe Markteintrittsbarrieren.
-- Ein substituierbares Gut.
-- Entscheidungen und Gewinne hängen von der Konkurrenz ab: **Reaktionsverbundenheit**.
-- Der Preis ergibt sich als Resultat der Mengenentscheidungen.
+<div className="io-k5-kapazitaet">
+<Titel tief>Kapazitäten sind entscheidend</Titel>
+<p className="io-k5-branchen">Beispiele der Quelle: <strong>Energienetze, Stromversorger, Flughäfen</strong></p>
+<div className="io-k5-text">
 
-</Card>
-<Card title="Kapazitäten sind entscheidend" tone="teal">
+Kapazitäten sind kostspielig zu erstellen und kurzfristig schwer anzupassen.
 
-- Kapazitäten sind kostspielig zu erstellen und kurzfristig schwer anzupassen.
-- Beispiele der Quelle: **Energienetze, Stromversorger, Flughäfen**.
-- Ein Unternehmen kennt die Marktgröße und die Kostenstruktur des anderen; ähnliche Unternehmen sind ähnlich aufgestellt.
-- Es wählt seine gewinnmaximale Menge als Reaktion auf die Menge des anderen Unternehmens.
+Es wählt seine gewinnmaximale Menge als Reaktion auf die Menge des anderen Unternehmens.
 
-</Card>
-</Columns>
+</div>
+<div className="io-k5-text">
+
+Ein Unternehmen kennt die Marktgröße und die Kostenstruktur des anderen; ähnliche Unternehmen sind ähnlich aufgestellt.
+
+</div>
+</div>
 
 <SourceNote>Industrieökonomik · Teil 5 · Folien 109–113</SourceNote>
+
+</div>
 </section>
 
 <section id="ioek-5-optimierung">
 
 ## Vom Gewinn zur Reaktionsfunktion
 
-<Formula title="(3.1) Gemeinsame Preis-Absatz-Funktion" expr="p=a-b(x_1+x_2)" legend={[
-  { sym: 'a', desc: 'Reservationspreis' },
-  { sym: 'b', desc: 'Reagibilität des Preises auf die Gesamtmenge / Marktgröße' },
-  { sym: 'x_1,x_2', desc: 'Mengen der beiden Unternehmen' },
-]} />
+<div className="io-k5">
 
-<Formula title="(3.2) Kosten beider Unternehmen" expr="\begin{aligned}K_1&=GK_1x_1+FK_1\\K_2&=GK_2x_2+FK_2\end{aligned}" />
+<div className="io-k5-stapel">
+<Formel gross nr="3.1" titel="Gemeinsame Preis-Absatz-Funktion" x="p=a-b(\ua{x_1}+\ub{x_2})" />
+<div className="io-k5-zutaten">
+<dl className="io-k5-legende">
+<div><dt>a</dt><dd>Reservationspreis</dd></div>
+<div><dt>b</dt><dd>Reagibilität des Preises auf die Gesamtmenge / Marktgröße</dd></div>
+<div><dt>x₁, x₂</dt><dd>Mengen der beiden Unternehmen</dd></div>
+</dl>
+<Formel nr="3.2" titel="Kosten beider Unternehmen" x="\begin{aligned}\ua{K_1}&=\ua{GK_1x_1}+\ua{FK_1}\\\ub{K_2}&=\ub{GK_2x_2}+\ub{FK_2}\end{aligned}" />
+</div>
+</div>
 
-<Callout type="info">Die folgende Rechnung lässt Fixkosten weg und unterstellt konstante Grenzkosten. Der Gewinn hängt von der eigenen Menge und der Menge des Konkurrenten ab, weil beide denselben Markt bedienen.</Callout>
+<div className="io-k5-text">
 
-<Formula title="(3.3) Gewinn des Unternehmens 1" expr="\begin{aligned}\pi_1&=px_1-GK_1x_1\\&=[a-b(x_1+x_2)]x_1-GK_1x_1\\&=ax_1-bx_1^2-bx_1x_2-GK_1x_1\end{aligned}" />
+Die folgende Rechnung lässt Fixkosten weg und unterstellt konstante Grenzkosten. Der Gewinn hängt von der eigenen Menge und der Menge des Konkurrenten ab, weil beide denselben Markt bedienen.
 
-<Formula title="(3.4) Gewinnmaximierung nach der eigenen Menge" expr="\begin{aligned}\frac{\partial\pi_1}{\partial x_1}&=a-2bx_1-bx_2-GK_1=0\\2bx_1&=a-bx_2-GK_1\end{aligned}" />
+</div>
 
-<Columns count={2}>
-<Card title="(3.5) Reaktionsfunktion 1" tone="accent" exam>
-<Formula expr="x_1=\frac{a-GK_1}{2b}-\frac{x_2}{2}" />
+<div className="io-k5-herleitung">
+<div className="io-k5-rechenweg">
+<div>
+<Titel>Gewinn aufstellen</Titel>
+<Formel nr="3.3" titel="Gewinn des Unternehmens 1" x="\begin{aligned}\ua{\pi_1}&=p\ua{x_1}-\ua{GK_1x_1}\\&=[a-b(\ua{x_1}+\ub{x_2})]\ua{x_1}-\ua{GK_1x_1}\\&=a\ua{x_1}-b\ua{x_1^2}-b\ua{x_1}\ub{x_2}-\ua{GK_1x_1}\end{aligned}" />
+</div>
+<div>
+<Titel>Eigene Menge variieren</Titel>
+<Formel nr="3.4" titel="Gewinnmaximierung nach der eigenen Menge" x="\begin{aligned}\frac{\partial\ua{\pi_1}}{\partial \ua{x_1}}&=a-2b\ua{x_1}-b\ub{x_2}-\ua{GK_1}=0\\2b\ua{x_1}&=a-b\ub{x_2}-\ua{GK_1}\end{aligned}" />
+</div>
+</div>
+<Gewinngipfel />
+</div>
+
+<div className="io-k5-bahnen">
+<Formel gross klausur nr="3.5" titel="Reaktionsfunktion 1" x="\ua{x_1}=\frac{a-\ua{GK_1}}{2b}-\frac{\ub{x_2}}{2}">
+
 Bei einer Menge des Konkurrenten von null produziert Unternehmen 1 die **Monopolmenge**.
-</Card>
-<Card title="Reaktionsfunktion 2" tone="positive">
-<Formula expr="x_2=\frac{a-GK_2}{2b}-\frac{x_1}{2}" />
+
+</Formel>
+<Formel gross titel="Reaktionsfunktion 2" x="\ub{x_2}=\frac{a-\ub{GK_2}}{2b}-\frac{\ua{x_1}}{2}">
+
 Für Unternehmen 2 gilt dieselbe Modellstruktur mit vertauschten Indizes.
-</Card>
-</Columns>
 
-<DefinitionBox term="Reaktionsfunktion" source="Folien 115–118">
+</Formel>
+</div>
+
+<div className="io-k5-stapel">
+<Titel>Reaktionsfunktion</Titel>
+<div className="io-k5-gross">
+
 Sie gibt für **jede** vom zweiten Unternehmen gewählte Menge an, welche eigene Menge gewinnmaximal wäre. Die beiden Funktionen bilden die gegenseitige Reaktion der Unternehmen ab.
-</DefinitionBox>
 
-<Callout type="warn" title="Symmetrie der Struktur und gleiche Kosten trennen">Folie 115 spricht von einer „Symmetrie-Annahme“, führt aber weiterhin GK₁ und GK₂ getrennt. Die Gleichungen erlauben unterschiedliche Grenzkosten; **gleiche Grenzkosten** werden für den späteren Marktformvergleich ausdrücklich zusätzlich vorausgesetzt.</Callout>
+</div>
+<p>Quelle: Folien 115–118</p>
+</div>
+
+<Kritik titel="Symmetrie der Struktur und gleiche Kosten trennen">
+
+Folie 115 spricht von einer „Symmetrie-Annahme“, führt aber weiterhin GK₁ und GK₂ getrennt. Die Gleichungen erlauben unterschiedliche Grenzkosten; **gleiche Grenzkosten** werden für den späteren Marktformvergleich ausdrücklich zusätzlich vorausgesetzt.
+
+</Kritik>
 
 ### Vertiefung: Modell und Ableitung
+
+<div className="io-k5-fragen">
 
 <Exercise title="Vertiefung 1" question="Stellen Sie die Preis-Absatz-Funktion für den Fall zweier Oligopolisten (Duopolisten) auf.">
 Das Vertiefungsblatt enthält keine Musterlösung. Die entsprechende Vorlesungsgleichung steht auf Folie 114 als (3.1).
@@ -105,12 +161,21 @@ Keine Musterlösung im Vertiefungsblatt. Die Vorlesung zeigt die partielle Ablei
 Keine Musterlösung im Vertiefungsblatt. Der entsprechende Sonderfall wird direkt unter (3.5) auf Folie 114 genannt.
 </Exercise>
 
+</div>
+
 <SourceNote>Industrieökonomik · Teil 5 · Folien 114–118 · Vertiefung Teil 5, S. 1, Aufgaben 1–4</SourceNote>
+
+</div>
 </section>
 
 <section id="ioek-5-reaktionsdiagramme">
 
 ## Reaktions­funktionen und Verschiebungen
+
+<div className="io-k5">
+
+<div className="io-k5-diagramm">
+<div className="io-k5-original">
 
 <EconDiagram title="Schnittpunkt der Reaktionsfunktionen · Folie 119" alt="x1 horizontal, x2 vertikal. Die steilere Reaktionsgerade von Unternehmen 1 schneidet die flachere von Unternehmen 2 im gemeinsamen Gleichgewicht. Hilfslinien projizieren den Schnittpunkt auf beide Achsen." source="Folie 119; Geometrie aus PDF-Vektoren rekonstruiert, Koordinaten dienen nur dem Layout, keine zusätzlichen Messwerte." xMax={190} yMax={187} xLabel="x₁" yLabel="x₂" minWidth={600}
   curves={[
@@ -127,20 +192,51 @@ Keine Musterlösung im Vertiefungsblatt. Der entsprechende Sonderfall wird direk
   yTicks={[{ at: 45.817, label: 'x₂*' }]}
 />
 
-<Columns count={2}>
-<Card title="Achsenabschnitte und eigene Reaktion" tone="accent">
-<Formula expr="x_2=0\;\Rightarrow\;x_1=\frac{a-GK_1}{2b}" />
-<Formula expr="x_1=0\;\Rightarrow\;x_2=\frac{a-GK_2}{2b}" />
-Steigt die Konkurrenzmenge um **eine Einheit**, sinkt die eigene gewinnmaximale Menge um **eine halbe Einheit**. Die Steigungsdreiecke der Quelle illustrieren jeweils diese eigene Reaktion.
-</Card>
-<Card title="Gleichgewicht beider Unternehmen" tone="purple" exam>
-<Formula expr="x_1^*=\frac{a-2GK_1+GK_2}{3b}" />
-<Formula expr="x_2^*=\frac{a-2GK_2+GK_1}{3b}" />
-Beide Reaktionsfunktionen sind im Schnittpunkt gleichzeitig erfüllt.
-</Card>
-</Columns>
+</div>
+<div className="io-k5-stapel">
+<Titel klausur>Gleichgewicht beider Unternehmen</Titel>
+<Formel x="\ua{x_1^*}=\frac{a-2\ua{GK_1}+\ub{GK_2}}{3b}" />
+<Formel x="\ub{x_2^*}=\frac{a-2\ub{GK_2}+\ua{GK_1}}{3b}" />
+<div className="io-k5-text">
 
-<Callout type="warn" title="Quellbeschriftung zur Steigung">Folie 119 schreibt bei beiden Funktionen „Neigungswinkel: −1/2“. Das ist die Steigung der **eigenen Menge in Abhängigkeit von der anderen**. Im gemeinsamen Diagramm liegt x₁ horizontal und x₂ vertikal: RF₁ muss nach x₂ umgestellt werden und hat dort Steigung **−2**; RF₂ hat Steigung **−1/2**. Die beiden Aussagen dürfen beim Achsenwechsel nicht gleichgesetzt werden.</Callout>
+Beide Reaktionsfunktionen sind im Schnittpunkt gleichzeitig erfüllt.
+
+</div>
+</div>
+</div>
+
+<div className="io-k5-stapel">
+<Titel>Achsenabschnitte und eigene Reaktion</Titel>
+<div className="io-k5-bahnen">
+<Formel x="\ub{x_2}=0\;\Rightarrow\;\ua{x_1}=\frac{a-\ua{GK_1}}{2b}" />
+<Formel x="\ua{x_1}=0\;\Rightarrow\;\ub{x_2}=\frac{a-\ub{GK_2}}{2b}" />
+</div>
+<div className="io-k5-gross">
+
+Steigt die Konkurrenzmenge um **eine Einheit**, sinkt die eigene gewinnmaximale Menge um **eine halbe Einheit**.
+
+</div>
+<div className="io-k5-text">
+
+Die Steigungsdreiecke der Quelle illustrieren jeweils diese eigene Reaktion.
+
+</div>
+</div>
+
+<div className="io-k5-dreieck io-k5-schmal">
+<Achsenwechsel />
+<Kritik titel="Quellbeschriftung zur Steigung">
+
+Folie 119 schreibt bei beiden Funktionen „Neigungswinkel: −1/2“. Das ist die Steigung der **eigenen Menge in Abhängigkeit von der anderen**. Im gemeinsamen Diagramm liegt x₁ horizontal und x₂ vertikal: RF₁ muss nach x₂ umgestellt werden und hat dort Steigung **−2**; RF₂ hat Steigung **−1/2**. Die beiden Aussagen dürfen beim Achsenwechsel nicht gleichgesetzt werden.
+
+</Kritik>
+</div>
+
+### Neue Kostensituation
+
+<div className="io-k5-verschiebung">
+<div className="io-k5-stapel">
+<div className="io-k5-original">
 
 <EconDiagram title="Sinkende Grenzkosten von Unternehmen 1 · Folie 120" alt="RF1 verschiebt sich nach außen, RF2 bleibt unverändert. Der neue Schnittpunkt liegt rechts unterhalb des alten: Unternehmen 1 produziert mehr, Unternehmen 2 weniger." source="Folie 120; aus PDF-Vektoren rekonstruierte symbolische Geometrie, keine ökonomischen Messwerte." xMax={190} yMax={187} xLabel="x₁" yLabel="x₂" minWidth={600}
   curves={[
@@ -158,40 +254,90 @@ Beide Reaktionsfunktionen sind im Schnittpunkt gleichzeitig erfüllt.
   ]}
 />
 
-<CompareCard items={[
-  { title: 'Unternehmensspezifisch', accent: 'accent', points: ['Technischer Fortschritt senkt GK₁.', 'RF₁ verschiebt sich nach außen: Bei jeder Menge von Unternehmen 2 kann Unternehmen 1 mehr produzieren.'] },
-  { title: 'Branchenspezifisch', accent: 'positive', points: ['Höhere Zahlungsbereitschaft: a steigt.', 'Exogen wachsende Nachfrage / größerer Markt: b sinkt.', 'Beide Reaktionsfunktionen verschieben sich nach außen; insgesamt kann mehr produziert werden. Diese gemeinsame Verschiebung ist auf Folie 120 nicht eingezeichnet.'] },
-]} />
+</div>
+<div className="io-k5-text">
+<Titel tief>Unternehmensspezifisch</Titel>
+
+Technischer Fortschritt senkt GK₁.
+
+RF₁ verschiebt sich nach außen: Bei jeder Menge von Unternehmen 2 kann Unternehmen 1 mehr produzieren.
+
+</div>
+</div>
+<div className="io-k5-stapel">
+<BeideVerschieben />
+<div className="io-k5-text">
+<Titel tief>Branchenspezifisch</Titel>
+
+Höhere Zahlungsbereitschaft: a steigt.
+
+Exogen wachsende Nachfrage / größerer Markt: b sinkt.
+
+Beide Reaktionsfunktionen verschieben sich nach außen; insgesamt kann mehr produziert werden. Diese gemeinsame Verschiebung ist auf Folie 120 nicht eingezeichnet.
+
+</div>
+</div>
+</div>
 
 <SourceNote>Industrieökonomik · Teil 5 · Folien 119–120</SourceNote>
+
+</div>
 </section>
 
 <section id="ioek-5-gleichgewicht">
 
 ## Gleichgewicht: Mengen, Preis und Gewinne
 
+<div className="io-k5">
+
+<div className="io-k5-stapel">
+
 ### Die Funktionen ineinander einsetzen
 
-<Formula title="Unternehmen 2 in die Reaktionsfunktion von Unternehmen 1 einsetzen" expr="x_1=\frac{a-GK_1}{2b}-\frac{1}{2}\left(\frac{a-GK_2}{2b}-\frac{x_1}{2}\right)" />
-<Formula title="(3.6) Optimale Einzelmengen" expr="\begin{aligned}x_1^*&=\frac{a-2GK_1+GK_2}{3b}\\x_2^*&=\frac{a-2GK_2+GK_1}{3b}\end{aligned}" />
+<Formel gross titel="Unternehmen 2 in die Reaktionsfunktion von Unternehmen 1 einsetzen" x="\ua{x_1}=\frac{a-\ua{GK_1}}{2b}-\frac{1}{2}\left(\ub{\frac{a-GK_2}{2b}-\frac{\ua{x_1}}{2}}\right)" />
+</div>
+
+<div className="io-k5-fluss">
+<Titel>(3.6) Optimale Einzelmengen</Titel>
+<div className="io-k5-bahnen">
+<Formel gross x="\ua{x_1^*}=\frac{a-2\ua{GK_1}+\ub{GK_2}}{3b}" />
+<Formel gross x="\ub{x_2^*}=\frac{a-2\ub{GK_2}+\ua{GK_1}}{3b}" />
+</div>
+<div className="io-k5-text">
 
 Diese Mengen gelten jeweils, **wenn das andere Unternehmen ebenfalls seine gewinnmaximale Menge wählt**.
 
-<Formula title="(3.7) Gesamtmenge: beide Einzelmengen addieren" expr="\begin{aligned}x^*&=x_1^*+x_2^*\\&=\frac{a-2GK_1+GK_2}{3b}+\frac{a-2GK_2+GK_1}{3b}\\&=\frac{2a-GK_1-GK_2}{3b}\end{aligned}" />
-
-<Formula title="(3.8) Marktpreis: Gesamtmenge in die PAF einsetzen" expr="\begin{aligned}p^*&=a-b(x_1^*+x_2^*)\\&=a-b\frac{2a-GK_1-GK_2}{3b}\\&=\frac{a+GK_1+GK_2}{3}\end{aligned}" />
-
-<Formula title="(3.9) Einzelgewinne" expr="\begin{aligned}\pi_1&=(p^*-GK_1)x_1^*\\&=\left(\frac{a+GK_1+GK_2}{3}-GK_1\right)\frac{a-2GK_1+GK_2}{3b}\\&=\frac{(a-2GK_1+GK_2)^2}{9b}\\\pi_2&=\frac{(a-2GK_2+GK_1)^2}{9b}\end{aligned}" />
-
-<Formula title="Gesamtgewinn beider Oligopolisten" expr="\pi^*=\pi_1+\pi_2=\frac{(a-2GK_1+GK_2)^2}{9b}+\frac{(a-2GK_2+GK_1)^2}{9b}" />
+</div>
+<Weiche />
+<div className="io-k5-markt">
+<Formel nr="3.7" titel="Gesamtmenge: beide Einzelmengen addieren" x="\begin{aligned}x^*&=\ua{x_1^*}+\ub{x_2^*}\\&=\ua{\frac{a-2GK_1+GK_2}{3b}}+\ub{\frac{a-2GK_2+GK_1}{3b}}\\&=\frac{2a-GK_1-GK_2}{3b}\end{aligned}" />
+<Formel nr="3.8" titel="Marktpreis: Gesamtmenge in die PAF einsetzen" x="\begin{aligned}p^*&=a-b(\ua{x_1^*}+\ub{x_2^*})\\&=a-b\frac{2a-GK_1-GK_2}{3b}\\&=\frac{a+GK_1+GK_2}{3}\end{aligned}" />
+</div>
+<Weiche auf />
+<div className="io-k5-stapel">
+<Titel>Vom einzelnen Unternehmen zum Markt</Titel>
+<p className="io-k5-formel__kopf"><span className="io-k5-nr">(3.9)</span><span>Einzelgewinne</span></p>
+</div>
+<div className="io-k5-bahnen">
+<Formel x="\begin{aligned}\ua{\pi_1}&=(p^*-\ua{GK_1})\ua{x_1^*}\\&=\left(\frac{a+GK_1+GK_2}{3}-\ua{GK_1}\right)\frac{a-2GK_1+GK_2}{3b}\\&=\frac{(a-2\ua{GK_1}+\ub{GK_2})^2}{9b}\end{aligned}" />
+<Formel x="\ub{\pi_2}=\frac{(a-2\ub{GK_2}+\ua{GK_1})^2}{9b}" />
+</div>
+<Weiche />
+<div className="io-k5-markt is-summe">
+<Formel titel="Gesamtgewinn beider Oligopolisten" x="\pi^*=\ua{\pi_1}+\ub{\pi_2}=\ua{\frac{(a-2GK_1+GK_2)^2}{9b}}+\ub{\frac{(a-2GK_2+GK_1)^2}{9b}}" />
+</div>
+</div>
 
 ### Vertiefung: Gleichgewicht berechnen
+
+<div className="io-k5-fragen is-folge">
 
 <Exercise title="Vertiefung 5" question="Berechnen Sie die gewinnmaximale Menge eines Duopolisten unter Verwendung der Reaktionsfunktion des zweiten Duopolisten.">
 Das Blatt enthält keine Musterlösung. Folie 115 zeigt das Einsetzen und die Gleichgewichtsmengen (3.6).
 </Exercise>
 
-<Formula title="Vorgegebene Formel des Vertiefungsblatts" expr="x^*=\frac{1}{3}\left(\frac{2a-GK_1-GK_2}{b}\right)" />
+<Formel titel="Vorgegebene Formel des Vertiefungsblatts" x="x^*=\frac{1}{3}\left(\frac{2a-GK_1-GK_2}{b}\right)" />
+
 <Exercise title="Vertiefung 6" question="Gehen Sie von der oben angegebenen, insgesamt von zwei Oligopolisten produzierten Menge aus. Wie hoch ist der Preis auf diesem Markt?">
 Keine Musterlösung im Blatt. Die Vorlesung setzt diese Gesamtmenge in die PAF ein: (3.8), Folie 121.
 </Exercise>
@@ -200,99 +346,135 @@ Keine Musterlösung im Blatt. Die Vorlesung setzt diese Gesamtmenge in die PAF e
 Keine Musterlösung im Blatt. Folie 121 verwendet für den Einzelgewinn den gemeinsamen Marktpreis und die optimale eigene Menge, siehe (3.9).
 </Exercise>
 
+</div>
+
 <SourceNote>Industrieökonomik · Teil 5 · Folien 115, 121 · Vertiefung Teil 5, S. 1, Aufgaben 5–7</SourceNote>
+
+</div>
 </section>
 
 <section id="ioek-5-marktformen">
 
 ## Vergleich mit Monopol und Konkurrenz
 
-<Callout type="info">Die allgemeinen Cournot-Ergebnisse enthalten zunächst unterschiedliche Grenzkosten GK₁ und GK₂. Für den direkten Vergleich setzt die Quelle nun **GK₁ = GK₂ = GK** voraus. Fixkosten werden in allen drei Marktformen weggelassen; die Grenzkosten sind konstant.</Callout>
+<div className="io-k5">
 
-<Columns count={3}>
-<Card title="Oligopol" tone="accent" exam>
+<div className="io-k5-text">
 
-Gesamtmenge:
-<Formula expr="x_C^*=\frac{2}{3}\frac{a-GK}{b}" />
-Marktpreis:
-<Formula expr="p_C^*=\frac{a+2GK}{3}" />
-Gesamtgewinn:
-<Formula expr="\pi_C^*=\frac{2(a-GK)^2}{9b}" />
+Die allgemeinen Cournot-Ergebnisse enthalten zunächst unterschiedliche Grenzkosten GK₁ und GK₂. Für den direkten Vergleich setzt die Quelle nun **GK₁ = GK₂ = GK** voraus. Fixkosten werden in allen drei Marktformen weggelassen; die Grenzkosten sind konstant.
 
-</Card>
-<Card title="Monopol" tone="purple">
+</div>
 
-Menge, (2.5.a):
-<Formula expr="x_M^*=\frac{a-GK}{2b}" />
-Preis, (2.5.b):
-<Formula expr="p_M^*=\frac{a+GK}{2}" />
-Gewinn ohne Fixkosten, (2.6):
-<Formula expr="\pi_M^*=\frac{(a-GK)^2}{4b}" />
+<div className="io-k5-stapel">
+<div className="io-k5-formen">
+<div className="io-k5-form">
+<Titel klausur>Oligopol</Titel>
+<Gewinnflaeche form="oligopol" />
+<Formel titel="Gesamtmenge:" x="x_C^*=\frac{2}{3}\frac{a-GK}{b}" />
+<Formel titel="Marktpreis:" x="p_C^*=\frac{a+2GK}{3}" />
+<Formel titel="Gesamtgewinn:" x="\pi_C^*=\frac{2(a-GK)^2}{9b}" />
+</div>
+<div className="io-k5-form">
+<Titel>Monopol</Titel>
+<Gewinnflaeche form="monopol" />
+<Formel titel="Menge, (2.5.a):" x="x_M^*=\frac{a-GK}{2b}" />
+<Formel titel="Preis, (2.5.b):" x="p_M^*=\frac{a+GK}{2}" />
+<Formel titel="Gewinn ohne Fixkosten, (2.6):" x="\pi_M^*=\frac{(a-GK)^2}{4b}" />
+</div>
+<div className="io-k5-form">
+<Titel>Vollkommene Konkurrenz</Titel>
+<Gewinnflaeche form="konkurrenz" />
+<Formel titel="Menge, (1.5):" x="x_W^*=\frac{a-GK}{b}" />
+<Formel titel="Preis, (1.4):" x="p_W^*=GK" />
+<Formel titel="Gewinn, (1.6):" x="\pi_W^*=(p-GK)x=0" />
+</div>
+</div>
+<p className="io-k5-zaehlung">Eigene Darstellung der Formeln. Unter jeder Grafik steht die Menge als Anteil der Konkurrenzmenge. Die gefärbte Fläche ist der Gewinn: 8 von 36 Kästchen im Oligopol (2/9), 9 von 36 im Monopol (1/4), keines bei vollkommener Konkurrenz.</p>
+</div>
 
-</Card>
-<Card title="Vollkommene Konkurrenz" tone="positive">
+<div className="io-k5-stapel">
+<Titel>Cournot’sche Zwei-Drittel-Lösung</Titel>
+<div className="io-k5-gross">
 
-Menge, (1.5):
-<Formula expr="x_W^*=\frac{a-GK}{b}" />
-Preis, (1.4):
-<Formula expr="p_W^*=GK" />
-Gewinn, (1.6):
-<Formula expr="\pi_W^*=(p-GK)x=0" />
+Die **Gesamtmenge** des symmetrischen Duopols beträgt zwei Drittel der Konkurrenzmenge. Das ist mehr als die Hälfte im Monopol.
 
-</Card>
-</Columns>
+</div>
+<div className="io-k5-text">
 
-<Callout type="merksatz" title="Cournot’sche Zwei-Drittel-Lösung">
-Die **Gesamtmenge** des symmetrischen Duopols beträgt zwei Drittel der Konkurrenzmenge. Das ist mehr als die Hälfte im Monopol. **Preis und Gesamtgewinn** liegen unter dem Monopol, aber über der vollkommenen Konkurrenz. Die Mengenordnung folgt auch aus der fallenden PAF: weniger Menge bedeutet höheren Preis.
-</Callout>
+**Preis und Gesamtgewinn** liegen unter dem Monopol, aber über der vollkommenen Konkurrenz. Die Mengenordnung folgt auch aus der fallenden PAF: weniger Menge bedeutet höheren Preis.
 
-<Formula expr="\frac{1}{2}<\frac{2}{3}\qquad\frac{2}{9}=\frac{1}{4{,}5}<\frac{1}{4}" />
+</div>
+</div>
 
-<Callout type="warn" title="Unklarer Nennerhinweis der Quelle">Folie 123 ergänzt zum Gewinnvergleich „Nenner bei Oligopol wäre ¼,5“. Dieser Hinweis ist typografisch nicht eindeutig. Die gedruckten Gewinnformeln derselben Folie ergeben den Vergleich der Faktoren 2/9 und 1/4; die obige Gleichheit macht die Umrechnung explizit.</Callout>
+<div className="io-k5-befund io-k5-schmal">
+<Formel gross x="\frac{1}{2}<\frac{2}{3}\qquad\frac{2}{9}=\frac{1}{4{,}5}<\frac{1}{4}" />
+<Kritik titel="Unklarer Nennerhinweis der Quelle">
+
+Folie 123 ergänzt zum Gewinnvergleich „Nenner bei Oligopol wäre ¼,5“. Dieser Hinweis ist typografisch nicht eindeutig. Die gedruckten Gewinnformeln derselben Folie ergeben den Vergleich der Faktoren 2/9 und 1/4; die obige Gleichheit macht die Umrechnung explizit.
+
+</Kritik>
+</div>
 
 <SourceNote>Industrieökonomik · Teil 5 · Folien 122–123</SourceNote>
+
+</div>
 </section>
 
 <section id="ioek-5-rechenbeispiel">
 
 ## Rechenbeispiel und Ergebnistabelle
 
-<KpiGrid items={[
-  { label: 'Reservationspreis a', value: '100' },
-  { label: 'Marktparameter b', value: '0,5' },
-  { label: 'Konstante GK beider Unternehmen', value: '20' },
-  { label: 'Fixkosten', value: 'nicht betrachtet' },
-]} />
+<div className="io-k5">
+
+<dl className="io-k5-gegeben">
+<div><dt>Reservationspreis a</dt><dd>100</dd></div>
+<div><dt>Marktparameter b</dt><dd>0,5</dd></div>
+<div><dt>Konstante GK beider Unternehmen</dt><dd>20</dd></div>
+<div><dt>Fixkosten</dt><dd className="is-wort">nicht betrachtet</dd></div>
+</dl>
+
+<div className="io-k5-fragen is-einzeln">
 
 <Exercise title="Rechenbeispiel · Folien 124–125" question="a) Errechnen Sie die gewinnmaximierenden Einzelmengen und die Gesamtmenge, wenn beide Oligopolisten jeweils in ihrem Gewinnmaximum operieren. b) Errechnen Sie den zugehörigen Preis. c) Wie hoch sind Einzel- und Gesamtgewinn?">
 
 **Musterrechnung der Vorlesung, Folie 125:**
 
-<Formula title="a) Mengen" expr="\begin{aligned}x_1^*=x_2^*&=\frac{100-2\cdot20+20}{3\cdot0{,}5}\\x^*&=53{,}3+53{,}3=106{,}6\quad\text{(Quellangabe)}\end{aligned}" />
-<Formula title="b) Preis" expr="p^*=\frac{100+20+20}{3}=\frac{140}{3}\approx46{,}67" />
-<Formula title="c) Gewinne" expr="\begin{aligned}\pi_1=\pi_2&=\frac{(100-2\cdot20+20)^2}{9\cdot0{,}5}\approx1422{,}22\\\pi^*&=\pi_1+\pi_2\approx2844{,}44\end{aligned}" />
+<div className="io-k5-loesung">
+<Formel titel="a) Mengen" x="\begin{aligned}\ua{x_1^*}=\ub{x_2^*}&=\frac{100-2\cdot20+20}{3\cdot0{,}5}\\x^*&=53{,}3+53{,}3=106{,}6\quad\text{(Quellangabe)}\end{aligned}" />
+<Formel titel="b) Preis" x="p^*=\frac{100+20+20}{3}=\frac{140}{3}\approx46{,}67" />
+<Formel titel="c) Gewinne" x="\begin{aligned}\ua{\pi_1}=\ub{\pi_2}&=\frac{(100-2\cdot20+20)^2}{9\cdot0{,}5}\approx1422{,}22\\\pi^*&=\ua{\pi_1}+\ub{\pi_2}\approx2844{,}44\end{aligned}" />
+</div>
 
 </Exercise>
 
-<Callout type="warn" title="Abgeschnittene Mengen in der Quelle">Folien 125/126 geben die Einzelmenge mit **53,3** und die Gesamtmenge mit **106,6** an. Aus den gedruckten Formeln folgen exakt 160/3 = 53,333… und 320/3 = 106,666…. Die Quelle schneidet hier ab; übliches Runden auf eine Nachkommastelle ergäbe für die Gesamtmenge 106,7. Die Tabelle erhält die Quellwerte. Für Folgeentscheidungen mit den exakten Formeln rechnen.</Callout>
+</div>
 
-<DataTable caption="Ergebnisvergleich aus Folie 126 · gleiche Parameter, konstante GK und keine FK" columns={[
-  { key: 'groesse', label: 'Größe' },
-  { key: 'oligopol', label: 'Oligopol' },
-  { key: 'monopol', label: 'Monopol' },
-  { key: 'konkurrenz', label: 'Vollkommener Wettbewerb' },
-]} rows={[
-  { groesse: 'Menge (gesamt)', oligopol: '106,6 (x₁ = x₂ = 53,3; Quellangabe)', monopol: '80', konkurrenz: '160' },
-  { groesse: 'Preis', oligopol: '46,67', monopol: '60', konkurrenz: '20' },
-  { groesse: 'Gewinn (gesamt)', oligopol: '2.844,44 (π₁ = π₂ = 1.422,22)', monopol: '3.200', konkurrenz: '0' },
-]} />
+<div className="io-k5-labor">
+<Titel>Die Reaktionen ausprobieren</Titel>
+<CournotVersuch />
+</div>
+
+<Ergebnis />
+
+<Kritik titel="Abgeschnittene Mengen in der Quelle">
+
+Folien 125/126 geben die Einzelmenge mit **53,3** und die Gesamtmenge mit **106,6** an. Aus den gedruckten Formeln folgen exakt 160/3 = 53,333… und 320/3 = 106,666…. Die Quelle schneidet hier ab; übliches Runden auf eine Nachkommastelle ergäbe für die Gesamtmenge 106,7. Die Tabelle erhält die Quellwerte. Für Folgeentscheidungen mit den exakten Formeln rechnen.
+
+</Kritik>
 
 <SourceNote>Industrieökonomik · Teil 5 · Folien 124–126</SourceNote>
+
+</div>
 </section>
 
 <section id="ioek-5-wohlfahrt">
 
 ## Wohlfahrt im Gesamtmarkt
+
+<div className="io-k5">
+
+<div className="io-k5-diagramm">
+<div className="io-k5-original">
 
 <EconDiagram title="Monopol- und Cournot-Verlust · Folie 127" alt="Fallende Nachfrage und konstante Grenzkosten. Die Monopolmenge xm liegt links von der Cournot-Gesamtmenge xc und diese links von der Konkurrenzmenge x*. Das Monopol-Verlustdreieck umfasst das kleinere Cournot-Verlustdreieck." source="Folie 127; symbolische Geometrie und Flächen aus PDF-Vektoren rekonstruiert, keine zusätzlichen ökonomischen Zahlen." xMax={190} yMax={187} xLabel="x" yLabel="p" minWidth={600}
   curves={[
@@ -312,17 +494,53 @@ Die **Gesamtmenge** des symmetrischen Duopols beträgt zwei Drittel der Konkurre
   yTicks={[{ at: 125.987, label: 'pₘ' },{ at: 103.397, label: 'p꜀' },{ at: 77.207, label: 'p*' }]}
 />
 
-<CompareCard items={[
-  { title: 'Monopol', accent: 'negative', points: ['Preis pₘ und Menge xₘ.', 'Das größere, kreuzschraffierte Dreieck zeigt den Wohlfahrtsverlust des Monopols.'] },
-  { title: 'Cournot-Oligopol', accent: 'accent', points: ['Preis p꜀ und Gesamtmenge x꜀.', 'Das kleinere, schräg schraffierte Dreieck liegt innerhalb des Monopolverlusts: geringerer Wohlfahrtsverlust.'] },
-  { title: 'Vollkommener Wettbewerb', accent: 'positive', points: ['Preis p* und Menge x*.', 'Die Nachfrage trifft die Grenzkosten.'] },
-]} />
+</div>
+<div className="io-k5-ablesen">
+<Titel>Verluste vergleichen</Titel>
+<div>
+<Muster art="kreuz" />
+<div>
+<Titel tief>Monopol</Titel>
+<p>Preis p<sub>m</sub> und Menge x<sub>m</sub>.</p>
+<p>Das größere, kreuzschraffierte Dreieck zeigt den Wohlfahrtsverlust des Monopols.</p>
+</div>
+</div>
+<div>
+<Muster art="schraeg" />
+<div>
+<Titel tief>Cournot-Oligopol</Titel>
+<p>Preis p<sub>c</sub> und Gesamtmenge x<sub>c</sub>.</p>
+<p>Das kleinere, schräg schraffierte Dreieck liegt innerhalb des Monopolverlusts: geringerer Wohlfahrtsverlust.</p>
+</div>
+</div>
+<div>
+<Muster art="punkt" />
+<div>
+<Titel tief>Vollkommener Wettbewerb</Titel>
+<p>Preis p* und Menge x*.</p>
+<p>Die Nachfrage trifft die Grenzkosten.</p>
+</div>
+</div>
+</div>
+</div>
 
-<Callout type="pitfall" title="Einzelunternehmen und Gesamtmarkt auseinanderhalten">
+<div className="io-k5-lineal">
+<Mengenlineal />
+<div className="io-k5-text">
+<Titel>Einzelunternehmen und Gesamtmarkt auseinanderhalten</Titel>
+
 Der **einzelne** Cournot-Oligopolist hat eine Menge unterhalb der Monopolmenge; sein Schnittpunkt mit einer Grenzerlöskurve läge links von xₘ. Für die **Gesamtmarktmenge** führt diese Kurve in die Irre, weil sie nur ein Unternehmen abbildet. Die Quelle verlangt hierfür die Bildung der **Residualnachfrage**.
-</Callout>
 
-<Callout type="info" title="Grenzerlösbeschriftung der Quellgrafik">Folie 127 enthält den Schriftzug „Grenzerlös“, zeichnet aber neben der Nachfrage keine weitere ausgezogene Grenzerlöskurve ein. Im Nachbau wird deshalb keine zusätzliche Kurve ergänzt; die fachliche Warnung der Folie steht unmittelbar oben.</Callout>
+</div>
+</div>
+
+<Kritik titel="Grenzerlösbeschriftung der Quellgrafik">
+
+Folie 127 enthält den Schriftzug „Grenzerlös“, zeichnet aber neben der Nachfrage keine weitere ausgezogene Grenzerlöskurve ein. Im Nachbau wird deshalb keine zusätzliche Kurve ergänzt; die fachliche Warnung der Folie steht unmittelbar oben.
+
+</Kritik>
 
 <SourceNote>Industrieökonomik · Teil 5 · Folie 127</SourceNote>
+
+</div>
 </section>

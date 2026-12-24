@@ -1,0 +1,77 @@
+/* Kapitel 04 · Übung Finanzkennzahlen */
+.v2-cf1-basel { display: grid; gap: 1.6rem; }
+.v2-cf1-basel__rolle { display: grid; grid-template-columns: auto 6rem auto minmax(0, 1fr); gap: 1.2rem; align-items: center; }
+.v2-cf1-basel__rolle > p:not(:last-child) :is(b, span) { display: block; } .v2-cf1-basel__rolle > p:not(:last-child) b { font: 400 1.2rem/1.3 var(--serif); } .v2-cf1-basel__rolle span { font-size: 0.8rem; max-width: 9rem; line-height: 1.35; }
+.v2-cf1-basel__biz { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.2rem; align-items: baseline; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.v2-cf1-basel__biz .n { font-size: 1.5rem; color: var(--ink); }
+.v2-cf1-basel__stufen { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8rem; }
+.v2-cf1-basel__stufen h4 { font: 400 1.35rem/1.3 var(--serif); padding-bottom: 0.4rem; border-bottom: 2px solid var(--ink); } .v2-cf1-basel__stufen h4 .n { color: var(--green-t); font-size: 1rem; margin-right: 0.4rem; }
+.v2-cf1-basel__stufen svg { max-width: 17rem; margin: 0.8rem 0; }
+.v2-cf1-basel__folge { font: 400 1.35rem/1.4 var(--serif); max-width: 36em; } .v2-cf1-basel__folge strong { font-weight: 400; }
+
+.v2-cf1-arb header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.2rem 1rem; margin-bottom: 0.8rem; }
+.v2-cf1-arb header h4 { font: 400 1.45rem/1.2 var(--serif); }
+.v2-cf1-arb > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.2rem; border-top: 2px solid var(--ink); }
+.v2-cf1-arb > div table { height: 100%; }
+.v2-cf1-arb tr > :not(:first-child) { text-align: right; width: 3.7rem; padding-left: 0.4rem; }
+.v2-cf1-arb :is(td, th) { font-size: 0.87rem; line-height: 1.35; padding-block: 0.26rem; }
+.v2-cf1-arb thead th { font-weight: 650; color: var(--ink); border-bottom: 1px solid var(--rule); }
+.v2-cf1-arb .is-k th { padding-top: 0.75rem; color: var(--ink); font-weight: 650; }
+.v2-cf1-arb .is-s > * { border-top: 1px solid var(--rule); color: var(--ink); font-weight: 650; }
+.v2-cf1-arb th em { display: inline-block; margin-left: 0.5rem; font: 600 0.72rem/1.3 var(--font-family); white-space: nowrap; }
+.v2-cf1-arb .is-a1 > * { background: color-mix(in srgb, var(--amber) 20%, var(--paper)); } .v2-cf1-arb .is-a1 em { color: var(--amber-t); }
+.v2-cf1-arb .is-a2 > * { background: color-mix(in srgb, var(--blue) 14%, var(--paper)); } .v2-cf1-arb .is-a2 em { color: var(--blue-t); }
+.v2-cf1-arb tfoot > tr > * { border-top: 1px solid var(--ink); border-bottom: 3px double var(--ink); color: var(--ink); font-weight: 700; }
+.v2-cf1-arb figcaption { margin-top: 0.7rem; }
+
+.v2-cf1-bgm { display: grid; grid-template-columns: minmax(0, 5fr) auto minmax(0, 6fr); gap: 1.6rem; align-items: center; }
+.v2-cf1-bgm > span { font-size: 2.6rem; line-height: 1; color: var(--red-t); } .v2-cf1-bgm h4 { margin-bottom: 0.4rem; }
+
+.v2-cf1-gf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem 2rem; } .v2-cf1-gf > p { grid-column: 1 / -1; max-width: 78ch; }
+.v2-cf1-gl { display: grid; gap: 0.9rem; }
+.v2-cf1-gl caption, .v2-cf1-el caption { caption-side: bottom; text-align: left; font-size: 0.78rem; color: var(--mute); padding-top: 0.4rem; }
+.v2-cf1-gl :is(td, th) { padding: 0.7rem 0.5rem 0.7rem 0; border-bottom: 1px solid var(--hair); vertical-align: middle; color: var(--ink); } .v2-cf1-gl .v2-cf1-tex { font-size: 1.1rem; }
+.v2-cf1-zj figcaption { display: grid; gap: 0.4rem; margin-top: 0.8rem; max-width: 78ch; }
+
+.v2-cf1-gva :is(td, th) { padding: 0.38rem 0.5rem 0.38rem 0; font-size: 0.89rem; line-height: 1.4; border-bottom: 1px solid var(--hair); }
+.v2-cf1-gva thead th { color: var(--ink); font-weight: 650; border-bottom: 2px solid var(--ink); }
+.v2-cf1-gva tr > :is(:nth-child(2), :nth-child(3)) { width: 4.6rem; text-align: right; }
+.v2-cf1-gva tr > :last-child { width: 38%; padding-left: 1.6rem; }
+.v2-cf1-gva .is-s > :not(:last-child) { font-weight: 650; color: var(--ink); }
+.v2-cf1-gva .is-t > :last-child { color: var(--amber-t); background: color-mix(in srgb, var(--amber) 13%, var(--paper)); } .v2-cf1-gva .is-t > :last-child strong { color: inherit; }
+.v2-cf1-gva figcaption { margin-top: 0.6rem; }
+
+.v2-cf1-el { display: grid; gap: 1rem; }
+.v2-cf1-el :is(td, th) { padding: 0.42rem 0.5rem 0.42rem 0; border-bottom: 1px solid var(--hair); font-size: 0.9rem; vertical-align: middle; }
+.v2-cf1-el thead th { font-weight: 650; color: var(--ink); } .v2-cf1-el tr > :is(:nth-child(2), :nth-child(3)) { text-align: right; } .v2-cf1-el tr > :last-child { padding-left: 1.6rem; }
+.v2-cf1-el td:nth-child(3) { color: var(--ink); font-weight: 700; } .v2-cf1-el .is-s > :not(:last-child) { border-bottom: 1px solid var(--ink); color: var(--ink); font-weight: 650; }
+
+.v2-cf1-zs { display: grid; gap: 1rem; } .v2-cf1-zs h4 { font: 400 1.5rem/1.25 var(--serif); }
+.v2-cf1-zs__b { display: grid; gap: 0.7rem; } .v2-cf1-zs__b > div { display: grid; grid-template-columns: 3rem minmax(0, 1fr); align-items: start; }
+.v2-cf1-zs__b > div > div { display: flex; flex-wrap: wrap; } .v2-cf1-zs__b > div > div > span { flex-basis: 100%; font-size: 0.86rem; color: var(--ink); }
+.v2-cf1-zs__b i { height: 2.4rem; display: grid; align-items: center; font-style: normal; font-size: 0.86rem; color: var(--ink); overflow: hidden; }
+.v2-cf1-zs__b .is-z { padding-left: 0.6rem; background: color-mix(in srgb, var(--color-text-muted) 26%, var(--paper)); } .v2-cf1-zs__b .is-e { background: var(--green); }
+.v2-cf1-zs__r { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 1.6rem; align-items: end; }
+.v2-cf1-zs__r label { font-size: 0.86rem; } .v2-cf1-zs__r output { float: right; color: var(--ink); } .v2-cf1-zs__r input { display: block; width: 100%; height: 2rem; accent-color: var(--green); }
+.v2-cf1-zs__r button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--rule); border-radius: 0.4rem; background: transparent; color: var(--ink); font-size: 0.86rem; cursor: pointer; }
+.v2-cf1-zs__r button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.v2-cf1-zs dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem 1.4rem; } .v2-cf1-zs dl > div { border-top: 1px solid var(--rule); padding-top: 0.3rem; } .v2-cf1-zs dt { font-size: 0.8rem; line-height: 1.35; } .v2-cf1-zs dd { color: var(--ink); font-size: 1.1rem; } .v2-cf1-zs .is-kurs { border-color: var(--green); } .v2-cf1-zs .is-kurs dd { font-weight: 700; }
+
+@media (max-width: 760px) {
+  .v2-cf1-basel__rolle { grid-template-columns: auto minmax(2.5rem, 1fr) auto; gap: 0.7rem; } .v2-cf1-basel__rolle > p:last-child { grid-column: 1 / -1; }
+  .v2-cf1-basel__stufen, .v2-cf1-arb > div, .v2-cf1-gf, .v2-cf1-zs__r { grid-template-columns: minmax(0, 1fr); }
+  .v2-cf1-bgm { grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
+}
+@media (max-width: 600px) {
+  .v2-cf1-gva table, .v2-cf1-gva thead, .v2-cf1-gva tbody { display: block; width: 100%; }
+  .v2-cf1-gva tr > :is(:nth-child(2), :nth-child(3)) { width: auto; }
+  .v2-cf1-gva thead th:last-child { display: none; }
+  .v2-cf1-gva tr { display: grid; grid-template-columns: minmax(0, 1fr) 3.9rem 3.9rem; border-bottom: 1px solid var(--hair); } .v2-cf1-gva :is(td, th) { border: 0; }
+  .v2-cf1-gva tr > :last-child { width: auto; grid-column: 1 / -1; padding: 0.3rem 0.6rem; } .v2-cf1-gva tr > :last-child:empty { display: none; }
+  .v2-cf1-gva .is-t > :last-child::before { content: '2019: '; font-weight: 650; }
+  .v2-cf1-el thead th:last-child { display: none; } .v2-cf1-el tr { display: grid; grid-template-columns: minmax(0, 1fr) 3.9rem 3.9rem; border-bottom: 1px solid var(--hair); }
+  .v2-cf1-el :is(td, th), .v2-cf1-el .is-s > :not(:last-child) { border: 0; } .v2-cf1-el tr > :last-child { grid-column: 1 / -1; padding: 0 0 0.6rem; overflow-x: auto; }
+  .v2-cf1-gl .v2-cf1-tex { font-size: 0.95rem; } .v2-cf1-gl tr { display: grid; grid-template-columns: 1fr 1fr; } .v2-cf1-gl tr > :first-child { grid-column: 1 / -1; border: 0; padding-bottom: 0; } .v2-cf1-gl thead th:first-child { display: none; }
+  .v2-cf1-zs dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media print { .v2-cf1-zs__r { display: none; } }

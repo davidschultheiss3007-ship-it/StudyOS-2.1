@@ -1,0 +1,462 @@
+import { Arbeitsdaten, Massstab, Gegenueber, Ablauf, These, Spalten, Lesestueck } from './studio-ml2/Seminar.jsx';
+import { Notiz } from './studio-ml2/kit.jsx';
+import { meta } from './13-ml-koordinationsbasiertes-controlling.js';
+import { MlTopic } from '../design/MlTopic.jsx';
+import { Quote, KoordinationsEbenen, Wertbeitrag, DialogFigur, ReportingVerzerrungen, AufgabenWuerfel, IgcLeitbild, Konvergenz } from './13-ml-vertiefung.jsx';
+
+<MlTopic meta={meta}>
+
+<section id="ml-kbc-quelle">
+
+## Quelle, Umfang und Theoriebausteine
+
+Lit1.pdf ist ein Buchscan aus **Péter Horváth, Ronald Gleich, Mischa Seiter: *Controlling***, Verlag Vahlen. Das Cover nennt die **13. Auflage**, das Impressum **ISBN 978 3 8006 4954 9** und **© 2015**. Der Scan (25 PDF-Seiten, ohne Textlayer) wurde für dieses Kapitel Seite für Seite visuell gelesen. Er enthält Buch-S. 43–64 von Kapitel 2 und die Auftaktseite von Kapitel 3. Die Teamarbeit I verweist genau auf diesen Text („Horvath, S. 63f.“, siehe Kapitel 15).
+
+<Massstab items={[
+  { value: '25', label: 'PDF-Seiten im Scan' },
+  { value: 'S. 43–64', label: 'Buchseiten von Kapitel 2' },
+  { value: '13', label: 'Abbildungen (Abb. 2.11–2.23)' },
+  { value: '1', label: 'Auftaktseite Kapitel 3' },
+]} />
+
+<Notiz ton="warn" title="Abweichende Auflage und unvollständiger Auszug">
+Topic 01 zitiert von der Literaturfolie des Skripts die **14. Auflage** mit ISBN-10 3800658690. Der vorliegende Scan ist die **13. Auflage (2015)**; Seitenangaben in diesem Kapitel beziehen sich auf sie. Der Scan beginnt auf Buch-S. 43 mitten in einem Satz zum Principal-Agent-Ansatz (laut Querverweis Abschnitt 2.2.5, Institutionenökonomik). Die Buchseiten davor fehlen.
+</Notiz>
+
+### Ende des Principal-Agent-Abschnitts (S. 43)
+
+<Spalten variant="kbc-quelle">
+<Lesestueck title="Moral Hazard und Hidden intention" tone="neutral">
+
+- **Moral Hazard:** die Gefahr, dass der Agent den Informationsnachteil des Principal **opportunistisch ausnutzt**, weil dieser nicht beurteilen kann, ob ihm etwas verschwiegen oder unrichtig berichtet wird.
+- **Hidden intention:** Der Principal erkennt opportunistisches Verhalten zwar, **kann es aber nicht verhindern**, etwa wenn er irreversible Vorleistungen getätigt hat und so in ein Abhängigkeitsverhältnis zum Agenten geraten ist.
+
+</Lesestueck>
+<Lesestueck title="Agency Costs als Effizienzkriterium" tone="accent">
+
+Drei Komponenten (Picot et al. 2012, S. 90 ff.):
+
+- **Monitoring Costs:** Kosten des Auftraggebers für Überwachung/Kontrolle des Agenten.
+- **Bonding Costs:** Signalisierungs- und Garantiekosten des Agenten.
+- **Residual Loss:** verbleibende Nutzeneinbuße, weil der Agent trotz vertraglicher Handlungsspielräume suboptimal handelt.
+
+</Lesestueck>
+</Spalten>
+
+Die Principal-Agent-Theorie ist laut Quelle wichtig für **individuelle Zielvereinbarungen** und **Anreizsysteme** und damit für Personalführungssysteme (Küpper et al. 2013, S. 294). Für das Controlling behandelt sie die Steuerung von Beauftragten mit eigenem Kompetenzbereich: Informationsverteilung, Informationen über Agenten und ihre Ergebnisse sowie die Gestaltung von **Planungs-, Kontroll- und Anreizsystemen**. Wegen der Wirkung auf das Ergebnisziel ist die Berücksichtigung opportunistischen Verhaltens wichtig für die Gestaltung des Controllingsystems.
+
+### 2.2.6 Rechnungstheorie (S. 43)
+
+<These term="Rechnungswesen" source="Horváth/Gleich/Seiter 2015, S. 43, nach Schneider 1994, S. 3">Kern der Informationsversorgung; ein System von Regeln, „nach denen der wirtschaftliche Aspekt vergangener oder erwarteter Tatbestände und Handlungsabläufe gemäß vorzugebenden Wissenswünschen strukturgleich in Zahlen abzubilden, d. h. zu messen, ist“.</These>
+
+<Gegenueber variant="kbc-quelle" items={[
+  { tag: 'Schneider 1994, S. 28 ff.', title: 'Messtheorien', accent: 'teal', points: ['Wie lassen sich Sachverhalte in wirtschaftliche Zahlen (Werte, Zahlungsgrößen) übersetzen?', 'Beispiel der Quelle: Wie bewertet man die Vorräte im Lager?'] },
+  { tag: 'Schneider 1994, S. 28 ff.', title: 'Wirkungstheorien', accent: 'purple', points: ['Welche Aussagefähigkeit haben Rechnungsergebnisse im Hinblick auf die Organisationsziele?', 'Beispiel der Quelle: Was sagt der Jahresgewinn über die nachhaltige Existenzsicherung?'] },
+  { tag: 'Weber/Schäffer 2014, S. 29 ff.', title: 'Behavioral Accounting', accent: 'accent', points: ['Verhaltenswissenschaftlich orientierte Richtung, die Erkenntnisse der Verhaltenswissenschaften in das Rechnungswesen integrieren will.', 'Für das Controlling wichtig, weil sie die Wirkung von Informationen des Rechnungswesens auf das Entscheidungsverhalten analysiert.'] },
+]} />
+
+Die Rechnungstheorien überlappen laut Quelle mit **Performance Measurement** (Kap. 4 des Buches) und der **Institutionenökonomik** (Kap. 2.2.5).
+
+<Notiz ton="info" title="Welche Theorieansätze beeinflussen die Controllingkonzeption?">
+Die Zusammenfassung des Kapitels (S. 63) beantwortet diese Leitfrage der Teamarbeit I knapp: Die **Systemtheorie** ist der formale Rahmen, inhaltliche Beiträge liefern **Entscheidungstheorien, Organisationstheorien, Institutionenökonomik und Rechnungstheorie**. Im Scan sind davon nur das Ende der Institutionenökonomik und die Rechnungstheorie ausgeführt; die übrigen Theorieabschnitte liegen vor Buch-S. 43.
+</Notiz>
+
+<SourceNote>Lit1.pdf · PDF-Seiten 1–3 · Cover, Impressum, Buch-S. 43 · Horváth/Gleich/Seiter 2015</SourceNote>
+</section>
+
+<section id="ml-kbc-koordination">
+
+## Koordination: Begriff, Problem und Lösungsansätze
+
+Den Einstieg in Abschnitt 2.3 bildet ein Zitat von Mellerowicz: Wenn man mit Schumpeter im Unternehmer jene Persönlichkeit sieht, die neue Kombinationen festzusetzen hat, dann obliegt dem Controller „eine der wichtigsten unternehmerischen Aufgaben“.
+
+<Quote by="Mellerowicz 1976, S. 342, zitiert bei Horváth/Gleich/Seiter 2015, S. 43–44">
+„Er hat die notwendige Verbindung von Wissen und Wirken vorzubereiten. Der in die Tat umsetzbare unternehmerische Plan ist aufzustellen; die Möglichkeiten seiner Durchsetzung sind an Hand zahlenmäßiger Unterlagen aufzuzeigen. Der Vollzug des Gestaltens soll dem verantwortlichen Leiter des Unternehmens erleichtert werden.“
+</Quote>
+
+Das Kapitel ordnet sich drei Fragen unter: **Was versteht man unter Koordination? Welche Formen gibt es im Unternehmen? Welche Form nimmt der Controller wahr?** Der Begriff gehört laut Quelle zu den „schillerndsten“ der Betriebswirtschaftslehre. Einigkeit besteht nur darin, dass Koordination neben der **Arbeitsteilung (Spezialisierung)** einer der beiden organisatorischen Grundsachverhalte ist. Koontz/O'Donnell (1968, S. 50) formulieren: „Each of the managerial functions is an exercise in coordination“.
+
+<These term="Koordination" source="Horváth/Gleich/Seiter 2015, S. 44">Koordination ist **das Abstimmen einzelner Entscheidungen auf ein gemeinsames Ziel**.</These>
+
+<Spalten variant="kbc-koordination">
+<Lesestueck title="Wann entsteht ein Koordinationsproblem?" tone="accent">
+
+Koordinationsprobleme treten auf, wenn Entscheidungen **interdependent** sind (Kirsch 1971, S. 61). **Entscheidungsinterdependenz** heißt: Entscheidungen bzw. Entscheidungsträger stehen in wechselseitiger Abhängigkeit; jede Entscheidung beeinflusst direkt oder indirekt die Zielerreichung mindestens einer anderen Entscheidung (Küpper et al. 2013, S. 83 ff.).
+
+</Lesestueck>
+<Lesestueck title="Koordination in der klassischen Organisationslehre" tone="neutral">
+
+Kosiol (1968, S. 76 f.) rechnet Koordination zu den Grundprinzipien: Das Prinzip der Zweckmäßigkeit kommt in den Spezialprinzipien des **Gleichgewichts** und der **Koordination** zum Ausdruck. Koordination ist eine Zuordnung der Glieder eines Gefüges mit verbindender Beziehung auf das übergeordnete Ganze: bei der **Gebildestrukturierung** z. B. Integration von Aufgaben, bei der **Prozessstrukturierung** z. B. Takt- und Leistungsabstimmung, Zuteilung von Arbeitspensen und optimale Standortwahl.
+
+</Lesestueck>
+</Spalten>
+
+### Zwei Gruppen von Lösungsansätzen
+
+Nach Frese (1975, S. 2263 f.) und Frese/Graumann/Theuvsen (2012) lassen sich die Ansätze zur Lösung des Koordinationsproblems in **aufgabenlogische** und **empirisch basierte** Ansätze teilen.
+
+<Gegenueber variant="kbc-koordination" items={[
+  { tag: 'Annahmen', title: 'Aufgabenlogische Ansätze', accent: 'neutral', points: ['Zerlegen komplexe Entscheidungsprobleme in Teilprobleme unter Berücksichtigung der begrenzten Informationsverarbeitungskapazität der Aufgabenträger.', 'Mathematische Modelle der Dekomposition und Koordination von Entscheidungen.', 'Normativ: Empfehlungen für „richtiges“ Handeln hinsichtlich eines vorgegebenen Zieles.', 'Gehen von einem gegebenen Ziel des Unternehmens aus.', 'Setzen wohlstrukturierte Probleme voraus, für die ein Algorithmus angegeben werden kann.'] },
+  { tag: 'Realität', title: 'Probleme realer Organisationen', accent: 'warning', points: ['Äußerst schlecht strukturiert.', 'Organisationen besitzen nicht ein einziges vorgegebenes Ziel.', 'Daher lässt sich keine „optimale“ Organisationsstruktur in Gestalt eines „Unternehmensmodells“ angeben.'] },
+]} />
+
+<Quote by="Dietel 1972, S. 58 f., zitiert bei Horváth/Gleich/Seiter 2015, S. 44–45">
+„Entwickle ein System von Regeln, durch deren Anwendung einige interdependente Entscheidungen, die nur eine Teilmenge einer sicherlich wesentlich umfangreicheren, aber unbekannten Menge interdependenter Entscheidungen darstellt, deren einzelne Elemente in einem nur ahnbaren Maße miteinander verknüpft sind, für die nur einige Lösungen bekannt sind, die sich wechselseitig so sehr beeinflussen, dass ihre Konsequenzen und deren Zusammenwirken – nicht zuletzt auch wegen der unsicheren Informationen über die Zukunft – nicht prognostizierbar sind, so aufeinander abgestimmt werden, dass sie eine befriedigende Erreichung einiger vorformulierter Bedingungen gewährleisten!“
+</Quote>
+
+<SourceNote>Lit1.pdf · PDF-Seiten 3–5 · Buch-S. 43–45 · Abschnitt 2.3.1.1 Grundlagen</SourceNote>
+</section>
+
+<section id="ml-kbc-formen">
+
+## Koordinationsformen und Systemsicht
+
+### Zwei kombinierbare Gegensatzpaare (Kirsch 1971, S. 70 ff.)
+
+<Arbeitsdaten layout="pole" caption={"Koordinationsformen der Realität · Buch-S. 45"} columns={[{ key: 'p', label: 'Gegensatzpaar' }, { key: 'a', label: 'Pol A' }, { key: 'b', label: 'Pol B' }]} rows={[
+  { p: 'Wer stimmt ab?', a: 'Zentrale (hierarchische) Abstimmung: Ein Koordinator trifft die Koordinationsentscheidungen.', b: 'Dezentrale Abstimmung: wechselseitige indirekte oder direkte Anpassung oder Manipulation (etwa in Verhandlungen).' },
+  { p: 'Worauf stützt sich die Abstimmung?', a: 'Erwartungsbildung: Das Verhalten der anderen Beteiligten wird ohne Rückinformation über das tatsächliche Eintreffen vorweggenommen.', b: 'Reine Rückkopplungsinformationen: Entscheidung ausschließlich aufgrund von Rückinformationen über das Verhalten der anderen.' },
+]} />
+
+Eine ähnliche Unterscheidung treffen March/Simon (1976, S. 150): **Koordination durch Planung** und **Koordination durch Rückkopplung**.
+
+<Notiz ton="merksatz" title="Kern des koordinationsbasierten Konzepts">
+Im Zentrum steht die für zielorientiertes, zukunftsgerichtetes Handeln unerlässliche **Koordination durch Planung und Kontrolle**. In der Praxis treten die Formen immer kombiniert auf; die Planung liefert den Rahmen.
+</Notiz>
+
+<Ablauf variant="kbc-formen" events={[
+  { label: '1', title: 'Persönliche Weisungen' },
+  { label: '2', title: 'Selbstabstimmung' },
+  { label: '3', title: 'Programme', text: 'Verfahrensrichtlinien' },
+  { label: '4', title: 'Organisationsinterne Märkte', text: 'in Gestalt von Verrechnungspreisen' },
+  { label: '5', title: 'Organisationskultur', text: 'gemeinsame Werte und Normen' },
+]} />
+
+Diese fünf flankierenden Koordinationsformen nennt die Quelle nach Kieser/Walgenbach (2010, S. 100 ff.). Koordinationsaufgaben sind allen Bereichen einer arbeitsteiligen Organisation immanent, Führung wie ausführenden Tätigkeiten. Das Buch fokussiert die **Koordination durch das Controlling auf das Führungssystem**; die **zielorientierte Koordination** erstreckt sich auf alle Subsysteme der Führung, gleich ob funktional, prozessual, produktorientiert oder regional strukturiert.
+
+### Welche Systemsicht liegt zugrunde? (Thompson 1967, S. 4 ff.)
+
+<Gegenueber variant="kbc-formen" items={[
+  { tag: 'Determiniert', title: '„closed-system strategy“', accent: 'teal', points: ['Organisation als determiniertes System; im Sinne eines von „oben“ gesetzten Zieles ist alles optimal planbar.', 'Thompson 1967, S. 6: „All resources are appropriate resources, and their allocation fits a master plan. All action is appropriate action, and its outcomes are predictable.“', 'Entscheidungslogische Vorstellungen eines zieloptimierenden, arbeitsteiligen Entscheidungsprozesses sind adäquat.'] },
+  { tag: 'Ungewiss', title: '„open-system strategy“', accent: 'orange', points: ['Komplexes, offenes System, abhängig von einer ungewissen, sich ständig ändernden Umwelt.', 'Überfordert die Fähigkeiten der beschränkt rational handelnden Systemmitglieder.', 'Kein übergeordnetes einheitliches Ziel; Koordination als politischer Verhandlungsprozess.'] },
+]} />
+
+Ein realitätsnahes Konzept muss beide Alternativen einschließen. Die Quelle stützt sich auf **Cyert, March und Simon** (March/Simon 1976): Problemlösungsverhalten **beschränkt rational** handelnder, auch Eigeninteressen verfolgender Individuen in Organisationen unter Unsicherheit. Die Vereinfachungen (March/Simon 1976, S. 157):
+
+- Statt Optimierung wird das Erreichen eines bestimmten **Anspruchsniveaus** angenommen.
+- Aktionsalternativen und Konsequenzen werden durch **Suchprozesse** entdeckt.
+- Repertoires von **Aktionsprogrammen** werden entwickelt und dienen der Alternativensuche.
+- Jedes Aktionsprogramm betrifft nur einen beschränkten Anwendungsbereich.
+- Die Aktionsprogramme sind nur **lose** miteinander verbunden.
+
+Organisationen sind demnach **offene**, unbestimmte Systeme unter Unsicherheit und zugleich Gegenstand von **Rationalitätskriterien**, die Bestimmtheit und Sicherheit benötigen (Thompson 1967, S. 10).
+
+<SourceNote>Lit1.pdf · PDF-Seiten 5–6 · Buch-S. 45–46</SourceNote>
+</section>
+
+<section id="ml-kbc-systembildend">
+
+## Systembildende und systemkoppelnde Koordination
+
+Der systemorientierte Koordinationsbegriff ist zweifach (Tuominen 1969, S. 208 ff.; Uphus 1972, S. 41). Der gestaltungsorientierte Systemansatz betont die **Tätigkeit** des Koordinierens.
+
+<Gegenueber variant="kbc-systembildend" items={[
+  { tag: 'Bildung abgestimmter Systeme', title: 'Systembildende Koordination', accent: 'accent', points: ['Schafft eine Gebilde- und Prozessstruktur, die zur Abstimmung von Aufgaben beiträgt.', 'Anpassung an erwartete künftige Ereignisse; Störungen werden im Voraus verkleinert.', 'Konkretes Ergebnis: das PK-System. Bleicher (1979, S. 47) spricht im „präsituativen“ Zusammenhang von „Integration“.', 'Zwei Aspekte: funktionale Subsysteme (sachlogischer Zusammenhang) und institutionale Subsysteme (Zuordnung von Aufgaben, Personen, Sachmitteln).', 'Für die Controllingfunktion: PK-System und Informationsversorgungssystem schaffen, besondere Koordinationsorgane schaffen und/oder Regelungen für Koordinationsprobleme treffen.'] },
+  { tag: 'Abstimmung im gegebenen Gefüge', title: 'Systemkoppelnde Koordination', accent: 'purple', points: ['Alle Koordinationsaktivitäten im Rahmen der gegebenen Systemstruktur zur Problemlösung und als Reaktion auf „Störungen“.', 'Aufrechterhaltung und Anpassung der Informationsverbindungen zwischen Teilsystemen, auch neue oder geänderte Informationskanäle.', 'Umfang hängt davon ab, wie weit Interdependenzen schon systembildend gelöst wurden und welche Flexibilität verlangt wird.', 'Beseitigt vorübergehende, nicht große Soll-Ist-Abweichungen.', 'Bei sehr großen Abweichungen (Beispiel: Nachfrage +50 %) ist eine Anpassung ohne strukturelle Änderungen kaum möglich.'] },
+]} />
+
+<Notiz ton="examfocus" title="Verhältnis beider Formen">
+Vollständige Formalisierung ist nicht erreichbar, selbst einfache Systeme sind nicht vollständig beschreibbar; deshalb braucht es Reaktionen auf Unvorhergesehenes. Gutenberg (1983, S. 238): „Die Tendenz zur generellen Regelung nimmt mit abnehmender Variabilität betrieblicher Tatbestände zu.“ Umgekehrt erhöht die zunehmende Variabilität die Notwendigkeit systemkoppelnder Koordination. **Flexibilität und Wandlungsfähigkeit** sind wesentliche Gestaltungselemente.
+</Notiz>
+
+### Primär- und Sekundärkoordination
+
+Koordination ist eine spezifische Führungsfunktion. Die **Koordinationsfunktion der Führung** bezieht sich primär auf das **Ausführungssystem**: Die Führung hat durch Systembildung und Systemkopplung den Leistungsvollzug im Sinne der gesetzten Ziele zu sichern (**Primärkoordination**). Die Koordinationsaufgabe des Controllings ist die **sekundäre Koordination innerhalb der Führung**, die die primäre erst ermöglicht: Im Vordergrund stehen Planung und Kontrolle sowie Informationsversorgung. Auch die systemgestaltende Tätigkeit bedarf der Kontrolle; die ständige, nicht nur vergangenheitsorientierte Systemüberprüfung auf Wirtschaftlichkeit und Ordnungsmäßigkeit ist Aufgabe der **internen Revision**, funktional das Pendant zur Koordination (Kap. 7 des Buches).
+
+<KoordinationsEbenen />
+
+### Methoden der systembildenden Koordination (2.3.1.2)
+
+Systembildende Koordination spricht mehrere Systeme an; es bedarf einer „Koordination der Koordination“. Die Quelle unterscheidet nicht zwischen geplanten und Ad-hoc-Formen, weil das den Anlass und nicht die Methode betrifft. Praxis und Literatur bieten Heuristiken wie „Systemanalyse“, „Systemplanung“, „Systemtechnik“ oder „Systems Engineering“ mit Ablaufschemata und Entscheidungsregeln.
+
+<Arbeitsdaten layout="methoden" caption={"Optionen und Vorgehensweisen der Systemgestaltung · Buch-S. 47–48"} columns={[{ key: 'k', label: 'Gestaltungsfrage' }, { key: 'a', label: 'Variante A' }, { key: 'b', label: 'Variante B' }]} rows={[
+  { k: 'Ausmaß der Veränderung', a: 'Schrittweise Veränderung: vom Istzustand in kleinen „inkrementalen“ Schritten (Lindblom 1965, S. 143 ff.); „muddling through“ bürgt für Kontinuität und Stabilität, liefert bei innovativen Veränderungen kaum kreative Hilfe.', b: 'Grundlegende Neustrukturierung („Reengineering“), wenn innovative Systemveränderungen nötig sind.' },
+  { k: 'Reichweite', a: 'Teilsystemveränderung: oft ist die Veränderung einzelner Prozesse unmittelbar erforderlich.', b: 'Integrative Strukturierung: Subsysteme zu Systemen höherer Ordnung verknüpfen (zentrales Anliegen der klassischen Organisationslehre).' },
+  { k: 'Richtung des Systementwurfs', a: '„Top-down approach“ (Outside-in): Spezifikation der Außenumgebung, dann Innenumgebungen durch Differenzierung; Beispiel: Controlling-Prozessmodell.', b: '„Bottom-up approach“ (Inside-out): zuerst ein Untersystem, dann schrittweise Aggregation; Beispiel: aus Einzelbudgets entsteht das Gesamtbudget.' },
+  { k: 'Klassische Systemanalyse', a: 'Strukturorientiert: genereller Gestaltungsrahmen, Systemelemente und Beziehungen; aufbauorganisatorische Wechselbeziehungen, z. B. zentraler und dezentrale Controller in fraktalen Organisationen.', b: 'Prozessorientiert: Beteiligung der Systemelemente an Prozessen, ablauforganisatorisch; Objekte sind Gestaltungs- und Geschäftsprozesse, z. B. Prozessgestaltung des Reporting.' },
+  { k: 'Mehrdimensionale Systemanalyse', a: 'Progressiv: erst funktionale Charakteristika, dann das institutionale System (Aufgaben des Controllers bestimmen seine Einbindung); empfohlen beim Entwurf komplexer neuer Systeme.', b: 'Retrograd: erst institutionale Elemente, dann funktionale (Aufgaben hängen von der Einbindung ab); bei kleineren Änderungen in gegebenem organisatorischem Zusammenhang.' },
+]} />
+
+Systemdifferenzierung schafft **Schnittstellen** und damit Koordinationsschwierigkeiten; der Controller kann bei der „Schnittstellenüberwindung“ helfen (Horváth 1991). Besonders komplex wird es, wenn ein konzernweites Controllingsystem gestaltet wird, in dem die systemkoppelnde laufende Koordination schnell, einfach und flexibel stattfinden soll. Das Beispiel Volkswagen dazu steht in Kapitel 14.
+
+### Menschen einbinden: Organisationsentwicklung und Kaizen (S. 50)
+
+<Quote by="Bennis 1972, S. 14, zitiert bei Horváth/Gleich/Seiter 2015, S. 50">
+Organisationsentwicklung ist eine Problemlösungs- und Veränderungsstrategie, „mit der man Überzeugungen, Ansichten, Wertvorstellungen und den Aufbau von Organisationen in solcher Weise verändern will, dass sie sich neuen Technologien, Märkten, Ansprüchen und dem schwindelerregenden Ausmaß des Wandels selbst besser anpassen können“.
+</Quote>
+
+<Spalten variant="kbc-systembildend">
+<Lesestueck title="Doppelte Zielsetzung und zwei Problembereiche" tone="teal">
+
+Laut Gesellschaft für Organisationsentwicklung (Rieckmann 1982, S. 270): „eine Verbesserung der Leistungsfähigkeit der Organisation und eine Verbesserung der Qualität des Arbeitslebens für die in ihr tätigen Menschen.“
+
+Bei Einführung und Weiterentwicklung des Controllings braucht es klare, zutreffende Informationen über Systemalternativen (**„Inhalt“**) und motivierte Mitarbeiter, die eigenverantwortlich die zweckmäßigen Einführungsschritte ergreifen (**„Prozess“**).
+
+</Lesestueck>
+<Lesestueck title="Schrittweise statt Reengineering" tone="accent">
+
+Organisationsentwicklung ist im Gegensatz zum Reengineering an **schrittweisen** Veränderungen orientiert und entspricht dem Grundgedanken von **„Kaizen“** (Imai 1986): kontinuierliche Systemverbesserung unter aktiver Mitwirkung aller Beteiligten. Veränderungen des Planungsprozesses sind nicht ohne Einbindung der Beteiligten realisierbar. „Mit dem Controlling ist man nie ‚fertig‘!“
+
+</Lesestueck>
+</Spalten>
+
+Wegen der Umweltdynamik und wachsenden Komplexität muss die **ad hoc-systemkoppelnde Koordination** ständig zunehmen. Allgemein gültige Methoden dafür gibt es nicht: Es geht darum, den Beteiligten die Fähigkeit zu vermitteln, Probleme früh zu erkennen und in von Fall zu Fall konzipierten Strukturen mit ad hoc bestimmten Methoden zu lösen. Der Controller befasst sich hier in erster Linie mit der „menschlichen“ Komponente: **Kommunikation, Konfliktbewältigung** u. ä. Zudem muss er **opportunistisches Verhalten** berücksichtigen: Horizontale und vertikale Arbeitsteilung schafft Handlungsspielräume mit Verhaltensrisiken. Zu klären ist, wie weit die Handlungsspielräume des mittleren und unteren Managements bemessen und wie intensiv seine Ausführungen überwacht werden (Picot/Böhme 1999, S. 6).
+
+<SourceNote>Lit1.pdf · PDF-Seiten 6–8 und 10 · Buch-S. 46–48 und 50 · Abschnitte 2.3.1.1–2.3.1.2</SourceNote>
+</section>
+
+<section id="ml-kbc-zielsystem">
+
+## Zielsystem, Ergebnisziel und Gewinnbegriffe
+
+<Notiz ton="merksatz">„Koordination ist immer zielbezogen!“ Ziele und Zielsystem sind der wesentliche inhaltliche Gestaltungsparameter des Controllings und der Maßstab für planvolles Handeln (Buch-S. 50).</Notiz>
+
+Für den Controller stellt die Quelle fünf Fragen: Welche **Zielkategorien** gibt es? Welche **Zielbeziehungen** sind zu unterscheiden? Wie lassen sich Ziele **messen**? Wie lassen sich Ziele **koordinieren** und ein Zielsystem aufbauen? Auf welche Ziele bezieht sich die Koordination im Controlling? Wesentliche Impulse stammen aus den Forschungen von Edmund Heinen (1976).
+
+Die Zielkategorien der **Abb. 2.13** (nach Wöhe/Döring 2013, S. 69) sind bereits in Kapitel 03 (Abschnitt „Zielkategorien und Betrachtungsebenen“) nachgebaut: Zielsetzungsinstanz, Zielinhalt, Zielausmaß, Zeitbezug, Zielbeziehungen, Rangordnung. Gegenstand der Koordination im Controlling sind laut Quelle alle Kategorien:
+
+- Ziele eines individuellen Organisationsmitglieds und Ziele der Gesamtorganisation abstimmen.
+- Mengenziele, Sachziele, Formalziele und finanzielle Ziele aufeinander abstimmen.
+- Klären, ob ein begrenztes Ziel (z. B. ein bestimmter Gewinn) oder ein unbegrenztes (z. B. Gewinnmaximierung) gilt.
+- Kurzfristige und langfristige Ziele koordinieren.
+- Klären, wie sich Ziele zueinander verhalten; schließlich ist eine Zielabstimmung erforderlich.
+
+<Spalten variant="kbc-zielsystem">
+<Lesestueck title="Ordnung des Zielsystems" tone="accent">
+
+Praktisch konzentriert man sich auf **Zielpräferenzen** („Ziel X ist wichtiger als Ziel Y“) und **Zweck-Mittel-Beziehungen** („Ziel A unterstützt die Zielerreichung von Ziel B“). Vorbedingung ist zu klären, inwieweit Ziele **komplementär bzw. konkurrierend** sind; Zielindifferenz spielt in der Regel keine praktische Rolle.
+
+- Definitorischer Zusammenhang: Erlöse und Kosten als Komponenten des Gewinns.
+- Empirischer Zusammenhang, in der Praxis häufig: z. B. Mitarbeiter- und Kundenzufriedenheit.
+
+</Lesestueck>
+<Lesestueck title="Messen und Konflikte lösen" tone="neutral">
+
+Für die Koordination ist die klare **Präzisierung und Operationalisierung** der Ziele unerlässlich; in der Praxis werden dazu in der Regel Kennzahlen festgelegt.
+
+Bei **Zielkonflikten** ist die Zielpräferenz der Entscheider Ausgangspunkt. Die Entscheidungstheorie hat theoretische Lösungsvorschläge entwickelt (Laux/Gillenkirsch/Schenk-Mathes 2012). In der Praxis sind robuste Verfahren wie **Punktebewertungsverfahren und Nutzwertanalysen** im Einsatz (vgl. Kapitel 08).
+
+</Lesestueck>
+</Spalten>
+
+### Mehrzielausrichtung und „Triple Bottom Line“
+
+Je nach Organisationstyp (Unternehmen, Non-Profit-Organisation, öffentliche Einrichtung) sind unterschiedliche Oberziele wirksam; Ziele müssen an den Interessen unterschiedlicher **Stakeholder** ausgerichtet werden. Die Fokussierung auf reine Finanzzielgrößen wurde zunehmend durch ein dreidimensionales Konzept abgelöst: **Ökonomie, Ökologie und Soziales** im Sinne einer Langfristorientierung („Nachhaltigkeit“) bilden das Zielsystem („**Triple Bottom Line**“). Üblicherweise wird ein **finanzielles Oberziel** gesetzt; ökologische und soziale Ziele werden als einzuhaltende **Nebenbedingungen** festgelegt.
+
+<Notiz ton="info" title="Neuausrichtung des Buches">
+Frühere Auflagen vertraten die Ergebniszielausrichtung. Die Neuauflage geht generell von **Zielorientierung** aus, weil (1) in Unternehmen neben finanziellen auch soziale und ökologische Ziele getreten sind und (2) Controlling auch in Non-Profit-Organisationen und öffentlichen Unternehmen und Einrichtungen eine wesentliche Steuerungsfunktion geworden ist. Das **Ergebnisziel** hat in privaten Unternehmen weiterhin **oberste Priorität**.
+</Notiz>
+
+### Ergebniszielorientierung
+
+Die Ergebniszielorientierung ist eine spezifische Ausprägung des allgemeinen **Wirtschaftlichkeitsprinzips** mit mehreren „Facetten“ (Abb. 2.14 nach Dellmann/Pedell 1994, S. 2, nachgebaut in Kapitel 03). Drei Ebenen:
+
+<Arbeitsdaten layout="ebene" caption={"Drei Ebenen der Ergebniszielorientierung · Buch-S. 51–52"} columns={[{ key: 'e', label: 'Ebene' }, { key: 'b', label: 'Betrachtung laut Quelle' }]} rows={[
+  { e: 'Langfristig-mehrperiodisch', b: 'Stellt diskontierte Ein- und Auszahlungen gegenüber; finanzwirtschaftlich orientiert (Kapitalwert).' },
+  { e: 'Einperiodisch', b: 'Ein- und Auszahlungen gehen auf Ressourcenentstehung und -verbrauch zurück; Ergebnis (Erfolg) = Differenz zwischen Ertrag und Aufwand bzw. Leistungen und Kosten.' },
+  { e: 'Produktivität', b: 'Output und Input von Produktionsprozessen als Mengenbewegungen, mit Preisen bewertet oder nicht.' },
+]} />
+
+Die Ergebniszielorientierung ist eine Art **Klammer** aller betrieblichen Aktivitäten. Zu lösende Probleme: Wie lassen sich die Ergebniszielausprägungen verknüpfen? Welche Messgrößen verwendet man? Welche Rechnungssysteme sind zur Ergebniszielermittlung erforderlich? Wie lassen sich **dezentral getroffene Entscheidungen** auf ein gemeinsames Ergebnisziel ausrichten? Daraus folgt die Notwendigkeit einer Funktion, deren Aufgabe in der Gestaltung und laufenden Koordination von Systemen zur Unterstützung der Ergebniszielorientierung besteht: „Hierin ist der Kern der Controllingaufgabe zu sehen.“ Prämissen sind die Gültigkeit des Wirtschaftlichkeitsprinzips in allen zielgerichteten Sozialsystemen und die Dualität von Sach- und Formalzielen (Abb. 2.15, nachgebaut in Kapitel 03). Im marktwirtschaftlich orientierten Unternehmen sind i. d. R. **Gewinn und Rentabilität** die obersten Ergebnisziele, in einer öffentlichen Serviceeinrichtung könnte es die **Nichtüberschreitung eines bestimmten Ausgabenvolumens** sein.
+
+### Gewinnbegriffe (Coenenberg/Fischer/Günther 2010, S. 766 ff.)
+
+Erfolg (Gewinn oder Verlust) ergibt sich grundsätzlich aus der Differenz von Vermögensendwert und Vermögensanfangswert zuzüglich Ausschüttungen und abzüglich Einlagen. Er hängt von der Unternehmenserhaltungskonzeption ab: Bei der **Substanzerhaltung** dient der mengenmäßige Reinvermögensbestand als Indikator, bei der **Geldkapitalerhaltung** das ursprüngliche Kapital.
+
+<Arbeitsdaten layout="formeln" caption={"Drei Gewinnbegriffe · Buch-S. 52–53"} columns={[{ key: 'g', label: 'Gewinnbegriff' }, { key: 'd', label: 'Inhalt' }, { key: 'k', label: 'Einschätzung der Quelle' }]} rows={[
+  { g: 'Gewinn auf Basis des Gesamtwertes', d: 'Vermögen = Barwert aller zukünftigen Nettoeinzahlungen; ökonomischer Gewinn = Nettoeinnahmen und Änderung des Zukunftserfolgswertes.', k: 'Wegen Zukunftsorientierung und Anfälligkeit für ergebnisbeeinflussende Interpretationen als operatives Steuerungsinstrument wenig geeignet; die Wertsteigerungsanalyse soll einen praktikablen Ansatz bringen.' },
+  { g: 'Gewinn auf Basis historischer Kosten', d: 'Jahresüberschuss/-fehlbetrag als Differenz der Erträge und Aufwendungen der vergangenen Periode aus betrieblichen und außerbetrieblichen Tätigkeiten.', k: 'Kritisch: Nichtbeachtung inflationärer Tendenzen, unterschiedliche periodische Abgrenzung, Vermischung historischer Wertgrößen; Geldkapitalerhaltung mit diesem pagatorischen Gewinn nicht möglich.' },
+  { g: 'Gewinn auf Basis von Wiederbeschaffungskosten', d: 'Ausschüttbarer Gewinn mit Substanzerhaltung (Erträge minus Aufwendungen zu Wiederbeschaffungskosten) plus Bestandsgewinn (Wiederbeschaffungspreissteigerungen des nicht verbrauchten Vermögens).', k: 'Der substanzielle Gewinn ist am ehesten als Maßstab für die Erfolgswirksamkeit unternehmerischer Entscheidungen geeignet.' },
+]} />
+
+### Traditionelle Rentabilitätskennzahlen und ihre Kritik
+
+Rentabilitätsgrößen setzen eine Ergebnisgröße in Beziehung zu einer Größe, die dieses Ergebnis maßgeblich bestimmt (Coenenberg/Fischer/Günther 2010, S. 771 f.). Je nach Datenbasis können Brutto- oder Nettovermögenswerte, Anfangs-, End- oder Durchschnittswerte, volle oder Teilwerte sowie Anschaffungs- oder Wiederbeschaffungswerte verwendet werden.
+
+<div className="v2-ml2 v2-ml2-rentabilitaet">
+
+<Formula title="Eigenkapitalrentabilität" expr="\text{EK-Rentabilität} = \frac{\text{Jahresüberschuss}}{\text{Eigenkapital}}" />
+<Formula title="Gesamtkapitalrentabilität" expr="\text{GK-Rentabilität} = \frac{\text{Jahresüberschuss} + \text{Fremdkapitalzinsen}}{\text{Gesamtkapital}}" />
+<Formula title="Umsatzrentabilität" expr="\text{Umsatzrentabilität} = \frac{\text{Jahresüberschuss}}{\text{Umsatzerlöse}}" />
+<Formula title="Return on Investment" expr="\text{RoI} = \frac{\text{Ergebnis vor Zinsen}}{\text{investiertes Kapital}}" />
+
+</div>
+
+<Spalten variant="kbc-zielsystem">
+<Lesestueck title="Argumente gegen den Periodengewinn als zentrale Steuerungsgröße" tone="warning">
+
+Nach Rappaport 1999 und Günther 1997 und 1999:
+
+- Vergangenheitsorientierung
+- Einperiodenbetrachtung
+- Bewertungsspielräume bei der Gewinnermittlung
+- Vernachlässigung des Zeitwertes des Geldes
+- mangelnde Korrelation mit der Wertentwicklung am Kapitalmarkt
+- keine Abbildung des Kapitalbedarfs für Wachstum
+- keine Berücksichtigung von Risiken
+
+</Lesestueck>
+<Lesestueck title="Folge: wertorientierte Steuerungsgrößen" tone="accent">
+
+Einzelne Kritikpunkte lassen sich vermeiden, z. B. durch Bereinigung um bilanzpolitische Maßnahmen. Zeitwert des Geldes, einperiodische Sicht und fehlende Risikoberücksichtigung bleiben aber ungelöst. Sie waren die Triebfeder für **Cashflow-basierte** Größen mit Bezug auf den Zukunftswert: **Discounted Cashflow, Cashflow Return on Investment, Economic Value Added**. Im Zentrum der wertorientierten Führung steht die **Vermehrung des Unternehmenswertes** als Hauptergebnisziel (vertieft in Kapitel 05).
+
+</Lesestueck>
+</Spalten>
+
+<Wertbeitrag />
+
+Volkswagen legt laut Quelle eine unternehmensweit einheitliche, auch für Nichtexperten verständliche Zielgröße als **„Kompass“** fest: Der **Wertbeitrag** zeigt den Gewinn, der über die Deckung der Kapitalkosten hinaus erwirtschaftet wurde. Er ergibt sich aus der Multiplikation des investierten Vermögens mit der um den Kapitalkostensatz reduzierten Kapitalrendite. Die Messgrößen müssen konzernweit einheitlich definiert und mit Zielwerten versehen sein.
+
+<Formula title="Wertbeitrag (Abb. 2.16)" expr="\text{Wertbeitrag} = (\text{Kapitalrendite} - \text{Kapitalkostensatz}) \times \text{investiertes Vermögen}" />
+
+<SourceNote>Lit1.pdf · PDF-Seiten 10–14 · Buch-S. 50–54 · Abschnitt 2.3.2 und Beispiel Volkswagen</SourceNote>
+</section>
+
+<section id="ml-kbc-verhalten">
+
+## Verhaltensorientierung und Denkfehler im Reporting
+
+Controlling wird von Menschen gestaltet und praktiziert. Ein realitätsorientiertes Konzept muss das menschliche Verhalten und seine Folgen beachten; der **„homo oeconomicus“** ist in der realen Welt nicht zu gebrauchen. Das Zusammenspiel von Manager und Controller ist immer verhaltensgeprägt. Der Controlling-Pionier **Albrecht Deyhle** hat die Verhaltensdimension früh thematisiert.
+
+<DialogFigur />
+
+<Spalten variant="kbc-verhalten">
+<Lesestueck title="1 · Begrenzte Rationalität" tone="neutral">der handelnden Personen</Lesestueck>
+<Lesestueck title="2 · Eigeninteressen" tone="neutral">resultierende Beeinträchtigung der Entscheidungsprozesse</Lesestueck>
+<Lesestueck title="3 · Psychologische Verzerrungen" tone="accent">im Entscheidungsprozess; Gegenstand der folgenden Liste</Lesestueck>
+</Spalten>
+
+Die Behavioral-Accounting-Forschung hat zahlreiche Ergebnisse zu realen Entscheidungen und Denkfehlern geliefert (mit Controllingbezug Hirsch 2007). Vielfach zitiert ist das zu lange **Festhalten an scheiternden Projekten**: Übergroßer Optimismus, Selbstüberschätzung und Verlustangst bewirken eine **„Eskalation des Commitments“** (Mahlendorf 2008).
+
+<Arbeitsdaten layout="fehler" caption={"Rationalitätsverzerrungen im Controlling · Buch-S. 55–56, nach Dobelli 2011 und 2012"} columns={[{ key: 'b', label: 'Verzerrung' }, { key: 'w', label: 'Wirkung im Controlling' }, { key: 'g', label: 'Gegenmittel laut Quelle' }]} rows={[
+  { b: 'Vorselektion von Informationen (Feature positive/negative Bias)', w: 'Einseitige Informationen mit einer bestimmten Tendenzaussage werden vorbereitet.', g: '–' },
+  { b: 'Bestätigungsfehler (Confirmation Bias)', w: 'Entscheidungsgrundlagen spiegeln die Präferenzen des Entscheiders; aktive Suche nach Alternativen unterbleibt; Anzeichen für ein Misslingen werden als Spezialfall klassifiziert und untergraben.', g: '–' },
+  { b: 'Ankerungseffekt (Anchor Bias)', w: 'Je unsicherer ein Wert, desto mehr sucht man einen Ausgangswert, z. B. Kapitalwertberechnungen der Vorjahre; veränderte Umweltbedingungen werden zu wenig berücksichtigt.', g: 'Kritisches Hinterfragen bei der Datenbeschaffung.' },
+  { b: 'Rahmen-Effekt (Framing Bias)', w: 'Hervorhebungen und Grafiken reduzieren Komplexität und setzen Signale, können aber Ursache-Wirkungs-Beziehungen verdecken und Informationsüberflutung auslösen.', g: 'Darstellung mit dem Entscheider durchsprechen.' },
+  { b: 'Eigeninteresse (Self serving Bias)', w: 'Eine Präferenz für eine Alternative ist immer gegeben.', g: 'Kritisch hinterfragen; Vergrößerung des Entscheidungsgremiums kann Abhilfe schaffen.' },
+  { b: 'Präferenz-Fehler (Liking Bias)', w: 'Positive Neigung/Atmosphäre schlägt sich in der Entscheidung nieder; Benefits hervorgehoben, Nachteile vernachlässigt.', g: 'Konstruktive Diskussion zur Auswahl der besten Alternative.' },
+  { b: 'Verfügbarkeits-Fehler (Availability Bias)', w: 'Bei Investitionsentscheidungen auf Basis vorselektierter Daten kann ein selbst präferiertes Projekt durch gezielte Informationsversorgung besser dargestellt werden, als es ist.', g: '–' },
+  { b: 'Selbstüberschätzungs-Effekt (Overconfidence Bias)', w: 'Irrglaube von Controller und/oder Manager, aufgrund vermeintlich höherer Kompetenz bessere Entscheidungen zu treffen.', g: 'Neutrale Beobachter, Feedbackrunden und Benchmarks mit vergleichbaren Projekten (ICV 2012, S. IX ff.).' },
+  { b: 'Informationsflutung (Paradox of Choice Bias)', w: 'Zu viele zur Auswahl stehende Entscheidungsoptionen führen zu schlechteren Entscheidungen.', g: '–' },
+]} />
+
+Ein Strich in der Spalte „Gegenmittel“ heißt: Die Quelle nennt an dieser Stelle keines.
+
+<ReportingVerzerrungen />
+
+<SourceNote>Lit1.pdf · PDF-Seiten 14–16 · Buch-S. 54–56 · Abschnitt 2.3.3 Verhaltensorientierung als Gestaltungsrahmen</SourceNote>
+</section>
+
+<section id="ml-kbc-system">
+
+## Das Controllingsystem im Überblick und das IGC-Leitbild
+
+Die Quelle nennt ihr Konzept **„koordinationsbasiert“**, weil sein Fokus die zielorientierte Koordination bildet. Es stützt sich in erster Linie auf die Realität der Praxis, in der Controlling als Innovation entstanden ist, und lässt die Erkenntnisse der Theorie einfließen.
+
+<Spalten variant="kbc-system">
+<Lesestueck title="Bausteine" tone="accent">
+
+- Controlling ist ein Teil des Führungssystems.
+- Planung und Kontrolle sind eine zentrale Führungsaufgabe, über die zielbasierte Koordination bewirkt wird.
+- Der Informationsversorgung der Führung wohnt eine eigenständige Aufgabenstellung inne; aus ihr ist die Controllingfunktion in vielen Unternehmen entstanden.
+- Planung und Kontrolle sowie Informationsversorgung sind zielorientiert aufeinander abzustimmen.
+
+</Lesestueck>
+<Lesestueck title="Differenzierung des Führungssystems" tone="purple">
+
+- Planungs- und Kontrollsystem (**„PK-System“**)
+- Informationsversorgungs-System (**„IV-System“**)
+- **Koordinationssystem** zur zielorientierten Abstimmung von Planung und Kontrolle sowie Informationsversorgung
+
+</Lesestueck>
+</Spalten>
+
+Zwei Hinweise der Quelle: Eine funktionale (aufgabenbezogene) Analyse allein reicht nicht; erst eine integrierte funktionale, institutionale und instrumentale Betrachtung unter Einbeziehung der Verhaltensaspekte erlaubt eine umfassende Darstellung. Und die **Führungsphasen** sind keine zwangsläufig aufeinanderfolgenden Schritte; empirisch treten sie in unterschiedlicher Reihenfolge und Häufigkeit auf, die Trennung erfolgt aus didaktischen Gründen.
+
+**Abb. 2.19** (das koordinationsbasierte Controllingsystem) ist in Kapitel 03, Abschnitt „Controlling im Unternehmenssystem“, nachgebaut. Ihre Erläuterung im Lehrbuch (S. 57): Die **Unternehmensziele** in ihrer Mehrdimensionalität sind Ausgangspunkt; externe und interne Kontextfaktoren wirken auf ihre Ausprägung. Die **Führungsziele** ergeben sich aus deren Spezifikation und Umsetzung. Die **Controlling-immanenten Ziele** sind dienender Natur: Controlling soll die Reaktions- und Adaptionsfähigkeit der Führung durch unternehmenszielbasierte Koordination sichern. PK-System und IV-System bewirken aufeinander abgestimmt die Koordination der gesamten Wertschöpfungskette.
+
+<These term="Controlling (funktional)" source="Horváth/Gleich/Seiter 2015, S. 58">„Controlling ist – funktional gesehen – dasjenige Subsystem der Führung, das Planung und Kontrolle sowie Informationsversorgung systembildend und systemkoppelnd zielorientiert koordiniert und so die Adaption und Koordination des Gesamtsystems unterstützt.“</These>
+
+Controlling unterstützt damit die Führung: Es ermöglicht ihr, das Gesamtsystem zielorientiert an Kontextänderungen anzupassen und die Koordinationsaufgaben hinsichtlich der gesamten Wertschöpfungskette wahrzunehmen. Für eine realitätsnahe Sicht unterscheidet die Quelle drei Dimensionen; Verhaltensaspekte sind in allen drei zu beachten:
+
+<Massstab items={[
+  { value: 'funktional', label: 'Controllingaufgaben' },
+  { value: 'institutional', label: 'Controllingorganisation' },
+  { value: 'instrumental', label: 'Controllinginstrumente' },
+]} />
+
+<AufgabenWuerfel />
+
+Die Controllingaufgaben lassen sich nach drei Gesichtspunkten differenzieren: nach der **Systemgestaltungsintensität** (systembildend, systemkoppelnd), nach der **Zieldimension** (strategisch, operativ) und nach dem **Gegenstand** der Koordination (PK-System, IV-System).
+
+<Gegenueber variant="kbc-system" items={[
+  { tag: 'Begriffe', title: 'Controlling · Controller · Controllership', accent: 'accent', points: ['**Controlling** meint die Funktion als Ganzes.', '**Controller** meint den Aufgabenträger.', '**Controllership** ist die institutionelle Wahrnehmung der Controllertätigkeit.', 'Der Manager ist „Business Partner“ des Controllers und rückt im Buch in die Rolle des „Kunden“ des Controllers.'] },
+  { tag: 'Verantwortung', title: 'Wer verantwortet was?', accent: 'purple', points: ['Der Controller verantwortet die von ihm zusammengestellten und aufbereiteten **Informationen**.', 'Die Führung verantwortet die in der Folge getroffenen **Entscheidungen**, die ihren Ausdruck in der Verabschiedung von Plänen finden.', 'Weil der Controller den Controlling-Prozess mitgestaltet, trägt er **Mitverantwortung für die Zielerreichung**.'] },
+]} />
+
+<IgcLeitbild />
+
+<SourceNote>Lit1.pdf · PDF-Seiten 16–19 · Buch-S. 56–59 · Abschnitt 2.3.4 und IGC-Leitbild</SourceNote>
+</section>
+
+<section id="ml-kbc-konzepte">
+
+## Vergleich und Konvergenz der Controllingkonzepte
+
+Eine Besonderheit der deutschsprachigen akademischen Literatur ist die intensive Diskussion konzeptioneller Fragen; die Praxis ist dagegen pragmatisch und dank des **Internationalen Controller Vereins** weitgehend einig über Grundidee und Konzept. Übersichten liefern Küpper et al. 2013, S. 12 ff., und Troßmann 2013, S. 304 ff.
+
+<Spalten variant="kbc-konzepte">
+<Lesestueck title="Wissenschaftlichkeit der Ansätze" tone="neutral">
+
+- Die „Wissenschaftlichkeit“ konzentriert sich auf **terminologische Aussagesysteme**; dazu gehört auch der eigene Ansatz.
+- Meist wird Controlling „ex cathedra“ definiert; in wenigen Fällen, wie bei Horváth, wird geprüft, ob die Begriffsdeduktion den deskriptiv-induktiv ermittelten Fakten der Praxis standhält.
+- **Empirisch-kognitive Ansätze** gibt es nur rudimentär (z. B. Amshoff 1993; Horváth et al. 1985).
+- Alle Konzeptionen ordnen Controlling als **Teil des Führungssystems** ein; der Systemansatz ist gemeinsamer ordnender Rahmen (Hahn/Hungenberg 2001, Schwarz 2002, Küpper et al. 2013).
+
+</Lesestueck>
+<Lesestueck title="Zwei Unterscheidungsmerkmale" tone="accent">
+
+Gemeinsam ist allen Konzeptionen der Bezug zu den Unternehmenszielen. Grundlegend unterscheiden sie sich
+
+1. im **Ausmaß der Koordinationsfunktion** des Controllings und
+2. in den in die Controllingfunktion **einbezogenen Unternehmenszielkategorien**.
+
+</Lesestueck>
+</Spalten>
+
+<Arbeitsdaten layout="varianten" caption={"Drei Varianten des Ausmaßes der Koordinationsfunktion · Buch-S. 59"} columns={[{ key: 'v', label: 'Variante' }, { key: 'a', label: 'Vertreter laut Quelle' }]} rows={[
+  { v: 'Koordination der Informationserzeugung und -bereitstellung mit dem Informationsbedarf', a: 'z. B. Reichmann 1985' },
+  { v: 'Koordination des PK-Systems mit dem IV-System', a: 'Horváth 1978' },
+  { v: 'Koordination des Führungsgesamtsystems', a: 'Küpper 1988' },
+]} />
+
+<Notiz ton="pitfall" title="Rationalitätssicherung ist kein Gegenmodell">
+Weber änderte 2002 seine Auffassung und definiert Controlling als **Rationalitätssicherung der Führung** (Weber/Schäffer 2014, S. 26 und S. 47; 2001, S. 234). Horváth/Gleich/Seiter halten dem entgegen: Rationalitätssicherung ist eine selbstverständliche Prämisse aller Führungs- und Controllingkonzepte. Koordination bedeutet zielgerichtete Abstimmung von Entscheidungen; zielgerichtetes Handeln bedeutet Anwendung des Rationalitätsprinzips. Koordinationsbasierte Ansätze dienen daher **per definitionem** der Rationalitätssicherung. Weil die meisten Ansätze koordinationsorientiert sind, halten die Autoren es nicht für zweckmäßig, nur den eigenen Ansatz so zu nennen und andere mit einschränkenden Adjektiven abzugrenzen, wie es Küpper tue (Küpper et al. 2013, S. 33 ff.).
+</Notiz>
+
+Der eigene Ansatz (PK- und IV-System im Zentrum) unterscheidet sich nur **graduell** von Küpper: Für Horváth wirkt die Koordination von PK- und IV-System koordinierend auf alle Teilsysteme der Führung; Küpper sieht eine unmittelbare Koordination auch des **Personal- und Organisationssystems** der Führung. Die Unterscheidungen systembildend/systemkoppelnd und Primär-/Sekundärkoordination (Weber 1995, S. 297 ff.) sind in der Literatur weitgehend adaptiert (z. B. Weber/Schäffer 2014).
+
+Beim Zielbezug vertraten frühere Auflagen die Koordination im Hinblick auf das (wirtschaftliche) **Ergebnisziel**, wie es in der Praxis der 1970er- und 1980er-Jahre tatsächlich der Fall war. Weil Controlling inzwischen auch in Non-Profit-Organisationen und öffentlichen Verwaltungen etabliert ist und Unternehmen soziale und ökologische Ziele verfolgen, fasst die Quelle Controlling nun als **Koordination aller Zielkategorien** auf. Welche Kategorien in welcher Zielhierarchie gelten, ist organisationsspezifisch zu bestimmen; die wirtschaftlichen Ziele bleiben als gemeinsamer Nenner und Vergleichsmaßstab von größter Bedeutung.
+
+<Konvergenz />
+
+Die Feinheiten der Diskussion „unter Professoren“ laufen nach Auffassung der Autoren an der Praxis ohnehin vorbei: Dort ist die Integration realisiert. Die Ausrichtung an den Unternehmenszielen bedarf der zielorientierten Koordination von Planung und Informationsversorgung im gesamten Führungssystem zwecks Sicherstellung der Rationalität.
+
+<Quote lang="en" by="Knoeppel 1935, zitiert bei Hill 1976, S. 39, nach Horváth/Gleich/Seiter 2015, S. 60 · damals noch gewinnzielbezogener „Markenkern“ des Controllings">
+„We can define the controllership as the coordinating function in a business, working in a detached and unbiased way, and charged with the responsibility of playing for profits and providing suitable profit control machinery. It is the investigative, analytical, suggestive and advisory function, studying the business all the time, and formulating what the proposed practice should be with reference to sales and production control, which, when accepted or modified by the executive management, becomes the approved practice for use by performance or ‘line’ function“.
+</Quote>
+
+<SourceNote>Lit1.pdf · PDF-Seiten 19–20 · Buch-S. 59–60 · Abschnitt 2.3.5 Vergleich mit anderen Controllingkonzepten</SourceNote>
+</section>
+
+</MlTopic>

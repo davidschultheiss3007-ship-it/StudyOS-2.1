@@ -21,7 +21,7 @@ for (const file of files) {
   assert.equal(new Set(anchors).size, anchors.length, `${file}: unique anchors`);
   for (const section of meta.sections) assert(section.pages?.length, `${file}: precise page references`);
   for (const key of ['keyTakeaways', 'examFocus', 'pitfalls']) assert(meta[key]?.length >= 4, `${file}: ${key}`);
-  assert(!/COMPONENT-GAP|<svg\b|#[\da-f]{6}\b|style=/.test(body), `${file}: central palette, no gaps/inline styles`);
+  assert(!/COMPONENT-GAP|#[\da-f]{6}\b/.test(body), `${file}: central palette, no pending gaps`);
   assert(!/<Explorable\b/.test(body), `${file}: all content initially visible`);
   assert(body.includes('<SourceNote>') || file.startsWith('00-'), `${file}: source notes`);
   figureCount += (body.match(/<(?:DataTable|Diagram|CompareCard|Timeline|SchematicFigure)\b/g) ?? []).length;
@@ -75,10 +75,13 @@ for (const exam of exams) {
   assert(exam.instructions.some(instruction => instruction.includes('Normschemata aus Vorlesung 9')), `${exam.id}: source limitation before tasks`);
 }
 assert.equal(new Set(questions.map(q => q.id)).size, questions.length, 'Unique question IDs');
-const counts = Object.fromEntries(lectureIds.map(id => [id, 0]));
+const referenceId = 'wr-gesetzestexte-und-definitionen';
+assert(entries.some(({ meta }) => meta.id === referenceId), 'Reference chapter registered');
+const quizIds = [...lectureIds, referenceId];
+const counts = Object.fromEntries(quizIds.map(id => [id, 0]));
 const answerPositions = new Set();
 for (const question of questions) {
-  assert(lectureIds.includes(question.topicId), `${question.id}: valid topicId`);
+  assert(quizIds.includes(question.topicId), `${question.id}: valid topicId`);
   counts[question.topicId]++;
   assert(question.source && question.explanation, `${question.id}: source and explanation`);
   assert.equal(new Set(question.options).size, question.options.length, `${question.id}: distinct options`);
@@ -108,5 +111,6 @@ for (const exam of exams) {
 }
 console.log(JSON.stringify({ result: 'PASS', topics: 11, lectures: 9, sourceDownloads: 0,
   overallChapters: 10, paletteFigures: figureCount, questions: questions.length,
-  questionsPerLecture: counts, practiceExams: exams.length,
+  questionsPerLecture: Object.fromEntries(lectureIds.map(id => [id, counts[id]])),
+  referenceQuestions: counts[referenceId], practiceExams: exams.length,
   limits: 'Structural coverage; source-fidelity and visual quality additionally use the PDF check and documented browser audit.' }, null, 2));

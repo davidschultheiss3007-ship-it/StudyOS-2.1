@@ -61,7 +61,7 @@ try {
     await page.locator('a[href="/module/corporate-financial-management"]').click();
     await page.waitForURL('**/module/corporate-financial-management');
     await page.locator('a[href^="/topic/corporate-financial-management/"]').first().waitFor();
-    ensure(await page.locator('main aside li').count()===14,'Expected 14 bibliographic references');
+    ensure(await page.locator('main aside li').count()===15,'Expected 15 bibliographic references');
     ensure(await page.locator('a[href$=".pdf"]').count()===0,'PDF must not be published');
     for (const {file,meta} of entries) {
       console.log(`Checking ${mode.name} ${file}`);

@@ -1,0 +1,290 @@
+/* Gestaltung des QM-Hefts. Farben ausschließlich aus src/styles/tokens.css. */
+
+/* ---------- Grundton je Abschnitt ---------- */
+.qmh-sec {
+  --ton: var(--color-module-blue);
+  --ton-text: color-mix(in srgb, var(--ton) 62%, var(--color-text-primary));
+  --ton-zart: color-mix(in srgb, var(--ton) 7%, var(--color-bg-card));
+  --ton-matt: color-mix(in srgb, var(--ton) 15%, var(--color-bg-card));
+  --linie: var(--color-border);
+  --tinte: var(--color-text-primary);
+}
+#qualitaetsbegriff.qmh-sec, #techniken.qmh-sec { --ton: var(--color-module-purple); }
+#einflussfaktoren.qmh-sec, #prozesse.qmh-sec { --ton: var(--color-module-teal); }
+#lieferantenbewertung.qmh-sec { --ton: var(--color-module-orange); }
+#optimierung.qmh-sec { --ton: var(--color-module-green); }
+#werkzeuge.qmh-sec { --ton: var(--color-module-pink); }
+
+/* Lesespalte linksbündig, Tafeln in voller Breite */
+.qmh-sec { gap: 1.35rem !important; }
+.qmh-sec > p, .qmh-sec > ul { margin-inline: 0; max-width: 46rem; }
+.qmh-sec > ol { margin-inline: 1.25rem 0; max-width: 46rem; }
+.qmh-sec p { text-wrap: pretty; }
+.qmh-lead { font-size: 0.92rem; line-height: 1.6; color: var(--color-text-secondary); }
+.qmh-lead b { color: var(--tinte); }
+
+/* ---------- Abschnittskopf ---------- */
+.qmh-auftakt { position: relative; display: grid; gap: 1.25rem 2.5rem; align-items: center; padding-top: 0.5rem; }
+.qmh-auftakt[data-bild] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.qmh-auftakt-text { display: flex; flex-direction: column; gap: 0.8rem; min-width: 0; }
+.qmh-auftakt:not([data-bild]) .qmh-auftakt-text { max-width: 48rem; }
+.qmh-auftakt h3 { margin: 0; font-size: clamp(1.45rem, 1.1rem + 1.7vw, 2.2rem); font-weight: 750; line-height: 1.14; letter-spacing: -0.025em; text-wrap: balance; color: var(--tinte); }
+.qmh-auftakt-text > p:last-child { font-size: 1.02rem; line-height: 1.6; }
+.qmh-auftakt .qmh-fig { margin: 0; }
+
+/* ---------- Zwischenüberschriften, je Abschnitt eigene Form ---------- */
+.qmh-sec h4 { margin: 1.6rem 0 0; max-width: none; font-size: 1.3rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; color: var(--tinte); }
+/* 1 Bilanz: doppelte Abschlusslinie */
+#bedeutung h4 { padding-bottom: 0.45rem; border-bottom: 4px double var(--ton); }
+/* 2 Wörterbuch: Stichwortzeile */
+#qualitaetsbegriff h4 { font-size: 1.6rem; font-weight: 500; letter-spacing: -0.03em; color: var(--ton-text); }
+/* 3 Atlas: Tafelschild */
+#einflussfaktoren h4 { padding: 0.5rem 0.9rem; background: var(--ton-matt); border-radius: var(--radius-sm); }
+/* 4 Formular: Feldbezeichnung */
+#lieferantenbewertung h4 { padding-top: 0.6rem; border-top: 2px solid var(--tinte); font-size: 1.12rem; }
+/* 5 Etappen: Kopfband */
+#qm-prinzip h4 { padding: 0.7rem 1rem; background: var(--color-text-primary); color: var(--color-bg-card); border-radius: var(--radius-sm); }
+/* 6 Ablaufplan: Pfeilfeld */
+#prozesse h4 { width: fit-content; max-width: 100%; padding: 0.5rem 2.2rem 0.5rem 1rem; background: var(--ton-matt); clip-path: polygon(0 0, calc(100% - 1.1rem) 0, 100% 50%, calc(100% - 1.1rem) 100%, 0 100%); }
+/* 7 Werkstattbuch: Strichlinie wie Schnittkante */
+#optimierung h4 { padding-top: 0.9rem; border-top: 2px dashed var(--ton); }
+/* 8 Steckbriefe: Karteireiter */
+#techniken h4 { display: flex; align-items: flex-end; border-bottom: 2px solid var(--ton); padding: 0.45rem 0; color: var(--ton-text); font-size: 1.45rem; }
+/* 9 Messlabor: Karteilinien */
+#werkzeuge h4 { padding: 0.35rem 0; border-top: 1px solid var(--color-border-strong); border-bottom: 1px solid var(--color-border-strong); box-shadow: 0 3px 0 var(--color-bg-card), 0 4px 0 var(--ton); }
+/* 10 Regelwerk: mittige Urkundenzeile */
+#systeme h4 { display: flex; align-items: center; justify-content: center; gap: 1rem; text-align: center; font-weight: 600; }
+#systeme h4::before, #systeme h4::after { content: ''; flex: 1 1 1rem; height: 1px; background: var(--color-border-strong); }
+
+/* ---------- Flächen ---------- */
+.qmh-marke { font-size: 0.78rem; font-weight: 700; color: var(--ton-text); font-variant-numeric: tabular-nums; }
+.qmh-blatt { min-width: 0; font-size: 0.94rem; }
+.qmh-blatt-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.7rem; margin: 0 0 0.55rem; line-height: 1.35; }
+.qmh-blatt-kopf b { font-size: 1.04rem; font-weight: 700; color: var(--tinte); }
+.qmh-blatt-inhalt { display: flex; flex-direction: column; gap: 0.7rem; }
+.qmh-blatt-inhalt > p { margin: 0; line-height: 1.6; }
+
+.qmh-blatt[data-art='satz'] { padding: 1.1rem 0; border-block: 1px solid var(--color-border-strong); }
+.qmh-blatt[data-art='satz'] .qmh-blatt-inhalt > p:first-child { font-size: 1.08rem; line-height: 1.6; }
+.qmh-blatt[data-art='merk'] { padding: 1.1rem 1.3rem; background: var(--ton-matt); border-radius: var(--radius-md); }
+.qmh-blatt[data-art='merk'] p { color: var(--tinte); }
+.qmh-blatt[data-art='platte'] { padding: 1rem 1.15rem; background: var(--ton-zart); border-radius: var(--radius-md); }
+.qmh-blatt[data-art='fall'] { padding: 1rem 1.15rem; border: 1px solid var(--color-border-strong); border-radius: 3px; }
+.qmh-blatt[data-art='fall'] .qmh-blatt-kopf { padding-bottom: 0.5rem; border-bottom: 1px solid var(--linie); }
+.qmh-blatt[data-art='uebung'] { padding: 1rem 1.15rem; border: 1.5px dashed var(--ton); border-radius: var(--radius-md); }
+.qmh-blatt[data-art='warnung'] { padding: 1rem 1.15rem; background: var(--color-warning-subtle); border: 1px solid var(--color-warning); border-radius: var(--radius-md); }
+.qmh-blatt[data-art='warnung'] .qmh-marke { color: var(--color-on-warning-subtle); }
+.qmh-blatt[data-art='warnung'] p { color: var(--tinte); }
+/* Rechenblatt mit feinem Karo; Karo entfällt im Druck */
+.qmh-blatt[data-art='rechnung'] {
+  padding: 1.1rem 1.3rem; border: 1px solid var(--color-border-strong); border-radius: 3px; font-variant-numeric: tabular-nums;
+  background-color: var(--color-bg-card);
+  background-image: linear-gradient(var(--color-border-subtle) 1px, transparent 1px), linear-gradient(90deg, var(--color-border-subtle) 1px, transparent 1px);
+  background-size: 1.1rem 1.1rem;
+}
+.qmh-blatt[data-art='rechnung'] p, .qmh-blatt[data-art='rechnung'] li { color: var(--tinte); }
+.qmh-blatt[data-art='notiz'] { max-width: 46rem; }
+
+/* ---------- Raster und Paare ---------- */
+.qmh-raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min)), 1fr)); gap: 1rem; }
+.qmh-raster[data-art='linien'] { gap: 0; border-block: 1px solid var(--color-border-strong); }
+.qmh-raster[data-art='linien'] > * { padding: 1rem 1.1rem; box-shadow: -1px -1px 0 var(--linie); }
+.qmh-raster[data-art='linien'] { overflow: hidden; }
+.qmh-raster > p { margin: 0; }
+.qmh-doppel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem 2rem; align-items: center; }
+.qmh-doppel > * { min-width: 0; }
+.qmh-doppel > div:not([class]) { display: flex; flex-direction: column; gap: 0.8rem; }
+@media screen and (min-width: 1000px) {
+  .qmh-doppel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .qmh-doppel[data-breit='links'] { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+  .qmh-doppel[data-breit='rechts'] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
+}
+
+/* ---------- Begriffsverzeichnis ---------- */
+.qmh-register { display: grid; border-top: 1px solid var(--color-border-strong); }
+.qmh-eintrag { min-width: 0; padding: 0.75rem 0; border-bottom: 1px solid var(--linie); font-size: 0.94rem; line-height: 1.6; color: var(--color-text-secondary); }
+.qmh-eintrag > .qmh-marke { display: block; margin-bottom: 0.1rem; }
+.qmh-eintrag > div > strong:first-child { font-size: 1.04rem; color: var(--ton-text); }
+.qmh-eintrag > div > p { margin: 0; }
+.qmh-register[data-art='karten'] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); gap: 0.9rem; border: 0; }
+.qmh-register[data-art='karten'] > .qmh-eintrag { padding: 0.95rem 1.05rem; border: 0; border-radius: var(--radius-md); background: var(--ton-zart); }
+.qmh-register[data-art='karten'] > .qmh-eintrag > div > strong:first-child { display: block; margin-bottom: 0.2rem; }
+.qmh-register[data-art='spalten'] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); column-gap: 2.2rem; }
+@media screen and (min-width: 760px) {
+  .qmh-register[data-art='lemma'] .qmh-eintrag { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.4rem; }
+}
+
+/* ---------- Stationen ---------- */
+.qmh-sec ol.qmh-strang { display: grid; margin: 0; padding: 0; list-style: none; max-width: none; }
+.qmh-strang > li { position: relative; min-width: 0; font-size: 0.94rem; line-height: 1.6; color: var(--color-text-secondary); }
+.qmh-strang > li > div > p { margin: 0 0 0.4rem; }
+.qmh-knoten { display: inline-grid; place-items: center; min-width: 2rem; height: 2rem; padding: 0 0.6rem; border-radius: 1rem; background: var(--ton-matt); color: var(--tinte); font-size: 0.82rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.qmh-strang[data-art='weg'] > li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.9rem; padding-bottom: 1rem; }
+.qmh-strang[data-art='weg'] > li > div { padding-top: 0.2rem; }
+.qmh-strang[data-art='weg'] > li:not(:last-child)::before { content: ''; position: absolute; left: 1rem; top: 2.1rem; bottom: 0.1rem; width: 2px; background: var(--ton-matt); }
+.qmh-strang[data-art='reihe'] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1.2rem 0; }
+.qmh-strang[data-art='reihe'] > li { padding-right: 1.3rem; }
+.qmh-strang[data-art='reihe'] > li::before { content: ''; position: absolute; left: 0; right: 0; top: calc(1rem - 1px); height: 2px; background: var(--ton-matt); }
+.qmh-strang[data-art='reihe'] .qmh-knoten { position: relative; margin-bottom: 0.6rem; }
+
+/* ---------- Ablaufkette ---------- */
+.qmh-kette { margin: 0.2rem 0; }
+.qmh-sec .qmh-kette > ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.2rem), 1fr)); gap: 1.1rem 0; margin: 0; padding: 0; list-style: none; max-width: none; }
+.qmh-kette li { position: relative; display: block; min-width: 0; padding: 1.35rem 1rem 0 0; font-size: 0.86rem; line-height: 1.4; color: var(--color-text-secondary); }
+.qmh-kette li::before { content: ''; position: absolute; left: 0; right: 0; top: 0.42rem; height: 2px; background: color-mix(in srgb, var(--ton) 45%, var(--color-bg-card)); }
+.qmh-kette li > i { position: absolute; left: 0; top: 0; width: 0.95rem; height: 0.95rem; background: var(--ton); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.qmh-kette em { display: block; font-style: normal; font-size: 0.78rem; font-weight: 700; color: var(--ton-text); }
+.qmh-kette b { display: block; font-weight: 700; color: var(--tinte); }
+.qmh-kette li > span { display: block; margin-top: 0.15rem; }
+.qmh-ruecklauf { margin: 0.8rem 0 0; padding: 0.4rem 0.75rem; border: 1.5px dashed color-mix(in srgb, var(--ton) 55%, var(--color-bg-card)); border-top: 0; font-size: 0.86rem; color: var(--tinte); }
+@media screen and (max-width: 640px) {
+  .qmh-sec .qmh-kette > ol { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .qmh-kette li { padding: 0 0 1rem 1.6rem; }
+  .qmh-kette li::before { left: 0.4rem; right: auto; top: 0.5rem; bottom: -0.2rem; width: 2px; height: auto; }
+  .qmh-kette li:last-child::before { display: none; }
+  .qmh-kette li > i { top: 0.15rem; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+}
+
+/* ---------- Tabellen ---------- */
+.qmh-tafel { min-width: 0; }
+.qmh-sec .overflow-x-auto:has(> table) { margin: 0; border: 0; border-radius: 0; }
+.qmh-sec table { border-top: 2px solid var(--tinte); border-bottom: 1px solid var(--color-border-strong); font-size: 0.9rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.qmh-sec thead { background: none; }
+.qmh-sec th { padding: 0.5rem 0.8rem; font-size: 0.84rem; vertical-align: bottom; }
+.qmh-sec td { padding: 0.55rem 0.8rem; }
+.qmh-sec th:first-child, .qmh-sec td:first-child { padding-left: 0; }
+.qmh-tafel[data-art='gegenueber'] td:nth-child(n+2), .qmh-tafel[data-art='gegenueber'] th:nth-child(n+2) { background: var(--ton-zart); border-left: 6px solid var(--color-bg-card); }
+.qmh-tafel[data-art='gegenueber'] td:first-child { font-weight: 650; color: var(--tinte); }
+.qmh-tafel[data-art='matrix'] table { border: 1px solid var(--color-border-strong); }
+.qmh-tafel[data-art='matrix'] :is(th, td) { padding: 0.5rem 0.65rem; border: 1px solid var(--linie); }
+.qmh-tafel[data-art='matrix'] :is(th, td):nth-child(n+2) { text-align: center; }
+.qmh-tafel[data-art='matrix'] :is(th, td):first-child { background: var(--ton-zart); font-weight: 600; color: var(--tinte); }
+.qmh-tafel[data-art='formular'] table { border: 1px solid var(--tinte); }
+.qmh-tafel[data-art='formular'] :is(th, td) { padding: 0.55rem 0.8rem; border: 1px solid var(--color-border-strong); }
+.qmh-tafel[data-art='formular'] :is(th, td):first-child { background: var(--ton-zart); color: var(--tinte); }
+.qmh-tafel[data-art='rechnung'] td { color: var(--tinte); }
+.qmh-tafel[data-art='rechnung'] tbody tr:last-child td { border-top: 1px solid var(--tinte); font-weight: 650; }
+@media screen and (max-width: 640px) {
+  .qmh-sec table { min-width: 30rem; }
+  .qmh-tafel[data-art='matrix'] table { min-width: 44rem; }
+}
+
+/* ---------- Bewertungsbogen ---------- */
+.qmh-bogen { padding: 1.1rem 1.2rem; border: 2px solid var(--tinte); border-radius: 3px; background: var(--color-bg-card); }
+.qmh-bogen-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1.5rem; margin: 0 0 0.8rem; font-size: 0.9rem; color: var(--color-text-secondary); }
+.qmh-bogen-kopf b { font-size: 1.2rem; letter-spacing: -0.01em; color: var(--tinte); }
+.qmh-bogen table { width: 100%; border-collapse: collapse; }
+.qmh-bogen :is(th, td) { border: 1px solid var(--color-border-strong); padding: 0.5rem 0.65rem; text-align: left; color: var(--tinte); }
+.qmh-bogen :is(th, td):first-child { padding-left: 0.65rem; }
+.qmh-bogen :is(tr:not(.is-stufe):not(.is-summe) > :nth-child(n+3), .is-summe > td:last-child) { text-align: right; white-space: nowrap; }
+.qmh-bogen th small { display: block; font-size: 0.78rem; font-weight: 500; color: var(--color-text-secondary); }
+.qmh-bogen .is-stufe th { background: var(--ton-matt); font-weight: 700; }
+.qmh-bogen .is-summe > * { background: var(--ton-zart); font-weight: 700; }
+.qmh-bogen .qmh-fig { margin-top: 1rem; }
+.qmh-bogen-fuss { margin: 0.5rem 0 0; font-size: 0.82rem; line-height: 1.5; color: var(--color-text-secondary); }
+
+/* ---------- Formeln ---------- */
+.qmh-sec figure:has(.katex-display) { margin: 0; border: 0; border-block: 1px solid var(--ton); border-radius: 0; background: var(--ton-zart); }
+.qmh-sec figure:has(.katex-display) > figcaption { border: 0; background: none; padding-bottom: 0; text-transform: none; letter-spacing: 0; font-size: 0.86rem; color: var(--ton-text); }
+.qmh-sec figure:has(.katex-display) dt { color: var(--ton-text); }
+.qmh-sec figure:has(.katex-display) dd { color: var(--color-text-secondary); }
+
+/* ---------- Quellenverzeichnis ---------- */
+#quellen .qmh-register { border-top-color: var(--linie); }
+#quellen .qmh-eintrag { font-size: 0.88rem; }
+
+/* ---------- Zeichnungen ---------- */
+.qmh-fig { width: 100%; margin: 0.4rem 0; min-width: 0; }
+.qmh-fig-titel { margin: 0 0 0.6rem; font-size: 0.95rem; font-weight: 700; line-height: 1.4; color: var(--tinte); }
+.qmh-fig-scroll { border-radius: 2px; }
+.qmh-fig-scroll:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+.qmh-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.qmh-swipe { display: none; }
+.qmh-note { margin: 0.55rem 0 0; font-size: 0.8rem; line-height: 1.5; color: var(--color-text-secondary); }
+/* Mobil bleibt die Schrift 12 px groß, die Zeichnung scrollt lokal. */
+@media screen and (max-width: 640px) {
+  .qmh-fig-scroll { overflow-x: auto; overflow-y: hidden; padding-block: 2px; }
+  .qmh-svg { min-width: calc(var(--vbw) * 1px); }
+  .qmh-swipe { display: block; margin-top: 0.3rem; font-size: 0.75rem; text-align: center; color: var(--color-text-secondary); }
+}
+
+.qmh-svg text { font-family: inherit; font-size: 12px; fill: var(--color-text-primary); }
+.qmh-svg .t-b { font-weight: 700; }
+.qmh-svg .t-m { fill: var(--color-text-secondary); }
+.qmh-svg .t-l { font-size: 14px; }
+.qmh-svg .t-xl { font-size: 19px; }
+.qmh-svg .t-inv { fill: var(--color-bg-card); }
+.qmh-svg .t-ton { fill: var(--ton-text); }
+.qmh-svg .t-blau { fill: color-mix(in srgb, var(--color-module-blue) 62%, var(--color-text-primary)); }
+.qmh-svg .t-teal { fill: color-mix(in srgb, var(--color-module-teal) 62%, var(--color-text-primary)); }
+.qmh-svg .t-pur { fill: color-mix(in srgb, var(--color-module-purple) 62%, var(--color-text-primary)); }
+.qmh-svg .t-ok { fill: color-mix(in srgb, var(--color-success) 58%, var(--color-text-primary)); }
+.qmh-svg .t-warn { fill: color-mix(in srgb, var(--color-warning) 58%, var(--color-text-primary)); }
+.qmh-svg .t-err { fill: color-mix(in srgb, var(--color-error) 66%, var(--color-text-primary)); }
+
+.qmh-svg :is(.ax, .ln, .ln-hell, .ln-ton, .ln-blau, .ln-teal, .ln-pur, .ln-ok, .ln-warn, .ln-err) { fill: none; stroke-width: 1.8; stroke-linejoin: round; }
+.qmh-svg .ax { stroke: var(--color-text-primary); stroke-width: 1.3; }
+.qmh-svg .ln { stroke: var(--color-text-secondary); stroke-width: 1.5; }
+.qmh-svg .ln-hell { stroke: var(--color-border-strong); stroke-width: 1; }
+.qmh-svg .ln-ton { stroke: var(--ton); }
+.qmh-svg .ln-blau { stroke: var(--color-module-blue); }
+.qmh-svg .ln-teal { stroke: var(--color-module-teal); }
+.qmh-svg .ln-pur { stroke: var(--color-module-purple); }
+.qmh-svg .ln-ok { stroke: var(--color-success); }
+.qmh-svg .ln-warn { stroke: var(--color-warning); }
+.qmh-svg .ln-err { stroke: var(--color-error); }
+.qmh-svg .dick { stroke-width: 2.8; }
+.qmh-svg .strich { stroke-dasharray: 6 4; }
+.qmh-svg .halb { opacity: 0.28; }
+
+.qmh-svg :is(.box, .box-ton, .box-blau, .box-teal, .box-pur, .box-ok, .box-warn, .box-err, .box-leer, .voll-ton) { stroke-width: 1.2; }
+.qmh-svg .box { fill: var(--color-bg-card); stroke: var(--color-text-secondary); }
+.qmh-svg .box-leer { fill: var(--color-bg-elevated); stroke: var(--color-text-muted); }
+.qmh-svg .box-ton { fill: color-mix(in srgb, var(--ton) 12%, var(--color-bg-card)); stroke: var(--ton); }
+.qmh-svg .voll-ton { fill: color-mix(in srgb, var(--ton) 28%, var(--color-bg-card)); stroke: var(--ton); }
+.qmh-svg .box-blau { fill: color-mix(in srgb, var(--color-module-blue) 15%, var(--color-bg-card)); stroke: var(--color-module-blue); }
+.qmh-svg .box-teal { fill: color-mix(in srgb, var(--color-module-teal) 15%, var(--color-bg-card)); stroke: var(--color-module-teal); }
+.qmh-svg .box-pur { fill: color-mix(in srgb, var(--color-module-purple) 15%, var(--color-bg-card)); stroke: var(--color-module-purple); }
+.qmh-svg .box-ok { fill: color-mix(in srgb, var(--color-success) 18%, var(--color-bg-card)); stroke: var(--color-success); }
+.qmh-svg .box-warn { fill: color-mix(in srgb, var(--color-warning) 18%, var(--color-bg-card)); stroke: var(--color-warning); }
+.qmh-svg .box-err { fill: color-mix(in srgb, var(--color-error) 15%, var(--color-bg-card)); stroke: var(--color-error); }
+
+.qmh-svg .fill-ink { fill: var(--color-text-primary); }
+.qmh-svg .fill-ton { fill: var(--ton); }
+.qmh-svg .fill-blau { fill: var(--color-module-blue); }
+.qmh-svg .fill-pur { fill: var(--color-module-purple); }
+.qmh-svg .fill-ok { fill: var(--color-success); }
+.qmh-svg .fill-warn { fill: var(--color-warning); }
+.qmh-svg .fill-err { fill: var(--color-error); }
+.qmh-svg .fill-oks { fill: color-mix(in srgb, var(--color-success) 10%, var(--color-bg-card)); }
+.qmh-svg .fill-warns { fill: color-mix(in srgb, var(--color-warning) 13%, var(--color-bg-card)); }
+.qmh-svg .fill-errs { fill: color-mix(in srgb, var(--color-error) 9%, var(--color-bg-card)); }
+.qmh-svg .flaeche-ton { fill: color-mix(in srgb, var(--ton) 16%, var(--color-bg-card)); }
+.qmh-svg .flaeche-ton2 { fill: color-mix(in srgb, var(--ton) 27%, var(--color-bg-card)); }
+.qmh-svg .flaeche-teal { fill: color-mix(in srgb, var(--color-module-teal) 22%, var(--color-bg-card)); }
+.qmh-svg .flaeche-blau { fill: color-mix(in srgb, var(--color-module-blue) 14%, var(--color-bg-card)); }
+.qmh-svg .bahn { fill: color-mix(in srgb, var(--ton) 7%, var(--color-bg-card)); }
+.qmh-svg .bahn2 { fill: color-mix(in srgb, var(--ton) 15%, var(--color-bg-card)); }
+
+.qmh-svg .arrowhead { fill: currentColor; }
+.qmh-svg .c-ink { color: var(--color-text-secondary); }
+.qmh-svg .c-ton { color: var(--ton); }
+.qmh-svg .c-blau { color: var(--color-module-blue); }
+.qmh-svg .c-teal { color: var(--color-module-teal); }
+.qmh-svg .c-pur { color: var(--color-module-purple); }
+.qmh-svg .c-ok { color: var(--color-success); }
+.qmh-svg .c-warn { color: var(--color-warning); }
+.qmh-svg .c-err { color: var(--color-error); }
+
+/* ---------- Druck A4 ---------- */
+@media print {
+  .qmh-sec, .qmh-sec * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .qmh-fig, .qmh-bogen, .qmh-eintrag, .qmh-kette li, .qmh-strang > li, .qmh-sec tr { break-inside: avoid; }
+  .qmh-auftakt, .qmh-sec h4, .qmh-blatt-kopf, .qmh-fig-titel { break-after: avoid; }
+  .qmh-sec .overflow-x-auto { overflow: visible !important; }
+  .qmh-sec table { width: 100%; min-width: 0; table-layout: auto; font-size: 0.8rem; }
+  .qmh-sec :is(th, td) { padding: 0.3rem 0.4rem !important; overflow-wrap: anywhere; hyphens: auto; }
+  .qmh-sec .katex-display { overflow: visible !important; }
+  .qmh-blatt[data-art='rechnung'] { background-image: none; }
+  .qmh-swipe { display: none !important; }
+}

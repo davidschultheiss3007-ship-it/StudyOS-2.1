@@ -1,3 +1,4 @@
+import { ReadingWindow } from './ReadingWindow.jsx';
 import { useId } from 'react';
 
 const tones = {
@@ -24,7 +25,7 @@ export function SchematicFigure({ title, source, description, width = 900, heigh
   return (
     <figure className="my-2 min-w-0 overflow-hidden rounded-xl border border-border bg-card">
       {title && <figcaption id={labelId} className="border-b border-border px-4 py-2.5 text-sm font-medium text-foreground">{title}</figcaption>}
-      <div className="overflow-x-auto p-4" role="region" aria-labelledby={title ? labelId : undefined} aria-label={title ? undefined : 'Schematische Abbildung'} tabIndex={0}>
+      <ReadingWindow drawing className="overflow-x-auto p-4" role="region" aria-labelledby={title ? labelId : undefined} aria-label={title ? undefined : 'Schematische Abbildung'} tabIndex={0}>
         <svg viewBox={`0 0 ${width} ${height}`} className="block h-auto w-full" style={{ minWidth }} role="img" aria-labelledby={title ? labelId : undefined} aria-label={title ? undefined : 'Schematische Abbildung'} aria-describedby={description ? descId : undefined}>
           {description && <desc id={descId}>{description}</desc>}
           <defs>
@@ -54,7 +55,7 @@ export function SchematicFigure({ title, source, description, width = 900, heigh
             }
           })}
         </svg>
-      </div>
+      </ReadingWindow>
       {description && <p className="px-4 pb-3 text-xs text-muted-foreground">{description}</p>}
       {source && <p className="border-t border-border px-4 py-2 text-xs italic text-muted-foreground">Quelle: {source}</p>}
     </figure>

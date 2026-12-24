@@ -478,5 +478,95 @@ export const questions = [
     "correctAnswer": 2,
     "explanation": "Die Folien 222–223 beschreiben eine gewinnträchtige Produktlinie 1, deren Gewinne Verluste der Produktlinie 2 ausgleichen. Der niedrige Preis beseitigt die Verluste dieser Linie nicht; sie werden innerhalb des Unternehmens finanziert.",
     "source": "Industrieökonomik · Teil 8 · Folien 222–223"
+  },
+  {
+    "id": "ioek-8-q5",
+    "topicId": "ioek-teil-8",
+    "type": "single",
+    "question": "Zwischen welchen Grenzen setzt ein Unternehmen im homogenen Preiskampf-Modell seinen Preis (Vertiefung 8, Aufgabe 2)?",
+    "options": [
+      "Zwischen Durchschnittskosten und Reservationspreis a.",
+      "Zwischen Grenzkosten und Monopolpreis.",
+      "Zwischen null und dem Preis des Konkurrenten.",
+      "Zwischen Selbstkosten und Cournot-Preis."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Folie 204 nennt als Minimalpreis die Grenzkosten und als Maximalpreis den Monopolpreis; dazwischen unterbietet das Unternehmen den Konkurrenten um ε (Folie 205). Das Vertiefungsblatt selbst enthält keine Musterlösung.",
+    "source": "Industrieökonomik · Teil 8 · Folien 204–205 · Vertiefung Teil 8, Aufgabe 2"
+  },
+  {
+    "id": "ioek-9-q1",
+    "topicId": "ioek-teil-9",
+    "type": "single",
+    "question": "Welche Größe ist bei kostenorientierter Preispolitik aus betriebswirtschaftlicher Sicht maßgeblich?",
+    "options": [
+      "Die Grenzkosten der zuletzt produzierten Einheit des Gutes.",
+      "Der Reservationspreis der Zielgruppe.",
+      "Die Selbstkosten ohne Gewinnzuschlag.",
+      "Der Preis des stärksten Konkurrenten."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Folie 226 fragt, wie tief der Angebotspreis sinken kann, damit das Unternehmen überlebt. Volkswirtschaftlich sind es Grenz- bzw. Durchschnittskosten, betriebswirtschaftlich die Selbstkosten ohne Gewinnzuschlag.",
+    "source": "Industrieökonomik · Teil 9 · Folie 226"
+  },
+  {
+    "id": "ioek-9-q2",
+    "topicId": "ioek-teil-9",
+    "type": "single",
+    "question": "Worin unterscheidet sich die kundenorientierte von der nachfrageorientierten Preispolitik laut Skript?",
+    "options": [
+      "Sie zielt spezifischer auf Kundengruppen.",
+      "Sie richtet den Preis ausschließlich an den Selbstkosten aus.",
+      "Sie beobachtet vor allem das Preissetzungsverhalten der Konkurrenz.",
+      "Sie ignoriert den Reservationspreis und setzt einen Einheitspreis."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Folie 230 nennt die kundenorientierte Preispolitik spezifischer als das allgemeine nachfrageorientierte Vorgehen, weil sie auf Kundengruppen zielt; volkswirtschaftlich sind Reservationspreis und Preisdiskriminierung relevant, betriebswirtschaftlich die Marktforschung.",
+    "source": "Industrieökonomik · Teil 9 · Folien 227, 230"
+  },
+  {
+    "id": "ioek-9-q3",
+    "topicId": "ioek-teil-9",
+    "type": "single",
+    "question": "Was zeigt die Abbildung zum Produktlebenszyklus für die maximale Zahlungsbereitschaft a?",
+    "options": [
+      "Sie sinkt von Beginn an, während die Marktgröße 1/b dauerhaft steigt.",
+      "Sie bleibt über alle Phasen konstant; nur die Preiselastizität ändert sich.",
+      "Sie steigt erst im Rückgang, wenn das Nachfolgeprodukt eingeführt wird.",
+      "Sie steigt zunächst und sinkt etwa ab dem Übergang zur Reife."
+    ],
+    "correctAnswer": 3,
+    "explanation": "Das obere Band auf Folie 228 zeigt „maximale Zahlungsbereitschaft a steigt“ und danach „a sinkt“; der Wechsel liegt etwa an der Grenze Wachstum/Reife. Die Marktgröße 1/b steigt länger und geht erst später zurück.",
+    "source": "Industrieökonomik · Teil 9 · Folie 228 (Münter, 2021, S. 76)"
+  },
+  {
+    "id": "ioek-9-q4",
+    "topicId": "ioek-teil-9",
+    "type": "single",
+    "question": "Warum nennt die Folie den Begriff „zweiseitige Märkte“ an und für sich irreführend?",
+    "options": [
+      "Weil auf solchen Märkten nur eine Seite einen Preis zahlt.",
+      "Weil jeder Markt mit Angebot und Nachfrage aus zwei Seiten besteht.",
+      "Weil der Intermediär selbst eine dritte Marktseite bildet und damit drei Seiten entstehen.",
+      "Weil die beiden Gruppen niemals miteinander in Kontakt treten."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Folie 234: Jeder Markt besteht aus Angebot und Nachfrage. Kennzeichnend für zweiseitige Märkte ist, dass der Nutzen jeder Seite davon abhängt, wie viele und welche Teilnehmer die andere Seite hat, und dass beide über einen Intermediär oder eine Plattform agieren.",
+    "source": "Industrieökonomik · Teil 9 · Folie 234"
+  },
+  {
+    "id": "ioek-9-q5",
+    "topicId": "ioek-teil-9",
+    "type": "single",
+    "question": "St. Moritz wird durch den Zuzug reicher Menschen aufgewertet. Welcher Effekt ist das laut Folie 239?",
+    "options": [
+      "Ein direkter Netzwerkeffekt innerhalb der Gruppe der Zuziehenden.",
+      "Eine negative Marktgrößenexternalität durch Überfüllung.",
+      "Eine positive Sortierungsexternalität.",
+      "Ein Ergebnis der Preisdiskriminierung durch den Intermediär."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Folie 239 unterscheidet Marktgrößenexternalitäten (pure Anzahl) und Sortierungsexternalitäten (Zusammensetzung der Gruppe). Das St.-Moritz-Beispiel steht dort als positive Sortierungsexternalität aus Sicht der zweiten Nutzergruppe.",
+    "source": "Industrieökonomik · Teil 9 · Folie 239"
   }
 ];

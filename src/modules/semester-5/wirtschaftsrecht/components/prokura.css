@@ -1,0 +1,325 @@
+/* Vorlesung 4 · eigene Grafiken */
+
+/* Prokura-Arten */
+.wr4-kinds__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.6rem;
+}
+
+.wr4-kind {
+  padding: 0.6rem 0.7rem 0.75rem;
+  border: 1px solid var(--learning-inset-border);
+  border-radius: var(--radius-md);
+  background: var(--learning-inset-bg);
+}
+
+.wr4-kind svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 7rem;
+}
+
+.wr4-kind__name {
+  margin: 0.35rem 0 0;
+  font-size: var(--font-size-sm);
+  font-weight: 650;
+  color: var(--color-text-primary);
+}
+
+.wr4-kind__rule {
+  margin: 0.1rem 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.wr4-signer circle {
+  fill: var(--learning-accent-surface);
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+}
+
+.wr4-signer text {
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--color-on-accent-subtle);
+}
+
+.wr4-signer--weak circle {
+  fill: var(--color-bg-card);
+  stroke-dasharray: 3 3;
+}
+
+.wr4-signer--organ circle {
+  fill: var(--learning-purple-surface);
+  stroke: var(--color-module-purple);
+}
+
+.wr4-signer--organ text {
+  fill: var(--learning-purple-text);
+}
+
+.wr4-target rect {
+  fill: var(--color-bg-card);
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.5;
+}
+
+.wr4-target text {
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--color-text-primary);
+}
+
+.wr4-edge {
+  stroke: var(--color-text-muted);
+  stroke-width: 1.6;
+}
+
+.wr4-edge--dashed {
+  stroke-dasharray: 4 3;
+}
+
+.wr4-arrowhead {
+  fill: var(--color-text-muted);
+}
+
+.wr4-mini {
+  font-size: 9.5px;
+  font-weight: 600;
+  fill: var(--color-text-muted);
+}
+
+/* Können / Dürfen */
+.wr4-kd__out {
+  position: relative;
+  padding: 0.75rem;
+  border: 1.5px dashed color-mix(in srgb, var(--color-error) 45%, transparent);
+  border-radius: var(--radius-xl);
+  background: repeating-linear-gradient(135deg, var(--color-error-subtle) 0 8px, transparent 8px 16px);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.wr4-kd__can {
+  padding: 0.75rem;
+  border: 1.5px solid var(--learning-accent-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-card);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.wr4-kd__can > .wr4-kd__zone-label {
+  grid-column: 1 / -1;
+}
+
+.wr4-kd__may {
+  padding: 0.75rem;
+  border: 1.5px solid var(--learning-success-border);
+  border-radius: var(--radius-md);
+  background: var(--learning-success-surface);
+}
+
+.wr4-kd__may p {
+  margin: 0.3rem 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+}
+
+.wr4-kd__may p:first-of-type {
+  font-family: 'Iowan Old Style', 'Charter', 'Sitka Text', Cambria, Georgia, serif;
+  font-size: var(--font-size-base);
+}
+
+.wr4-kd__small {
+  color: var(--color-text-secondary) !important;
+}
+
+.wr4-kd__zone-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.wr4-kd__out > .wr4-kd__zone-label {
+  color: var(--color-on-error-subtle);
+}
+
+.wr4-kd__can > .wr4-kd__zone-label {
+  color: var(--color-on-accent-subtle);
+}
+
+.wr4-kd__may > .wr4-kd__zone-label {
+  color: var(--learning-success-text);
+}
+
+.wr4-kd__case {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--learning-inset-bg);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.wr4-kd__case strong {
+  color: var(--color-text-primary);
+}
+
+.wr4-kd__case--out {
+  background: var(--color-bg-card);
+  max-width: 26rem;
+}
+
+@media (max-width: 720px) {
+  .wr4-kd__can { grid-template-columns: 1fr; }
+}
+
+/* Pyramide */
+.wr4-pyr__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(14rem, 1fr);
+  gap: 1rem;
+  align-items: center;
+}
+
+.wr4-pyr__levels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+}
+
+.wr4-pyr__level {
+  width: max(var(--wr4-w), 15rem);
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.5rem 0.6rem;
+  clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%);
+  background: var(--learning-accent-surface);
+  border-radius: 4px;
+}
+
+.wr4-pyr__level:first-child {
+  background: color-mix(in srgb, var(--color-accent) 26%, transparent);
+}
+
+.wr4-pyr__level:nth-child(2) {
+  background: color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+
+.wr4-pyr__level:nth-child(3) {
+  background: color-mix(in srgb, var(--color-accent) 15%, transparent);
+}
+
+.wr4-pyr__level:nth-child(4) {
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+}
+
+.wr4-pyr__level:nth-child(5) {
+  background: color-mix(in srgb, var(--color-accent) 6%, transparent);
+}
+
+.wr4-pyr__name {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-on-accent-subtle);
+}
+
+.wr4-pyr__people {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.wr4-pyr__people .wr-chip {
+  padding: 0.2rem 0.7rem;
+  background: var(--color-bg-card);
+}
+
+.wr4-pyr__people .wr-chip[aria-pressed='true'] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+
+.wr4-pyr__detail {
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--learning-inset-bg);
+}
+
+.wr4-pyr__who {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.wr4-pyr__basis {
+  margin: 0.1rem 0 0.75rem;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.wr4-pyr__dl {
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.wr4-pyr__dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--learning-inset-border);
+}
+
+.wr4-pyr__dl dt {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.wr4-pyr__dl dd {
+  margin: 0;
+}
+
+.wr4-pyr__axis {
+  margin: 0.75rem 0 0;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 760px) {
+  .wr4-pyr__layout { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .wr4-pyr__detail { display: none; }
+}

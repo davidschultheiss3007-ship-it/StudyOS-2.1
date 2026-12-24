@@ -1,0 +1,99 @@
+.v2-wr1-kapitelweg, .v2-wr1-rueckseite, .v2-wr1-gesetz, .v2-wr1-vorspann {
+  container-type: inline-size;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  --buchschrift: 'Sitka Text', Charter, Cambria, Georgia, serif;
+  --buchlinie: var(--color-border-strong);
+}
+.v2-wr1-kapitelweg > p, .v2-wr1-fundstellen > p {
+  margin: 0 0 1.35rem;
+  font: 500 clamp(1.35rem, 3.2cqi, 2rem)/1.22 var(--buchschrift);
+  text-wrap: balance;
+  max-width: 40ch;
+}
+.v2-wr1-kapitelweg ol, .v2-wr1-fundstellen ol {
+  margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.6rem), 1fr));
+  gap: 1.2rem;
+  list-style: none;
+}
+.v2-wr1-kapitelweg li, .v2-wr1-fundstellen li {
+  border-top: 2px solid var(--buchlinie);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: var(--font-size-sm);
+  line-height: 1.42;
+  padding-top: 0.6rem;
+}
+.v2-wr1-kapitelweg a { display: block; color: var(--color-text-primary); text-decoration: none; font-weight: 580; }
+.v2-wr1-kapitelweg a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: 3px; }
+.v2-wr1-kapitelweg li:has(a:is(:hover,:focus-visible)), .v2-wr1-fundstellen li { border-color: var(--color-accent); }
+.v2-wr1-kapitelweg small, .v2-wr1-fundstellen small {
+  display: block;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  margin-bottom: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.v2-wr1-fundstellen { margin: 1rem 0 1.75rem; }
+.v2-wr1-fundstellen strong { font: 650 1.23rem/1.35 var(--buchschrift); }
+.v2-wr1-fundstellen small { margin-top: auto; padding-top: 0.5rem; }
+.v2-wr1-rueckseite {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  align-items: start;
+  gap: 1.5rem 2rem;
+}
+.v2-wr1-rueckseite section { border-top: 3px solid var(--color-module-teal); padding-top: 0.8rem; }
+.v2-wr1-rueckseite > section { border-color: var(--color-module-blue); }
+.v2-wr1-rueckseite section + section { border-color: var(--color-module-orange); margin-top: 1.8rem; }
+.v2-wr1-rueckseite h4 { font: 600 1.35rem/1.3 var(--buchschrift); margin: 0 0 0.75rem; }
+.v2-wr1-rueckseite :is(ol,ul) { padding-inline-start: 1.4rem; margin: 0; font-size: var(--font-size-sm); line-height: 1.55; }
+.v2-wr1-rueckseite ol { list-style: decimal; }
+.v2-wr1-rueckseite ul { list-style: disc; }
+.v2-wr1-rueckseite li { padding-left: 0.4rem; margin-bottom: 0.75rem; break-inside: avoid; }
+.v2-wr1-rueckseite li::marker { font-weight: 650; color: var(--color-text-secondary); }
+
+.v2-wr1-gesetz .wr-norm {
+  border: 0;
+  border-top: 2px solid var(--buchlinie);
+  border-radius: 0;
+  padding: 1.35rem 0 0.6rem;
+  background: transparent;
+  min-width: 0;
+}
+.v2-wr1-gesetz .wr-norm__head { border: 0; }
+.v2-wr1-gesetz .wr-norm__no { font: 600 1.7rem/1.15 var(--buchschrift); }
+.v2-wr1-gesetz .wr-norm__text { font: 400 1.08rem/1.58 var(--buchschrift); }
+.v2-wr1-gesetz .wr-norm__def { grid-template-columns: minmax(0, 1fr); gap: 0.12rem; }
+.v2-wr1-gesetz .wr-norm__defs { padding: 0.85rem 1rem; border: 0; border-radius: 0; margin-top: 1rem; }
+.v2-wr1-gesetz .wr-norm__meta { border-top: 1px solid var(--learning-inset-border); padding-top: 0.85rem; }
+.v2-wr1-gesetz .wr-nsec__rail a { display: inline-block; padding-block: 0.25rem; }
+.v2-wr1-gesetz .wr-nsec__rail ol { gap: 0.15rem 1rem; }
+.v2-wr1-gesetz .wr-norm__id { white-space: normal; flex-wrap: wrap; }
+@container (min-width: 45rem) {
+  .v2-wr1-gesetz .wr-norm:has(.wr-norm__defs) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 0 1.65rem;
+    align-items: start;
+  }
+  .v2-wr1-gesetz .wr-norm > * { grid-column: 1 / -1; min-width: 0; }
+  .v2-wr1-gesetz .wr-norm:has(.wr-norm__defs) .wr-norm__text { grid-area: 2 / 1; }
+  .v2-wr1-gesetz .wr-norm .wr-norm__defs { grid-area: 2 / 2; margin-top: 0; }
+  .v2-wr1-vorspann > div { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+}
+@container (max-width: 32rem) {
+  .v2-wr1-kapitelweg ol, .v2-wr1-fundstellen ol { gap: 0.55rem; }
+  .v2-wr1-kapitelweg li, .v2-wr1-fundstellen li { border-top-width: 1px; }
+  .v2-wr1-fundstellen li { display: grid; grid-template-columns: 1fr auto; gap: 0 0.45rem; }
+  .v2-wr1-fundstellen li > span { grid-row: 2; grid-column: 1 / -1; }
+  .v2-wr1-fundstellen small { padding-top: 0; }
+}
+@media print {
+  .v2-wr1-gesetz .wr-norm:has(.wr-norm__defs) { display: block; }
+  .v2-wr1-kapitelweg, .v2-wr1-fundstellen { break-inside: avoid; }
+}

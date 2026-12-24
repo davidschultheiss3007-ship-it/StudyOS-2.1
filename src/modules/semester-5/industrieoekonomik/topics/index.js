@@ -1,27 +1,22 @@
+import { lazyContent } from '../../../../components/learning/lazyContent.js';
 import { meta as partOne } from './01-ioek-teil-1.js';
-import PartOneContent from './01-ioek-teil-1.mdx';
 import { meta as partTwo } from './02-ioek-teil-2.js';
-import PartTwoContent from './02-ioek-teil-2.mdx';
 import { meta as partThree } from './03-ioek-teil-3.js';
-import PartThreeContent from './03-ioek-teil-3.mdx';
 import { meta as partFour } from './04-ioek-teil-4.js';
-import PartFourContent from './04-ioek-teil-4.mdx';
 import { meta as partFive } from './05-ioek-teil-5.js';
-import PartFiveContent from './05-ioek-teil-5.mdx';
 import { meta as partSix } from './06-ioek-teil-6.js';
-import PartSixContent from './06-ioek-teil-6.mdx';
 import { meta as partSeven } from './07-ioek-teil-7.js';
-import PartSevenContent from './07-ioek-teil-7.mdx';
 import { meta as partEight } from './08-ioek-teil-8.js';
-import PartEightContent from './08-ioek-teil-8.mdx';
+import { meta as partNine } from './09-ioek-teil-9.js';
 
 export const topics = [
-  { ...partOne, Content: PartOneContent },
-  { ...partTwo, Content: PartTwoContent },
-  { ...partThree, Content: PartThreeContent },
-  { ...partFour, Content: PartFourContent },
-  { ...partFive, Content: PartFiveContent },
-  { ...partSix, Content: PartSixContent },
-  { ...partSeven, Content: PartSevenContent },
-  { ...partEight, Content: PartEightContent },
+  { ...partOne, Content: lazyContent(() => import('./01-ioek-teil-1.mdx')) },
+  { ...partTwo, Content: lazyContent(() => import('./02-ioek-teil-2.mdx')) },
+  { ...partThree, Content: lazyContent(() => import('./03-ioek-teil-3.mdx')) },
+  { ...partFour, Content: lazyContent(() => import('./04-ioek-teil-4.mdx')) },
+  { ...partFive, Content: lazyContent(() => import('./05-ioek-teil-5.mdx')) },
+  { ...partSix, Content: lazyContent(() => import('./06-ioek-teil-6.mdx')) },
+  { ...partSeven, Content: lazyContent(() => import('./07-ioek-teil-7.mdx')) },
+  { ...partEight, Content: lazyContent(() => import('./08-ioek-teil-8.mdx')) },
+  { ...partNine, Content: lazyContent(() => import('./09-ioek-teil-9.mdx')) },
 ];

@@ -1,0 +1,246 @@
+/* Teil 9 · eigenständige Komposition. Basis ist die schmale Ansicht ab 360 px. */
+.io-k9 {
+  --k9-serif: Georgia, 'Times New Roman', serif;
+  --k9-linie: var(--color-border-strong);
+  --k9-kosten: color-mix(in srgb, var(--color-module-orange) 78%, var(--color-text-primary));
+  --k9-nachfrage: var(--color-on-accent-subtle);
+  --k9-wettbewerb: color-mix(in srgb, var(--color-module-purple) 84%, var(--color-text-primary));
+  --k9-kunden: color-mix(in srgb, var(--color-module-teal) 74%, var(--color-text-primary));
+  --k9-mitte: color-mix(in srgb, var(--color-module-pink) 84%, var(--color-text-primary));
+  container: k9 / inline-size;
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  color: var(--color-text-primary);
+  overflow-wrap: break-word;
+}
+.io-k9 > *, .io-k9 > * > * { min-width: 0; }
+.io-k9 :where(p, h4, figure, ul, ol, blockquote) { margin-block: 0; }
+.io-k9 > p { max-width: var(--prose-measure); }
+.io-k9 > h4 { margin-bottom: -1.25rem; }
+.io-k9 :where(p, li) { line-height: 1.65; }
+.io-k9-svg { display: block; width: 100%; max-width: 33rem; height: auto; margin-inline: auto; font-family: var(--font-family); }
+.io-k9-frei { paint-order: stroke; stroke: var(--learning-sheet-bg); stroke-width: 12px; }
+.io-k9 figcaption, .io-k9 caption { color: var(--color-text-secondary); font-size: .86rem; line-height: 1.55; text-align: start; }
+
+/* Typografische Stimmen */
+.io-k9-frage { font: 400 clamp(1.45rem, 3.6cqi, 2.15rem)/1.16 var(--k9-serif); letter-spacing: -.02em; text-wrap: balance; color: var(--color-text-primary); }
+.io-k9-these p:first-of-type { font: 400 clamp(1.4rem, 3.3cqi, 2rem)/1.28 var(--k9-serif); letter-spacing: -.015em; color: var(--color-text-primary); }
+.io-k9-these p + p { margin-top: 1rem; }
+.io-k9-these strong { font-weight: 700; }
+.io-k9-folie { display: block; margin-bottom: .5rem; font-size: .84rem; color: var(--color-text-secondary); }
+.io-k9-titel { display: block; font-size: 1.1rem; font-weight: 650; line-height: 1.35; margin-bottom: .35rem; }
+.io-k9-sicht { display: block; font-size: .86rem; color: var(--color-text-secondary); margin-bottom: .15rem; }
+.io-k9 blockquote { margin: .7rem 0 0 !important; }
+.io-k9 blockquote > div > div:last-child { font: 400 1.28rem/1.35 var(--k9-serif); letter-spacing: -.01em; }
+
+/* Übernommene Darstellungen fließen ohne Kartenrahmen in den Bogen. */
+.io-k9 .ioek-frame { margin: 0; border-width: 1px 0; border-radius: 0; background: transparent; box-shadow: none !important; }
+.io-k9 .ioek-frame > figcaption, .io-k9 .ioek-frame > p { padding-inline: 0; }
+
+/* 1 · Schnittmenge, Gabel, Kompass */
+.io-k9-schnitt, .io-k9-kompass { display: grid; gap: 1.6rem; align-items: center; }
+.io-k9-gabel { display: none; }
+.io-k9-zweige { display: grid; gap: 1.5rem; }
+.io-k9-zweige > .io-k9-frage { color: var(--k9-nachfrage); }
+.io-k9-zweige b { display: block; font: 400 1.5rem/1.2 var(--k9-serif); margin-bottom: .4rem; }
+
+/* 2 · Preisachse: Kosten unten, Nachfrage oben */
+.io-k9-preisraum { display: grid; gap: 1.5rem; }
+.io-k9-fragen { display: flex; flex-direction: column; gap: 1.8rem; }
+.io-k9-kosten { --ton: var(--k9-kosten); }
+.io-k9-nachfrage { --ton: var(--k9-nachfrage); }
+.io-k9-wettbewerb { --ton: var(--k9-wettbewerb); }
+.io-k9-kunden { --ton: var(--k9-kunden); }
+.io-k9 :is(.io-k9-kosten, .io-k9-nachfrage, .io-k9-wettbewerb, .io-k9-kunden) :is(h4, .io-k9-ansatz) { color: var(--ton); }
+.io-k9 :is(.io-k9-kosten, .io-k9-nachfrage, .io-k9-wettbewerb, .io-k9-kunden) blockquote > span { color: var(--ton) !important; }
+.io-k9-ansatz { display: block; font: 400 1.4rem/1.2 var(--k9-serif); text-wrap: balance; }
+.io-k9-zeilen { display: grid; gap: 2rem; }
+.io-k9-zeile { display: grid; gap: 1.1rem 1.5rem; }
+.io-k9-ungleich { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.2rem; align-items: center; max-width: 52rem; }
+.io-k9-ungleich > span { font: 400 clamp(4rem, 13cqi, 7.5rem)/.8 var(--k9-serif); color: var(--k9-kosten); }
+
+/* 3 · Lebenszyklus */
+.io-k9-phasen ol { list-style: none; padding: 0; display: grid; }
+.io-k9-phasen li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .2rem 1.1rem; align-items: center; padding-block: .8rem; border-top: 1px solid var(--k9-linie); }
+.io-k9-phasen li > b { grid-column: 2; align-self: end; font-size: 1.05rem; }
+.io-k9-phasen li > svg { grid-column: 1; grid-row: 1 / 3; width: 100%; height: auto; }
+.io-k9-phasen li > span { align-self: start; }
+.io-k9-phasen li > span > span { display: block; font-size: .92rem; line-height: 1.5; }
+.io-k9-phasen i { font-family: var(--k9-serif); font-weight: 700; }
+.io-k9-phasen [data-groesse='0'], .io-k9-baender > :nth-child(1) strong { color: var(--k9-nachfrage); }
+.io-k9-phasen [data-groesse='1'], .io-k9-baender > :nth-child(2) strong { color: var(--k9-kunden); }
+.io-k9-phasen [data-groesse='2'], .io-k9-baender > :nth-child(3) strong { color: var(--k9-kosten); }
+.io-k9-phasen figcaption { margin-top: .8rem; max-width: var(--prose-measure); }
+.io-k9-deutung { display: grid; gap: 1.8rem; }
+.io-k9-baender { display: grid; gap: 1rem; margin-top: .9rem; }
+.io-k9-baender strong { display: block; font: 700 1.55rem/1.25 var(--k9-serif); }
+.io-k9-gegenlauf { display: grid; gap: 1.2rem; align-items: center; }
+
+/* 4 · Zwei Flügel an einer Preisachse */
+.io-k9-fluegel { display: grid; gap: 1.6rem; }
+.io-k9-fluegel > div { display: grid; gap: 1.3rem; align-content: start; }
+.io-k9-fluegel > div > * { min-width: 0; }
+.io-k9-fluegel .io-k9-svg { max-width: none; }
+
+/* 5 · Achsenkreuz und Zutritt */
+.io-k9-merkmale { display: grid; gap: 1.5rem; }
+.io-k9-merkmale ul { margin-top: 1rem; }
+.io-k9-wortfeld p { font: 400 clamp(1.35rem, 3.4cqi, 2.05rem)/1.45 var(--k9-serif); color: var(--k9-kunden); text-wrap: balance; }
+.io-k9-kreuz { display: grid; gap: 1.5rem; }
+.io-k9-kreuz .markt-waage { display: grid; gap: 1rem; }
+.io-k9-kreuz .markt-waage button { cursor: pointer; padding: .55rem 0; font-weight: 650; text-align: start; color: var(--ton); border-bottom: 2px solid transparent; }
+.io-k9-kreuz .markt-waage > div:first-child { --ton: var(--k9-nachfrage); }
+.io-k9-kreuz .markt-waage > div:last-child { --ton: var(--k9-wettbewerb); }
+.io-k9-kreuz .markt-waage button[aria-pressed='true'] { border-color: var(--ton); }
+.io-k9-kreuz .markt-waage button:focus-visible { outline: 2px solid var(--ton); outline-offset: 3px; }
+.io-k9-kreuz .markt-waage button + div { margin-top: .5rem; font-size: .95rem; line-height: 1.55; color: var(--color-text-secondary); }
+.io-k9-kreuz .markt-waage button + div b { display: block; color: var(--color-text-primary); }
+.io-k9-vertikal, .io-k9-horizontal { transition: opacity 180ms ease-out; }
+.io-k9-achsentext { display: grid; gap: 1.5rem; }
+.io-k9-achsentext .io-k9-sicht { color: var(--ton); font-weight: 600; }
+.io-k9-achsentext .io-k9-titel { font: 400 1.5rem/1.2 var(--k9-serif); }
+@media screen {
+  .io-k9-kreuz:has(.markt-waage > div:first-child > button[aria-pressed='true']) .io-k9-horizontal,
+  .io-k9-kreuz:has(.markt-waage > div:last-child > button[aria-pressed='true']) .io-k9-vertikal { opacity: .3; }
+}
+.io-k9-zutritt { display: grid; gap: 1.2rem; }
+.io-k9-zutritt table { width: 100%; height: 100%; border-collapse: collapse; }
+.io-k9-zutritt caption { caption-side: bottom; padding-top: .8rem; }
+.io-k9-zutritt td { padding: .7rem 0; line-height: 1.4; border-bottom: 1px solid var(--k9-linie); vertical-align: middle; }
+.io-k9-zutritt td:first-child { width: 2.6rem; font: 400 1.6rem/1 var(--k9-serif); color: var(--k9-mitte); }
+.io-k9-buendel { display: none; }
+.io-k9-tor { max-width: 11rem; }
+
+/* 6 · Intermediär in der Mitte */
+.io-k9-begriff { display: grid; gap: 1.6rem; align-items: center; }
+.io-k9-begriff p { line-height: 1.7; }
+.io-k9-plattformen ul { list-style: none; padding: 0; margin-top: .8rem; display: grid; }
+.io-k9-plattformen li { display: grid; gap: .8rem; padding-block: 1.1rem; border-top: 1px solid var(--k9-linie); }
+.io-k9-plattformen li > b { font: 400 1.45rem/1.2 var(--k9-serif); }
+.io-k9-plattformen li > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .55rem 1rem; align-items: center; }
+.io-k9-vermittler { grid-column: 1 / -1; padding: .5rem .9rem; border: 2px solid var(--k9-mitte); border-radius: 2rem; text-align: center; line-height: 1.3; background: color-mix(in srgb, var(--k9-mitte) 9%, transparent); }
+.io-k9-seite-a, .io-k9-seite-b { font-weight: 650; }
+.io-k9-seite-a { color: var(--k9-nachfrage); }
+.io-k9-seite-b { color: var(--k9-kunden); text-align: end; }
+.io-k9-plattformen small { grid-column: 1 / -1; font-size: .84rem; color: var(--color-text-secondary); text-align: center; }
+.io-k9-flanken { display: grid; gap: 1.5rem; grid-template-areas: 'markt' 'haendler' 'kunden'; grid-template-columns: minmax(0, 1fr); }
+.io-k9-flanken > :nth-child(1) { grid-area: haendler; --ton: var(--k9-nachfrage); }
+.io-k9-flanken > :nth-child(2) { grid-area: markt; }
+.io-k9-flanken > :nth-child(3) { grid-area: kunden; --ton: var(--k9-kunden); }
+.io-k9-flanken .io-k9-titel { color: var(--ton); font: 400 1.5rem/1.2 var(--k9-serif); }
+.io-k9-flanken .overflow-x-auto { padding-inline: 0; }
+.io-k9-flanken .ioek-frame { border: 0; }
+.io-k9-wirkung { display: grid; gap: 1.5rem; }
+.io-k9-wirkung .io-k9-svg { max-width: 15rem; margin: 0 0 .8rem; }
+.io-k9-belege { font-size: .84rem; color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.io-k9-belege p { line-height: 1.6; }
+
+/* 7 · Netzwerke und Externalitäten */
+.io-k9-netze { display: grid; gap: 2.4rem; }
+.io-k9-netze > div { display: grid; gap: 1rem; align-content: start; }
+.io-k9-netze b { font: 400 1.6rem/1.2 var(--k9-serif); }
+.io-k9-extern { display: grid; gap: 1.3rem; align-items: center; }
+.io-k9-bilanz { display: grid; gap: 2.4rem; }
+.io-k9-effekt { display: grid; gap: 1.3rem; border-top: 1px solid var(--k9-linie); padding-top: 1.3rem; }
+.io-k9-effekt .io-k9-svg { max-width: 17rem; margin: 0 0 .8rem; }
+.io-k9-effekt .io-k9-titel { font: 400 1.5rem/1.2 var(--k9-serif); }
+.io-k9-plus, .io-k9-minus { line-height: 1.6; color: var(--color-text-secondary); }
+.io-k9-plus b, .io-k9-minus b { display: block; font-size: 1.05rem; margin-bottom: .3rem; }
+.io-k9-plus b { color: var(--color-on-success-subtle); }
+.io-k9-minus b { color: var(--color-on-error-subtle); }
+.io-k9-kette > span { display: block; padding-inline-start: calc(var(--stufe) * .75rem); }
+.io-k9-kette > span:last-child { color: var(--color-text-primary); font-weight: 600; }
+.io-k9-offen { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.2rem; }
+.io-k9-offen > span { font: 400 clamp(4rem, 12cqi, 7rem)/.85 var(--k9-serif); color: var(--k9-mitte); }
+.io-k9-ende { max-width: var(--prose-measure); font-size: .92rem; }
+
+@container k9 (min-width: 600px) {
+  .io-k9-zweige { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2.4rem; }
+  .io-k9-zweige > .io-k9-frage { grid-column: 1 / -1; }
+  .io-k9-fragen { flex-direction: row; gap: 2.5rem; }
+  .io-k9-fragen > * { flex: 1; min-width: 0; }
+  .io-k9-ebenen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+  .io-k9-zeile { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .io-k9-zeile > .io-k9-ansatz { grid-column: 1 / -1; }
+  .io-k9-baender { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .io-k9-gegenlauf { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2.2rem; }
+  .io-k9-kreuz .markt-waage, .io-k9-wirkung, .io-k9-netze { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem; }
+  .io-k9-achsentext { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem; }
+  .io-k9-extern { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.4rem; }
+  .io-k9-plattformen li { grid-template-columns: 10.5rem minmax(0, 1fr); align-items: center; }
+  .io-k9-plattformen li > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); gap: .5rem 0; }
+  /* Die Verbindung läuft als Linie durch beide Marktseiten zum Intermediär. */
+  .io-k9-plattformen li > div > span:not(.sr-only) { grid-row: 1; }
+  .io-k9-vermittler { grid-column: 2; }
+  .io-k9-seite-a, .io-k9-seite-b { display: flex; align-items: center; gap: .8rem; }
+  .io-k9-seite-a { grid-column: 1; }
+  .io-k9-seite-b { grid-column: 3; justify-content: flex-end; }
+  .io-k9-seite-a::after, .io-k9-seite-b::before { content: ''; flex: 1; min-width: .6rem; height: 2px; background: currentColor; }
+  .io-k9-flanken { grid-template-areas: 'markt markt' 'haendler kunden'; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2.4rem; }
+  .io-k9-effekt { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.3rem 2.4rem; }
+  .io-k9-effekt > :first-child { grid-column: 1 / -1; }
+  .io-k9-zutritt { grid-template-columns: minmax(0, 1.6fr) minmax(4rem, .5fr) minmax(0, .7fr); gap: 0; align-items: stretch; }
+  .io-k9-zutritt caption { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .io-k9-zutritt::after { content: 'Bestimmungsgründe des Marktzutritts · Folie 233, Reihenfolge der Quelle' / ''; grid-column: 1 / -1; padding-top: .8rem; font-size: .86rem; color: var(--color-text-secondary); }
+  .io-k9-buendel { display: block; width: 100%; height: 100%; min-height: 0; }
+  .io-k9-tor { align-self: center; }
+}
+
+@container k9 (min-width: 660px) {
+  .io-k9-fluegel { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0; }
+  .io-k9-fluegel > div { grid-row: span 3; grid-template-rows: subgrid; }
+  .io-k9-fluegel > div:first-child > :not(svg) { padding-inline-end: 2rem; }
+  .io-k9-fluegel > div:last-child > :not(svg) { padding-inline-start: 2rem; }
+  .io-k9-solo { display: none; }
+  .io-k9-schnitt { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2.8rem; }
+  .io-k9-kompass { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2.8rem; }
+  .io-k9-auftakt { display: grid; }
+  .io-k9-gabel { display: block; width: 100%; height: 4rem; margin-block: .3rem .7rem; }
+  .io-k9-begriff { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.8rem; }
+  .io-k9-merkmale { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 3rem; }
+  .io-k9-phasen ol { grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--k9-linie); }
+  .io-k9-phasen li { grid-template-columns: minmax(0, 1fr); align-content: start; border: 0; padding: .8rem .6rem 0; }
+  .io-k9-phasen li + li { border-left: 1px solid var(--k9-linie); }
+  .io-k9-phasen li > :is(b, svg) { grid-column: 1; grid-row: auto; }
+}
+
+@container k9 (min-width: 880px) {
+  .io-k9-preisraum { grid-template-columns: minmax(0, .82fr) minmax(0, 2.2fr); gap: 2rem; }
+  /* Die Fragen stehen auf der Höhe ihres Preisbereichs. */
+  .io-k9-fragen { flex-direction: column-reverse; justify-content: space-between; }
+  .io-k9-fragen > * { flex: 0 1 auto; }
+  .io-k9-zeile { grid-template-columns: minmax(0, .82fr) minmax(0, 1.09fr) minmax(0, 1.09fr); column-gap: 2rem; }
+  .io-k9-zeile > .io-k9-ansatz { grid-column: auto; }
+  .io-k9-deutung { grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr); gap: 3rem; }
+  .io-k9-achsentext { display: contents; }
+  .io-k9-kreuz { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem) minmax(0, 1fr); gap: 1.5rem 1.8rem; }
+  .io-k9-kreuz > :is(.io-k9-frage, .markt-waage) { grid-column: 1 / -1; }
+  .io-k9-kreuz > .io-k9-svg { grid-column: 2; grid-row: 3; }
+  .io-k9-achsentext > :first-child { grid-column: 1; grid-row: 3; padding-top: 2.5rem; }
+  .io-k9-achsentext > :last-child { grid-column: 3; grid-row: 3; align-self: end; padding-bottom: 2.5rem; }
+  .io-k9-flanken { grid-template-areas: 'haendler markt kunden'; grid-template-columns: minmax(0, 1fr) minmax(0, 35rem) minmax(0, 1fr); gap: 1.6rem; align-items: center; }
+  .io-k9-effekt { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: 2.4rem; }
+  .io-k9-effekt > :first-child { grid-column: auto; }
+}
+
+@media print {
+  .io-k9 { container-type: normal; display: block; }
+  .io-k9 > * + * { margin-top: 1.4rem; }
+  .io-k9 > h4 { margin-bottom: .5rem; break-after: avoid; }
+  .io-k9 :is(.io-k9-schnitt, .io-k9-kompass, .io-k9-ebenen, .io-k9-zweige, .io-k9-fluegel, .io-k9-gegenlauf, .io-k9-begriff, .io-k9-netze, .io-k9-wirkung, .io-k9-extern, .io-k9-achsentext, .markt-waage) {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem;
+  }
+  .io-k9-zweige > .io-k9-frage { grid-column: 1 / -1; }
+  .io-k9 :is(svg, li, tr, .io-k9-effekt, .io-k9-zeile, .io-k9-ungleich, .io-k9-offen) { break-inside: avoid; }
+  .io-k9-svg { max-width: 10cm; }
+}
+
+.io-k9 .ioek-frame [role="group"] { overflow-wrap: anywhere; }
+.io-k9 .ioek-frame > .grid > div { min-width: 0; }
+@media (max-width: 420px) {
+  .io-k9 .ioek-frame > .grid { padding-inline: 0; }
+  .io-k9 .ioek-frame ol li { flex-wrap: wrap; }
+}

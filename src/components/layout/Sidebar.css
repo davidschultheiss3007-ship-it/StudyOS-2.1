@@ -267,3 +267,28 @@
     display: block;
   }
 }
+
+@media (max-width: 900px) {
+  .sidebar--fifth:not(.sidebar--overlay) .sidebar__list {
+    width: 100%;
+    justify-content: space-around;
+  }
+  .sidebar--fifth:not(.sidebar--overlay) .sidebar__link {
+    flex-direction: column;
+    padding: .3rem .1rem;
+    gap: .25rem;
+    font-size: .75rem;
+  }
+  .sidebar--fifth:not(.sidebar--overlay) .sidebar__brand { padding-block: .6rem; }
+  .sidebar--fifth:not(.sidebar--overlay) .sidebar__nav { padding: 0 .4rem .4rem; }
+  .sidebar--fifth:not(.sidebar--overlay) .sidebar__footer {
+    display: block;
+    position: absolute;
+    top: .55rem;
+    right: .6rem;
+    border: 0;
+    padding: 0;
+  }
+  .sidebar--fifth:not(.sidebar--overlay) .sidebar__footer > :not(.sidebar__theme),
+  .sidebar--fifth:not(.sidebar--overlay) .sidebar__theme .sidebar__link-label { display: none; }
+}

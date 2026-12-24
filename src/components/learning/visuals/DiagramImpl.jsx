@@ -1,3 +1,4 @@
+import { ReadingWindow } from './ReadingWindow.jsx';
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
 import mermaid from 'mermaid';
 
@@ -90,7 +91,7 @@ export default function DiagramImpl({ chart, code, minWidth }) {
   }
   const diagram = <div ref={ref} className="flex justify-center [&_svg]:h-auto [&_svg]:max-w-full" style={minWidth && minWidth !== 'content' ? { minWidth } : undefined} aria-label={minWidth ? undefined : 'Diagramm'} />;
   if (minWidth) {
-    return <div className="overflow-x-auto" role="region" aria-label="Diagramm" tabIndex={0}>{diagram}</div>;
+    return <ReadingWindow drawing className="overflow-x-auto" role="region" aria-label="Diagramm" tabIndex={0}>{diagram}</ReadingWindow>;
   }
   return diagram;
 }

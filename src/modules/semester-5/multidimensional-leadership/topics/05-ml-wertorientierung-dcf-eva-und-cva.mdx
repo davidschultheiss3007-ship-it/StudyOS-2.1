@@ -1,49 +1,68 @@
+import { meta } from './05-ml-wertorientierung-dcf-eva-und-cva.js';
+import { MlTopic } from '../design/MlTopic.jsx';
+import { Beat, Note, Tbl, Ledger } from './studio-ml1/kit.jsx';
+import { SiebenFragen, Anspruchskette, Zahlungsschachtel, DcfStrahl, SpreadFlaeche, Ersatzruecklage, RenditeGegenBetrag, CvaSchema, EkKostenTreppe, Wertpapierlinie, Mindestsaeule } from './studio-ml1/k05.jsx';
+
+<MlTopic meta={meta}>
+
 <section id="ml-vertiefung-wertorientierung">
 
 ## Wertorientierung konstruktiv-kritisch einordnen
 
-<Callout type="info" title="Vertiefung zu Topic 02">
+<div className="v2-ml1-side">
+<div>
+<p className="v2-ml1-say">Maßstab ist der Wert der heutigen und zukünftig zufließenden Zahlungen.</p>
+
+Die **Shareholder-Value-Perspektive** betrachtet Unternehmensaktivitäten aus Sicht aktueller oder potenzieller Anteilseigner. Ressourcen sollen in Aktivitäten gelenkt werden, die diesen Wert erhöhen; zugleich lässt sich der Beitrag einzelner Geschäftsbereiche beurteilen.
+
+<p className="v2-ml1-src">S. 183–184</p>
+</div>
+<Note title="Vertiefung zu Topic 02">
+
 Topic 02 behandelt Kennzahlendefinitionen, EVA/MVA, vier Conversions und die Lizenz GmbH. Hier werden diese Grundlagen vorausgesetzt: Im Mittelpunkt stehen **Kapitalkosten, DCF-Annahmen, CFROI/CVA und die praktische Ausgestaltung bei Lufthansa**. Das Lizenz-GmbH-Beispiel wird nicht wiederholt.
-</Callout>
 
-<Card title="Quelle und Umfang">
-
-- Jürgen Weber / Utz Schäffer: **Einführung in das Controlling**, 15. Auflage, Schäffer-Poeschel, Stuttgart, 2016.
-- PDF-Seiten 1–2: Titel und Impressum; Print-ISBN **978-3-7910-3574-1**, EPDF-ISBN **978-3-7910-3573-4**.
-- PDF-Seiten 3–15: Buch **S. 183–195**, Abschnitt 7.3.2 und Lufthansa-Praxisfall von **Karl-Heinz Steinke / Dr. Jörg Beißel**.
-- Die Unternehmensangaben beschreiben den damaligen Stand der Quelle. Sie sind keine aktuellen Lufthansa-Daten.
-
-</Card>
+</Note>
+</div>
 
 ### Rückbezug: Welche Frage beantwortet welche Kennzahl?
 
-<Diagram title="Traditionelle Kennzahlen · Abb. 7-3" minWidth="content" height={850} source="PDF-Seite 3 · S. 183 · Hierarchie und sieben Fragen der Quelle" chart={'flowchart LR\nF["Finanzkennzahlen"] --- G["Gesamtergebnis"]\nF --- O["Ergebnis der operativen Geschäftstätigkeit"]\nG --- GA["Absolut"]\nG --- GR["Relativ"]\nO --- OA["Absolut"]\nO --- OR["Relativ"]\nGA --- J["Jahresüberschuss"]\nGR --- S["Umsatzbezug: ROS"]\nGR --- E["EK-Bezug: ROE"]\nGR --- K["GK-Bezug: ROA"]\nOA --- B["EBIT"]\nOA --- D["EBITDA"]\nOR --- C["ROCE"]\nJ --> QJ["Wie hoch ist das für die Eigenkapitalgeber erwirtschaftete Ergebnis?"]\nS --> QS["Wie viel Erfolg je Euro Umsatz?"]\nE --> QE["Wie erfolgreich mit dem zur Verfügung gestellten Eigenkapital?"]\nK --> QK["Wie erfolgreich mit dem insgesamt investierten Kapital?"]\nB --> QB["Wie hoch ist das Ergebnis aus der operativen Tätigkeit?"]\nD --> QD["Wie hoch ist das operative Ergebnis vor Investitionsaufwand? (Quellwortlaut)"]\nC --> QC["Wie erfolgreich mit dem gebundenen bzw. operativ eingesetzten Kapital?"]'} />
+<SiebenFragen />
 
-<DefinitionBox term="Shareholder-Value-Perspektive" source="S. 183–184">
-Unternehmensaktivitäten werden aus Sicht aktueller oder potenzieller Anteilseigner betrachtet. Maßstab ist der Wert der **heutigen und zukünftig zufließenden Zahlungen**. Ressourcen sollen in Aktivitäten gelenkt werden, die diesen Wert erhöhen; zugleich lässt sich der Beitrag einzelner Geschäftsbereiche beurteilen.
-</DefinitionBox>
+### Der Einwand trifft beide Seiten
 
-<Columns count={2}>
-<Card title="Warum Buchkennzahlen nicht ausreichen" tone="warning">
+<div className="v2-ml1-split">
+<Beat t="Warum Buchkennzahlen nicht ausreichen" tone="warn">
 
 - Ansatz- und Bewertungswahlrechte können Gewinne ohne ökonomische Änderung verschieben.
 - Vergangene Periodengewinne sind höchstens Indikatoren künftiger Zahlungen.
 - Zeitwert des Geldes, Renditeansprüche der Eigenkapitalgeber und eingegangenes Risiko werden nicht vollständig abgebildet.
 - Buchwert-Rentabilitäten haben keinen direkten Bezug zum Börsenkurs; Gefahren können spät sichtbar werden.
 
-</Card>
-<Card title="Warum Wertorientierung kritisch bleibt" tone="accent">
+</Beat>
+<Beat t="Warum Wertorientierung kritisch bleibt">
 
 - Mängel traditioneller Kennzahlen sind kein Beleg dafür, dass wertorientierte Größen alle Probleme lösen.
 - Die Quelle berichtet bereits 2016 über zurückgehende Nutzung; das WHU Controller Panel zeigt geringe Nutzungsintensität von Shareholder Value und EVA.
 - Auswahl nach tatsächlicher Aussagekraft und praktischer Anwendbarkeit; **DCF, EVA und CVA benötigen konsistente Operationalisierung**.
 
-</Card>
-</Columns>
+</Beat>
+</div>
 
-<Callout type="warn" title="Grenze des Auszugs">
+<div className="v2-ml1-side v2-ml1-side--flip">
+<Note kind="warn" title="Grenze des Auszugs">
+
 S. 184 kündigt außerdem eine Kennzahl mit risikofreien Kapitalkosten an. Ihre Ausführung ist auf S. 183–195 nicht enthalten. Die Übungsbuchverweise **A.8, B.5 und D.4** enthalten hier keine Aufgabenstellungen.
-</Callout>
+
+</Note>
+<Note title="Quelle und Umfang">
+
+- Jürgen Weber / Utz Schäffer: **Einführung in das Controlling**, 15. Auflage, Schäffer-Poeschel, Stuttgart, 2016.
+- PDF-Seiten 1–2: Titel und Impressum; Print-ISBN **978-3-7910-3574-1**, EPDF-ISBN **978-3-7910-3573-4**.
+- PDF-Seiten 3–15: Buch **S. 183–195**, Abschnitt 7.3.2 und Lufthansa-Praxisfall von **Karl-Heinz Steinke / Dr. Jörg Beißel**.
+- Die Unternehmensangaben beschreiben den damaligen Stand der Quelle. Sie sind keine aktuellen Lufthansa-Daten.
+
+</Note>
+</div>
 
 <SourceNote>Weber/Schäffer 2016 · PDF-Seiten 1–4 · Titelei und S. 183–184</SourceNote>
 </section>
@@ -52,31 +71,46 @@ S. 184 kündigt außerdem eine Kennzahl mit risikofreien Kapitalkosten an. Ihre 
 
 ## Kapitalkosten: WACC, CAPM und Beta
 
-<DefinitionBox term="Kapitalkosten" source="S. 184">
+<Note kind="key" title="Kapitalkosten">
+
 Die marktübliche Rendite, die für das dem Management überlassene Kapital gefordert wird. Beim DCF dienen Kapitalkosten der Abzinsung; bei EVA und CVA bilden sie den Vergleichsmaßstab für die Kapitalrendite.
-</DefinitionBox>
 
-<Formula title="Gesamtkapitalmethode: Weighted Average Cost of Capital" expr="WACC=\frac{EK}{EK+FK}\,r_{EK}+\frac{FK}{EK+FK}\,r_{FK}" legend={[{sym:'EK,FK',desc:'Eigen- und Fremdkapital als Gewichtungsbasis'},{sym:'r_{EK},r_{FK}',desc:'Eigen- und Fremdkapitalkostensatz'}]} />
+<p className="v2-ml1-src">S. 184</p>
+</Note>
 
-<Callout type="info">Dies ist die **Formel der Quelle ohne separaten Steuerschild-Term**. Die steuerliche Ausgestaltung und die verwendete Ergebnisgröße müssen zusammenpassen; der Lufthansa-Fall konkretisiert dies später mit einer Bruttomethode.</Callout>
+<Anspruchskette />
+
+<div className="v2-ml1-split">
+<div>
 
 <Formula title="CAPM: erwartete Eigenkapitalrendite" expr="r^e_{\mathrm{Anlage}}=r_{\mathrm{risikolos}}+\beta\left(r^e_{\mathrm{Marktportfolio}}-r_{\mathrm{risikolos}}\right)" legend={[{sym:String.raw`r_{\mathrm{risikolos}}`,desc:'Zins einer als de facto risikolos betrachteten Kapitalmarktanlage'},{sym:String.raw`r^e_{\mathrm{Marktportfolio}}-r_{\mathrm{risikolos}}`,desc:'Marktrisikoprämie'},{sym:String.raw`\beta`,desc:'Systematisches Risiko der spezifischen Anlage'}]} />
 
+</div>
+<div>
+
 <Formula title="Beta: Formelschreibweise der Textdefinition auf S. 185" expr="\beta_i=\frac{\operatorname{Cov}(r_i,r_M)}{\operatorname{Var}(r_M)}" legend={[{sym:'r_i',desc:'Rendite der spezifischen Vermögensanlage'},{sym:'r_M',desc:'Rendite des Marktportfolios'}]} />
 
-<Columns count={3}>
-<Card title="Risikoloser Zins">
-Als praktische Annäherung nennt die Quelle langfristige staatliche Schuldverschreibungen.
-</Card>
-<Card title="Marktrisikoprämie" tone="accent">
-Differenz aus erwarteter Rendite des Marktportfolios, meist eines repräsentativen Aktienindex, und risikoloser Rendite.
-</Card>
-<Card title="Unternehmensspezifisches Risiko" tone="teal">
-Beta gewichtet die Marktrisikoprämie. Nicht börsennotierte Unternehmen können den Beta-Faktor eines vergleichbaren Unternehmens heranziehen.
-</Card>
-</Columns>
+</div>
+</div>
 
-<Callout type="examfocus">Für die Entscheidung genügt eine Ergebniszahl allein nicht: **Kapitalbindung, Finanzierung und systematisches Risiko bestimmen den Renditeanspruch**, an dem das Ergebnis gemessen wird.</Callout>
+<div className="v2-ml1-side">
+<div>
+
+<Formula title="Gesamtkapitalmethode: Weighted Average Cost of Capital" expr="WACC=\frac{EK}{EK+FK}\,r_{EK}+\frac{FK}{EK+FK}\,r_{FK}" legend={[{sym:'EK,FK',desc:'Eigen- und Fremdkapital als Gewichtungsbasis'},{sym:'r_{EK},r_{FK}',desc:'Eigen- und Fremdkapitalkostensatz'}]} />
+
+</div>
+<Note title="Kein Steuerschild in dieser Formel">
+
+Dies ist die **Formel der Quelle ohne separaten Steuerschild-Term**. Die steuerliche Ausgestaltung und die verwendete Ergebnisgröße müssen zusammenpassen; der Lufthansa-Fall konkretisiert dies später mit einer Bruttomethode.
+
+</Note>
+</div>
+
+<Note kind="key" title="Prüfungsfokus">
+
+Für die Entscheidung genügt eine Ergebniszahl allein nicht: **Kapitalbindung, Finanzierung und systematisches Risiko bestimmen den Renditeanspruch**, an dem das Ergebnis gemessen wird.
+
+</Note>
 
 <SourceNote>Weber/Schäffer 2016 · PDF-Seiten 4–5 · S. 184–185</SourceNote>
 </section>
@@ -85,64 +119,66 @@ Beta gewichtet die Marktrisikoprämie. Nicht börsennotierte Unternehmen können
 
 ## DCF: Zahlungsströme, Planung und Restwert
 
-<CompareCard items={[
-  {title:'Betrieblicher Cashflow',points:['Aus gewöhnlicher Geschäftstätigkeit stammende Mittel für Zahlungen an Dritte (Steuern/Fremdkapitalgeber), Erweiterungsinvestitionen und Ausschüttungen.']},
-  {title:'Free-Cashflow · Entity-Ansatz',accent:'accent',points:['Der Teil, mit dem Zahlungsansprüche von Eigen- und Fremdkapitalgebern befriedigt werden können.','Bewertung zunächst für sämtliche Kapitalgeber; anschließend Fremdkapitalwert abziehen.']},
-  {title:'Netto-Cashflow · Equity-Ansatz',accent:'positive',points:['Nach Abzug der Ansprüche der Fremdkapitalgeber (Zinszahlungen) verbleibende Mittel für Eigentümer.','Originärer Ansatz für den Shareholder Value; methodisch mit der deutschen Ertragswertmethode verwandt.']},
-]} />
+<Zahlungsschachtel />
 
 ### Indirekte Herleitung statt vollständiger Zahlungsplanung
 
-<DataTable caption="Vereinfachte Rechnung der Quelle · S. 186" columns={[{key:'op',label:'Rechenzeichen'},{key:'p',label:'Position'}]} rows={[
-  {op:'',p:'Jahresüberschuss laut GuV (nach Steuern)'},
-  {op:'+',p:'Zinsaufwand'},
-  {op:'+',p:'Abschreibungen'},
-  {op:'+',p:'Erhöhung von Pensionsrückstellungen'},
-  {op:'=',p:'Brutto-Cashflow'},
-  {op:'−',p:'Investitionen in das Working Capital'},
-  {op:'−',p:'Investitionen in das Anlagevermögen'},
-  {op:'=',p:'Free-Cashflow'},
-]} />
-
-<Formula title="Free-Cashflow aus der Quellrechnung" expr="FCF=J\ddot U+Z+A+\Delta PR-I_{WC}-I_{AV}" legend={[{sym:String.raw`J\ddot U`,desc:'Jahresüberschuss nach Steuern'},{sym:'Z,A',desc:'Zinsaufwand und Abschreibungen'},{sym:String.raw`\Delta PR`,desc:'Erhöhung der Pensionsrückstellungen'},{sym:'I_{WC},I_{AV}',desc:'Investitionen in Working Capital und Anlagevermögen'}]} />
-
-<Card title="Reichweite dieser Vereinfachung">
+<div className="v2-ml1-split">
+<Ledger title="Vereinfachte Rechnung der Quelle · S. 186" rows={[['', 'Jahresüberschuss laut GuV (nach Steuern)'], ['+', 'Zinsaufwand'], ['+', 'Abschreibungen'], ['+', 'Erhöhung von Pensionsrückstellungen'], ['=', 'Brutto-Cashflow'], ['−', 'Investitionen in das Working Capital'], ['−', 'Investitionen in das Anlagevermögen'], ['=', 'Free-Cashflow']]} />
+<Beat t="Reichweite dieser Vereinfachung">
 
 - Exakte Cashflows erfordern eine Gesamtplanung und Erfassung sämtlicher Zahlungen.
 - Indirekt werden nicht zahlungswirksame Aufwendungen addiert und nicht zahlungswirksame Erträge subtrahiert; die Tabelle zeigt die vereinfachte Quellfassung.
 - Die Quelle druckt auf S. 186 einmal **„DCV-Verfahren“**. Der behandelte Zusammenhang und das folgende Schema betreffen DCF.
 
-</Card>
+</Beat>
+</div>
+
+<Formula title="Free-Cashflow aus der Quellrechnung" expr="FCF=J\ddot U+Z+A+\Delta PR-I_{WC}-I_{AV}" legend={[{sym:String.raw`J\ddot U`,desc:'Jahresüberschuss nach Steuern'},{sym:'Z,A',desc:'Zinsaufwand und Abschreibungen'},{sym:String.raw`\Delta PR`,desc:'Erhöhung der Pensionsrückstellungen'},{sym:'I_{WC},I_{AV}',desc:'Investitionen in Working Capital und Anlagevermögen'}]} />
 
 ### Vom Free-Cashflow zum Eigenkapitalwert
 
-<Diagram title="Unternehmenswertberechnung nach DCF · Abb. 7-4" minWidth="content" height={740} source="PDF-Seite 7 · S. 187 · nach Knorren 1998, S. 44" chart={'flowchart TB\nsubgraph P["Planungsperiode"]\nF1["Free-Cashflow Jahr 1"]\nF2["Free-Cashflow Jahr 2"]\nFS["…"]\nFN["Free-Cashflow Jahr n"]\nend\nsubgraph R["Restperiode"]\nFT["Typischer Free-Cashflow"] --> PE["Perpetuierung: ewige Rente / Konvergenzverfahren"]\nend\nsubgraph B["Betrachtungszeitpunkt"]\nWP["Wert der Planungsperiode"]\nWR["Wert der Restperiode"]\nGK["Gesamtkapitalwert"]\nFK["Fremdkapitalwert"]\nEK["Eigenkapitalwert"]\nend\nF1 -->|"Abzinsung mit Kapitalkosten"| WP\nF2 -->|"Abzinsung mit Kapitalkosten"| WP\nFN -->|"Abzinsung mit Kapitalkosten"| WP\nPE -->|"erneute Abzinsung mit Kapitalkosten"| WR\nWP -->|"+"| GK\nWR -->|"+"| GK\nGK -->|"="| EK\nFK -->|"−"| EK'} />
+<div className="v2-ml1-split">
+<DcfStrahl />
+<div>
 
 <Formula title="Formelschreibweise des Schemas: heutiger Gesamtkapitalwert" expr="V_0=\sum_{t=1}^{n}\frac{FCF_t}{(1+WACC)^t}+\frac{RW_n}{(1+WACC)^n}" legend={[{sym:'n',desc:'Ende der expliziten Planungsperiode'},{sym:'RW_n',desc:'Restwert am Ende des Jahres n; erst danach auf heute abzinsen'}]} />
+
 <Formula title="Ewige Rente ohne Wachstum · Formelschreibweise des Quelltexts" expr="RW_n=\frac{FCF_{\mathrm{nachhaltig}}}{WACC},\qquad EK_0=V_0-FK_0" />
 
-<Columns count={2}>
-<Card title="Planungshorizont bewusst wählen" tone="accent">
+</div>
+</div>
+
+### Zwei Annahmen tragen den Wert
+
+<div className="v2-ml1-arg">
+<p>Planungshorizont bewusst wählen</p>
+<div>
 
 - Explizite Planung verlangt Bilanzen, GuV und zugrunde liegende Kosten-, Leistungs- und Kapitalbasisprognosen.
 - Längere Beschäftigung mit der Zukunft kann den Planungsstand verbessern; weit entfernte Details können zugleich hohen Aufwand und **Scheingenauigkeit** erzeugen.
 - Die Quelle nennt **zwei bis fünf Jahre** als üblichen mittelfristigen Horizont.
 - Selbst bei fünf Jahren stammt unter den beschriebenen normalen Bedingungen **weniger als ein Drittel** des Unternehmenswerts aus expliziten Zahlungen und **mehr als zwei Drittel** aus der Restperiode. Das ist eine Quellenaussage, keine allgemeine Rechenkonstante.
 
-</Card>
-<Card title="Restwertannahme offenlegen" tone="warning">
+</div>
+</div>
+<div className="v2-ml1-arg">
+<p>Restwertannahme offenlegen</p>
+<div>
 
 - Going concern: unveränderte Fortführung; als ewige Rente nur nachhaltig und langfristig erzielbare Cashflows ansetzen.
 - Erwartete erhebliche Änderungen, Verkauf oder Liquidation erfordern passende andere Wertansätze.
 - Positives dauerhaftes Wachstum erhöht den Fortführungswert; es setzt fortbestehende Vorteile voraus.
 - Die Quelle mahnt dagegen den üblichen Wettbewerbsdruck an: Innovationsvorteile verringern sich häufig.
 
-</Card>
-</Columns>
+</div>
+</div>
 
-<Callout type="pitfall" title="Bewertung ist nicht laufende Steuerung">
+<Note kind="warn" title="Bewertung ist nicht laufende Steuerung">
+
 DCF ist zur Bewertung etwa bei Übernahmen etabliert, für laufende Steuerung aber nur bedingt geeignet: langfristige Prognosen und Parameter müssen auf allen Ebenen abgestimmt werden; das Methodenwissen fehlt häufig in der Fläche; Plausibilität lässt sich schwer prüfen. **Fehleinschätzungen und Manipulation** bleiben möglich.
-</Callout>
+
+</Note>
 
 <SourceNote>Weber/Schäffer 2016 · PDF-Seiten 5–8 · S. 185–188</SourceNote>
 </section>
@@ -151,34 +187,55 @@ DCF ist zur Bewertung etwa bei Übernahmen etabliert, für laufende Steuerung ab
 
 ## EVA: Spread und Economic Reality
 
-<Callout type="info" title="Anschluss an Topic 02">
-Die Definition und vier Conversion-Arten stehen bereits in Topic 02. Die Vertiefung liefert hier die **vollständige Spread-Umformung**, den Economic Book Value und die Grenzen der Anpassungen.
-</Callout>
+<div className="v2-ml1-split">
+<SpreadFlaeche />
+<div>
 
 <Formula title="EVA als Residualeinkommen pro Periode" expr="\begin{aligned}EVA&=NOPAT-WACC\cdot IK\\&=NOPAT\cdot\frac{IK}{IK}-WACC\cdot IK\\&=\left(\frac{NOPAT}{IK}-WACC\right)\cdot IK\\&=\mathrm{Spread}\cdot IK\end{aligned}" legend={[{sym:'NOPAT',desc:'Operatives Ergebnis vor Zinssaldo und nach Steuern'},{sym:'IK',desc:'Investiertes Kapital, bewertet zum Economic Book Value'},{sym:String.raw`\mathrm{Spread}`,desc:'Gesamtkapitalrendite abzüglich Gesamtkapitalkostensatz'}]} />
 
-<DefinitionBox term="Economic Book Value" source="S. 188">
-Vereinfacht: Buchwerte des Sachanlagevermögens plus Umlaufvermögen, abzüglich unverzinslicher Verbindlichkeiten. Ergebnis- und Kapitalgrößen werden angepasst, um die wirtschaftliche Leistungsfähigkeit treffender abzubilden.
-</DefinitionBox>
+</div>
+</div>
 
-<Card title="Ergänzungen zum Conversion-Überblick aus Topic 02" tone="accent">
+<Note kind="key" title="Was ein positiver EVA sagt">
+
+Die Renditeforderungen von Eigen- und Fremdkapitalgebern sind übererfüllt: ein absoluter Übergewinn aus Eigentümersicht, **weiterhin auf Buchwertbasis**. Auch kalkulatorische Eigenkapitalkosten werden angesetzt.
+
+</Note>
+
+<div className="v2-ml1-arg">
+<p>Economic Book Value: das Kapital in der Formel</p>
+<div>
+
+Vereinfacht: Buchwerte des Sachanlagevermögens plus Umlaufvermögen, abzüglich unverzinslicher Verbindlichkeiten. Ergebnis- und Kapitalgrößen werden angepasst, um die wirtschaftliche Leistungsfähigkeit treffender abzubilden (S. 188).
+
+</div>
+</div>
+<div className="v2-ml1-arg">
+<p>164 mögliche Anpassungen, wenige wesentliche</p>
+<div>
 
 - Anpassungsbedarf entsteht auch durch **Gläubigerschutz- und Ausschüttungsbemessungsfunktion** des Jahresabschlusses.
-- Operating: noch nicht betrieblich gebundene, aber aktivierte Bilanzbestandteile abziehen.
-- Shareholder: zusätzlich zu investitionsartigen Aufwendungen auch Reserven/Lasten etwa bei Vorräten, Anlagen und Grundstücken auflösen sowie Bewertungsabschläge bei Forderungen berücksichtigen.
-- Tax: steuerliche Konsequenzen der übrigen Anpassungen einbeziehen.
+- **Operating:** noch nicht betrieblich gebundene, aber aktivierte Bilanzbestandteile abziehen.
+- **Shareholder:** zusätzlich zu investitionsartigen Aufwendungen auch Reserven/Lasten etwa bei Vorräten, Anlagen und Grundstücken auflösen sowie Bewertungsabschläge bei Forderungen berücksichtigen.
+- **Tax:** steuerliche Konsequenzen der übrigen Anpassungen einbeziehen.
 - Stern Stewart nennt **164 mögliche Conversions/Adjustments**. Die Praxis beschränkt sich meist auf wenige wesentliche: Effizienz, Nachvollziehbarkeit und Akzeptanz gehen vor buchhalterischer Scheingenauigkeit.
 
-</Card>
+</div>
+</div>
+<div className="v2-ml1-arg">
+<p>1939: Preinreich denkt den Übergewinn vor</p>
+<div>
 
-<Columns count={2}>
-<Card title="Interpretation des Vorzeichens" tone="positive">
-Ein positiver EVA bedeutet, dass die Renditeforderungen von Eigen- und Fremdkapitalgebern übererfüllt sind: ein absoluter Übergewinn aus Eigentümersicht, **weiterhin auf Buchwertbasis**. Auch kalkulatorische Eigenkapitalkosten werden angesetzt.
-</Card>
-<Card title="Historischer Bezug: Preinreich 1939">
 Der Übergewinngedanke ist älter als EVA. Der Quellkasten verweist auf Preinreich: Erst nach normaler Verzinsung des ursprünglichen und zusätzlich reinvestierten Kapitals liegt ein Überschuss vor; aus periodischen Übergewinnen lässt sich ein Kapitalwert ableiten.
-</Card>
-</Columns>
+
+</div>
+</div>
+
+<Note title="Anschluss an Topic 02">
+
+Die Definition und vier Conversion-Arten stehen bereits in Topic 02. Die Vertiefung liefert hier die **vollständige Spread-Umformung**, den Economic Book Value und die Grenzen der Anpassungen.
+
+</Note>
 
 <SourceNote>Weber/Schäffer 2016 · PDF-Seiten 8–9 · S. 188–189 · Übungsbuchverweis D.5 ohne Aufgabenstellung im Auszug</SourceNote>
 </section>
@@ -187,58 +244,111 @@ Der Übergewinngedanke ist älter als EVA. Der Quellkasten verweist auf Preinrei
 
 ## CFROI, ökonomische Abschreibung und CVA
 
-<CompareCard items={[
-  {title:'CFROI · relative Größe',accent:'accent',points:['Cashflow Return on Investment: Renditekennzahl.','Ursprünglich in den 1980er-Jahren als Gesamtrentabilität über den internen Zinsfuß entwickelt.','Wegen Schwierigkeiten und enger Prämissen der Zinsfußmethode stellt die Quelle eine alternative Berechnung vor.']},
-  {title:'CVA · absolute Größe',accent:'positive',points:['Cash Value Added: Residualgewinn auf Cashflow-Basis, seit den 1990er-Jahren verbreitet.','Überführt den Renditeabstand zum WACC in einen absoluten Übergewinn.']},
-]} />
+<div className="v2-ml1-pole">
+<div>
+<p>Bestandsgröße · heute</p>
+
+**Entity-DCF:** Gesamtkapitalwert minus Fremdkapitalwert = Eigenkapitalwert. Der Restwert wird vom Planungshorizont erneut auf heute abgezinst.
+
+</div>
+<div>
+<p>Stromgrößen · je Periode</p>
+
+**EVA** = Kapital · (NOPAT-Rendite − WACC)<br />**CVA** = BIB · (CFROI − WACC)
+
+</div>
+<div>
+<p>Positiver Spread: Die Periode verdient mehr als die Kapitalkosten</p>
+
+Ein positiver periodischer Übergewinn erfasst nur einen Teil der Unternehmenswertänderung.
+
+</div>
+</div>
+
+<p className="v2-ml1-src">Eigene Gegenüberstellung der Quellformeln aus Weber/Schäffer 2016, S. 185–191 (PDF-Seiten 5–11).</p>
+
+<div className="v2-ml1-split">
+<Beat tag="relative Größe" t="CFROI: eine Rendite">
+
+Cashflow Return on Investment. Ursprünglich in den 1980er-Jahren als Gesamtrentabilität über den internen Zinsfuß entwickelt. Wegen Schwierigkeiten und enger Prämissen der Zinsfußmethode stellt die Quelle eine alternative Berechnung vor.
+
+</Beat>
+<Beat tag="absolute Größe" t="CVA: ein Betrag" tone="teal">
+
+Cash Value Added: Residualgewinn auf Cashflow-Basis, seit den 1990er-Jahren verbreitet. Überführt den Renditeabstand zum WACC in einen absoluten Übergewinn.
+
+</Beat>
+</div>
 
 <Formula title="Alternative CFROI-Berechnung der Quelle" expr="CFROI=\frac{BCF-\ddot A_{\mathrm{\ddot ok}}}{BIB}" legend={[{sym:'BCF',desc:'Brutto-Cashflow'},{sym:String.raw`\ddot A_{\mathrm{\ddot ok}}`,desc:'Ökonomische Abschreibung'},{sym:'BIB',desc:'Bruttoinvestitionsbasis'}]} />
 
-<DataTable caption="Datenbasis konsistent bestimmen · S. 189–190" columns={[{key:'p',label:'Größe'},{key:'d',label:'Definition / Anpassungen'}]} rows={[
-  {p:'Bruttoinvestitionsbasis',d:'Aktiva zu Buchwerten + kumulierte Abschreibungen − unverzinsliche Verbindlichkeiten (Pensionsrückstellungen dabei nicht abziehen); zusätzlich kapitalisierte Aufwendungen für Miete, F&E und Werbung; historische Anschaffungskosten des Sachanlagevermögens inflationsbereinigen.'},
-  {p:'Brutto-Cashflow',d:'Jahresüberschuss nach Steuern, bereinigt um außerordentliche/aperiodische Aufwendungen und Erträge; + Abschreibungen + Zinsaufwand + Mietaufwand + Zuführungen zu verzinslichen langfristigen Rückstellungen; Beteiligungsergebnisse und Zinserträge eliminieren.'},
-  {p:'Wirtschaftliche Nutzungsdauer',d:'Vereinfacht historische Anschaffungskosten geteilt durch jährliche lineare Abschreibung; bestimmt die Anzahl der Brutto-Cashflows.'},
-  {p:'Nicht abschreibbare Aktiva',d:'Finanzanlagen, um unverzinsliche Verbindlichkeiten bereinigtes Umlaufvermögen sowie Grund und Boden.'},
-]} />
+<div className="v2-ml1-split">
+<Ledger title="Im Zähler: Brutto-Cashflow · S. 189–190" rows={[['', 'Jahresüberschuss nach Steuern, bereinigt um außerordentliche/aperiodische Aufwendungen und Erträge'], ['+', 'Abschreibungen'], ['+', 'Zinsaufwand'], ['+', 'Mietaufwand'], ['+', 'Zuführungen zu verzinslichen langfristigen Rückstellungen'], ['−', 'Beteiligungsergebnisse und Zinserträge eliminieren'], ['=', 'Brutto-Cashflow']]} />
+<Ledger title="Im Nenner: Bruttoinvestitionsbasis · S. 189–190" rows={[['', 'Aktiva zu Buchwerten'], ['+', 'kumulierte Abschreibungen'], ['−', 'unverzinsliche Verbindlichkeiten (Pensionsrückstellungen dabei nicht abziehen)'], ['+', 'kapitalisierte Aufwendungen für Miete, F&E und Werbung'], ['', 'historische Anschaffungskosten des Sachanlagevermögens inflationsbereinigen'], ['=', 'Bruttoinvestitionsbasis']]} />
+</div>
+
+<Tbl caption="Welche Aktiva wie lange?" head={['Größe', 'Definition / Anpassungen']} rows={[['Wirtschaftliche Nutzungsdauer', 'Vereinfacht historische Anschaffungskosten geteilt durch jährliche lineare Abschreibung; bestimmt die Anzahl der Brutto-Cashflows.'], ['Nicht abschreibbare Aktiva', 'Finanzanlagen, um unverzinsliche Verbindlichkeiten bereinigtes Umlaufvermögen sowie Grund und Boden.']]} />
 
 ### Ökonomische Abschreibung: Rücklage mit Verzinsung
 
-<DefinitionBox term="Ökonomische Abschreibung" source="S. 190">
-Periodisch zurückzulegender Betrag, um über die Nutzungsdauer Mittel für Ersatzinvestitionen aufzubauen. Die angesammelten Beträge werden als verzinst angenommen. Grundlage sind hier **Anschaffungskosten, nicht Wiederbeschaffungswerte**; deshalb liegt der Betrag in der Regel unter der handelsrechtlichen Abschreibung.
-</DefinitionBox>
+Der periodisch zurückzulegende Betrag soll über die Nutzungsdauer Mittel für Ersatzinvestitionen aufbauen. Die angesammelten Beträge werden als verzinst angenommen. Grundlage sind hier **Anschaffungskosten, nicht Wiederbeschaffungswerte**; deshalb liegt der Betrag in der Regel unter der handelsrechtlichen Abschreibung (S. 190).
+
+<div className="v2-ml1-dreizahl">
+<p><b>900 TEUR</b>Beschaffungswert der Maschine</p>
+<p><b>10 Jahre</b>Nutzungsdauer</p>
+<p><b>17 %</b>Gewichteter Gesamtkapitalkostensatz</p>
+</div>
+
+<div className="v2-ml1-side">
+<Ersatzruecklage />
+<Ledger title="Gleiche Maschine, zwei Jahresbeträge" rows={[['', 'Lineare Abschreibung pro Periode', '90 TEUR'], ['', 'Ökonomische Abschreibung: gedruckte Angabe', '40 TEUR'], ['', 'Nachrechnung der Quellformel', '40,19 TEUR']]} />
+</div>
 
 <Formula title="Gedruckte Formel der ökonomischen Abschreibung" expr="\ddot A_{\mathrm{\ddot ok}}=\frac{WACC}{(1+WACC)^t-1}\cdot AV_{\mathrm{abschreibbar,Vorperiode}}" legend={[{sym:'t',desc:'Wirtschaftliche Nutzungsdauer'},{sym:String.raw`AV_{\mathrm{abschreibbar,Vorperiode}}`,desc:'Abschreibbares Anlagevermögen der Vorperiode gemäß Quellformel'}]} />
 
-<KpiGrid columns={3} items={[
-  {value:'900 TEUR',label:'Beschaffungswert der Maschine'},
-  {value:'10 Jahre',label:'Nutzungsdauer'},
-  {value:'17 %',label:'Gewichteter Gesamtkapitalkostensatz'},
-  {value:'90 TEUR',label:'Lineare Abschreibung pro Periode'},
-  {value:'40 TEUR',label:'Ökonomische Abschreibung: gedruckte Angabe'},
-  {value:'40,19 TEUR',label:'Nachrechnung der Quellformel'},
-]} />
 <Formula title="Offengelegte Nachrechnung, nicht zusätzlicher Quellwert" expr="\frac{900}{10}=90,\qquad \frac{0{,}17\cdot900}{1{,}17^{10}-1}\approx40{,}19\quad\text{TEUR}" />
-<Callout type="info" title="Gerundete Quellenzahl">Die Quelle nennt **40 TEUR**. Die angegebenen Parameter und die daneben gedruckte Formel ergeben rund **40,19 TEUR**. Die gedruckte 40 ist die korrekte Rundung auf volle TEUR; Zwischenwerte bei der Berechnung nicht vorzeitig runden.</Callout>
+
+<Note title="Gerundete Quellenzahl">
+
+Die Quelle nennt **40 TEUR**. Die angegebenen Parameter und die daneben gedruckte Formel ergeben rund **40,19 TEUR**. Die gedruckte 40 ist die korrekte Rundung auf volle TEUR; Zwischenwerte bei der Berechnung nicht vorzeitig runden.
+
+</Note>
 
 ### Warum die höchste Rendite nicht genügt
 
-<DataTable caption="Gedrucktes Alternativenbeispiel · S. 190 · Euro" columns={[{key:'a',label:'Alternative'},{key:'r',label:'CFROI'},{key:'k',label:'Kapitaleinsatz'},{key:'g',label:'Absolute Gewinngröße der Quelle'}]} rows={[
-  {a:'A',r:'15 %',k:'10.000 €',g:'1.500 €'},
-  {a:'B',r:'11 %',k:'30.000 €',g:'3.300 €'},
-]} />
-<Callout type="pitfall">Die CFROI-Auswahl bevorzugt A, die absolute Gewinngröße im Quellbeispiel B. Für diese beiden Alternativen ist **kein WACC gedruckt**; die Beträge sind deshalb nicht als berechnete CVAs auszugeben. Allgemein kann eine reine Renditevorgabe Projekte verhindern, die zwar unter dem bisherigen CFROI, aber über dem WACC liegen und einen positiven Wertbeitrag leisten.</Callout>
+<div className="v2-ml1-side">
+<RenditeGegenBetrag />
+<Note kind="warn" title="A gewinnt nach Rendite, B nach Betrag">
+
+Die CFROI-Auswahl bevorzugt A, die absolute Gewinngröße im Quellbeispiel B. Für diese beiden Alternativen ist **kein WACC gedruckt**; die Beträge sind deshalb nicht als berechnete CVAs auszugeben. Allgemein kann eine reine Renditevorgabe Projekte verhindern, die zwar unter dem bisherigen CFROI, aber über dem WACC liegen und einen positiven Wertbeitrag leisten.
+
+</Note>
+</div>
+
+<div className="v2-ml1-split">
+<div>
 
 <Formula title="Überleitung zur absoluten Übergewinngröße" expr="CVA=BIB\cdot(CFROI-WACC)" />
+
+</div>
+<div>
+
 <Formula title="Algebraisch aus den beiden Quellformeln abgeleitet" expr="CVA=BCF-\ddot A_{\mathrm{\ddot ok}}-BIB\cdot WACC" />
 
-<Card title="Grenzen von EVA und CVA" tone="warning">
+</div>
+</div>
+
+<div className="v2-ml1-arg">
+<p>Grenzen von EVA und CVA</p>
+<div>
 
 - Periodenbezug und Vergangenheitsorientierung buchhalterischer Größen bleiben bestehen.
 - Wenige pragmatische Conversions lassen bilanzierungsbedingte Verzerrungen zurück.
 - Die Autoren sehen die **Internalisierung der Eigenkapitalkosten** als letztlich verbleibenden wesentlichen Beitrag der Ansätze.
 - Auch wertorientierte Kennzahlen sind mit erheblichen Operationalisierungsproblemen verbunden.
 
-</Card>
+</div>
+</div>
 
 <SourceNote>Weber/Schäffer 2016 · PDF-Seiten 9–11 · S. 189–191 · Übungsbuchverweise A.9/B.6 ohne Aufgabenstellungen im Auszug</SourceNote>
 </section>
@@ -247,53 +357,87 @@ Periodisch zurückzulegender Betrag, um über die Nutzungsdauer Mittel für Ersa
 
 ## Lufthansa: CVA, EBITDAplus und Kapitalbasis
 
-<Card title="Historischer Praxisfall: Auswahl der Spitzenkennzahl" tone="accent">
+<p className="v2-ml1-say">Flugzeuge werden schubweise angeschafft. Welche Spitzenkennzahl hält das aus?</p>
+
+<div className="v2-ml1-side">
+<div>
 
 - Auswahlkriterien: **Wertorientierung, Entscheidungsorientierung, Praktikabilität, Kommunizierbarkeit**.
 - Ex ante strategische und operative Ziele vorgeben; ex post Einheiten und Manager beurteilen; variable Vergütung mit Zielerreichung verbinden.
-- Der Praxistext stellt den Zusammenhang zwischen diskontierten künftigen CVAs und einem DCF-basierten fundamentalen Wert her (Crasselt/Pellens/Schremper 2000 gemäß Quelle).
-- CVA wurde auch wegen geringerer Abhängigkeit von schwankenden Anlagebuchwerten gewählt: Flugzeuge werden **schubweise** angeschafft.
+- CVA wurde auch wegen geringerer Abhängigkeit von schwankenden Anlagebuchwerten gewählt.
 
-</Card>
+</div>
+<Note title="Verbindung zum DCF">
 
-<SchematicFigure title="Ermittlung des CVA · Lufthansa Abb. 1" width={650} height={300} minWidth={650} source="PDF-Seite 11 · S. 191" description="Unskaliertes Wasserfallschema wie in der Quelle. Es sind keine Geldbeträge oder Achsenwerte gedruckt; Balkenhöhen tragen hier keine Messwerte." elements={[
-  {kind:'line',x1:40,y1:250,x2:610,y2:250},
-  {kind:'rect',x:85,y:70,width:100,height:180,fill:'muted',tone:'muted',rx:0},
-  {kind:'rect',x:275,y:70,width:100,height:50,fill:'accent',tone:'accent',rx:0},
-  {kind:'rect',x:465,y:120,width:100,height:130,fill:'muted',tone:'muted',rx:0},
-  {kind:'text',x:135,y:45,text:'Ist-Cashflow',anchor:'middle',weight:600},
-  {kind:'text',x:325,y:45,text:'CVA',anchor:'middle',weight:600},
-  {kind:'text',x:515,y:100,text:'Mindest-Cashflow',anchor:'middle',weight:600},
-]} />
+Der historische Praxistext stellt den Zusammenhang zwischen diskontierten künftigen CVAs und einem DCF-basierten fundamentalen Wert her (Crasselt/Pellens/Schremper 2000 gemäß Quelle).
+
+</Note>
+</div>
+
+<div className="v2-ml1-split">
+<CvaSchema />
+<div>
 
 <Formula title="Periodischer Lufthansa-CVA" expr="CVA=\mathrm{Ist\!\operatorname{-}\!Cashflow}-\mathrm{Mindest\!\operatorname{-}\!Cashflow}" />
-<Callout type="warn">Ein positiver CVA wird bei Lufthansa vereinfachend als Wertsteigerung interpretiert. Der Praxistext schränkt selbst ein: **Ein periodischer CVA zeigt in der Regel nur einen Teil der Unternehmenswertänderung** (Ewert/Wagenhofer 2008, S. 539 f., gemäß Quelle).</Callout>
+
+<Note kind="warn">
+
+Ein positiver CVA wird bei Lufthansa vereinfachend als Wertsteigerung interpretiert. Der Praxistext schränkt selbst ein: **Ein periodischer CVA zeigt in der Regel nur einen Teil der Unternehmenswertänderung** (Ewert/Wagenhofer 2008, S. 539 f., gemäß Quelle).
+
+</Note>
+</div>
+</div>
 
 ### EBITDAplus: Ergebnisgröße und Ausnahmen
 
-<Timeline events={[
-  {title:'1 · IFRS-EBIT als Ausgangspunkt',text:'Im Wesentlichen IFRS-Ergebnis der betrieblichen Tätigkeit, einschließlich Betriebsergebnissen vollkonsolidierter Beteiligungen und Buchgewinnen/-verlusten aus Sachanlagenabgängen.'},
-  {title:'2 · Abschreibungen hinzurechnen → EBITDA',text:'Reguläre IFRS-Abschreibungen sind Aufwand, aber keine erneute Auszahlung; die Investitionszahlung ist bereits erfolgt.'},
-  {title:'3 · Veränderung der Pensionsrückstellungen hinzurechnen → EBITDAplus',text:'Weitere nicht zahlungswirksame Aufwendungen werden einbezogen. Die Quelle bezeichnet diese Größe als EBITDAplus.'},
-]} />
+<div className="v2-ml1-conv">
+<p>IFRS-EBIT</p>
+<div>
+<p>Ausgangspunkt</p>
+<div>
+
+Im Wesentlichen IFRS-Ergebnis der betrieblichen Tätigkeit, einschließlich Betriebsergebnissen vollkonsolidierter Beteiligungen und Buchgewinnen/-verlusten aus Sachanlagenabgängen.
+
+</div>
+</div>
+<div>
+<p>+ Abschreibungen → EBITDA</p>
+<div>
+
+Reguläre IFRS-Abschreibungen sind Aufwand, aber keine erneute Auszahlung; die Investitionszahlung ist bereits erfolgt.
+
+</div>
+</div>
+<div>
+<p>+ Veränderung der Pensionsrückstellungen</p>
+<div>
+
+Weitere nicht zahlungswirksame Aufwendungen werden einbezogen. Die Quelle bezeichnet diese Größe als EBITDAplus.
+
+</div>
+</div>
+<p>EBITDAplus</p>
+</div>
 
 <Formula title="Lufthansa-Rechenfolge in Kurzform" expr="\mathrm{EBITDAplus}=EBIT+A_{\mathrm{regul\ddot ar,IFRS}}+\Delta PR" />
-<Callout type="pitfall" title="Keine pauschale Rückaddition aller Abschreibungen">
+
+<Note kind="warn" title="Keine pauschale Rückaddition aller Abschreibungen">
+
 **Außerordentliche Abschreibungen sowie Wertberichtigungen auf Sach- und Finanzanlagevermögen werden nicht hinzugezählt.** Sie mindern das EBITDAplus, um die tatsächliche Leistungsfähigkeit abzubilden. Gleichzeitig sinkt durch die reduzierte Kapitalbasis der aktuelle und künftige Verzinsungsanspruch.
-</Callout>
+
+</Note>
 
 ### Kapitalbasis: Kongruenz statt isolierter EBITDAplus-Vergleich
 
-<DataTable caption="Verbindliche Festlegungen im Lufthansa-Praxisfall · S. 192" columns={[{key:'r',label:'Regel'},{key:'z',label:'Zweck / Konsequenz'}]} rows={[
-  {r:'Entity-Ansatz; Cashflow vor Zinsen',z:'Eigen- und Fremdkapital als gemeinsame Bezugsgröße; Geschäftsfelder unabhängig von unterschiedlichen Kapitalstrukturen vergleichen.'},
-  {r:'Gesamtes zinspflichtiges Vermögen, einschließlich nicht betriebsnotwendigen Vermögens',z:'Anreiz, Vermögen zu veräußern, das den Verzinsungsanspruch nicht erfüllt.'},
-  {r:'Abschreibbare Aktiva während ihrer Abschreibungsphase zu historischen Anschaffungs-/Herstellkosten',z:'Verhindert reine Performanceverbesserung durch sinkende Buchwerte bei konstanten Cashflows.'},
-  {r:'Unverzinsliches Fremdkapital abziehen, z. B. Lieferantenverbindlichkeiten',z:'Kein zusätzlicher Verzinsungsanspruch bzw. bereits an anderer Stelle berücksichtigt.'},
-  {r:'Investitionen vereinfachend zur Jahresmitte behandeln',z:'Kapitalbasen am Anfang und Ende der Periode erfassen und mitteln.'},
-]} />
+<Tbl caption="Verbindliche Festlegungen im Lufthansa-Praxisfall · S. 192" head={['Regel', 'Zweck / Konsequenz']} rows={[['Entity-Ansatz; Cashflow vor Zinsen', 'Eigen- und Fremdkapital als gemeinsame Bezugsgröße; Geschäftsfelder unabhängig von unterschiedlichen Kapitalstrukturen vergleichen.'], ['Gesamtes zinspflichtiges Vermögen, einschließlich nicht betriebsnotwendigen Vermögens', 'Anreiz, Vermögen zu veräußern, das den Verzinsungsanspruch nicht erfüllt.'], ['Abschreibbare Aktiva während ihrer Abschreibungsphase zu historischen Anschaffungs-/Herstellkosten', 'Verhindert reine Performanceverbesserung durch sinkende Buchwerte bei konstanten Cashflows.'], ['Unverzinsliches Fremdkapital abziehen, z. B. Lieferantenverbindlichkeiten', 'Kein zusätzlicher Verzinsungsanspruch bzw. bereits an anderer Stelle berücksichtigt.'], ['Investitionen vereinfachend zur Jahresmitte behandeln', 'Kapitalbasen am Anfang und Ende der Periode erfassen und mitteln.']]} />
 
 <Formula title="Formelschreibweise der Jahresmittenkonvention" expr="\overline{KB}=\frac{KB_{\mathrm{Anfang}}+KB_{\mathrm{Ende}}}{2}" />
-<Callout type="merksatz">Cashflow-Größe und Kapitalbasis müssen **kongruent** sein. Das EBITDAplus allein berücksichtigt die unterschiedliche Kapitalbindung von Geschäftsfeldern nicht; dafür braucht es eine Übergewinngröße wie CVA oder eine Renditegröße wie CFROI.</Callout>
+
+<Note kind="key">
+
+Cashflow-Größe und Kapitalbasis müssen **kongruent** sein. Das EBITDAplus allein berücksichtigt die unterschiedliche Kapitalbindung von Geschäftsfeldern nicht; dafür braucht es eine Übergewinngröße wie CVA oder eine Renditegröße wie CFROI.
+
+</Note>
 
 <SourceNote>Weber/Schäffer 2016 · PDF-Seiten 11–12 · S. 191–192 · Praxisfall Steinke/Beißel</SourceNote>
 </section>
@@ -302,32 +446,30 @@ Periodisch zurückzulegender Betrag, um über die Nutzungsdauer Mittel für Ersa
 
 ## Lufthansa: Risiko und geschäftsfeld&shy;bezogene Kapitalkosten
 
-<DataChart type="bar" title="Ermittlung der Eigenkapitalkosten · Lufthansa Abb. 2" height={400} minWidth={1000} xKey="position" yLabel="Prozent" showGrid={false} tooltip={false} yDomain={[0,10]} yTicks={[{value:0,label:'0 %'},{value:3.2,label:'3,2 %'},{value:8.3,label:'8,3 %'},{value:8.8,label:'8,8 %'}]} data={[
-  {position:'Risikoloser Zins · 3,2 %',betrag:[0,3.2],druck:'3,2 %'},
-  {position:'Marktrisikoprämie · 5,1 %',betrag:[3.2,8.3],druck:'5,1 %'},
-  {position:'Erwartete Verzinsung · 8,3 %',betrag:[0,8.3],druck:'8,3 %'},
-  {position:'LH-spez. Risiko · 0,5 %',betrag:[8.3,8.8],druck:'0,5 %'},
-  {position:'LH-Eigenkapitalkosten · 8,8 %',betrag:[0,8.8],druck:'8,8 %'},
-]} series={[{key:'betrag',name:'Kapitalkosten / zusätzlicher Beitrag',labelKey:'druck',valueLabels:true}]} source="PDF-Seite 13 · S. 193 · gedruckte Werte als Beschriftung über den Balken wie in der Quelle; schwebende Bereichsbalken aus den gedruckten Summanden und Summen. Die Quelle hat keine y-Achse; die Achsenmarken 3,2/8,3/8,8 % zeigen nur Niveaus, 5,1 % ist ein Spannenbeitrag (3,2 → 8,3) und daher keine Achsenmarke" />
-
-<DataTable caption="Alle fünf gedruckten Werte in Originalreihenfolge" columns={[{key:'p',label:'Balken'},{key:'v',label:'Wert / Beitrag'}]} rows={[
-  {p:'Risikoloser Zins',v:'3,2 %'},
-  {p:'Marktrisikoprämie',v:'5,1 %'},
-  {p:'Durchschnittlich erwartete Verzinsung',v:'8,3 %'},
-  {p:'Lufthansa-spezifisches Risiko',v:'0,5 Prozentpunkte (Druck: 0,5 %)'},
-  {p:'Lufthansa-Eigenkapitalkosten',v:'8,8 %'},
-]} />
+<div className="v2-ml1-side">
+<EkKostenTreppe />
+<div>
 
 <Formula title="CAPM-Nachrechnung des gedruckten Beispiels" expr="3{,}2\%+1{,}1\cdot5{,}1\%=8{,}81\%\approx8{,}8\%" />
-<Callout type="info">Die Quelle nennt **Beta 1,1** für den Lufthansa-Konzern und **5,1 %** Marktrisikoprämie für Deutschland (Dimson/Marsh/Staunton 2012 gemäß Quelle). Der zusätzliche Risikobeitrag über die Marktrendite beträgt rechnerisch 0,51 Prozentpunkte; die Abbildung druckt gerundet **0,5 %**.</Callout>
-<Callout type="warn" title="Beta und Volatilität: Quellvereinfachung">
+
+<Note title="Woher die 0,5 % kommen">
+
+Die Quelle nennt **Beta 1,1** für den Lufthansa-Konzern und **5,1 %** Marktrisikoprämie für Deutschland (Dimson/Marsh/Staunton 2012 gemäß Quelle). Der zusätzliche Risikobeitrag über die Marktrendite beträgt rechnerisch 0,51 Prozentpunkte; die Abbildung druckt gerundet **0,5 %**.
+
+</Note>
+</div>
+</div>
+
+<Note kind="warn" title="Beta und Volatilität: Quellvereinfachung">
+
 Der Praxistext nennt Beta 1,1 „durchschnittlich 10 % stärker schwankend als der DAX“. Das ist die vereinfachte Deutung der Quelle. Die auf S. 185 angegebene präzise Definition verwendet **Kovarianz geteilt durch Marktvarianz**; Beta allein ist kein Verhältnis zweier Gesamtvolatilitäten.
-</Callout>
+
+</Note>
 
 ### Fremdkapitalkosten und Zielkapitalstruktur
 
-<Columns count={2}>
-<Card title="Fremdkapital: variabler Zins" tone="teal">
+<div className="v2-ml1-split">
+<Beat tag="Fremdkapital" t="85 % variabel verzinst" tone="teal">
 
 - Finanzstrategie: **85 %** der Finanzverbindlichkeiten mit variablem Zins.
 - Fast ausschließlich **Sechs-Monats-Euribor** plus vertraglicher Aufschlag.
@@ -335,51 +477,39 @@ Der Praxistext nennt Beta 1,1 „durchschnittlich 10 % stärker schwankend als d
 - Durchschnitt über die Restlaufzeit einer Verbindlichkeit plus Aufschlag ergibt deren geschätzten variablen Zinssatz.
 - Volumengewichteter Durchschnitt der betrachteten Positionen ergibt die Kapitalkosten der Finanzverbindlichkeiten.
 
-</Card>
-<Card title="Kapitalstruktur: 50:50" tone="accent">
+</Beat>
+<Beat tag="Kapitalstruktur" t="50 : 50 für alle Geschäftsfelder">
 
 - Zielverhältnis **Eigenkapital : Fremdkapital = 50 : 50**.
 - Marktwerte statt bilanzieller Größen als Basis.
 - Gilt für alle Geschäftsfelder: Sie haben wegen der zentralen Konzernfinanzierung keinen direkten Einfluss auf ihre Kapitalausstattung.
 - Die Quelle druckt keinen konkreten Fremdkapitalkostensatz und damit keinen numerischen Gesamt-WACC. Aus **8,8 % Eigenkapitalkosten** wird hier kein Gesamt-WACC erfunden.
 
-</Card>
-</Columns>
+</Beat>
+</div>
 
 <Formula title="Lufthansa-Zielgewichtung · Formelschreibweise des Texts" expr="WACC_{GF}=0{,}5\,r_{EK,GF}+0{,}5\,r_{FK}" />
 
 ### Gleiche Finanzierungsstruktur, unterschiedliche Geschäftsrisiken
 
-<DataChart type="scatter" title="Geschäftsfeldspezifische Kapitalkosten · Lufthansa Abb. 3" xKey="beta" yKey="kosten" xLabel="Risiko (Beta-Faktor)" yLabel="Kapitalkosten" height={470} minWidth={800} showGrid={false} tooltip={false} xDomain={[0,1.3]} yDomain={[0,10]} yAxisWidth={80} xTicks={[{value:1,label:'1,0'},{value:1.1,label:'1,1'},{value:1.2,label:'1,2'}]} yTicks={[{value:3.2,label:'3,2 %'},{value:8.3,label:'8,3 %'},{value:8.8,label:'8,8 %'},{value:9.3,label:'9,3 %'}]} series={[
-  {key:'wertpapierlinie',name:'Wertpapierlinie',line:true,pointRadius:1,data:[{beta:0,kosten:3.2},{beta:1,kosten:8.3},{beta:1.1,kosten:8.8},{beta:1.2,kosten:9.3}]},
-]} referenceLines={[
-  {segment:[{x:0,y:3.2},{x:1.2,y:9.3}],label:'Wertpapierlinie',labelPosition:'center',dashed:false,color:'var(--color-accent)'},
-  {segment:[{x:0,y:8.3},{x:1,y:8.3}]},
-  {segment:[{x:1,y:0},{x:1,y:8.3}]},
-  {segment:[{x:0,y:8.8},{x:1.1,y:8.8}]},
-  {segment:[{x:1.1,y:0},{x:1.1,y:8.8}]},
-  {segment:[{x:0,y:9.3},{x:1.2,y:9.3}]},
-  {segment:[{x:1.2,y:0},{x:1.2,y:9.3}]},
-]} markers={[
-  {x:1,y:8.3,label:'Technik / IT'},
-  {x:1.1,y:8.8,label:'Airlines / Catering'},
-  {x:1.2,y:9.3,label:'Cargo'},
-]} source="PDF-Seite 14 · S. 194 · gedruckte Beta-/Kostensätze; Linie verbindet die Druckwerte, keine geschätzten Zwischenwerte" />
+<Wertpapierlinie />
 
-<DataTable caption="Gruppen der Wertpapierlinie · gedruckte Werte" columns={[{key:'g',label:'Geschäftsfelder'},{key:'b',label:'Beta'},{key:'k',label:'Kapitalkosten laut Abb. 3'}]} rows={[
-  {g:'Technik / IT',b:'1,0',k:'8,3 %'},
-  {g:'Airlines / Catering',b:'1,1',k:'8,8 %'},
-  {g:'Cargo',b:'1,2',k:'9,3 %'},
-]} />
+<Note title="Kapitalkosten heißt hier: Eigenkapitalkosten">
 
-<Callout type="info">Abb. 3 nennt die Ordinate allgemein „Kapitalkosten“. Die Wertpapierlinie schließt an die **Eigenkapitalkosten nach CAPM** an; sie ist keine mit 50:50 gewichtete WACC-Tabelle. Bei Beta 1,2 ergibt die CAPM-Nachrechnung 9,32 %, gedruckt stehen 9,3 %.</Callout>
-<Card title="Steuerungsfolge unterschiedlicher Risiken" exam>
+Abb. 3 nennt die Ordinate allgemein „Kapitalkosten“. Die Wertpapierlinie schließt an die **Eigenkapitalkosten nach CAPM** an; sie ist keine mit 50:50 gewichtete WACC-Tabelle. Bei Beta 1,2 ergibt die CAPM-Nachrechnung 9,32 %, gedruckt stehen 9,3 %.
 
-- Nicht börsennotierte Geschäftsfelder besitzen keine eigenen historischen Börsen-Betas. Lufthansa kombiniert interne Einschätzungen mit Betas börsennotierter Vergleichsunternehmen; dies soll interne und externe Akzeptanz schaffen.
+</Note>
+
+<div className="v2-ml1-arg">
+<p>Ein Einheitssatz würde Kapital fehlleiten</p>
+<div>
+
 - Identische Risikokosten würden risikoarme Felder überfordern und risikoreiche zu günstig stellen.
 - Folge wäre mögliche **Fehlallokation von Kapital** und eine Verringerung des Unternehmenswerts. Daher geschäftsfeldbezogene Eigenkapital- und Gesamtkapitalkosten.
+- Nicht börsennotierte Geschäftsfelder besitzen keine eigenen historischen Börsen-Betas. Lufthansa kombiniert interne Einschätzungen mit Betas börsennotierter Vergleichsunternehmen; dies soll interne und externe Akzeptanz schaffen.
 
-</Card>
+</div>
+</div>
 
 <SourceNote>Weber/Schäffer 2016 · PDF-Seiten 13–14 · S. 193–194 · Praxisfall Steinke/Beißel</SourceNote>
 </section>
@@ -388,73 +518,75 @@ Der Praxistext nennt Beta 1,1 „durchschnittlich 10 % stärker schwankend als d
 
 ## Lufthansa: Kapital&shy;wiedergewinnung und Mindest-EBITDAplus
 
-<DefinitionBox term="Kapitalwiedergewinnung" source="S. 194">
-Auch der Werteverzehr der Aktiva muss verdient werden; EBITDAplus bildet ihn nicht ab. Die ökonomische Abschreibung wird über den **Kapitalwiedergewinnungsfaktor KWF**, den Kehrwert des Rentenendwertfaktors, angesetzt. Jährlich angesammelte Beträge werden als zu Kapitalkosten verzinst angenommen.
-</DefinitionBox>
+<div className="v2-ml1-split">
+<Mindestsaeule />
+<div>
+
+**Kapitalwiedergewinnung:** Auch der Werteverzehr der Aktiva muss verdient werden; EBITDAplus bildet ihn nicht ab. Die ökonomische Abschreibung wird über den **Kapitalwiedergewinnungsfaktor KWF**, den Kehrwert des Rentenendwertfaktors, angesetzt. Jährlich angesammelte Beträge werden als zu Kapitalkosten verzinst angenommen (S. 194).
 
 <Formula title="KWF · aus der Abschreibungsformel und Textdefinition abgeleitet" expr="KWF=\frac{WACC}{(1+WACC)^t-1},\qquad KW=KB_{\mathrm{wiederzugewinnen}}\cdot KWF" legend={[{sym:'t',desc:'Nutzungsdauer der jeweiligen Anlagenklasse'},{sym:'KW',desc:'Kapitalwiedergewinnung'}]} />
 
-<Card title="Nutzungsdauern nicht unzulässig zusammenfassen" tone="warning">
+</div>
+</div>
+
+<Note kind="key" title="Was im Entscheidungsfall zusammengehört">
+
+Erzielter Cashflow, Kapitalbindung, geschäftsfeldbezogenes Risiko, Steuerbehandlung und Wiedergewinnung müssen gemeinsam betrachtet werden. **Kapitalverzinsung und Kapitalwiedergewinnung sind zwei verschiedene Ansprüche**, die im Mindest-EBITDAplus addiert werden.
+
+</Note>
+
+### Vom Vermögen zum CVA in drei Schritten
+
+<Formula title="Verzinsende Kapitalbasis · Formelschreibweise von Abb. 4" expr="KB_{\mathrm{verzinsend}}=V_{\mathrm{abschreibbar}}+V_{\mathrm{nicht\ abschreibbar}}+FA-FK_{\mathrm{zinslos}}" legend={[{sym:'FA',desc:'Finanzanlagen'}]} />
+
+<Formula title="Steuerzuschlag und Mindest-EBITDAplus" expr="T=0{,}6\%=0{,}006,\qquad \mathrm{Mindest\!\operatorname{-}\!EBITDAplus}=KB_{\mathrm{verzinsend}}(WACC+T)+KW" />
+
+<Formula title="CVA nach Ermittlung des Mindestanspruchs" expr="CVA=\mathrm{EBITDAplus}_{\mathrm{erzielt}}-\mathrm{Mindest\!\operatorname{-}\!EBITDAplus}" />
+
+<Note kind="warn" title="Nutzungsdauern nicht unzulässig zusammenfassen">
 
 - Durchschnittlicher bilanzieller IFRS-Abschreibungszeitraum der Aktiva als Nutzungsdauer.
 - Faktoren **getrennt nach Anlagenklassen gleicher Nutzungsdauer** bestimmen, z. B. Flugzeuge und Gebäude.
 - Wegen der nichtlinearen KWF-Funktion würde eine Vermischung laut Quelle den Faktor unterbewerten.
 
-</Card>
+</Note>
 
 ### Steuern: Brutto- und Nettomethode
 
-<CompareCard items={[
-  {title:'Nettomethode · EBIDAplus',points:['Überschussgröße nach Steuern; exakte Steuererfassung.','Bis 2006 in der externen Berichterstattung eingesetzt.','Viele Brückenpositionen zwischen internem und externem CVA erschwerten die Kommunikation; im beschriebenen Stand nicht mehr verwendet.']},
-  {title:'Bruttomethode · EBITDAplus',accent:'accent',points:['Lufthansa wählt für Planung und interne Berichte einen Steueraufschlag auf das Ziel.','Absoluten Mindest-Cashflow um die Steuerzahlung erhöhen; Steuerzahlung ins Verhältnis zur Konzernkapitalbasis setzen.','Gedruckter Zuschlag auf WACC: 0,6 Prozentpunkte (Quelle: 0,6 %).','Soll und Ist nach gleicher Methode bestimmen; Harmonisierung interner und externer Erfolgsgrößen.']},
-]} />
+<div className="v2-ml1-pole">
+<div>
+<p>Netto · EBIDAplus</p>
 
-<Callout type="merksatz">Wertschaffung ist für Kapitalgeber **nach Unternehmenssteuern** relevant. Eine explizite Steuerplanung ist schon auf Konzernebene aufwändig und in Geschäftsfeldern noch komplexer. Die Bruttomethode vereinfacht dies, verlangt aber methodisch gleiche Soll- und Ist-Erfassung.</Callout>
+Überschussgröße nach Steuern; exakte Steuererfassung. Bis 2006 in der externen Berichterstattung eingesetzt. Viele Brückenpositionen zwischen internem und externem CVA erschwerten die Kommunikation; im beschriebenen Stand nicht mehr verwendet.
 
-### Kapitalbasis-Säule und Mindestanspruch
+</div>
+<div>
+<p>Brutto · EBITDAplus</p>
 
-<SchematicFigure title="Ermittlung des Mindest-EBITDAplus · Lufthansa Abb. 4" width={1000} height={520} minWidth={1000} source="PDF-Seite 15 · S. 195" description="Gleiche Komponenten und Klammerbezüge wie in der Quelle. Die gestapelte Kapitalbasis-Säule ist unskaliert: Flächen und Höhen sind keine gedruckten Vermögensbeträge." elements={[
-  {kind:'rect',x:35,y:35,width:190,height:230,fill:'accent',tone:'muted',rx:0},
-  {kind:'rect',x:35,y:265,width:190,height:100,fill:'teal',tone:'muted',rx:0},
-  {kind:'rect',x:35,y:365,width:190,height:80,fill:'accent',tone:'muted',rx:0},
-  {kind:'text',x:130,y:142,text:'Abschreibbares\nVermögen',anchor:'middle',fontSize:17},
-  {kind:'text',x:130,y:302,text:'Nicht abschreibbares\nVermögen',anchor:'middle',fontSize:17},
-  {kind:'text',x:130,y:410,text:'Finanzanlagen',anchor:'middle',fontSize:17},
-  {kind:'text',x:255,y:423,text:'./.',fontSize:24},
-  {kind:'rect',x:300,y:385,width:185,height:60,fill:'muted',tone:'muted',rx:0},
-  {kind:'text',x:392,y:409,text:'zinsloses\nFremdkapital',anchor:'middle',fontSize:16},
-  {kind:'line',x1:225,y1:35,x2:510,y2:35,tone:'muted'},
-  {kind:'line',x1:485,y1:445,x2:510,y2:445,tone:'muted'},
-  {kind:'path',d:'M500 35 Q520 35 520 60 L520 180 Q520 200 535 200 Q520 200 520 220 L520 420 Q520 445 500 445',tone:'muted'},
-  {kind:'text',x:610,y:145,text:'verzinsende\nKapitalbasis\n×\n(WACC + T)',anchor:'middle',fontSize:17},
-  {kind:'line',x1:225,y1:35,x2:715,y2:35,tone:'muted'},
-  {kind:'line',x1:225,y1:265,x2:715,y2:265,tone:'muted'},
-  {kind:'path',d:'M705 35 Q725 35 725 60 L725 120 Q725 150 740 150 Q725 150 725 175 L725 240 Q725 265 705 265',tone:'muted'},
-  {kind:'text',x:855,y:105,text:'wiederzugewinnende\nKapitalbasis\n×\n(Kapitalwiedergewinnungs-\nfaktor KWF)',anchor:'middle',fontSize:17},
-  {kind:'line',x1:610,y1:245,x2:610,y2:315,arrowEnd:true,tone:'accent',strokeWidth:5},
-  {kind:'line',x1:855,y1:245,x2:855,y2:315,arrowEnd:true,tone:'accent',strokeWidth:5},
-  {kind:'text',x:632,y:295,text:'+',fontSize:25},
-  {kind:'text',x:877,y:295,text:'+',fontSize:25},
-  {kind:'rect',x:550,y:340,width:420,height:135,fill:'accent',tone:'muted',rx:0},
-  {kind:'text',x:760,y:378,text:'Mindest-EBITDAplus =\nKapitalbasis × (WACC + T)\n+ Kapitalwiedergewinnung',anchor:'middle',fontSize:19,weight:600},
-]} />
+Lufthansa wählt für Planung und interne Berichte einen Steueraufschlag auf das Ziel: Absoluten Mindest-Cashflow um die Steuerzahlung erhöhen; Steuerzahlung ins Verhältnis zur Konzernkapitalbasis setzen. Gedruckter Zuschlag auf WACC: 0,6 Prozentpunkte (Quelle: 0,6 %).
 
-<Formula title="Verzinsende Kapitalbasis · Formelschreibweise von Abb. 4" expr="KB_{\mathrm{verzinsend}}=V_{\mathrm{abschreibbar}}+V_{\mathrm{nicht\ abschreibbar}}+FA-FK_{\mathrm{zinslos}}" legend={[{sym:'FA',desc:'Finanzanlagen'}]} />
-<Formula title="Steuerzuschlag und Mindest-EBITDAplus" expr="T=0{,}6\%=0{,}006,\qquad \mathrm{Mindest\!\operatorname{-}\!EBITDAplus}=KB_{\mathrm{verzinsend}}(WACC+T)+KW" />
-<Formula title="CVA nach Ermittlung des Mindestanspruchs" expr="CVA=\mathrm{EBITDAplus}_{\mathrm{erzielt}}-\mathrm{Mindest\!\operatorname{-}\!EBITDAplus}" />
+</div>
+<div>
+<p>Soll und Ist nach gleicher Methode bestimmen</p>
 
-<Callout type="examfocus" title="Was im Entscheidungsfall zusammengehört">
-Erzielter Cashflow, Kapitalbindung, geschäftsfeldbezogenes Risiko, Steuerbehandlung und Wiedergewinnung müssen gemeinsam betrachtet werden. **Kapitalverzinsung und Kapitalwiedergewinnung sind zwei verschiedene Ansprüche**, die im Mindest-EBITDAplus addiert werden.
-</Callout>
+Das harmonisiert interne und externe Erfolgsgrößen. Wertschaffung ist für Kapitalgeber **nach Unternehmenssteuern** relevant. Eine explizite Steuerplanung ist schon auf Konzernebene aufwändig und in Geschäftsfeldern noch komplexer. Die Bruttomethode vereinfacht dies, verlangt aber methodisch gleiche Soll- und Ist-Erfassung.
 
-<Card title="Fazit des Buchabschnitts · S. 195">
+</div>
+</div>
+
+<div className="v2-ml1-arg">
+<p>Fazit des Buchabschnitts · S. 195</p>
+<div>
 
 - Finanzielle Kennzahlen sind praktisch bedeutsam; internationale Rechnungslegung vereinheitlicht das maßgebliche Set.
 - EVA und CVA sind bekannte wertorientierte **Residual- bzw. Übergewinnkonzepte**.
 - Die praktische Umsetzung ist zunehmend pragmatisch. Der Einbezug von Eigenkapitalkosten ist der zentrale Beitrag zur Steuerung.
 - Die Verfasser des Praxisfalls werden im damaligen Stand als Bereichsleiter Konzerncontrolling und Kostenmanagement (**Steinke**) und Leiter des Zukunftsprogramms **SCORE** (**Beißel**) vorgestellt.
 
-</Card>
+</div>
+</div>
 
 <SourceNote>Weber/Schäffer 2016 · PDF-Seiten 14–15 · S. 194–195 · Praxisfall Steinke/Beißel und zusammenfassende Aussagen</SourceNote>
 </section>
+
+</MlTopic>

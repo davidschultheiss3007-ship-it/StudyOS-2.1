@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react';
-import { useParams, useSearchParams, Link } from 'react-router-dom';
+import { nextLesson } from '@/components/navigation/nextLesson.js';
+import { ChapterIndex, SubjectArt } from '@/components/navigation/SemesterFive.jsx';
+import { memo, useEffect, useState } from 'react';
+import { useLocation, useNavigate, useParams, useSearchParams, Link } from 'react-router-dom';
 import { TopicContent } from '@/components/learning/ContentSection.jsx';
 import { CalendarDays, FileText } from 'lucide-react';
 import { getModuleById, getTopicsForModule, getQuestionsForModule, getExamsForModule } from '@/data/moduleRegistry.js';
@@ -30,6 +32,46 @@ const TABS = [
   { id: 'quiz', label: 'Quiz' },
   { id: 'exams', label: 'Prüfungen' },
 ];
+
+const NotebookContent = memo(TopicContent);
+
+function NotebookNavigation({ sections }) {
+  const { search, hash } = useLocation();
+  const navigate = useNavigate();
+  const target = sections.find(([id, , previous]) => id === hash.slice(1) || previous?.includes(hash.slice(1)))?.[0];
+
+  useEffect(() => {
+    if (!target) return;
+    let cancelled = false;
+    const frame = requestAnimationFrame(async () => {
+      await document.fonts.ready;
+      if (!cancelled) document.getElementById(target)?.scrollIntoView({ behavior: 'instant' });
+    });
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+    };
+  }, [target]);
+
+  function jump(id) {
+    if (id === target) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+    else navigate({ search, hash: '#' + id });
+  }
+
+  return (
+    <nav aria-label="Heftabschnitte" className="s5-notebook-nav sticky top-2 max-[901px]:top-28 z-10 mb-4 flex w-fit max-w-full items-center gap-2 rounded-xl border border-border bg-card p-1 shadow-sm print:hidden">
+      <select aria-label="Zum Heftabschnitt springen" value="" onChange={event => jump(event.target.value)}
+        className="min-w-0 max-w-full rounded-lg bg-card px-2 py-2 text-sm font-medium text-foreground">
+        <option value="" disabled>Zum Heftabschnitt …</option>
+        {sections.map(([id, title], index) => <option key={id} value={id}>{index + 1} · {title}</option>)}
+      </select>
+      <button type="button" className="rounded-lg px-3 py-2 text-sm hover:bg-muted" onClick={() => {
+        navigate({ search }, { replace: true });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }}>Anfang</button>
+    </nav>
+  );
+}
 
 export function Module() {
   const { moduleId } = useParams();
@@ -69,7 +111,7 @@ export function Module() {
           { label: 'Hefteintrag' },
         ]} />
         {views}
-        <article className="mx-auto mt-5 max-w-5xl rounded-xl border border-border bg-card p-3 [overflow-wrap:anywhere] sm:p-8 print:border-0 print:p-0 [&_figure]:break-inside-avoid [&_h3]:break-after-avoid [&_h4]:break-after-avoid [&_table]:[overflow-wrap:normal] max-sm:[&_td]:px-2 max-sm:[&_th]:px-2">
+        <article className="max-[901px]:[&_.topic-prose>section]:scroll-mt-44 max-sm:[&_.topic-prose>section>h3]:text-xl mx-auto mt-5 max-w-5xl rounded-xl border border-border bg-card p-3 [overflow-wrap:anywhere] sm:p-8 print:border-0 print:p-0 [&_figure]:break-inside-avoid [&_h3]:break-after-avoid [&_h4]:break-after-avoid [&_table]:[overflow-wrap:normal] max-sm:[&_td]:px-2 max-sm:[&_th]:px-2">
           <header className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5">
             <div>
               <p className="text-sm font-medium text-muted-foreground">{mod.title}</p>
@@ -90,8 +132,9 @@ export function Module() {
               onChange={changeCopyMode}
             />
           </header>
+          {mod.notebookSections && <NotebookNavigation sections={mod.notebookSections} />}
           <NotebookModeContext.Provider value={copyMode}>
-            <TopicContent Content={mod.Notebook} />
+            <NotebookContent Content={mod.Notebook} />
           </NotebookModeContext.Provider>
         </article>
         <Link to={`/module/${moduleId}`} className={buttonVariants({ variant: 'secondary', className: 'mt-5 print:hidden' })}>
@@ -111,10 +154,11 @@ export function Module() {
   const progress = totalTopics > 0 ? Math.round((doneCount / totalTopics) * 100) : 0;
 
   const { label, variant } = getStatusBadge(mod.status);
-  const firstTopic = allTopics[0];
+  const fifth = mod.semesterId === 'semester-5';
+  const firstTopic = fifth ? nextLesson(mod, completed) : allTopics[0];
 
   return (
-    <PageShell className={mod.Notebook ? 'max-sm:[&_h1]:text-xl max-sm:[&_h1]:[overflow-wrap:anywhere]' : undefined}>
+    <PageShell className={fifth ? 's5-module' : mod.Notebook ? 'max-sm:[&_h1]:text-xl max-sm:[&_h1]:[overflow-wrap:anywhere]' : undefined}>
       <Breadcrumbs items={[
         { label: 'Startseite', to: '/' },
         { label: semester?.title ?? mod.semesterId, to: `/semester/${mod.semesterId}` },
@@ -122,16 +166,17 @@ export function Module() {
       ]} />
 
       {/* Header card — monogram tile identity, no side stripe */}
-      <div className="mt-5 flex flex-col gap-5 rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-card)]">
+      <div className={fifth ? 's5-jacket' : 'mt-5 flex flex-col gap-5 rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-card)]'} style={fifth ? { '--subject': mod.accent } : undefined}>
+        {fifth && <SubjectArt mod={mod} />}
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex min-w-0 items-start gap-4">
-            <span
+            {!fifth && <span
               className={`flex size-12 shrink-0 items-center justify-center rounded-[12px] text-base font-bold tracking-tight ${mod.Notebook ? 'max-sm:hidden' : ''}`}
               style={{ color: mod.accent, background: `color-mix(in srgb, ${mod.accent} 14%, transparent)` }}
               aria-hidden="true"
             >
               {moduleInitials(mod.title)}
-            </span>
+            </span>}
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2.5">
                 <h1 className="text-2xl font-bold tracking-[-0.015em] text-foreground">{mod.title}</h1>
@@ -150,7 +195,7 @@ export function Module() {
           </div>
           <div className="flex shrink-0 flex-wrap gap-2">
             {firstTopic && (
-              <Link to={`/topic/${moduleId}/${firstTopic.id}`} className={buttonVariants({ variant: 'primary', size: 'sm' })}>Lernen starten</Link>
+              <Link to={`/topic/${moduleId}/${firstTopic.id}`} className={buttonVariants({ variant: 'primary', size: 'sm' })}>{fifth && completed.includes(firstTopic.id) ? 'Wiederholen' : fifth && doneCount ? 'Weiterlernen' : 'Lernen starten'}</Link>
             )}
             <Link to={`/quiz/${moduleId}`} className={buttonVariants({ variant: 'secondary', size: 'sm' })}>Quiz starten</Link>
             <Button variant="secondary" size="sm" onClick={() => setActiveArea('exams')}>Prüfungen</Button>
@@ -161,7 +206,7 @@ export function Module() {
         <div className="flex flex-col gap-1.5">
           <div className="flex justify-between text-sm">
             <span className="text-muted-foreground">Fortschritt</span>
-            <span className="font-medium text-foreground">{doneCount} / {totalTopics} Topics · {progress}%</span>
+            <span className="font-medium text-foreground">{doneCount} / {totalTopics} {fifth ? 'Themen' : 'Topics'} · {progress}%</span>
           </div>
           <ProgressBar value={progress} size="sm" color={mod.accent} />
         </div>
@@ -183,11 +228,12 @@ export function Module() {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
             <div className="min-w-0">
               <div className="mb-4 flex items-baseline justify-between gap-3">
-                <h2 className="text-lg font-semibold text-foreground">Topics</h2>
-                {totalTopics > 0 && (
+                <h2 className="text-lg font-semibold text-foreground">{fifth ? 'Inhaltsverzeichnis' : 'Topics'}</h2>
+                {!fifth && totalTopics > 0 && (
                   <span className="text-sm font-medium tabular-nums text-muted-foreground">{doneCount} / {totalTopics} abgeschlossen</span>
                 )}
               </div>
+              {fifth ? <ChapterIndex key={moduleId} mod={mod} topics={topicData} /> : (
               <div className="flex flex-col gap-2">
                 {allTopics.length === 0 ? (
                   <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-border px-4 py-12 text-center">
@@ -211,10 +257,10 @@ export function Module() {
                   const loaded = topicData.find(td => td.id === t.id);
                   return <TopicCard key={t.id} topic={loaded ?? t} moduleId={moduleId} />;
                 })}
-              </div>
+              </div>)}
             </div>
 
-            <aside className="min-w-0 lg:sticky lg:top-6 lg:self-start">
+            <aside className={fifth ? 's5-sources' : 'min-w-0 lg:sticky lg:top-6 lg:self-start'}>
               <h3 className="mb-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Quellen</h3>
               {mod.sources?.length > 0 ? (
                 <ul className="flex flex-col gap-3">

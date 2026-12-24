@@ -1,7 +1,7 @@
 # Multidimensional Leadership · Quellen und Integration
 
 Modul-ID: `multidimensional-leadership`, Semester 5, Topic-Präfix `ml-`.
-Fachliche Grundlage der neun Topics sind sieben PDFs im Ordner
+Fachliche Grundlage der Topics 01–09 sind sieben PDFs im Ordner
 `sources/semester-5/Multidimensional Leadership/` (zwei Skripte, drei
 Weber/Schäffer-Auszüge, zwei Presseartikel). Die Prüfungsmetadaten stammen aus
 drei Prüfungs-PDFs und dem Moodle-Bericht `output/moodle-ml-report.md`. Die Triage
@@ -28,14 +28,18 @@ gedruckte Seitenzahl um eins versetzt auf die PDF-Seitennummer. Deckblätter,
 biografische Angaben und Kontaktdaten bleiben über die lokalen Original-PDFs
 zugänglich; ihre Behandlung steht in den Inventaren (`ML_T0*_INVENTORY.md`).
 
-### Nur inventarisiert (kein Topic)
+### Vertiefung und Prüfungstraining
 
-| Datei | PDF-Seiten | Status |
+| Topic | Quelle | Abdeckung |
 | --- | --- | --- |
-| Übungsfälle-KV-Mini-Case-12-2025.pdf | 5 | Übungsfälle; nur Inventar, kein Topic |
-| TA-Teamarbeiten-Leadership-HDBW-München-WS2026-2027.pdf | 6 | Teamarbeitsaufträge; S. 5 ohne angekündigte Leitfragen, S. 6 verweist auf nicht vorhandenen Auszug Reichmann/Kißler/Baumöl (laut Moodle-Bericht §7) |
-| EM-Test-Handout-Fragebogen-MotivationsArbeitsstil-Führungspersönlichkeit-HDBW-M-WS-2025-2026.pdf | 40 | Fragebogen/Handout; nur Inventar |
-| Lit1.pdf (Horváth/Gleich/Seiter, Controlling) | 25 | **Ungebaut**: Scan ohne Textlayer, OCR vor einer Integration nötig |
+| 10 · Rechenwege und Case-Training | Kapitel 01–09, Prüfungsunterlagen, Übungsfälle-KV-Mini-Case-12-2025.pdf | PDF 1–5 |
+| 11–12 · Live-Case und mündliche Prüfung | Prüfungsunterlagen, Moodle, Rückverweise | Quellen je Abschnitt |
+| 13 · Koordinationsbasiertes Controlling | Lit1.pdf, Scan | PDF 1–20, Buch 43–60 |
+| 14 · Controllingorganisation | Lit1.pdf, Scan | PDF 8–9 und 20–25, Buch 48–49 und 60–64 |
+| 15 · Teamarbeiten | TA-Teamarbeiten | PDF 1–6, ohne die fehlenden Leitfragen auf S. 5 und den nicht mitgelieferten Reichmann-Auszug zu TA IV |
+| 16 · Motivations- und Arbeitsstil | EM-Test-Handout | PDF 1–40 mit Selbsttest |
+
+Die Auflagenangaben zu Lit1 sind widersprüchlich (13./14.). Für den Abgleich zählen die Seiten im vorliegenden Scan.
 
 ## Prüfungsleistungen – neuerer Stand 01.12.2026
 
@@ -109,7 +113,7 @@ Entsprechend dem seit 07.12.2026 geltenden Repo-Muster keine PDF-Imports oder Do
   Dauer und Gewichtung sind jetzt durch die separate Prüfungsleistungs-PDF belegt
   (siehe oben); sie legt keine abschließende fachliche Eingrenzung aller Case-Inhalte fest.
 - Der Workshop verweist auf PDF-Seite 28 auf einen Selbstcheck-Fragebogen,
-  enthält aber keine Fragen oder Auswertung dafür.
+  enthält aber selbst keine Fragen oder Auswertung. Das separate Handout steht in Kapitel 16.
 - Workshop-Seite 4 nennt WS 2025/2026, während Dateiname und Fußzeilen
   WS 2026/27 nennen. Diese Abweichung wird sichtbar erhalten.
 - Originalübungen stehen im Topic. Quizfragen und Probeklausuren für Topics 05–09

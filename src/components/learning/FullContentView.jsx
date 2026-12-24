@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { ListTree, X } from 'lucide-react';
 import { TopicContent } from './ContentSection.jsx';
+import { ChapterReview } from './ChapterReview.jsx';
 import { ExamFocusBox } from './ExamFocusBox.jsx';
 import { cn } from '@/lib/utils.js';
 import './FullContentView.css';
@@ -10,8 +11,10 @@ import './FullContentView.css';
 // sidebar: it starts closed so the reading sheet is full-width and centred,
 // and slides in over the content on demand without reflowing the page. Below
 // the TOC sits the compiled MDX body, key takeaways and the exam-focus boxes.
-export function FullContentView({ topic }) {
-  const sections = topic.sections ?? [];
+const emptySections = [];
+
+export function FullContentView({ topic, showPosition = false }) {
+  const sections = topic.sections ?? emptySections;
   const Content = topic.Content;
   const hasToc = sections.length > 1;
   const [activeSection, setActiveSection] = useState(sections[0]?.id ?? null);
@@ -24,6 +27,31 @@ export function FullContentView({ topic }) {
 
   useEffect(() => {
     if (!hasToc) return undefined;
+    if (showPosition) {
+      // A direct jump to the recap may skip every section in the intersection band.
+      const targets = sections.map(s => document.getElementById(s.id)).filter(Boolean);
+      const review = document.querySelector('.s5-reader .chapter-review');
+      let frame;
+      const update = () => {
+        if (clickScrolling.current) return;
+        const line = Math.max(130, Math.round(window.innerHeight * .22));
+        const atReview = review && review.getBoundingClientRect().top <= line;
+        const current = targets.findLast(el => el.getBoundingClientRect().top <= line);
+        setActiveSection(atReview ? null : current?.id ?? sections[0].id);
+      };
+      const schedule = () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(update);
+      };
+      schedule();
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule);
+      return () => {
+        cancelAnimationFrame(frame);
+        window.removeEventListener('scroll', schedule);
+        window.removeEventListener('resize', schedule);
+      };
+    }
     const observer = new IntersectionObserver(
       entries => {
         if (clickScrolling.current) return;
@@ -39,7 +67,7 @@ export function FullContentView({ topic }) {
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
-  }, [sections, hasToc]);
+  }, [sections, hasToc, showPosition]);
 
   // ESC closes the panel (mirrors the sidebar overlay's keyboard handling).
   useEffect(() => {
@@ -108,7 +136,8 @@ export function FullContentView({ topic }) {
             tabIndex={tocOpen ? -1 : 0}
           >
             <ListTree className="size-4" aria-hidden="true" />
-            <span>Inhalt</span>
+            <span>{showPosition ? (activeSection ? 'Abschnitt' : 'Kapitelrückblick') : 'Inhalt'}</span>
+            {showPosition && activeSection && <span className="text-xs tabular-nums">{sections.findIndex(s => s.id === activeSection) + 1} von {sections.length}</span>}
           </button>
 
           <button
@@ -146,6 +175,7 @@ export function FullContentView({ topic }) {
                   <li>
                     <button
                       type="button"
+                      aria-current={activeSection === s.id ? 'location' : undefined}
                       onClick={() => scrollTo(s.id)}
                       className={cn('toc-panel__link', activeSection === s.id && 'toc-panel__link--active')}
                     >
@@ -166,20 +196,24 @@ export function FullContentView({ topic }) {
       <article className="rounded-2xl border border-[var(--learning-sheet-border)] bg-[var(--learning-sheet-bg)] px-6 py-8 shadow-[var(--shadow-card)] sm:px-9 sm:py-10 lg:px-14 lg:py-12">
         <TopicContent Content={Content} />
 
-        {topic.keyTakeaways?.length > 0 && (
-          <div className="mx-auto mt-10 max-w-[var(--prose-measure)] rounded-xl border border-[var(--learning-inset-border)] bg-[var(--learning-inset-bg)] p-6">
-            <h3 className="mb-3 text-lg font-semibold text-foreground">Key Takeaways</h3>
-            <ul className="flex flex-col gap-2.5 text-sm text-foreground">
-              {topic.keyTakeaways.map((t, i) => (
-                <li key={i} className="flex gap-2.5"><span aria-hidden="true" className="mt-0.5 font-semibold text-primary">→</span><span className="leading-relaxed">{t}</span></li>
-              ))}
-            </ul>
-          </div>
-        )}
+        {showPosition ? <ChapterReview topic={topic} /> : (
+          <>
+            {topic.keyTakeaways?.length > 0 && (
+              <div className="mx-auto mt-10 max-w-[var(--prose-measure)] rounded-xl border border-[var(--learning-inset-border)] bg-[var(--learning-inset-bg)] p-6">
+                <h3 className="mb-3 text-lg font-semibold text-foreground">Key Takeaways</h3>
+                <ul className="flex flex-col gap-2.5 text-sm text-foreground">
+                  {topic.keyTakeaways.map((t, i) => (
+                    <li key={i} className="flex gap-2.5"><span aria-hidden="true" className="mt-0.5 font-semibold text-primary">→</span><span className="leading-relaxed">{t}</span></li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
-        <div className="mx-auto max-w-[var(--prose-measure)]">
-          <ExamFocusBox examFocus={topic.examFocus} pitfalls={topic.pitfalls} />
-        </div>
+            <div className="mx-auto max-w-[var(--prose-measure)]">
+              <ExamFocusBox examFocus={topic.examFocus} pitfalls={topic.pitfalls} />
+            </div>
+          </>
+        )}
       </article>
     </>
   );

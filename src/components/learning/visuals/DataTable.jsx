@@ -1,3 +1,4 @@
+import { ReadingWindow } from './ReadingWindow.jsx';
 import { cn } from '@/lib/utils.js';
 
 // Structured table with optional row highlighting. `columns` = [{key,label,align}].
@@ -6,7 +7,7 @@ export function DataTable({ columns = [], rows = [], caption, highlight }) {
   return (
     <figure className="my-2">
       {caption && <figcaption className="mb-2 text-sm font-medium text-muted-foreground">{caption}</figcaption>}
-      <div className="overflow-x-auto rounded-xl border border-[var(--learning-inset-border)]">
+      <ReadingWindow className="overflow-x-auto rounded-xl border border-[var(--learning-inset-border)]">
         <table className="w-full border-collapse text-sm">
           <thead className="bg-[var(--learning-inset-bg)]">
             <tr>
@@ -32,7 +33,7 @@ export function DataTable({ columns = [], rows = [], caption, highlight }) {
             })}
           </tbody>
         </table>
-      </div>
+      </ReadingWindow>
     </figure>
   );
 }

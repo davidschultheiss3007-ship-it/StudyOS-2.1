@@ -1,0 +1,63 @@
+/* Kapitel 4.5 */
+.v2-ds1-rules { display: grid; }
+.v2-ds1-rules-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 2.25rem; padding: 1.75rem 0; border-top: 1px solid var(--v2-line); }
+.v2-ds1-rules-row:first-child { border-top: 2px solid var(--v2-ink); }
+.v2-ds1-rule { display: grid; align-content: start; gap: 1rem; min-width: 0; }
+.v2-ds1-rule-text { font-size: 1.02rem; line-height: 1.45; min-height: 2.9em; }
+.v2-ds1-rule-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; }
+.v2-ds1-rule-pair svg { width: 100%; max-width: 13rem; height: auto; }
+.v2-ds1-rule-pair figcaption { margin-top: 0.55rem; font-size: 0.8rem; }
+.v2-ds1-rule-sign { font-weight: 700; color: var(--color-on-error-subtle); }
+.v2-ds1-rule-sign--ok { color: var(--color-on-success-subtle); }
+
+.v2-ds1-atlas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+.v2-ds1-atlas code { font-family: var(--font-mono); font-size: 0.84em; font-weight: 600; color: var(--v2-ink); }
+.v2-ds1-metric { display: grid; grid-template-columns: minmax(0, 1fr) 16.5rem; column-gap: 2.25rem; align-items: center; }
+.v2-ds1-metric-head { grid-column: 1 / -1; padding-bottom: 1.25rem; }
+.v2-ds1-metric-head p { max-width: 65ch; margin-top: 0.3rem; }
+.v2-ds1-strip { width: 100%; }
+.v2-ds1-boxrow { position: relative; }
+.v2-ds1-outlier { position: absolute; top: 50%; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: var(--v2-ink); }
+.v2-ds1-ticks { position: relative; height: 1.7rem; border-top: 1px solid var(--learning-axis-line); font-family: var(--font-mono); font-size: 0.75rem; color: var(--v2-mute); }
+.v2-ds1-ticks span { position: absolute; top: 0.3rem; transform: translateX(-50%); }
+.v2-ds1-ticks span:first-child { transform: none; }
+.v2-ds1-ticks span:last-child { transform: translateX(-100%); }
+.v2-ds1-metric figcaption { grid-column: 1 / -1; max-width: 72ch; margin-top: 0.75rem; font-size: 0.92rem; color: var(--v2-soft); }
+.v2-ds1-entry { display: grid; gap: 0.2rem; font-size: 0.88rem; line-height: 1.45; }
+.v2-ds1-entry-scale { font-style: italic; color: var(--v2-mute); }
+.v2-ds1-plates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.25rem 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--v2-line); }
+.v2-ds1-plates figure { display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: 0.9rem; align-content: start; }
+.v2-ds1-plates h4 { font-size: 1.02rem; }
+.v2-ds1-plates svg { width: 100%; height: auto; max-width: 20rem; }
+
+.v2-ds1-reach { display: grid; }
+.v2-ds1-reach-head, .v2-ds1-reach-row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, 6.6rem); align-items: center; }
+.v2-ds1-reach-head { padding-bottom: 0.6rem; border-bottom: 2px solid var(--v2-ink); font-size: 0.82rem; font-weight: 650; line-height: 1.25; color: var(--v2-ink); text-align: center; align-items: end; }
+.v2-ds1-reach-head .v2-ds1-reach-cmd { text-align: left; }
+.v2-ds1-reach-row { min-height: 4.4rem; border-bottom: 1px solid var(--color-border); }
+div.v2-ds1-reach-cmd { display: grid; gap: 0.1rem; padding: 0.6rem 1.5rem 0.6rem 0; font-size: 0.9rem; line-height: 1.4; }
+.v2-ds1-reach-cmd code { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 650; color: var(--v2-ink); }
+.v2-ds1-reach-cmd small { font-size: 0.78rem; color: var(--v2-mute); }
+.v2-ds1-reach-on { display: grid; place-items: center; height: 1.7rem; background: var(--v2-a); }
+.v2-ds1-reach-cond { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--v2-a) 42%, var(--v2-paper)) 0 4px, color-mix(in srgb, var(--v2-a) 14%, var(--v2-paper)) 4px 8px); }
+.v2-ds1-reach-cond > span:first-child { padding: 0 0.35rem; border-radius: 0.2rem; background: var(--v2-paper); font-size: 0.74rem; line-height: 1.35; color: var(--v2-ink); }
+.v2-ds1-reach-off { height: 1px; background: var(--v2-line); }
+.v2-ds1-reach + figcaption { margin-top: 0.9rem; max-width: 72ch; }
+
+@container (max-width: 900px) {
+  .v2-ds1-rules-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .v2-ds1-rules-row > h4 { grid-column: 1 / -1; }
+  .v2-ds1-plates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 640px) {
+  .v2-ds1-rules-row { grid-template-columns: minmax(0, 1fr); }
+  .v2-ds1-rule-text { min-height: 0; }
+  .v2-ds1-metric { grid-template-columns: minmax(0, 1fr); row-gap: 0.75rem; }
+  .v2-ds1-metric .v2-ds1-entry { margin-bottom: 1.25rem; }
+  .v2-ds1-plates { grid-template-columns: minmax(0, 1fr); }
+  .v2-ds1-reach-head, .v2-ds1-reach-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .v2-ds1-reach-head { font-size: 0.72rem; }
+  .v2-ds1-reach-head .v2-ds1-reach-cmd, div.v2-ds1-reach-cmd { grid-column: 1 / -1; }
+  div.v2-ds1-reach-cmd { padding: 0.8rem 0 0.5rem; }
+  .v2-ds1-reach-row { padding-bottom: 0.9rem; }
+}
