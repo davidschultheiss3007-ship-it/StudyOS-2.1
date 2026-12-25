@@ -31,8 +31,9 @@ export function KostenPreisRendite({ title, achsen, kosten, serien, preis, rendi
               {i ? <T x={px[i] - 8} y={y(Number(n)) + 15} a="middle" t={n} /> : null}
             </g>
           ))}
-          <T x={118} y={44} c="t-b t-pur" t={serien[0]} />
-          <T x={22} y={138} c="t-b t-blau" t={serien[1]} />
+          <T x={118} y={44} c="t-b" t={serien[0]} />
+          <T x={186} y={98} c="t-b t-pur" t={serien[1]} />
+          <T x={162} y={128} c="t-b t-blau" t={serien[2]} />
           <g transform="translate(214 0)">
             <path d="M50 120 L156 52" className="ln-ok dick" markerEnd={pfeil('ok')} />
             <T x={46} y={108} a="middle" t={preis[0][1]} />

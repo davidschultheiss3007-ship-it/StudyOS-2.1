@@ -25,6 +25,10 @@ const summarySections = [
   ['zf-k1', 'Bedeutung und Eigenschaften'],
   ['zf-k2', 'Prinzip des QM'],
   ['zf-k3', 'Prozesse'],
+  ['zf-k4', 'Optimierung'],
+  ['zf-k5', 'Techniken'],
+  ['zf-k6', 'Werkzeuge'],
+  ['zf-k7', 'Normen und Systeme'],
 ];
 
 // Supplementary reading stays outside the list of completable topics.

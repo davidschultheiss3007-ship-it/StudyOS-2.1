@@ -4,10 +4,14 @@ import {
   QtkDreieck, Zehnerregel, KanoModell, Messabweichungen, Badewanne, Pruefdynamik, Turtle, Regelkreis,
 } from './heft/Figuren.jsx'
 import {
-  Absatzknick, Interessen, SiebenM, FuehrungsKette,
-  FehlerKosten, Lenkung, Kundenanfrage, Angebotsphase, Eingriff,
+  Kundenanfrage, Angebotsphase, Eingriff, FehlerKosten, Lenkung, Absatzknick, Interessen, SiebenM,
+  FuehrungsKette, Beziehungen, StreuungSenken, SigmaShift, StoerBaum, PpsKanban, QfdSchritte,
+  PokaYoke, Verlust, Scorecard, KlassenBalken, QrkGrenzen, KostenPareto, Graeten, Portfolio,
+  Knotennetz, IsoModell, DokuStufen, Zertifizierung, EfqmModell,
 } from './zusammenfassung/Figuren.jsx'
-import { KostenPreisRendite, Pruefmittel, Auditfluss, Schwimmbahn } from './zusammenfassung/heftgross/Figuren.jsx'
+import {
+  KostenPreisRendite, Pruefmittel, Auditfluss, Schwimmbahn,
+} from './zusammenfassung/heftgross/Figuren.jsx'
 import { Seite, Station } from './zusammenfassung/Bausteine.jsx'
 
 export const seite = (...p) => <Seite p={p} />
@@ -16,7 +20,7 @@ export const seite = (...p) => <Seite p={p} />
 
 <NurLesen title="So gehst du im Skript mit">
 
-Die Zusammenfassung umfasst bisher **S. 1–193** und die Arbeitsblätter. Die Seitenzahlen sind **PDF-Seiten**, die Folie steht am Stationskopf. Ohne Eintrag bleiben Titel, Agenden, Organisation, Arbeitsaufträge und eine Dublette: S. 1–4, 6–9, 14, 35, 44–45, 61, 78–79, 109–110, 121–122, 151, 166, 174–175 und das leere Arbeitsblatt AB2.
+Die Zusammenfassung umfasst das ganze Skript, **S. 1–327**, und die Arbeitsblätter. Die Seitenzahlen sind **PDF-Seiten**, die Folie steht am Stationskopf. Ohne Eintrag bleiben Titel, Agenden, Organisation, Arbeitsaufträge und eine Dublette: S. 1–4, 6–9, 14, 35, 44–45, 61, 78–79, 109–110, 121–122, 151, 166, 174–175, 194–195, 215, 233–237, 264–265, 267, 298–299 und das leere Arbeitsblatt AB2.
 
 </NurLesen>
 
@@ -121,7 +125,7 @@ Die Zusammenfassung umfasst bisher **S. 1–193** und die Arbeitsblätter. Die S
 <KostenPreisRendite title={<>Zusammenhänge, keine Beweise {seite(37)} {seite(38)} {seite(39)}</>}
   achsen={[['Kosten','Marktanteil %'],['Preis','Qualität'],['Rendite','Qualität']]}
   kosten={[['bis 25','104','104'],['25–60','103','102'],['über 60','101','100']]}
-  serien={['hohe Qualität','sonst']}
+  serien={['Qualität','hoch','sonst']}
   preis={[['5 schlecht','100'],['1 gut','109']]}
   rendite={[['ROI','13','31'],['ROS','7','12']]}
   niveau={['niedrig','hoch']} />
@@ -353,10 +357,10 @@ Die Zusammenfassung umfasst bisher **S. 1–193** und die Arbeitsblätter. Die S
 
 | Größe | Gewicht {seite(113)} | Formel (Faktoren = Standardwerte) |
 |---|---|---|
-| **QZ1 Serie** {seite(114)} | 0,5 | 100 − S · Mängelrügen / Lieferungen · S = 2.000, alle Fehler |
-| **QZ2 ppm** {seite(115)} {seite(116)} | 0,3 | ppm = beanstandete / gesamte Menge · 1.000.000 → 100 − E · B · ppm / 1.000 · E = 1, B = 4, nur berechtigte |
+| **QZ1 Serie** {seite(114)} | 0,5 | 100 − S · Mängelrügen / Lieferungen (S = 2.000, alle Fehler) |
+| **QZ2 ppm** {seite(115)} {seite(116)} | 0,3 | ppm = beanstandete / gesamte Menge · 1.000.000 → 100 − E · B · ppm / 1.000 (E = 1, B = 4, nur berechtigte) |
 | **QZ3 Zertifikat** {seite(117)} | 0,1 | TS 16949, VDA 6.1, AVSQ94 = 100 (ohne AVSQ94 = 80) · ISO 9000:2005 + ISO 14001 oder EMAS = 90 · ISO 9001:2008 = 70 · VDA 6.3 = 60 · Kundenaudit = 30 · fehlt, abgelaufen = 1 · unbewertet = 0 |
-| **QZ4 Muster** {seite(118)} | 0,1 | 100 − M · Rügen / Prüflose · M = 1.000 |
+| **QZ4 Muster** {seite(118)} | 0,1 | 100 − M · Rügen / Prüflose (M = 1.000) |
 | **Logistik** {seite(118)} | – | pünktliche / alle Lieferungen · 100 |
 
 </Tafel>
@@ -375,7 +379,7 @@ Die Zusammenfassung umfasst bisher **S. 1–193** und die Arbeitsblätter. Die S
 | Achslagerwerk {seite(120)} | nach Formel | Formular | gewichtet |
 |---|---|---|---|
 | QZ1 | 100 − 2.000 · 123 / 483 = **−409,32** | **97,56** | 48,78 |
-| QZ2 | 349 / 100.867 = 3.460 ppm → 100 − 4 · 3,46 | 86,16 | 25,85 |
+| QZ2 | 349 / 100.867 · 1.000.000 ≈ 3.460 ppm → 100 − 4 · 3,46 | 86,16 | 25,85 |
 | QZ3 | ISO 9001 + ISO 14001 | 90 | 9,00 |
 | QZ4 | 100 − 1.000 · 6 / 402 | 85,07 | 8,50 |
 | Qualität | Summe | 92,13 | · 0,65 = 59,88 |
@@ -384,8 +388,8 @@ Die Zusammenfassung umfasst bisher **S. 1–193** und die Arbeitsblätter. Die S
 
 </Tafel>
 
-- **Widerspruch QZ1:** 97,56 passt nur mit Liefermenge 100.867 statt 483 Lieferungen im Nenner (erschlossen) {seite(120)}
-- **QZ3:** Tabelle verlangt für 90 ISO 9000:2005, nicht 9001 · 8,50 und 96,06 abgeschnitten statt gerundet {seite(120)}
+- **Widerspruch QZ1:** 97,56 passt zu 100.867 (Liefermenge) statt 483 Lieferungen im Nenner (erschlossen) {seite(120)}
+- **QZ3:** Tabelle verlangt für 90 ISO 9000:2005, nicht 9001 · Formular 8,50 und 96,06, gerundet wären es 8,51 und 96,07 {seite(120)}
 
 </Station>
 
@@ -559,7 +563,6 @@ Die Zusammenfassung umfasst bisher **S. 1–193** und die Arbeitsblätter. Die S
 
 <Pruefdynamik title={<>Prüfumfang anpassen {seite(159)}</>} stufen={['Vollprüfung','verschärft','normal','reduziert','Skip-Lot']} />
 
-- Drei gute → leichter · ein schlechtes → strenger · dreimal Skip-Lot → normal {seite(159)}
 - **Relaisgehäuse:** Durchmesser 5,0 + 0,1 · zwei Teile je Stunde · Lehrdorn {seite(160)}
 
 </Station>
@@ -741,6 +744,529 @@ Die Zusammenfassung umfasst bisher **S. 1–193** und die Arbeitsblätter. Die S
 | **Verbesserung** {seite('AB7')} | Bedeutung und Aufwand je 1–4 |
 
 </Tafel>
+
+</Station>
+
+</section>
+<section id="zf-k4" className="qmh-sec">
+
+<Auftakt>
+
+## 4 · Qualitäts- und Prozessoptimierung
+
+<Zeitbudget min={45} />
+
+</Auftakt>
+
+<Station von={196} bis={199}>
+
+### Ziele und KVP
+
+- **Gesamtheitlicher Fokus:** KVP, Six Sigma, Wirkungsgrad, Just in Time {seite(196)}
+- **Prozessinterner Fokus:** Q7, 3Mu, 5S, Qualitätszirkel {seite(197)}
+
+<Beziehungen title={<>Jedes beeinflusst jedes {seite(198)}</>} felder={[['Forderungen','Kunde, Allgemeinheit, Hersteller'],'Produktqualität','Prozessqualität',['6 M wirken ein','Mensch, Maschine, Material,','Management, Methode, Messbarkeit']]} />
+
+- **KVP:** laufend, eigenverantwortlich verbessern, von Standardisierung bis 7 W {seite(199)}
+
+</Station>
+
+<Station von={200} bis={205}>
+
+### Standardisieren, Rüsten, prüfen
+
+- **Standardisierung** = beste Methode zeitlich befristet, verbindlich festschreiben {seite(200)}
+- **SDCA** sichert, was PDCA verbessert: Standardisieren (Ablauf festlegen) → Do (ausführen) → Check (prüfen) → Act (festschreiben) ↺ {seite(200)}
+- **3Mu:** Muda = Verschwendung · Muri = Überlastung · Mura = unregelmäßiger Prozess {seite(201)}
+- **5S-Bewegung:** Sortieren → Ordnungsliebe (Platz beschriften) → Sauberkeit → Standardisieren → Disziplin (Einhaltung prüfen) {seite(202)}
+
+<Tafel art="register">
+
+| Rüsttätigkeit {seite(203)} | Anteil | Maßnahme |
+|---|---|---|
+| **wertschöpfend:** Rüsten 15, Wechsel 9 | **24 %** | – |
+| Auftrag lesen | 5 % | – |
+| Wege 19, Wegräumen 10 | 29 % | räumlich umstellen |
+| Werkzeuge bereiten | 11 % | Kanban |
+| Prüfplan holen | 8 % | ortsnah |
+| Erste Prüfung | 10 % | bleibt, mit Selbstjustierung |
+| Nachjustieren 5, zweite Prüfung 8 | 13 % | entfallen dadurch |
+| **nicht wertschöpfend** | **76 %** | senken |
+
+</Tafel>
+
+- **7 M prüfen:** Mensch (Qualifikation) · Maschine (Stillstand) · Material (Verschwendung) · Methode (Reihenfolge) · Management, Messbarkeit, Mitwelt {seite(204)}
+- **6 W:** Wer, was, wo, wann, warum, wie? Je Ist, Soll, Alternative. Siebte Frage: „Wieso nicht anders?“ {seite(205)}
+
+</Station>
+
+<Station von={206} bis={211}>
+
+### Six Sigma
+
+- **DMAIC-Projekt mit Messphase:** Define (definieren) → Measure (messen) → Analyze (analysieren) → Improve (verbessern) → Control (kontrollieren) ↺ {seite(206)} {seite(208)}
+
+<StreuungSenken title={<>Weniger Streuung hinein, weniger heraus {seite(207)}</>} felder={['6M-Lenkungsfaktoren','Prozess','6M-Störfaktoren',['Six Sigma','Kunde, DMAIC','Statistik, Toolbox','Rollen']]} wirkung="Streuung senken" ergebnis="Ergebnis streut weniger" />
+
+<SigmaShift title={<>Mittelwert wandert langfristig um ±1,5σ {seite(209)}</>} namen={['Sollwert','kurzfristig','Grenze','Grenze','langfristig','6σ − 1,5σ = 4,5σ']} />
+
+- Nur nähere Grenze: **3,4 ppm** (Fehler je Million) {seite(209)}
+- **Sigma-Level, Fehler je Million:** 1σ (691.462) · 2σ (308.538) · 3σ (66.807) · 4σ (6.210) · 5σ (233) · **6σ (3,4 → 99,99966 % fehlerfrei)** · 7σ (0,019) {seite(210)}
+- 3,8σ (1 % Fehler) → 6σ: verlorene Post je Stunde 20.000 → 7 {seite(211)}
+
+</Station>
+
+<Station von={212} bis={214}>
+
+### Messphase
+
+<Kette label="CTQ-Treiberbaum" steps={[
+  {k:'Kundenforderung',t:<>Prozesssteuerung {seite(212)}</>},{k:'Treiber',t:'Qualitätsdaten erfassen'},{k:'CTQ-Merkmal',t:'Informationen unvollständig'},{k:'Messgröße',t:'Anzahl eingehender Daten'},{k:'Ziel',t:'Informationsgewinn'},
+]} />
+
+- **Leiterplatte, je Schritt messen:** Lenkungsfaktoren (Lötparameter), Störgrößen (Temperatur), geprüfte Einheiten, Fehler. Lötpastendruck: Ziel 150 (120 bis 180) {seite(213)}
+- **Fischgräte „zu geringe Ausbeute“:** Methode (Reflow) · Mensch (Training) · Mitwelt (Luftfeuchte) · Material (Bauelemente falsch) · Maschine (Siebdrucker) {seite(214)}
+
+</Station>
+
+<Station von={216} bis={219}>
+
+### Prozesswirkungsgrad
+
+- **Wirkungsgrad** η = abgeführte / zugeführte Leistung. In Euro: Nutzen / Aufwand {seite(216)}
+
+<Tafel art="register">
+
+| Leistung {seite(217)} {seite(218)} | geplant? | Wert? | Beispiel |
+|---|---|---|---|
+| **Nutzleistung** | ja, optimierbar | ja | Fräsen, Montieren |
+| **Stützleistung** | ja, optimierbar | nein, aber nötig | Ausrichten |
+| **Blindleistung** | nein, vermeidbar | nein | stehende Maschine |
+| **Fehlleistung** | nein, vermeidbar | nein | Nacharbeit, Ausschuss |
+
+</Tafel>
+
+- Kosten = Zeit (h) · Kostensatz (€/h). Fehlleistung = Fehlerkosten {seite(218)}
+
+<Formula title={<>Prozess, Maschine, Teilprozess, Gesamtprozess (multiplizieren) {seite(219)}</>} expr="\begin{aligned}\eta_{\text{Prozess}}&=\frac{\text{Nutz}}{\text{Nutz}+\text{Stütz}+\text{Blind}+\text{Fehl}}\\ \eta_{\text{Maschine}}&=\frac{\text{produzierte Einheiten}}{\text{Produktionszeit}\cdot\text{Taktzahl}}\\ \eta_{P_i}&=\eta_i\cdot\eta_{\text{Maschine}}\\ \eta_{P\text{ges}}&=\eta_{P1}\cdot\eta_{P2}\cdot\eta_{P3}\cdots\end{aligned}" />
+
+</Station>
+
+<Station von={220} bis={226}>
+
+### Fall Babynahrung
+
+- Qualitätskosten senken, Qualität halten {seite(220)}
+
+<Tafel art="rechnung">
+
+| Abfüllung {seite(220)} | Zeitanteil {seite(221)} | Kosten (€) |
+|---|---|---|
+| Nutzleistung | 66,97 % | 38.988 |
+| Stützleistung | 13,09 % | 7.480 |
+| Blindleistung | 11,10 % | 6.463 |
+| Fehlleistung | 8,84 % | 5.147 |
+| **Summe** | 100 % | 58.078 |
+
+</Tafel>
+
+- η = Nutzzeit / Gesamtzeit = 23.104 / 34.500 min ≈ **0,67** {seite(221)}
+<StoerBaum title={<>Fehlleistung aufschlüsseln {seite(222)} {seite(223)}</>} felder={[['Fehlleistung','3.050 min'],['Technische Störung','2.180 min'],['Stillstand','870 min'],['Transnova','1.926,60 €'],['Kartonierer','997,10 €'],['Pagomat','709,80 €'],['Rovema','50,70 €'],['Abzug, 820 min','1.385,80 €']]} />
+
+- **Widerspruch:** Maschinen ergeben 3.684,20 € (gerechnet), Störung gedruckt 3.678,75 € {seite(223)}
+- **Ursache:** schlechte Kartonführung, unsaubere Stanzung. Bessere Kartons lohnen, wenn Mehrpreis < vermiedene Fehlerkosten {seite(224)}
+- **Neun Teilprozesse 2000–2003:** Wirkungsgrad meist gestiegen {seite(225)}
+- **Kleinserien:** viele Umstellungen → Stützanteil steigt → Wirkungsgrad sinkt → Aufträge kombinieren. Wirkungsgrad zeigt Komplexitätseinfluss {seite(226)}
+
+</Station>
+
+<Station von={227} bis={232}>
+
+### Bewertung, sonstige Strategien
+
+- **Vorteile:** alle Prozesse, Einflüsse · mehr als Durchlaufzeit · in Euro vergleichbar · zeigt Prozessketten · bewertet Ziele · transparent {seite(227)}
+- **Hürden:** Misstrauen → kommunizieren · Akzeptanz dauert · Datensuche bindet Kapazität · Schnittstellen einbeziehen {seite(228)}
+- **Außerdem:** Just in Time, Lean Management {seite(229)}
+
+<PpsKanban title={<>Schieben oder ziehen {seite(230)} {seite(231)}</>} zentrale="Zentrale Produktionssteuerung" lager="Fertiglager"
+  stufen={['Rohmaterial','Bearbeitung','Endmontage']}
+  arten={[['PPS, planbezogen','Information mit dem Material, zentrale Eingriffe'],['Kanban, kundenauftragsbezogen','Bedarf rückwärts an Vorstufe, Selbststeuerung']]} />
+
+- **Simultaneous Engineering:** Phasen **überlappend** → Korrekturschleifen früh zwischen Nachbarphasen → Zeitgewinn, frühere Markteinführung {seite(232)}
+
+</Station>
+
+</section>
+<section id="zf-k5" className="qmh-sec">
+
+<Auftakt>
+
+## 5 · Qualitätstechniken
+
+<Zeitbudget min={41} />
+
+</Auftakt>
+
+<Station von={238} bis={241}>
+
+### Überblick und FMEA
+
+<Tafel art="register">
+
+| Qualität … {seite(238)} | Techniken {seite(239)} |
+|---|---|
+| **definieren** | QFD, Benchmarking, FMEA, Systemaudit |
+| **erzeugen** | Taguchi, Design of Experiments, Poka Yoke |
+| **kontrollieren** | Inspektion, Produktaudit, Systemaudit, Balanced Scorecard |
+| **Fehler erkennen** | Kundenbefragung, Fehlerbaum, Weibull, FMEA |
+
+</Tafel>
+
+- **FMEA** (Fehlermöglichkeits- und Einflussanalyse): Fehlermöglichkeit (7 M) → bewerten → Risiko beseitigen {seite(240)}
+- Erkennt Fehler **vor ihrer Entstehung**. **RPZ = B · A · E**, je 1 bis 10. RPZ 1 = kein, 1.000 = höchstes Risiko {seite(241)}
+
+</Station>
+
+<Station von={242} bis={248}>
+
+### FMEA bewerten und durchführen
+
+<Tafel art="register">
+
+| Punkte | B Bedeutung für Kunden {seite(242)} | A Auftreten, je Punkt ein Wert {seite(243)} |
+|---|---|---|
+| **1** | nicht wahrnehmbar | unwahrscheinlich, 0 |
+| **2–3** | unbedeutend | sehr gering, 1/20.000 · 1/10.000 |
+| **4–6** | mittelschwer, unzufrieden | gering, 1/2.000 · 1/1.000 · 1/200 |
+| **7–8** | schwer, verärgert | mäßig, 1/100 · 1/20 |
+| **9–10** | Sicherheit, Gesetz | hoch, 1/10 · 1/2 |
+
+</Tafel>
+
+- **E Entdeckung vor Auslieferung:** 1 hoch (> 99,99 %) · 2–5 mäßig (> 99,70 %) · 6–8 gering (≥ 98 %) · 9 sehr gering (≥ 90 %) · 10 kaum prüfbar (< 90 %) {seite(244)}
+- **Maßnahmen** ab RPZ 100 bis 150, je nach Ansatz {seite(244)}
+
+- **FMEA-Arten:** System (Fahrzeug) nach Produktkonzept, Entwicklung · Konstruktion (Achse) nach Unterlagen, Konstrukteure · Prozess (Schleifen) nach Produktionsplan, Produktionsplanung {seite(245)}
+
+- **Einfallstelle Stoßstange:** B = 6 (unzufrieden), A = 10 (Wanddicke), E = 10 (Zersägen nötig) → 6 · 10 · 10 = **600** {seite(246)}
+- Wandstärke ändern → A = 1 → 6 · 1 · 10 = **60** {seite(246)}
+- **Formblatt:** Fehler → Folge (B) → Ursache (A) → Überwachung (E) → RPZ → Maßnahme, Verantwortlicher, Termin → neue RPZ {seite(247)}
+- **Vorteile:** methodisch (systematisch) · technisch (Produkt besser, billiger) · organisatorisch (Austausch). **Nachteile:** hoher Aufwand, Nutzen schwer messbar, Routine {seite(248)}
+
+</Station>
+
+<Station von={249} bis={254}>
+
+### QFD · Kundenwunsch wird Technik
+
+<QfdSchritte title={<>Haus der Qualität mit sechs Schritten {seite(249)}</>} alles="ganzes Haus"
+  felder={['Korrelation der WIE',['WIE erfüllen?','Qualitätsmerkmale'],['WAS fordern','Kunden?','+ Gewicht 1 bis 10'],'Unterstützungsgrad WIE zu WAS',['WARUM','verbessern?','Kundenvergleich'],['WIE VIEL?','Zielwerte, technischer Vergleich'],'Wieviel? Wiegut?']} />
+
+- **1** Forderungen gewichten → **2** Merkmale ableiten → **3** Richtung, Schwierigkeit ergänzen {seite(250)}
+- **4** Wechselwirkungen prüfen, sonst anderer Lösungsansatz → **5** Leistungsvergleich mit Konkurrenz → **6** Review: Zielwerte, Kennzahlen ableiten {seite(251)}
+- **Computermaus:** Bedeutung = Summe (Gewicht · Beziehung), stark 9, mittel 3, schwach 1. Kraftaufwand: „leicht beweglich“ 8 · 9 + „klemmt nicht“ 5 · 3 = 72 + 15 = **87** {seite(252)}
+<Tafel art="rechnung">
+
+| Merkmal {seite(253)} | Punkte | gedruckt | gerechnet (Punkte / 241) | Schwierigkeit | Ziel {seite(254)} |
+|---|---|---|---|---|---|
+| Kraftaufwand | 87 | 49 % | 36 % | 9 | 345 Pa |
+| Tastendruck | 36 | 14 % | 15 % | 10 | 235 Pa |
+| zerlegbar | 18 | 7 % | 7 % | 1 | gleich |
+| Ergonomie | 40 | 16 % | 17 % | 1 | gleich |
+| Abmessung | 36 | 14 % | 15 % | 8 | Länge 10 cm |
+| verriegelter Ball | 24 | 10 % | 10 % | 1 | gleich |
+| **Summe** | 241 | 110 % | 100 % | – | – |
+
+</Tafel>
+
+- **Widerspruch:** Kraftaufwand im Text 31 %, im Haus 49 % {seite(254)}
+
+</Station>
+
+<Station von={255} bis={259}>
+
+### Benchmarking, Poka Yoke
+
+- **Vier Werke, gleicher Prozess:** Bestwert je Leistungsart = Best Practice, Abstand = Verbesserungspotenzial {seite(255)}
+
+<Tafel art="register">
+
+| Benchmarking {seite(256)} | vergleicht | Vorteil | Nachteil |
+|---|---|---|---|
+| **intern** | eigenes Unternehmen | Daten einfach | enger Blick |
+| **wettbewerbsorientiert** | Konkurrenten | klare Position | Daten schwierig |
+| **funktional** | keine Wettbewerber | neue Ideen | schwer übertragbar |
+| **allgemein** | gleiche Prozesse, andere Branche | direkt übertragbar | schwierige Form |
+
+</Tafel>
+
+- **Fehlhandlung → Fehlerart**: 0 = starke, X = gewisse Beziehung. Unaufmerksamkeit 0 bei 8 von 10 Arten, Vergesslichkeit bei 4. Weitere: Erfahrungsdefizit, Vorsatz {seite(257)}
+
+<PokaYoke title={<>Poka Yoke gegen unbeabsichtigte Fehler {seite(258)}</>} ja="ja" nein="nein"
+  felder={[['Fehler,','Ursache'],['menschlicher','Irrtum?'],['nur 100-%-','Prüfung hilft?'],['plötzlich?'],['fähig','Irrtum','beschreiben'],'nicht fähig, andere Methoden']} />
+
+- **Beispiele:** formcodierter Stecker, Tankeinfüllstutzen, Geldautomat (Karte) {seite(259)}
+
+</Station>
+
+<Station von={260} bis={263}>
+
+### Taguchi, Balanced Scorecard
+
+- **Taguchi:** Qualität = wenig Verlust nach Auslieferung {seite(260)}
+
+<Verlust title={<>Verlust schon innerhalb der Toleranz {seite(260)} {seite(261)}</>} merkmal={['UG','Zielwert','OG','Verlust']} namen={['bisher','Taguchi','Prozess A','Prozess B']} />
+
+- Gleiche Streubreite, A teurer als B, weil neben Zielwert. UG, OG = Grenzwerte {seite(261)}
+
+- **Robuster Prozess:** Prozessparameter im **flachen** Kennlinienbereich wählen → Zielgröße streut kaum {seite(262)}
+
+<Scorecard title={<>Balanced Scorecard {seite(263)}</>} felder={[['Vision und','Strategie'],['Finanzen','Auftreten bei Teilhabern?'],['Kunden','Auftreten bei Kunden?'],['Interne Geschäftsprozesse','Worin die Besten sein?'],['Lernen und Entwicklung','Wie Wachstum fördern?']]} />
+
+- Je Perspektive: Ziel → Kennzahl → Vorgabe → Maßnahme {seite(263)}
+
+</Station>
+
+</section>
+<section id="zf-k6" className="qmh-sec">
+
+<Auftakt>
+
+## 6 · Qualitätswerkzeuge
+
+<Zeitbudget min={45} />
+
+</Auftakt>
+
+<Station von={266} bis={271}>
+
+### Q7 und M7
+
+<Tafel art="register">
+
+| Werkzeuge | Namen |
+|---|---|
+| **Q7 erfassen** {seite(266)} | Fehlersammelliste, Histogramm, Qualitätsregelkarte |
+| **Q7 analysieren** {seite(270)} | Pareto, Korrelation, Brainstorming, Ursache-Wirkung |
+| **M7 managen** {seite(268)} | Affinität, Relation → Portfolio, Matrix, Baum → Netzplan, Problementscheidungsplan |
+
+</Tafel>
+
+- **Ursachen** erfassen, analysieren, visualisieren {seite(269)}
+- **Fehlersammelliste:** Strichliste: Fehlerart, Anzahl je Tag {seite(271)}
+
+</Station>
+
+<Station von={272} bis={276}>
+
+### Histogramm und Regelkarte
+
+- **Histogramm** = Häufigkeitsverteilung. Relativ: hᵢ = nᵢ / n. F(x) = alle hᵢ bis x aufsummiert {seite(272)}
+
+<KlassenBalken title={<>25 Durchmesser, Klassenbreite 0,1 mm {seite(273)}</>} achsen={['nᵢ','Klassenmitte in mm']} klassen={[['4,7','1'],['4,8','3'],['4,9','6'],['5,0','9'],['5,1','4'],['5,2','2']]} />
+
+- Klasse 5,0: absolut 9, relativ 9 / 25 = 0,36. F(4,9) = (1 + 3 + 6) / 25 = 0,40 {seite(273)}
+- **Normalverteilung:** Lage μ, Streuung σ. ±1σ (68,28 %) · ±1,96σ (95,00 %) · ±2,58σ (99,01 %) · ±3σ (99,73 %) {seite(274)}
+
+<QrkGrenzen title={<>Aufbau der Regelkarte {seite(275)} {seite(276)}</>} grenzen={['OTG (USL)','OEG (UCL)','OWG (UWL)','Mittelwert','UWG (LWL)','UEG (LCL)','UTG (LSL)']} sigma={['','+3σ','+2σ','','−2σ','−3σ','']} faelle={['Trend','Achtung','Instabilität']} />
+
+- O/U = upper/lower · **T**oleranz = specification · **E**ingriff = control · **W**arnung = warning {seite(276)}
+- Punkte = Mittelwerte, streuen enger als Einzelwerte. Einzelwert über OTG = Ausschuss {seite(275)}
+
+</Station>
+
+<Station von={277} bis={281}>
+
+### Regelkarten wählen und auswerten
+
+<Tafel art="register">
+
+| Merkmal {seite(277)} | Karte {seite(279)} |
+|---|---|
+| **zählbar** (fehlerhafte Einheiten, Fehler) | Shewhart: np, c, x (Stichprobe konstant) · p, u (nicht konstant) |
+| **messbar, sollwertorientiert** | Shewhart: Lage und Streuung |
+| – 3 bis 5 Teile | x̄/R: Mittelwert, Spannweite |
+| – 3 oder 5 | x̃/R: Median, Spannweite |
+| – über 10 | x̄/s: Mittelwert, Standardabweichung |
+| **messbar, toleranzorientiert** | Annahme-QRK: nur Lage |
+
+</Tafel>
+
+- σ der Stichprobenkenngröße: Warngrenzen ± 2σ (95,45 %) · Eingriffsgrenzen ± 3σ (99,73 %) {seite(278)}
+
+<Tafel art="register">
+
+| Frage | ja | nein |
+|---|---|---|
+| **1** Ungewöhnlich? Run (einseitige Folge), Trend {seite(280)} | ggf. eingreifen, dann 2 | 2 |
+| **2** Innerhalb Warngrenzen, nicht instabil? {seite(280)} | unter Kontrolle: freigeben, zyklisch prüfen | 3 |
+| **3** Warnbereich oder instabil? {seite(281)} | **Achtung:** Werte zwischen WG und EG · **Instabilität:** Zickzack OWG ↔ UWG. Freigeben, **sofort** neue Stichprobe | 4 |
+| **4** Außerhalb Eingriffsgrenze? {seite(281)} | eingreifen, Teile **100 % prüfen** | Start |
+
+</Tafel>
+
+</Station>
+
+<Station von={282} bis={284}>
+
+### Pareto und Ishikawa
+
+<KostenPareto title={<>Pareto: Fehlerkosten in %, gedruckte Werte {seite(282)}</>} arten={[['Kratzer','33,4'],['Montage','23,8'],['Drehknopf','18,1'],['Taste','8,7'],['Klebstoff','6,3'],['Schmutz','4,3'],['Schraube','3,0'],['Sonstige','2,4']]} stufen={['A bis 75,3 %','B bis 94,6 %','C bis 100 %']} />
+
+- Anzahl · Stückkosten → absteigend sortieren → aufsummieren. Zuerst A. Schmutz am häufigsten, aber billig: 32 · 2,82 = 90,24 € (gerechnet), gedruckt 90,30 {seite(282)}
+
+<Graeten title={<>Ishikawa, Fischgräten: Ursachen einer Wirkung {seite(283)}</>} oben={['Messung','Methode','Material']} unten={['Management','Mitwelt','Mensch','Maschine']} zweig={['Einzelursache','Nebenursache']} wirkung="Auswirkung" />
+
+- **Naturstein, Schnittverlauf:** Brainstorming → Gräten → Einflüsse einzeln untersuchen {seite(284)}
+
+</Station>
+
+<Station von={285} bis={291}>
+
+### M7: analysieren und lösen
+
+- **M7-Ablauf:** Datenanalyse → Lösungsfindung → Realisierung {seite(285)}
+- **Prognose Marktanteil −9 %:** Brainstorming: 15 Ursachen {seite(286)}
+- **Affinitätsdiagramm** ordnet zu Clustern: Kunden, Mitarbeiter, Lieferanten, **Fertigungsprozesse** (Hauptursache) {seite(287)}
+- **Relationsdiagramm** zählt Pfeile (hin / weg): Geschäftsleitung 0/5 = Hauptursache · neue Service-Software 6/0 = Hauptwirkung {seite(288)}
+
+<Portfolio title={<>Portfolio, Kreisgröße = Umsatz {seite(289)}</>} felder={['Questionmarks','Stars','Poor Dogs','Cash Cows']} achsen={['Marktwachstum','Marktanteil']} stufen={['hoch','niedrig']} />
+
+- Eigenes Produkt: 1 heute, 2 Ziel {seite(289)}
+- **Matrixdiagramm** verknüpft Dimensionen: je Zelle Stärke (schwach, mittel, stark) oder Verantwortung {seite(290)}
+- Dimensionen → Merkmale sammeln → Zellen bewerten. T und Y: drei, X: vier {seite(291)}
+
+</Station>
+
+<Station von={292} bis={297}>
+
+### M7: verzweigen und planen
+
+- **Baumdiagramm:** Problem → Ursachen → Unterursachen → Anlässe {seite(292)}
+- **Telefonausfall:** Netz oder Gerät → Gabelschalter, Anschlussleitung → Stecker gezogen {seite(293)}
+- **Netzplan:** Vorgänge → Dauer → Abhängigkeiten → Struktur → Knoten. FAZ/FEZ = frühester Anfang/Ende, SAZ/SEZ = spätester. FAZ = FEZ − Dauer, SAZ = SEZ − Dauer {seite(294)}
+
+<Knotennetz title={<>FAZ | Dauer | FEZ, kritischer Pfad blau {seite(295)}</>} knoten={[['1 Start','1 | 0 | 1'],['2 Doku sichten','2 | 14 | 16'],['3 Vor-Ort-Kontrolle','2 | 18 | 20'],['4 Prüfbericht','21 | 7 | 28'],['5 Ende','29 | 0 | 29']]} />
+
+- **Kritisch 1–3–4–5:** 18 + 7 = 25, über 2: 21. Vorgang 2 darf 4 Zeiteinheiten später enden (gerechnet) {seite(295)}
+- **Gesamtpuffer** = SAZ − FAZ. Druckzeiten ergeben überall 1. Rückwärts vom Ende 30 hat 2 aber 7 − 2 = 5, Widerspruch {seite(295)}
+- **Problementscheidungsplan** in der Planung: Ziel → Prozessschritte → Störungen → Gegenmaßnahmen, ausgewählt oder verworfen {seite(296)}
+- **Zusammenwirken:** Q7 → Affinität, Relation → Baum → Matrix-Daten-Analyse oder Matrixdiagramm → Entscheidungsbaum, Netzplan {seite(297)}
+
+</Station>
+
+</section>
+<section id="zf-k7" className="qmh-sec">
+
+<Auftakt>
+
+## 7 · Normen und QM-Systeme
+
+<Zeitbudget min={35} />
+
+</Auftakt>
+
+<Station von={300} bis={304}>
+
+### Normen
+
+- Normen standardisieren und stellen Forderungen {seite(300)}
+- **Normung** = gemeinschaftliche Vereinheitlichung zum Nutzen aller. **Norm** = Dokument, im **Konsens** erstellt, von anerkannter Institution angenommen {seite(301)}
+
+<Tafel art="register">
+
+| Einteilung | Gruppen |
+|---|---|
+| **Ebene** {seite(300)} | international, national, betrieblich, institutionell |
+| **Branche** {seite(300)} | neutral, spezifisch |
+| **Art** {seite(300)} | Rechts-, technische, Qualitätsnormen |
+| **Inhalt** {seite(303)} | Verständigung (Begriffe) · Verfahren (Abläufe) · Produkt (auch Dienstleistung) |
+
+</Tafel>
+
+- Normen = **Stand der Technik:** DIN deutsch, CEN/CENELEC europäisch, ISO international. Gegen Handelshemmnisse {seite(302)}
+- **Qualitätsnormen:** Begriffe, Statistik, QM-Verfahren und -Systeme, verwandte Gebiete, Zertifizierung {seite(304)}
+
+</Station>
+
+<Station von={305} bis={308}>
+
+### Regelwerke, Ausgaben laut Skript
+
+<Tafel art="register">
+
+| Gebiet | Regelwerk |
+|---|---|
+| **branchenneutral** {seite(305)} | ISO 9000:2005 Begriffe · 9001:2008 Anforderungen · 9004:2009 Leistungsverbesserung · 14001:2009 Umwelt |
+| **Auto** {seite(306)} | VDA 6.1 Systemaudit · 6.2 Dienstleistung · ISO/TR 16949 |
+| **Medizin** {seite(306)} | ISO 13485 · ISO/TR 14969 |
+| **Telekom, Luftfahrt** {seite(306)} | TL 9000 · AS/EN 9100 |
+| **eigene Regelwerke** {seite(307)} | Medizin: GMP Herstellung, GLP Labor, HACCP Gefahren, 90/385/EWG · Elektronik: IECQ/CECC · Kernkraft: KTA 1401 |
+| **Leitfäden** {seite(308)} | 10005 QM-Pläne · 10006 Projekte · 19011 Audits · VDI/DGQ 5500 TQM |
+
+</Tafel>
+
+<NurLesen title="Zuordnung im Skript">
+
+S. 307 führt HACCP unter Medizin und nennt 90/385/EWG „Medizinproduktegesetz (MPG)“. Eigene Einordnung: HACCP stammt aus der Lebensmittelbranche, 90/385/EWG ist eine EU-Richtlinie, das MPG ein deutsches Gesetz.
+
+</NurLesen>
+
+</Station>
+
+<Station von={309} bis={315}>
+
+### QM-System aufbauen
+
+- Normen, Business Excellence, TQM, CAQ → **QM-System**. Plus Umwelt-, Risiko-, Facilitymanagement → Teil des **integrierten Managementsystems** {seite(309)}
+- **Reifegrad steigt:** Qualitätskontrolle (1900) → Qualitätssicherung (1960) → QM-Systeme → TQM → integriert (2000) {seite(310)}
+- **Haus:** Dach Qualitätspolitik · Mitte Aufbau-, Ablauforganisation · Fundament Personal, Finanzen, Infrastruktur, Arbeitsumgebung {seite(311)}
+- **Neun Einführungsphasen:** 1 Vorbereitung → 2 Ziele → 3 Istaufnahme → 4 Abweichungsanalyse (Soll/Ist) → 5 Festlegung (QM-Handbuch) → 6 Umsetzung → 7 Validierung (internes Audit) → 8 Zertifizierungsvorbereitung → 9 Zertifizierung {seite(312)}
+
+<IsoModell title={<>Prozessorientiertes QM-System {seite(313)}</>} oben="Ständige Verbesserung" kreis={['Verantwortung der Leitung','Ressourcen','Produktrealisierung','Messen, Analyse']} partei={[['Interessierte','Parteien:','Forderungen'],['Interessierte','Parteien:','Zufriedenheit']]} fluss={['Eingabe','Produkt']} />
+
+- **Normenfamilie:** 9000 · 9001 · 9004 · 19011 (Rollen siehe Regelwerke) {seite(314)}
+- **ISO 9001:2008:** 0 Einleitung · 1 Anwendungsbereich · 2 Verweisungen · 3 Begriffe · **4 QM-System · 5 Leitung · 6 Ressourcen · 7 Produktrealisierung · 8 Messung, Analyse, Verbesserung**. Zertifikat: 4 bis 8 nachweisen {seite(315)}
+
+</Station>
+
+<Station von={316} bis={319}>
+
+### Dokumentation und Audit
+
+<DokuStufen title={<>Dokumente und Geltungsbereich {seite(316)}</>} stufen={[['QM-','Handbuch'],['Prozess- und','Verfahrensanweisungen'],['Arbeits- und','Prüfanweisungen']]} bereich={['ganze Organisation','Abteilung','einzelne Tätigkeit']} fahne={['Qualitätspolitik,','Qualitätsziele']} richtung={[['extern','geeignet'],['mehr','Details']]} />
+
+- **Audit** = systematischer, **unabhängiger**, dokumentierter Prozess: Nachweise objektiv an Auditkriterien messen. Pflicht nach ISO 9001 {seite(317)}
+- **Was?** Prozess (Produktionsstraße) · Produkt (Materialprüfstelle) · System (ganzes QM-System) {seite(318)}
+- **Wer?** first party: intern, eigene Auditoren · second party: extern beim Lieferanten · third party: extern durch Zertifizierungsstelle {seite(319)}
+
+</Station>
+
+<Station von={320} bis={322}>
+
+### Audit und Zertifikat
+
+- **Vorbereiten:** Auditplan erstellen → freigeben → Bereiche informieren → Frageliste {seite(320)}
+- **Durchführen:** Einführungsgespräch → Nachweise sammeln → Konsens, Abschlussgespräch {seite(320)}
+- **Nachbereiten:** Bericht → KVP-Maßnahmen verabschieden → überwachen → bei Bedarf Nachaudit → neuer Auditplan {seite(320)}
+
+<Zertifizierung title={<>Weg zum Zertifikat {seite(321)}</>} felder={[['Erstinformation,','Vertrag'],['Systemanalyse:','Dokumente'],['Zertifizierung','weiterführen?'],['Voraudit:','Kurzbericht'],['Zertifizierungs-','audit, Korrektur'],'Zertifikat']} direkt="oder direkt" />
+
+- **3 Jahre gültig:** 07/2007 Zertifizierung → jährlich Überwachung → 07/2010 Wiederholung. Jeden Januar internes Audit {seite(322)}
+
+</Station>
+
+<Station von={323} bis={327}>
+
+### TQM und Business Excellence
+
+- **TQM** = Führungsmethode mit **allen** Mitgliedern: zufriedene Kunden → langfristiger Erfolg, Nutzen für Gesellschaft {seite(323)}
+- **EFQM-Grundsätze:** ausgewogene Ergebnisse · Kundennutzen · Vision, Integrität · Prozesse · Mitarbeiter · Innovation · Partnerschaften · nachhaltige Zukunft {seite(324)}
+
+<EfqmModell title={<>EFQM-Modell 2014 {seite(325)}</>} kopf={['Befähiger, je 10 %','Ergebnisse']} kriterien={[['1','Führung'],['2 Mitarbeiter'],['3 Strategie'],['4 Partner,','Ressourcen'],['5','Prozesse,','Produkte,','Dienst-','leistungen'],['6 Mitarbeiter','10 %'],['7 Kunden','15 %'],['8 Gesellschaft','10 %'],['9','Schlüssel-','ergebnisse','15 %']]} lernen="Lernen, Kreativität, Innovation, Agilität" />
+
+- **RADAR:** Results (angestrebte Ergebnisse) → Approach (Vorgehen) → Deployment (überall umsetzen) → Assessment, Review (messen, lernen) {seite(326)}
+- **Preise:** Ludwig-Erhard (deutsch) · Deming (Japan, 1951) · Malcolm Baldrige (USA, 1987) {seite(327)}
 
 </Station>
 

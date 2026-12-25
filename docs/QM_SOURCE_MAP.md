@@ -31,11 +31,13 @@ Die Kapitelnummern in älteren Quellenbelegen bezeichnen die Originalgliederung 
 
 Builder-, Fidelity- und Quality-Prüfungen stehen unter `docs/qm/`. Diagramme, Schemata, Tabellen und Formeln werden nativ nachgebaut; Originalbilder nur für Fotos und Software-Screenshots. Quiz-/Klausurdateien erfüllen den Bundle-Vertrag; zusätzliche Prüfungsinhalte sind nicht Teil dieses Gesamtansichtsauftrags.
 
-## Zusammenfassung, Teilstand Kapitel 1–3 (25.12.2026)
+## Zusammenfassung, Kapitel 1–7 (25.12.2026)
 
-`zusammenfassung.mdx` ergänzt den Hefteintrag um eine knappe Fassung zum Abschreiben, in der jede Inhaltsseite mindestens eine belegte Aussage hat. Bisher sind die PDF-Seiten 1–193 und die Arbeitsblätter AB1–AB7 bearbeitet (176 Inhaltsseiten). **Kapitel 4–7 (PDF-Seiten 194–327) fehlen noch.**
+`zusammenfassung.mdx` ergänzt den Hefteintrag um eine knappe Fassung zum Abschreiben, in der jede Inhaltsseite mindestens eine belegte Aussage hat. Bearbeitet sind die PDF-Seiten 1–327 und die Arbeitsblätter AB1–AB7, zusammen 297 Inhaltsseiten und rund 388 Minuten.
 
-Der Seitenplan `docs/qm/zusammenfassung-seiten.json` führt alle 334 Seiten, ausgefüllt ist er nur für Kapitel 1–3. `node tools/check-zusammenfassung.mjs --kapitel 1` (ebenso 2 und 3) prüft Abdeckung und Zeitbudget. Ohne `--kapitel` meldet das Skript bis zur Fertigstellung die fehlenden Kapitel.
+Der Seitenplan `docs/qm/zusammenfassung-seiten.json` führt alle 334 Seiten mit Stufe, Kernaussage und Nachweisen. `node tools/check-zusammenfassung.mjs` prüft Abdeckung und Zeitbudget, mit `--kapitel 4` nur ein Kapitel.
+
+Im Text benannte Widersprüche in Kapitel 4–7: Störungskosten S. 222/223 (3.678,75 € gegen 3.684,20 €), Prozentwerte im QFD-Beispiel S. 252–254, Fehlerkosten Schmutz im Pareto S. 282 (90,30 € gegen 90,24 €), Puffer im Netzplan S. 295 sowie HACCP und 90/385/EWG auf S. 307. Die Normausgaben auf S. 305–308 sind der Stand des Skripts.
 
 ## Web-Downloads
 

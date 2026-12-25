@@ -18,6 +18,11 @@
 #zf-k1 h4 { padding-bottom: 0.45rem; border-bottom: 4px double var(--ton); }
 #zf-k2 h4 { padding: 0.5rem 0.9rem; background: var(--ton-matt); border-radius: var(--radius-sm); }
 #zf-k3 h4 { width: fit-content; max-width: 100%; padding: 0.5rem 2.2rem 0.5rem 1rem; background: var(--ton-matt); clip-path: polygon(0 0, calc(100% - 1.1rem) 0, 100% 50%, calc(100% - 1.1rem) 100%, 0 100%); }
+#zf-k4 h4 { padding-top: 0.9rem; border-top: 2px dashed var(--ton); }
+#zf-k5 h4 { padding: 0.45rem 0; border-bottom: 2px solid var(--ton); color: var(--ton-text); font-size: 1.45rem; }
+#zf-k6 h4 { padding: 0.35rem 0; border-top: 1px solid var(--color-border-strong); border-bottom: 1px solid var(--color-border-strong); box-shadow: 0 3px 0 var(--color-bg-card), 0 4px 0 var(--ton); }
+#zf-k7 h4 { display: flex; align-items: center; justify-content: center; gap: 1rem; text-align: center; font-weight: 600; }
+#zf-k7 h4::before, #zf-k7 h4::after { content: ''; flex: 1 1 1rem; height: 1px; background: var(--color-border-strong); }
 
 .zf-station .qmh-doppel { align-items: start; }
 

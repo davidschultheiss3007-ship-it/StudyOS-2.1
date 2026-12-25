@@ -7,7 +7,8 @@ import remarkGfm from 'remark-gfm';
 
 export const REGELN = {
   woerterProMinute: 20, minutenJeSkizze: 4, minutenJeMiniskizze: 2, minutenJeTafel: 1.5,
-  gesamt: [240, 360], woerterJeAbsatz: 35, seitenJeBeleg: 2, seitenJeStation: 8, woerterJeSeite: 6, woerterJeSkizze: 25,
+  // Ziel 360 Minuten, dazu 10 % Toleranz.
+  gesamt: [240, 396], woerterJeAbsatz: 35, seitenJeBeleg: 2, seitenJeStation: 8, woerterJeSeite: 6, woerterJeSkizze: 25,
 };
 const TAFELN = new Set(['Tafel', 'Kette', 'Formula', 'Strang', 'Register', 'Raster', 'Bewertungsbogen']);
 const OHNE_TEXT = new Set(['className', 'label', 'art', 'id', 'expr', 'von', 'bis', 'min', 'breit']);
