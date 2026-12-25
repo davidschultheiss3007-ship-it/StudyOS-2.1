@@ -17,7 +17,7 @@
 | Corporate Financial Management | `src/modules/semester-5/corporate-financial-management/topics/` | 98 | 4 Trainings | 15 Topics bis Kapitel 6 einschließlich Risikomanagement. Siehe `docs/CFM_SOURCE_MAP.md`. |
 | Industrieökonomik | `src/modules/semester-5/industrieoekonomik/topics/` | 38 | Prüfungsform nicht belegt | 9 Vorlesungsteile bis Folie 239, Vertiefungen 1–8. Siehe `docs/IOEK_SOURCE_MAP.md`. |
 | Multidimensional Leadership | `src/modules/semester-5/multidimensional-leadership/topics/` | 65 | 3 Probe-Cases | 16 Topics mit Prüfungsvorbereitung, Controllingvertiefungen, Teamarbeiten und Selbsttest |
-| Qualitätsmanagement | `src/modules/semester-5/qualitaetsmanagement/topics/` | 61 | 2 Trainings | 7 Kapitel plus Gesamtansicht und eigener Hefteintrag ohne Fortschritts-ID |
+| Qualitätsmanagement | `src/modules/semester-5/qualitaetsmanagement/topics/` | 61 | 2 Trainings | 7 Kapitel plus Gesamtansicht und eigener Hefteintrag ohne Fortschritts-ID; Zusammenfassung als Teilstand (Kapitel 1–3, S. 1–193 und AB1–AB7) |
 | Wirtschaftsrecht | `src/modules/semester-5/wirtschaftsrecht/topics/` | 105 | 2 Trainings | 9 Vorlesungen, Gesetzessammlung mit Suche und Gesamtansicht |
 
 Der Bestand umfasst 70 Topics, 442 Lernfragen und 11 Trainings. Je Modul stehen die Fragen in `questions.js` und die Trainings in `exams.js`. Die Bestandsprüfung ist in `docs/SEMESTER_5_AUDIT.md` dokumentiert.

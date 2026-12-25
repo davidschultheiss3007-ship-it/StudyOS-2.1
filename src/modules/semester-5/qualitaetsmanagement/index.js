@@ -4,6 +4,7 @@ import { questions } from './questions.js';
 import { exams } from './exams.js';
 
 import Notebook from './hefteintrag.mdx';
+import Summary from './zusammenfassung.mdx';
 import { meta as overview } from './topics/00-qm-gesamtansicht.js';
 
 // The third field keeps existing notebook bookmarks usable.
@@ -20,5 +21,11 @@ const notebookSections = [
   ['systeme', 'QM-Systeme', ['system']],
 ];
 
+const summarySections = [
+  ['zf-k1', 'Bedeutung und Eigenschaften'],
+  ['zf-k2', 'Prinzip des QM'],
+  ['zf-k3', 'Prozesse'],
+];
+
 // Supplementary reading stays outside the list of completable topics.
-export const bundle = { module: { ...module, Notebook, notebookSections, overviewId: overview.id }, topics, questions, exams };
+export const bundle = { module: { ...module, Notebook, notebookSections, Summary, summarySections, overviewId: overview.id }, topics, questions, exams };

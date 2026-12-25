@@ -1,0 +1,747 @@
+import { NurLesen, Zeitbudget } from '@/components/learning/notebook/NotebookParts.jsx'
+import { Auftakt, Doppel, Tafel, Kette } from './heft/HeftParts.jsx'
+import {
+  QtkDreieck, Zehnerregel, KanoModell, Messabweichungen, Badewanne, Pruefdynamik, Turtle, Regelkreis,
+} from './heft/Figuren.jsx'
+import {
+  Absatzknick, Interessen, SiebenM, FuehrungsKette,
+  FehlerKosten, Lenkung, Kundenanfrage, Angebotsphase, Eingriff,
+} from './zusammenfassung/Figuren.jsx'
+import { KostenPreisRendite, Pruefmittel, Auditfluss, Schwimmbahn } from './zusammenfassung/heftgross/Figuren.jsx'
+import { Seite, Station } from './zusammenfassung/Bausteine.jsx'
+
+export const seite = (...p) => <Seite p={p} />
+
+<section id="zf-k1" className="qmh-sec">
+
+<NurLesen title="So gehst du im Skript mit">
+
+Die Zusammenfassung umfasst bisher **S. 1–193** und die Arbeitsblätter. Die Seitenzahlen sind **PDF-Seiten**, die Folie steht am Stationskopf. Ohne Eintrag bleiben Titel, Agenden, Organisation, Arbeitsaufträge und eine Dublette: S. 1–4, 6–9, 14, 35, 44–45, 61, 78–79, 109–110, 121–122, 151, 166, 174–175 und das leere Arbeitsblatt AB2.
+
+</NurLesen>
+
+<Auftakt>
+
+## 1 · Bedeutung und Eigenschaften der Qualität
+
+<Zeitbudget min={109} />
+
+</Auftakt>
+
+<Station von={5} bis={17}>
+
+### Klausur und Erfolgsfaktor
+
+- **Klausur:** 90 Minuten, Freitext, keine Hilfsmittel, 100 % der Note {seite(5)}
+- Qualität macht wettbewerbsfähig: **Kunde, Image, Markterfolg, Gewinn** {seite(10)}
+- An Markt, Kunde, Allgemeinheit ausrichten → mehr Output, weniger Input {seite(11)}
+
+<QtkDreieck title={<>Qualität, Zeit, Kosten → Flexibilität = Erfolg {seite(12)}</>} />
+
+<Tafel art="matrix">
+
+| Gesunken? Befragte in % | ja | nein | unbekannt |
+|---|---|---|---|
+| **Fehlerverhütungskosten** {seite(13)} | 29 | 42 | 29 |
+| **Prüfkosten** {seite(15)} | 24 | 57 | 19 |
+| **Fehlerkosten** {seite(16)} | 51 | 26 | 23 |
+| **Durchlaufzeit** {seite(17)} | 32 | 52 | 16 |
+
+</Tafel>
+
+</Station>
+
+<Station von={18} bis={24}>
+
+### Risiko Nichtqualität
+
+- **Karikatur:** Gleise treffen sich nicht = Risiko durch fehlende Abstimmung {seite(18)}
+- **Erfolgsfaktoren F&E:** Leistung, Zeit, Kosten, Qualität. Opel: Astra Brandgefahr, 700 Mio. DM Reklamationsverlust (1996). Mängel auch bei Audi, Mercedes, VW, Smart {seite(19)}
+
+<Tafel art="register">
+
+| Audi USA 1985–86 | Befund |
+|---|---|
+| **Problem** {seite(20)} | Auto fährt „von selbst“ an, tödlicher Unfall |
+| **Analyse** {seite(20)} | kein technischer Defekt, Pedale verwechselt |
+| **Maßnahmen** {seite(21)} | Sperre „Shift Lock“ · 130.000 Nachrüstungen, 80 Mio. $ Werbung, Rabatte |
+
+</Tafel>
+
+<Absatzknick title={<>Misstrauen → Imageverlust → weniger Autos {seite(22)}</>} werte={[['1985','74.000'],['1990','21.100'],['1994','12.600'],['1996','27.400'],['2002','85.700']]} />
+
+- **Produkthaftung:** defektes Teil → Unfall → Produzent haftet {seite(23)} · USA, z. B. je 1,2 Mrd. $ bei Toyota und GM {seite(24)}
+
+</Station>
+
+<Station von={25} bis={28}>
+
+### Unvollständiges Pflichtenheft
+
+<Tafel art="register">
+
+| Fall | Ursache | Folge |
+|---|---|---|
+| **A-Klasse** kippt beim Ausweichen {seite(25)} | Elchtest fehlt im Lastenheft, kurze Erprobung, enge Kosten, alte Hinterachse {seite(27)} | Umrüstung, Serien-ESP, geschätzt 600–800 Mio. € Schaden, Imageverlust {seite(26)} |
+| **Lufthansa** {seite(28)} | Update fehlerhaft. Testsystem: Praxis abbildbar? Viele Variablen | 8 Stunden Ausfall, 6.000 Gäste betroffen, 60 Flüge gestrichen |
+
+</Tafel>
+
+</Station>
+
+<Station von={29} bis={36}>
+
+### Geschichte, Markt, Interessen
+
+- **Codex Hammurabi:** Einsturz tötet Bauherrn → Baumeister wird getötet. Sachschaden → ersetzen {seite(29)}
+- **Zünfte** prüfen Feingehalt unangemeldet {seite(30)}
+- **Krupp 1879:** bestes Material, beste Methode. Ausführung und Kontrolle getrennt {seite(31)}
+- **Bosch:** Nur das Beste trägt den Namen {seite(32)}
+- **Ziele der Gesellschaft:** Versorgung (1945, Grundbedürfnisse) → Wachstum (Wohlstand) → Qualität (Umwelt) → Globalisierung (2010, Klima, Wissen) {seite(33)}
+
+<Tafel art="gegenueber">
+
+| {seite(34)} | Herstellermarkt 1960 | Kundenmarkt 1980 |
+|---|---|---|
+| Lage | Mangel | Überangebot |
+| Kauf nach | Erhältlichkeit | Funktion, Qualität, Prestige |
+| Strategie | Produktion optimieren | Kundenwunsch erfüllen |
+| Vorrang | Stückzahl | Innovation, Zuverlässigkeit |
+
+</Tafel>
+
+<Interessen title={<>Interessen abstimmen {seite(36)}</>} kunde="Haltbarkeit, Service" produzent="Marktakzeptanz, wenig Haftung" allgemein="Sicherheit, Umwelt" />
+
+</Station>
+
+<Station von={37} bis={40}>
+
+### Kosten, Preis, Rendite
+
+<KostenPreisRendite title={<>Zusammenhänge, keine Beweise {seite(37)} {seite(38)} {seite(39)}</>}
+  achsen={[['Kosten','Marktanteil %'],['Preis','Qualität'],['Rendite','Qualität']]}
+  kosten={[['bis 25','104','104'],['25–60','103','102'],['über 60','101','100']]}
+  serien={['hohe Qualität','sonst']}
+  preis={[['5 schlecht','100'],['1 gut','109']]}
+  rendite={[['ROI','13','31'],['ROS','7','12']]}
+  niveau={['niedrig','hoch']} />
+
+- Hohe Qualität höchstens 1 Punkt teurer. Folientitel sagt „Material“ statt Marktanteil {seite(37)}
+- **ROS** = Umsatzrendite, **ROI** = Kapitalrendite {seite(39)}
+
+- **Wirkung** kurzfristig: Reklamation, Garantie, Nacharbeit, Rückruf → mittelfristig: Produkthaftung, Rentabilität, Preisniveau → langfristig: Image, Marktanteil, Kundenloyalität {seite(40)}
+
+</Station>
+
+<Station von={41} bis={43}>
+
+### Zehnerregel und Erfolgsfaktoren
+
+<Zehnerregel title={<>Zehnerregel: Kosten je Fehler {seite(41)}</>} stufen={[
+  {f:'0,1',k:'Beratung'},{f:'1',k:'Design'},{f:'10',k:'Realisierung'},{f:'100',k:'Übergabe'},{f:'1.000',k:'Kunde'},
+]} />
+
+- **Global:** Qualität ↔ Sicherheit, Klima, Ressourcen, Lebensniveau {seite(42)}
+- **Erfolgsfaktoren:** 1. Produktqualität 24 % · 2. Mitarbeiterqualität 19 % · 3. Kundenorientierung 16 % {seite(43)}
+
+</Station>
+
+<Station von={46} bis={50}>
+
+### Qualität
+
+- **Zugänge:** Forderungen, Eigenschaften, Einflussfaktoren, Messbarkeit {seite(46)}
+- **Qualität = Grad, in dem ein Satz inhärenter Merkmale alle Anforderungen erfüllt** (ISO 9000:2005) {seite(47)}
+- Inhärent = innewohnend · Anforderung = festgelegt, vorausgesetzt oder verpflichtend {seite(47)}
+- 62 % der Unternehmen meinen damit Kundenzufriedenheit {seite(48)}
+
+<Tafel art="register">
+
+| Garvin {seite(49)} | Qualität ist | Beispiel |
+|---|---|---|
+| **transzendent** | gefühlte Vollendung | Empfinden |
+| **produktbezogen** | messbare Eigenschaft | Edelmetall im Ring |
+| **kundenbezogen** | was der Kunde wahrnimmt | Verbrauch |
+| **wertbezogen** | Nutzen zu Preis | 3-Liter-Auto zu teuer |
+| **produktionsbezogen** | technisches Hilfsmerkmal für andere Merkmale | Rollwiderstand beeinflusst Verbrauch |
+
+</Tafel>
+
+- **Taguchi:** Jede Abweichung vom Sollwert = finanzieller Verlust der Gesellschaft {seite(50)}
+
+</Station>
+
+<Station von={51} bis={58}>
+
+### Merkmal, Urteil, Forderung
+
+- **Merkmal → Urteil:** Blutdruck 120/80 mm Hg → normal {seite(51)} · Oberfläche rau → zufriedenstellend {seite(53)}
+- Qualität ist **keine physikalische Größe**: Geschmack, Liefertreue {seite(52)}
+- **hart** = messbar (Länge, Spannung) · **weich** = kaum eingrenzbar (Schönheit, Verhalten) {seite(54)}
+
+<Tafel art="register">
+
+| Sicht | fordert | mündet in |
+|---|---|---|
+| **Allgemeinheit** {seite(55)} | Gesetze, Soziales, Umwelt | Qualitätspolitik |
+| **Kunde** {seite(56)} | Bedürfnisse, Preis und Leistung | Produktqualität, Prozessqualität, Systemqualität |
+| **Unternehmen** {seite(57)} | Ziele, Produktionsfaktoren | fähig, sicher, wirtschaftlich produzieren |
+
+</Tafel>
+
+<KanoModell title={<>Kano-Modell {seite(58)}</>} />
+
+- **Leistung** = ausgesprochen. Mit der Zeit wird **Begeisterung** zur **Basis** {seite(58)}
+
+</Station>
+
+<Station von={59} bis={62}>
+
+### Wo entsteht Qualität?
+
+- In allen Abteilungen: Entwurf → Einkauf → Fertigung → Prüfung → Versand → Service {seite(59)}
+- **Zugverspätung:** eine Störung, viele mögliche Einflüsse {seite(60)}
+
+<SiebenM title={<>Sieben Einflussfaktoren {seite(62)}</>} namen={['Mensch','Management','Methode','Mitwelt','Messbarkeit','Material','Maschine']} />
+
+</Station>
+
+<Station von={63} bis={70}>
+
+### Mensch: Ausgangslage
+
+<Tafel art="register">
+
+| Thema | Aussage |
+|---|---|
+| **Verlust** {seite(63)} | 85 von 220 Arbeitstagen ungenutzt, vor allem wegen Planung, Motivation |
+| **Gallup 2015** {seite(64)} | hohe Bindung 16 %, geringe 68 %, keine 16 % |
+| **Großbritannien** {seite(66)} | Dienstleistung 78,9 %, Industrie nur 20,5 % |
+| **Wandel** {seite(65)} **fordert** {seite(67)} | Globalisierung, neue Technik, Komplexität → Wissen, Flexibilität, Ergebnisse unter Zeitdruck |
+| **Mitarbeiter im Zentrum** {seite(68)} | zwischen Geschäftsleitung, Strukturen, Technologie |
+| **Mitarbeiter wünschen** {seite(69)} | Privatleben, Freude, Sicherheit, Lohn, gute Kollegen |
+| **Veränderung** {seite(70)} | häufigster Grund: hohe Prozesskosten |
+
+</Tafel>
+
+</Station>
+
+<Station von={71} bis={77}>
+
+### Führung wirkt
+
+- **Human Relations:** soziale Bedürfnisse beachten → zufriedener → mehr Qualität, Produktivität. Misstrauen bremst {seite(71)}
+- **Fusion:** Kultur, Führung → Kommunikation, Beziehungen → Lernen → Einstellungen → Veränderungsbereitschaft {seite(72)}
+- Betriebsmittel systematisch steuern, Menschen auch mit Intuition {seite(73)}
+- Der Mensch verbindet **interne** (Prozesse, Produkte) und **externe** Qualität (Kunde, Zulieferer) {seite(74)}
+
+<FuehrungsKette title={<>Korrelation, kein Beweis {seite(75)} {seite(76)} {seite(77)}</>} felder={[['Führung','fördert, organisiert'],['Politik','Leitbild, Innovationsklima'],['Mitarbeiter','Motivation, Aktivität'],['Prozess','Durchlaufzeit, Fehlerhäufigkeit']]} />
+
+- Mitarbeiter brauchen Rat der Vorgesetzten {seite(76)}
+
+</Station>
+
+<Station von={80} bis={86}>
+
+### Führung und Erfolg
+
+<Tafel art="register">
+
+| Frage | Befund |
+|---|---|
+| **Zufriedenheit** {seite(80)} | ↔ Fehlerquote, nur bei Personalverantwortung |
+| **Produktqualität** {seite(81)} | stärkster Bezug: Verantwortungsbewusstsein |
+| **Arbeitsproduktivität** {seite(82)} | stärkster Bezug: faire Führung |
+| **Vorsprung** {seite(83)} | Erfolgreiche: +79 % Umsatz durch neue Produkte |
+| **Führungsstil** {seite(84)} | Erfolgreiche geben Freiraum. Partizipation 1,9 statt 1,1 |
+| **Investition** {seite(85)} | hoch in Fachkompetenz 21 %, Führungskompetenz 5 % |
+
+</Tafel>
+
+- **Leitkriterien:** Coaching · Ziele · aktive Qualitätspolitik · Unternehmenskultur · Humanfaktor lenken {seite(86)}
+
+</Station>
+
+<Station von={87} bis={94}>
+
+### Maschine, Material, Methode
+
+- **Maschine** = verbundene Teile, mindestens eines beweglich {seite(87)}
+
+- **Antriebsmaschine:** Energie → Bewegung (Dampfturbine) · **Arbeitsmaschine:** Bewegung → andere Energie (Pumpe) · Wirkungsgrad = Qualitätsmerkmal {seite(88)}
+- **Auswahl:** Eignung, Forderungen, Sicherheit, sozialverträglich, umweltverträglich {seite(89)}
+- **Material, ICE 3:** Radsatzwelle bricht. Stahl hochfest, kerbempfindlich {seite(90)}
+- **Mögliche Ursachen:** Werkstoff, Abmessung, Kerbwirkung, Berechnung, Beanspruchung {seite(91)}
+
+- **Methode** = planmäßiges, folgerichtiges Vorgehen zum Ziel {seite(92)}
+
+<Tafel art="register">
+
+| Methoden {seite(93)} | Vorgehen |
+|---|---|
+| **konventionell** | Literatur, Analyse, Messung, Analogie |
+| **intuitiv** | Brainstorming, 635, Delphi |
+| **diskursiv** | morphologischer Kasten, Kataloge |
+
+</Tafel>
+
+- **Undichtes Rohr:** messen und Analogie suchen (konventionell) oder in Grundfunktionen zerlegen (diskursiv) {seite(94)}
+
+</Station>
+
+<Station von={95} bis={99}>
+
+### Messen
+
+- Messgröße mit Vergleichsgröße (1 A) vergleichen → Messwert (0,1 A) {seite(95)}
+- **Messergebnis:** unberichtigt = Rohwert · berichtigt = um bekannte systematische Abweichung korrigiert · vollständig = berichtigter Mittelwert ± Unsicherheit {seite(96)}
+- **Ursache:** systematisch = erfasst · zufällig = nicht erfasst · grob = vermeidbar {seite(97)}
+
+<Messabweichungen title={<>Wahrer Wert, Mittelwert, Streuung s {seite(98)}</>} />
+
+<Formula title={<>Vollständiges Messergebnis {seite(99)}</>} expr="M=\bar{x}-u_s\pm u_x" legend={[
+  {sym:'\\bar{x}',desc:'Mittelwert'},
+  {sym:'u_s',desc:'bekannte systematische Abweichung'},
+  {sym:'u_x',desc:'Messunsicherheit'},
+]} />
+
+</Station>
+
+<Station von={100} bis={104}>
+
+### Management
+
+- **Personal:** Top, Upper, Middle, Lower · **Führungsaufgaben:** Ressourcen, Produkt, Personal, Qualität {seite(100)}
+- Leitung beschließt **TQM**: Qualität auf allen Ebenen {seite(101)}
+
+<Kette label="Strategisches Management" steps={[{t:'Zielplanung'},{t:'Analyse'},{t:'Entwicklung'},{t:'Bewertung, Auswahl'},{t:'Implementierung'},{t:'Kontrolle'}]} />
+
+- **Strategisch** = mittlere Ebene, macht aus Leitsätzen Pläne {seite(102)}
+- TQM-Abteilung sucht Defizite → startet Projekte {seite(103)}
+- **Operativ** = unterste Ebene. Prozessteams verbessern eigenverantwortlich {seite(104)}
+
+</Station>
+
+<Station von={105} bis={108}>
+
+### Mitwelt
+
+<Tafel art="register">
+
+| Ast {seite(105)} | Beispiel |
+|---|---|
+| **Kommunikation · Umwelt** | Gesetze · Emissionen |
+| **Messeinflüsse · Arbeitsumgebung** | Temperatur · Beleuchtung |
+| **Benchmark · Ökonomie** | Innovation · Rohstoffe |
+
+</Tafel>
+
+- **Vulkan 2010:** Asche gefährdet Sicherheit → Luftraum gesperrt {seite(106)}
+- Partikel beschädigen Schaufeln, schmelzen bei bis 2.000 °C → Ausfall möglich {seite(107)}
+- **Triebwerk:** Luft → Fan → Kompressor → Brennkammer → Turbine → Abgas {seite(108)}
+
+</Station>
+
+<Station von={111} bis={118}>
+
+### Qualität bewerten
+
+- **Bewertungssegmente:** Produkt (messen) · Prozess (Kennzahlen) · System · Management (Wirksamkeit) {seite(111)}
+- **hart:** messen → prüfen → gewichten · **weich:** Skala 1–10 → gewichten. Gesamt = Summe {seite(112)}
+
+<Tafel art="formular">
+
+| Größe | Gewicht {seite(113)} | Formel (Faktoren = Standardwerte) |
+|---|---|---|
+| **QZ1 Serie** {seite(114)} | 0,5 | 100 − S · Mängelrügen / Lieferungen · S = 2.000, alle Fehler |
+| **QZ2 ppm** {seite(115)} {seite(116)} | 0,3 | ppm = beanstandete / gesamte Menge · 1.000.000 → 100 − E · B · ppm / 1.000 · E = 1, B = 4, nur berechtigte |
+| **QZ3 Zertifikat** {seite(117)} | 0,1 | TS 16949, VDA 6.1, AVSQ94 = 100 (ohne AVSQ94 = 80) · ISO 9000:2005 + ISO 14001 oder EMAS = 90 · ISO 9001:2008 = 70 · VDA 6.3 = 60 · Kundenaudit = 30 · fehlt, abgelaufen = 1 · unbewertet = 0 |
+| **QZ4 Muster** {seite(118)} | 0,1 | 100 − M · Rügen / Prüflose · M = 1.000 |
+| **Logistik** {seite(118)} | – | pünktliche / alle Lieferungen · 100 |
+
+</Tafel>
+
+</Station>
+
+<Station von={119} bis={120}>
+
+### Vom Punktwert zur Klasse
+
+- **Gesamt** = 0,65 · Qualität + 0,35 · Logistik {seite(119)}
+- **A** ab 90 grün · **AB** ab 80 gelb · **B** ab 60 rot · **C** unter 60 schwarz {seite(119)}
+
+<Tafel art="rechnung">
+
+| Achslagerwerk {seite(120)} | nach Formel | Formular | gewichtet |
+|---|---|---|---|
+| QZ1 | 100 − 2.000 · 123 / 483 = **−409,32** | **97,56** | 48,78 |
+| QZ2 | 349 / 100.867 = 3.460 ppm → 100 − 4 · 3,46 | 86,16 | 25,85 |
+| QZ3 | ISO 9001 + ISO 14001 | 90 | 9,00 |
+| QZ4 | 100 − 1.000 · 6 / 402 | 85,07 | 8,50 |
+| Qualität | Summe | 92,13 | · 0,65 = 59,88 |
+| Logistik | 464 / 483 · 100 | 96,06 | · 0,35 = 33,62 |
+| Gesamt | Summe | 93,50 | Klasse A |
+
+</Tafel>
+
+- **Widerspruch QZ1:** 97,56 passt nur mit Liefermenge 100.867 statt 483 Lieferungen im Nenner (erschlossen) {seite(120)}
+- **QZ3:** Tabelle verlangt für 90 ISO 9000:2005, nicht 9001 · 8,50 und 96,06 abgeschnitten statt gerundet {seite(120)}
+
+</Station>
+
+</section>
+
+<section id="zf-k2" className="qmh-sec">
+
+<Auftakt>
+
+## 2 · Prinzip des Qualitätsmanagements
+
+<Zeitbudget min={59} />
+
+</Auftakt>
+
+<Station von={123} bis={127}>
+
+### Überblick
+
+- **Elemente** (Politik, System, Normen) · **Aufgaben** (Planung, Prüfung, Lenkung, Sicherung) · **Ebenen** (strategisch, operativ, methodisch, organisatorisch) {seite(123)}
+
+<Kette label="Zielkette" steps={[
+  {t:<>Unternehmensziele {seite(124)}</>},{t:'Unternehmens­politik'},{t:'Qualitätspolitik'},{t:'Strategische Ziele'},{t:'Qualitätsstrategie'},{t:'QM'},
+]} loop="Rückmeldung an alle" />
+
+- **Qualität nicht erprüfen, sondern erzeugen.** QM = Gesamtheit der Prozesse im QM-System · umfassend: ganze Organisation {seite(125)}
+
+<FehlerKosten title={<>Früh verursacht, spät behoben {seite(126)}</>} links={['75 % der Fehler']} rechts={['Behebung','80 %']} />
+
+- **6 M:** Mensch, Management, Methode, Maschine, Material, Messbarkeit. Eignung wirkt gleichzeitig, unabhängig → planen, prüfen, lenken {seite(127)}
+
+</Station>
+
+<Station von={128} bis={135}>
+
+### Elemente und Ebenen
+
+<Tafel art="register">
+
+| Thema | Aussage |
+|---|---|
+| **Elemente** {seite(128)} | außen: Normung, Auditierung, Ausbildung · innen: Hierarchiemodell, Phasenmodell (Kreis), Strukturmodell (Abteilungen) |
+| **Politik Salzgebäck** {seite(129)} | Verbraucherfokus, Kundenorientierung, Qualität als Pflicht aller |
+| **Umsetzung** {seite(130)} | „würzig“ → Gewürzanteil → planen, prüfen, anpassen, verbessern |
+| **Babynahrung** {seite(131)} | Kostenstellen zu komplex → Prozesswirkungsgrad hilft sparen |
+
+</Tafel>
+
+- **Methodisch:** Messmaschine überlastet, > 30 % sichere Prozesse → seltener prüfen statt neu kaufen {seite(132)}
+
+- **Operativ:** ein Lenkungskreis → mehrere Prozessteams → je Team Q-Zirkel. Jeder Bereich selbst verantwortlich {seite(133)}
+- Qualität, Termin, Kosten: planen → lenken → Nutzung → Erfahrung fließt zurück {seite(134)}
+- QM läuft quer durch alles: Auftragssteuerung bis Service {seite(135)}
+
+</Station>
+
+<Station von={136} bis={140}>
+
+### Qualitätsplanung
+
+<Tafel art="register">
+
+| Thema | Aussage |
+|---|---|
+| **Definition** {seite(136)} | Qualitätsziele, Ausführungsprozesse und Ressourcen festlegen. Basis: Qualitätsforderungen |
+| **Schnittmenge** {seite(137)} | Auftragsvergabe = Prozess · schriftlich vergeben = Verfahren (festgelegter Ablauf, Verfahrensanweisung) · Daten eingeben = Tätigkeit · Lieferantenbeurteilung = QM-Element (Mitte) |
+| **Pareto** {seite(138)} | Fehlerarten absteigend sortieren, Anteile aufsummieren. Erste drei von acht = 75,3 % der Fehlerkosten (Text sagt Häufigkeit) |
+| **QM-Elemente** {seite(139)} | je Bereich eigene (Design Review) · gemeinsam Politik, Handbuch, Audits |
+| **Ablauf** {seite(140)} | Lastenheft → Istzustand prüfen → Fehler behandeln → vorbeugen |
+
+</Tafel>
+
+</Station>
+
+<Station von={141} bis={143}>
+
+### Merkmale
+
+- Daten aus Vertrieb, Entwicklung, Produktion, Controlling, QM → Merkmale auswählen → klassifizieren → Sollwert, Toleranz → gewichten {seite(141)}
+
+<Tafel art="register">
+
+| Merkmal {seite(142)} | Kennzeichen | Beispiel |
+|---|---|---|
+| **quantitativ:** kontinuierlich | messen | Länge |
+| **quantitativ:** diskret | zählen | Fehlteile |
+| **qualitativ:** ordinal | Rangfolge | Note |
+| **qualitativ:** nominal | nur Name | Farbe |
+
+</Tafel>
+
+- **Quellenfehler:** Folie verneint Rangfolge bei ordinal {seite(142)}
+- **Wasserpumpe:** Lager verfehlt geforderte Betriebsstunden → Hauptfehler, bei Kernkraftwerkskühlung kritischer Fehler {seite(143)}
+
+</Station>
+
+<Station von={144} bis={147}>
+
+### Langzeitverhalten
+
+<Tafel art="register">
+
+| Begriff {seite(144)} | Bedeutung |
+|---|---|
+| **Zuverlässigkeit** | Funktion ohne Ausfall |
+| **Sicherheit** | keine Gefahr |
+| **Verfügbarkeit** | Zuverlässigkeit, dazu Ausfalldauer und Wartungszeit |
+| **Risiko** | Sicherheit, dazu Schadensausmaß |
+| **Instandhaltbarkeit** | Eignung zur Instandhaltung |
+| **Instandhaltung** | warten und instandsetzen |
+
+</Tafel>
+
+<Formula title={<>Ausfallrate {seite(145)}</>} expr="\lambda(t)=\frac{f(t)}{1-F(t)}" legend={[
+  {sym:'f(t)',desc:'Dichte'},
+  {sym:'F(t)',desc:'Verteilungsfunktion'},
+]} />
+
+<Badewanne title={<>Badewannenkurve: Frühausfälle, Zufall, Altersausfälle {seite(145)}</>} />
+
+- Auftrag → Disposition → **Beschaffung** → Produktion → Absatz. Beschaffung ↔ Zulieferer (Anteil oft > 50 %) {seite(146)}
+- **Triebwerk:** Prüfunterlagen bis 80 Jahre, Bauteile rückverfolgbar {seite(147)}
+
+</Station>
+
+<Station von={148} bis={154}>
+
+### Prüfen und Audits
+
+- **Prüfen** = feststellen, inwieweit ein Prüfobjekt Forderungen erfüllt (Prüfmerkmal) {seite(148)}
+- 100 < 102 < 105 → i. O. Messwert in ja/nein umwandeln {seite(149)}
+
+<Tafel art="register">
+
+| Einteilung nach {seite(150)} | Arten (auch: Prüfmerkmale) |
+|---|---|
+| **Zuständigkeit · Prüfort** | selbst, fremd · Fertigung, Labor |
+| **Varietät · Zyklität** | ein, n Merkmale · Lenkung, Annahme |
+| **Zerstörung · Prüfumfang** | ja, nein · 0 %, Stichprobe, 100 % |
+| **Prüfstrategie · Prüfobjekt** | Teil, Merkmal · Muster, Material, Prozess |
+
+</Tafel>
+
+- **subjektiv:** Sinne · **objektiv qualitativ:** Lehren (passt oder nicht) · **objektiv quantitativ:** Messen, Zählen {seite(152)}
+- **Produktaudit, Prozessaudit, Systemaudit** · intern, extern, Lieferanten, Zertifizierung {seite(153)}
+- **Auditprotokoll:** Abweichung notieren → gegenzeichnen → Anlage zum Auditbericht {seite(154)}
+
+</Station>
+
+<Station von={155} bis={160}>
+
+### Prüfplan
+
+- Prüfplan → Ausführung → Prüfergebnisse → Auswertung → Lenkung → neue Planung ↺ {seite(155)}
+
+<Kette label="Prüfplan" steps={[
+  {k:'1',t:<>Prüfauftrag, Merkmal {seite(156)}</>},{k:'2',t:'Prüfzeitpunkt, Art, Umfang'},{k:'3',t:'Prüfmittel, Ort, Personal'},{k:'4',t:'Prüftext, Prüfdokumentation, Daten'},
+]} />
+
+- **4 W, Stift in Bohrung:** Was? leicht verschiebbar · Wie? Spiel · Womit? Stift immer dünner als Bohrung · Wie viel? Nennmaß, Lage, Toleranz beider Teile → Spielpassung {seite(157)}
+
+<Tafel art="gegenueber">
+
+| {seite(158)} | 100 % | Stichprobe |
+|---|---|---|
+| Einsatz | kritische Teile, Einzelteile | unkritische Teile, zerstörende Prüfung |
+| Vorteil | findet alle Fehler | billiger, schneller |
+| Nachteil | hoher Aufwand | statistisches Risiko |
+
+</Tafel>
+
+<Pruefdynamik title={<>Prüfumfang anpassen {seite(159)}</>} stufen={['Vollprüfung','verschärft','normal','reduziert','Skip-Lot']} />
+
+- Drei gute → leichter · ein schlechtes → strenger · dreimal Skip-Lot → normal {seite(159)}
+- **Relaisgehäuse:** Durchmesser 5,0 + 0,1 · zwei Teile je Stunde · Lehrdorn {seite(160)}
+
+</Station>
+
+<Station von={161} bis={167}>
+
+### Prüfmittel, Prüfdaten
+
+- Ungeeignete Prüfmittel → Fehlentscheidungen, also kalibrieren, justieren, eichen {seite(161)}
+
+<Pruefmittel title={<>Prüfmittel überwachen {seite(162)}</>} felder={['Beschaffung','Eignungsprüfung','Lager','Einsatz','Überwachung','Ausfall','Entscheidung','Instandhaltung','Ausmusterung']} />
+
+- **Messsoftware:** Taster per Sinnbilder programmieren {seite(163)}
+- Prüfdaten zeigen Fehlerarten, Fehlerursachen, Lieferanten {seite(164)}
+- **Motorgehäuse:** Maße, Abweichung von idealer Zylinderform {seite(165)}
+- **Gestern** Beobachten → **heute** Modell → **morgen** Prognose (Normalverteilung) {seite(167)}
+
+</Station>
+
+<Station von={168} bis={173}>
+
+### Qualitätslenkung
+
+<Lenkung title={<>Relative Qualität über Zeit {seite(168, 169)}</>} felder={[['ohne Lenkung','fällt'],['mit Lenkung','hält Niveau'],['KVP in Stufen,','Innovation im Sprung']]} />
+
+- **unmittelbar:** jetzt, an Tätigkeit, Produkt · **mittelbar:** künftig: Vorbeugung, Korrektur, Förderung {seite(170)}
+
+- **Werker:** bearbeiten → prüfen → nacharbeiten → erneut prüfen → dokumentieren, freigeben {seite(171)}
+- **Lenkungskreise** ebenenintern und ebenenübergreifend: Führungsebene ↔ Planungsebene ↔ Steuerungsebene ↔ operative Ebene, dort maschinennah und maschinenintern {seite(172)}
+- **A-Klasse:** Markt fordert → Konstruktion ändert → Geschäftsleitung genehmigt = Regelkreis geschlossen {seite(173)}
+
+</Station>
+
+</section>
+
+<section id="zf-k3" className="qmh-sec">
+
+<Auftakt>
+
+## 3 · Prozesse
+
+<Zeitbudget min={54} />
+
+</Auftakt>
+
+<Station von={176} bis={178}>
+
+### Prozess
+
+<Kette label="Prozess" steps={[
+  {k:'außen, Grenze',t:<>Lieferant {seite(176)}</>},{k:'messbar',t:'Input'},{k:'schafft Wert, wiederholbar',t:'Tätigkeit'},{k:'messbar, kundengerecht',t:'Output'},{k:'außen, Grenze',t:'Kunde'},
+]} />
+
+<Kundenanfrage title={<>Kundenanfrage {seite(177)}</>} weg="Anfrage, später Auftrag" ja="ja" nein="nein"
+  felder={['Kunde','Serviceabteilung','Konzept?','Auftrag eingeben',['Personalplanung,','Terminplanung'],'Konzept mit Kunde','Angebot']} />
+
+- **ISO-Modell:** Verantwortung der Leitung → Ressourcen → Produktrealisierung → Messung, Verbesserung ↺ · Ziel: Kundenzufriedenheit {seite(178)}
+
+</Station>
+
+<Station von={179} bis={183}>
+
+### Prozesse darstellen
+
+- Prozesse laufen **quer** durch Abteilungen. Treffpunkt = Schnittstelle {seite(179)}
+- **Flussdiagramm** = Schritte, Entscheidungen · **Schwimmbahn** = plus Zuständigkeit {seite(180)}
+
+<Doppel>
+<Auditfluss title={<>Flussdiagramm Audit {seite(180)}</>} ja="ja" nein="nein"
+  felder={['Plan- oder Sonderaudit','vorbereiten, durchführen','Bericht','Defizite?','Maßnahmen','wirksam?',['weitere','Audits?'],'Auditplan ändern','Ende']} />
+<Schwimmbahn title={<>Schwimmbahn Produkt {seite(180)}</>} ja="ja" nein="nein"
+  rollen={['Leitung','Entwicklung','Produktmanagement']}
+  felder={['beteiligt','Planung','Findung','Vorschlag','Entscheidung','entwickeln','Freigabe','frei']} />
+</Doppel>
+
+- **Fünf Phasen:** 1 Identifikation, Abgrenzung → 2 Ist-Prozesse analysieren → 3 Soll-Prozesse konzipieren → 4 Verbesserung realisieren → 5 Validierung {seite(181)}
+- System als **Blackbox** oder Untersysteme, Detaillierung je nach Ziel {seite(182)}
+
+<Tafel art="register">
+
+| Ebene {seite(183)} | zeigt |
+|---|---|
+| **1** Pfeilkette | oberste Prozesslandschaft |
+| **2** Pfeilkette | wertschöpfende Prozesse |
+| **3** Schwimmbahn | Verknüpfung, Zuständigkeiten, Rollen |
+| **4** Schwimmbahn | dasselbe im Detail |
+| **5** Flussdiagramm | operative Prozessschritte |
+| **6** Flussdiagramm | Teilprozess mit Verfahrensanweisungen |
+
+</Tafel>
+
+</Station>
+
+<Station von={184} bis={188}>
+
+### Landschaft, Turtle, Bewertung
+
+<Tafel art="register">
+
+| Prozesse {seite(184)} | Beispiele |
+|---|---|
+| **Führung** | Strategie, Finanzplanung |
+| **Kern** | Akquisition, Produktentwicklung |
+| **Unterstützung** | Logistik, Rechnungswesen |
+| **verbindend, quer durch alle** | Zielvereinbarung, Berichtswesen, Kommunikation |
+
+</Tafel>
+
+- **Lesebeispiel** (erschlossen): Führung vereinbart Ziele mit Kernprozessen, Berichte gehen zurück, Logistik unterstützt {seite(184)}
+
+<Angebotsphase title={<>Angebotsphase {seite(185)}</>}
+  felder={[['Kundenlastenheft','machbar?'],'Konzept → Kalkulation',['Freigabe, Angebot,','Verhandlung'],'Serienauftrag',['Qualitätsforderungen,','QM-Plan, FMEA, Risiko,','Lieferanten, Logistik'],'Prüfplanung','Muster']} />
+
+<Turtle title={<>Phase 2 · Turtle-Modell {seite(186)}</>}
+  mitte={['Prozess','Prozessrisiken','Prozessverantwortlicher']}
+  eingang={['Kunde → Input']}
+  ausgang={['Output → Kunde']}
+  ecken={[['Womit?','Ausrüstung, Einrichtung'],['Mit wem?',['Schulung, Wissen,','Fähigkeiten']],['Womit messen?','Leistungsindikatoren'],['Wie?',['Methoden, Verfahren,','Anweisungen']]]} />
+
+<Tafel art="register">
+
+| Phase 3 · bewerten, 0–10 {seite(187)} | Kriterien |
+|---|---|
+| **Management** | Prozessführung, Prozessgestaltung, Prozessabstimmung, Prozessmessung, Qualitätsnachweis |
+| **Ergebnisse** | Prozessgeschwindigkeit, Prozessflexibilität, Kundenzufriedenheit, Prozesskosten, Prozessqualität, Prozessstabilität, Prozesseffizienz |
+
+</Tafel>
+
+- Überblick nennt Phase 3 Konzeption, Phase 4 Realisierung {seite(187)}
+- **Prozessführung bei neuer Technologie:** früh informieren, investieren, Weiterbildung {seite(188)}
+
+</Station>
+
+<Station von={189} bis={193}>
+
+### Phase 4 · lenken und überwachen
+
+<Kette label="Prozesslenkung" steps={[
+  {k:'Prozessplanung',t:<>gibt Soll vor {seite(189)}</>},{k:'Ausführung',t:'liefert Ist'},{k:'Prozesskontrolle',t:'vergleicht'},{k:'Prozesssteuerung',t:'wählt Maßnahme'},
+]} loop="Änderungen zurück in die Planung" />
+
+<Eingriff title={<>Früh eingreifen {seite(190)}</>} verlauf={['1 früh','2 zu spät','3 unkontrolliert']} zeit={['erkannt','wirkt','Verzögerungszeit']} soll="Soll (gestrichelt)" achsen={['Kontrollgröße','Phasen']} />
+
+<Tafel art="matrix">
+
+| {seite(191)} | Stichprobe | 100 % |
+|---|---|---|
+| **Regelung** · Rückkopplung zum Prozess | **SPC** statistisch | **KPR** kontinuierlich |
+| **Überwachung** · nur gut/schlecht trennen | **SQÜ** | **KQÜ** |
+
+</Tafel>
+
+<Regelkreis title={<>SPC als Regelkreis {seite(192)}</>}
+  soll={['Führungsgröße','Sollwert laut Prüfplan']}
+  regler={['Regler',['Regelkarte führen → analysieren →','Stellgröße ermitteln']]}
+  stell={['Stellgröße','Vorschub · Drehzahl · Kühlung']}
+  strecke={['Regelstrecke','Prozess']}
+  stoer={['Störgrößen','Material · Vorschub · Drehzahl']}
+  regelgroesse={['Regelgröße','Durchmesser, Rauhtiefe']}
+  mess={['Maßsystem','misst']} />
+
+- **Verschleiß:** Mittelwerte sinken Richtung UEG 29,264 → Werkzeugwechsel vor Ausschuss {seite(193)}
+
+</Station>
+
+<Station von="AB1" bis="AB7">
+
+### Arbeitsblätter
+
+<Tafel art="register">
+
+| Blatt | Inhalt |
+|---|---|
+| **Abgrenzung „Beschaffung“** {seite('AB1')} | genehmigte Anforderung → einordnen → rechtzeitig, vollständig an Anforderer liefern · Schnittstellen: Genehmigung vorher, Installation und Rechnung danach · Erfolg: Lieferanten auswählen, Bestellung verfolgen |
+| **Verantwortung** {seite('AB3')} | Spalten D, E, M, I (nicht erklärt) · Input · Ablauf · Output |
+| **FMEA** {seite('AB4')} | je Schritt Risiko, Folgen → Eintritt, Auswirkung, Entdeckbarkeit je 1–10 → Risikokennzahl → Maßnahmen |
+| **Fischgräte** {seite('AB5')} | Ursachen nach sieben M |
+| **Schnittstellen** {seite('AB6')} | von · zu · was · Form der Übergabe |
+| **Verbesserung** {seite('AB7')} | Bedeutung und Aufwand je 1–4 |
+
+</Tafel>
+
+</Station>
+
+</section>

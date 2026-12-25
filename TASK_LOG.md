@@ -1,5 +1,7 @@
 # Task Log
 
+[2026-12-25] QM-Zusammenfassung, Teilstand Kapitel 1–3: eigene Ansicht neben dem Hefteintrag mit Lese- und Abschreibmodus, 176 Inhaltsseiten (S. 1–193, AB1–AB7), zusammen rund 222 Minuten Abschreibzeit. Neu sind Seitenplan, Prüfskript und Tests; Modulseite und Semester-5-Prüfungen kennen die Ansicht. Nach dem Review 24 Muss-Befunde behoben, Prozessdiagramme und Lieferantenrechnung neu, Wischhinweis für Tabellen, Sprungmenü mobil einzeilig. Offen: Nachkontrolle und Kapitel 4–7 (S. 194–327).
+
 [2026-12-24] QM-Hefteintrag nach dem überarbeiteten Skill neu gebaut. Abschreibzeit von 930 auf geschätzte 335 Minuten, rund 3.950 statt 11.700 Wörter, 32 Skizzen, 105 Pflichtkonzepte, 304 Belege. Neu in FigurenD.jsx: Landkarte, Merkmalsbaum, Kartenwahl, PPS/Kanban und M7-Skizzen. 21 nicht mehr verwendete Heftgrafiken entfernt. Beleg- und Abdeckungsprüfer, Lint (drei bestehende Warnungen), Build und Assetcheck bestanden (Chunkwarnung). Edge 1440/390/360 hell und dunkel, 62 Linkziele, 10 Sprungziele und A4-Druck geprüft. Die im Skill vorgesehene unabhängige Prüfung durch Codex und frischen Opus steht aus. Kein Commit, Push oder Deployment.
 
 [2026-12-24] Skill studyos-hefteintrag und Prüfer angepasst. Freie Darstellungswahl mit Skriptabgleich und visueller Lernprüfung, Umfang als Orientierung, explizite Limits optional verbindlich. Nachweise per Text, Komponente oder Element-ID. 14 Testfälle und QM-Kopie ohne doppelte Auditbeschreibung bestanden. Skillprüfung, Lint (vier bestehende Warnungen), Build und Assetcheck erfolgreich mit Chunkwarnung.

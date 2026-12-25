@@ -17,6 +17,11 @@ for (const id of fs.readdirSync(root)) {
   }
 }
 routes.push({ url: '/module/qualitaetsmanagement?ansicht=hefteintrag', key: 'heft', selector: '.topic-prose' });
+const summary = fs.readFileSync(path.join(root, 'qualitaetsmanagement/zusammenfassung.mdx'), 'utf8');
+for (const mode of ['Lesemodus', 'Abschreibmodus']) {
+  routes.push({ url: '/module/qualitaetsmanagement?ansicht=zusammenfassung', key: 'zusammenfassung-' + mode.toLowerCase(),
+    selector: '.topic-prose', anchors: [...summary.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]), mode });
+}
 
 function measure(anchors) {
   const root = document.querySelector('main');
@@ -64,12 +69,13 @@ async function worker() {
   page.on('requestfailed', r => { if (r.failure()?.errorText !== 'net::ERR_ABORTED') errors.push(r.url()); });
   await page.routeWebSocket('**/*', () => {});
   while (tasks.length) {
-    const { url, key, selector, anchors = [] } = tasks.shift();
+    const { url, key, selector, anchors = [], mode } = tasks.shift();
     const results = [];
     errors.length = 0;
     try {
       await page.goto(origin + url, { waitUntil: 'domcontentloaded', timeout: 90000 });
       await page.locator(selector).first().waitFor({ timeout: 25000 });
+      if (mode) await page.getByRole('button', { name: mode, exact: true }).click();
       await page.evaluate(() => document.fonts.ready);
       await page.waitForFunction(() => !document.body.innerText.includes('Visualisierung wird geladen') &&
         [...document.querySelectorAll('[aria-label="Diagramm"]')].every(e => e.querySelector('svg')));

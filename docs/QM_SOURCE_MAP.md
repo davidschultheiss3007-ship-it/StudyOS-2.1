@@ -31,6 +31,12 @@ Die Kapitelnummern in älteren Quellenbelegen bezeichnen die Originalgliederung 
 
 Builder-, Fidelity- und Quality-Prüfungen stehen unter `docs/qm/`. Diagramme, Schemata, Tabellen und Formeln werden nativ nachgebaut; Originalbilder nur für Fotos und Software-Screenshots. Quiz-/Klausurdateien erfüllen den Bundle-Vertrag; zusätzliche Prüfungsinhalte sind nicht Teil dieses Gesamtansichtsauftrags.
 
+## Zusammenfassung, Teilstand Kapitel 1–3 (25.12.2026)
+
+`zusammenfassung.mdx` ergänzt den Hefteintrag um eine knappe Fassung zum Abschreiben, in der jede Inhaltsseite mindestens eine belegte Aussage hat. Bisher sind die PDF-Seiten 1–193 und die Arbeitsblätter AB1–AB7 bearbeitet (176 Inhaltsseiten). **Kapitel 4–7 (PDF-Seiten 194–327) fehlen noch.**
+
+Der Seitenplan `docs/qm/zusammenfassung-seiten.json` führt alle 334 Seiten, ausgefüllt ist er nur für Kapitel 1–3. `node tools/check-zusammenfassung.mjs --kapitel 1` (ebenso 2 und 3) prüft Abdeckung und Zeitbudget. Ohne `--kapitel` meldet das Skript bis zur Fertigstellung die fehlenden Kapitel.
+
 ## Web-Downloads
 
 Das unveränderte Original `Vorlesung gesamt.pdf` bleibt die maßgebliche Quelle im Repository. Für die Veröffentlichung auf Cloudflare Pages werden drei verlustfreie Auszüge unter `sources/semester-5/Qualitätsmanagement/web/` eingebunden: Original-PDF-Seiten 1–120, 121–234 und 235–327. Zusammen enthalten sie alle 327 Seiten; Seitenlabels behalten die Originalzählung. Jede Datei liegt unter der statischen Dateigrenze von 25 MiB. `tools/split-qm-source.py` erstellt die Auszüge und prüft jede gespeicherte Seite auf identischen Text und identische gerenderte Pixel. Es werden weder Bilder neu komprimiert noch Seiten verkleinert.

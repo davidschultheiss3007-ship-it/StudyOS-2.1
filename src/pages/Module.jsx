@@ -65,7 +65,7 @@ function NotebookNavigation({ sections }) {
         <option value="" disabled>Zum Heftabschnitt …</option>
         {sections.map(([id, title], index) => <option key={id} value={id}>{index + 1} · {title}</option>)}
       </select>
-      <button type="button" className="rounded-lg px-3 py-2 text-sm hover:bg-muted" onClick={() => {
+      <button type="button" className="shrink-0 whitespace-nowrap rounded-lg px-3 py-2 text-sm hover:bg-muted" onClick={() => {
         navigate({ search }, { replace: true });
         window.scrollTo({ top: 0, behavior: 'instant' });
       }}>Anfang</button>
@@ -84,38 +84,46 @@ export function Module() {
     setNotebookCopyMode(enabled);
   };
   const mod = getModuleById(moduleId);
-  const showNotebook = mod?.Notebook && params.get('ansicht') === 'hefteintrag';
+  // Beide Abschreibfassungen teilen Rahmen, Sprungnavigation und Modusschalter.
+  const sheets = [
+    mod?.Notebook && { id: 'hefteintrag', title: 'Hefteintrag', Content: mod.Notebook, sections: mod.notebookSections },
+    mod?.Summary && { id: 'zusammenfassung', title: 'Zusammenfassung', Content: mod.Summary, sections: mod.summarySections },
+  ].filter(Boolean);
+  const sheet = sheets.find(s => s.id === params.get('ansicht'));
+  const sheetId = sheet?.id;
   useEffect(() => {
     if (mod?.Notebook) window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [mod, showNotebook]);
+  }, [mod, sheetId]);
 
   if (!mod) return <PageError message="Modul nicht gefunden." />;
 
   const semester = getSemesterById(mod.semesterId);
   const views = mod.Notebook && (
     <nav aria-label="Lernansichten" className="mt-5 flex flex-wrap gap-2 print:hidden">
-      <Link to={`/module/${moduleId}`} aria-current={!showNotebook ? 'page' : undefined}
-        className={buttonVariants({ variant: showNotebook ? 'secondary' : 'primary', size: 'sm' })}>Einzelthemen</Link>
+      <Link to={`/module/${moduleId}`} aria-current={!sheet ? 'page' : undefined}
+        className={buttonVariants({ variant: sheet ? 'secondary' : 'primary', size: 'sm' })}>Einzelthemen</Link>
       <Link to={`/topic/${moduleId}/${mod.overviewId}`}
         className={buttonVariants({ variant: 'secondary', size: 'sm' })}>Gesamtansicht</Link>
-      <Link to="?ansicht=hefteintrag" aria-current={showNotebook ? 'page' : undefined}
-        className={buttonVariants({ variant: showNotebook ? 'primary' : 'secondary', size: 'sm' })}>Hefteintrag</Link>
+      {sheets.map(s => (
+        <Link key={s.id} to={`?ansicht=${s.id}`} aria-current={s === sheet ? 'page' : undefined}
+          className={buttonVariants({ variant: s === sheet ? 'primary' : 'secondary', size: 'sm' })}>{s.title}</Link>
+      ))}
     </nav>
   );
-  if (showNotebook) {
+  if (sheet) {
     return (
       <PageShell>
         <Breadcrumbs items={[
           { label: 'Startseite', to: '/' },
           { label: mod.title, to: `/module/${moduleId}` },
-          { label: 'Hefteintrag' },
+          { label: sheet.title },
         ]} />
         {views}
         <article className="max-[901px]:[&_.topic-prose>section]:scroll-mt-44 max-sm:[&_.topic-prose>section>h3]:text-xl mx-auto mt-5 max-w-5xl rounded-xl border border-border bg-card p-3 [overflow-wrap:anywhere] sm:p-8 print:border-0 print:p-0 [&_figure]:break-inside-avoid [&_h3]:break-after-avoid [&_h4]:break-after-avoid [&_table]:[overflow-wrap:normal] max-sm:[&_td]:px-2 max-sm:[&_th]:px-2">
           <header className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5">
             <div>
               <p className="text-sm font-medium text-muted-foreground">{mod.title}</p>
-              <h1 className="text-3xl font-bold tracking-tight">Hefteintrag</h1>
+              <h1 className="text-3xl font-bold tracking-tight">{sheet.title}</h1>
               <p className="mt-1 max-w-[60ch] text-sm text-muted-foreground">
                 {copyMode
                   ? 'Abschreibmodus · Belege, Herleitungshinweise und Nur-lesen-Blöcke sind ausgeblendet.'
@@ -125,16 +133,16 @@ export function Module() {
             <SegmentedControl
               role="group"
               size="sm"
-              ariaLabel="Ansicht des Hefteintrags"
+              ariaLabel={`Darstellung · ${sheet.title}`}
               className="print:hidden"
               options={[{ value: 'read', label: 'Lesemodus' }, { value: 'copy', label: 'Abschreibmodus' }]}
               value={copyMode ? 'copy' : 'read'}
               onChange={changeCopyMode}
             />
           </header>
-          {mod.notebookSections && <NotebookNavigation sections={mod.notebookSections} />}
+          {sheet.sections && <NotebookNavigation sections={sheet.sections} />}
           <NotebookModeContext.Provider value={copyMode}>
-            <NotebookContent Content={mod.Notebook} />
+            <NotebookContent Content={sheet.Content} />
           </NotebookModeContext.Provider>
         </article>
         <Link to={`/module/${moduleId}`} className={buttonVariants({ variant: 'secondary', className: 'mt-5 print:hidden' })}>

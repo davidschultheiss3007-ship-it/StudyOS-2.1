@@ -86,6 +86,11 @@ for (const mod of modules) {
       assert.deepEqual(current, anchors.filter(id => id !== 'quellen'), mod.id + ' · Heftnavigation');
     }
   }
+  if (mod.Summary) {
+    const mdx = fileText(fileURLToPath(mod.Summary));
+    const anchors = [...mdx.matchAll(/<section id="([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(mod.summarySections.map(([id]) => id), anchors, mod.id + ' · Navigation der Zusammenfassung');
+  }
   inventory[mod.id] = { topics: entries, questions: fingerprint(questions), exams: fingerprint(exams), notebook };
   counts.push({ Modul: mod.id, Topics: topics.length, Anker: Object.values(entries).flatMap(t => t.sections).length,
     Übungen: Object.values(entries).reduce((sum, t) => sum + t.exercises, 0), Fragen: questions.length,
