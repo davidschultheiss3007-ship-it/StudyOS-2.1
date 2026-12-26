@@ -17,7 +17,7 @@ for (const id of fs.readdirSync(root)) {
   }
 }
 routes.push({ url: '/module/qualitaetsmanagement?ansicht=hefteintrag', key: 'heft', selector: '.topic-prose' });
-const summary = fs.readFileSync(path.join(root, 'qualitaetsmanagement/zusammenfassung.mdx'), 'utf8');
+const summary = fs.readFileSync(path.join(root, 'qualitaetsmanagement/zusammenfassung/index.mdx'), 'utf8');
 for (const mode of ['Lesemodus', 'Abschreibmodus']) {
   routes.push({ url: '/module/qualitaetsmanagement?ansicht=zusammenfassung', key: 'zusammenfassung-' + mode.toLowerCase(),
     selector: '.topic-prose', anchors: [...summary.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]), mode });

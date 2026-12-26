@@ -55,9 +55,9 @@ const glatt = text => text.normalize('NFC').toLowerCase().replace(/[\s\u00ad]+/g
 
 export function pruefe({ mdx, seiten, kapitel }) {
   const fehler = [];
-  // Heftfiguren sind große Skizzen, Figuren aus zusammenfassung/ bewusst kleine.
-  const figuren = new Map([...mdx.matchAll(/import\s*\{([^}]+)\}\s*from\s*'([^']*)Figuren\.jsx'/g)].flatMap(([, namen, ordner]) =>
-    namen.match(/\w+/g).map(name => [name, ordner.includes('heft') ? REGELN.minutenJeSkizze : REGELN.minutenJeMiniskizze])));
+  // Jeder Import aus einem Pfad mit /figuren/ zählt als Skizze: KleineSkizzen.jsx mit 2 Minuten, alle übrigen mit 4.
+  const figuren = new Map([...mdx.matchAll(/import\s*\{([^}]+)\}\s*from\s*'([^']*\/figuren\/[^']+)'/g)].flatMap(([, namen, pfad]) =>
+    namen.match(/\w+/g).map(name => [name, pfad.endsWith('KleineSkizzen.jsx') ? REGELN.minutenJeMiniskizze : REGELN.minutenJeSkizze])));
   const stationen = [];
   const bilanz = [];
   for (const section of createProcessor({ remarkPlugins: [remarkGfm] }).parse(mdx).children.filter(n => n.name === 'section')) {
@@ -112,7 +112,7 @@ export function pruefe({ mdx, seiten, kapitel }) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const wahl = process.argv.indexOf('--kapitel');
   const { fehler, bilanz, summe, soll } = pruefe({
-    mdx: readFileSync('src/modules/semester-5/qualitaetsmanagement/zusammenfassung.mdx', 'utf8'),
+    mdx: readFileSync('src/modules/semester-5/qualitaetsmanagement/zusammenfassung/index.mdx', 'utf8'),
     seiten: JSON.parse(readFileSync('docs/qm/zusammenfassung-seiten.json', 'utf8')),
     kapitel: wahl > 0 ? Number(process.argv[wahl + 1]) : undefined,
   });

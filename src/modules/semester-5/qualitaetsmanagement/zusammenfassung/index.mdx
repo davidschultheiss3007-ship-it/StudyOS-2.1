@@ -1,18 +1,21 @@
 import { NurLesen, Zeitbudget } from '@/components/learning/notebook/NotebookParts.jsx'
-import { Auftakt, Doppel, Tafel, Kette } from './heft/HeftParts.jsx'
+import { Auftakt, Doppel, Tafel, Kette } from '../shared/HeftParts.jsx'
 import {
-  QtkDreieck, Zehnerregel, KanoModell, Messabweichungen, Badewanne, Pruefdynamik, Turtle, Regelkreis,
-} from './heft/Figuren.jsx'
+  QtkDreieck, Zehnerregel, KanoModell, Messabweichungen,
+} from '../shared/figuren/Grundlagen.jsx'
+import {
+  Badewanne, Pruefdynamik, Turtle, Regelkreis,
+} from '../shared/figuren/Prozesse.jsx'
 import {
   Kundenanfrage, Angebotsphase, Eingriff, FehlerKosten, Lenkung, Absatzknick, Interessen, SiebenM,
   FuehrungsKette, Beziehungen, StreuungSenken, SigmaShift, StoerBaum, PpsKanban, QfdSchritte,
   PokaYoke, Verlust, Scorecard, KlassenBalken, QrkGrenzen, KostenPareto, Graeten, Portfolio,
   Knotennetz, IsoModell, DokuStufen, Zertifizierung, EfqmModell,
-} from './zusammenfassung/Figuren.jsx'
+} from './figuren/KleineSkizzen.jsx'
 import {
   KostenPreisRendite, Pruefmittel, Auditfluss, Schwimmbahn,
-} from './zusammenfassung/heftgross/Figuren.jsx'
-import { Seite, Station } from './zusammenfassung/Bausteine.jsx'
+} from './figuren/GrosseSkizzen.jsx'
+import { Seite, Station } from './Bausteine.jsx'
 
 export const seite = (...p) => <Seite p={p} />
 

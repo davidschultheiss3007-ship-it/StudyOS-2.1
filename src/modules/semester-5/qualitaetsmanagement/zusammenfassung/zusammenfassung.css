@@ -1,4 +1,4 @@
-/* Ergänzungen zur Gestaltung aus ../heft/heft.css. Farben nur aus tokens.css. */
+/* Ergänzungen zur Gestaltung aus ../shared/heft.css. Farben nur aus tokens.css. */
 #zf-k2.qmh-sec, #zf-k5.qmh-sec { --ton: var(--color-module-purple); }
 #zf-k3.qmh-sec { --ton: var(--color-module-teal); }
 #zf-k4.qmh-sec { --ton: var(--color-module-green); }

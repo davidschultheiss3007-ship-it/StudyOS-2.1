@@ -7,7 +7,7 @@ const seiten = [
   { seite: '2', kapitel: 1, art: 'inhalt', stufe: 'A', kern: 'Zehnerregel', nachweis: ['Zehnerregel', '1.000'] },
   { seite: '3', kapitel: 1, art: 'inhalt', stufe: 'B', kern: 'Klima', nachweis: ['Klima'] },
 ];
-const heft = (inhalt, bis = 3) => `import { Kurve } from './heft/Figuren.jsx'
+const heft = (inhalt, bis = 3) => `import { Kurve } from '../shared/figuren/Grundlagen.jsx'
 
 <section id="zf-k1">
 
@@ -46,5 +46,5 @@ test('Tabelle ist kein Fließtext', () => {
 });
 test('kleine Skizzen kosten weniger Zeit', () => {
   const minuten = mdx => pruefe({ mdx, seiten, kapitel: 1 }).summe;
-  assert.equal(minuten(heft(gut)) - minuten(heft(gut).replace('./heft/', './zusammenfassung/')), 2);
+  assert.equal(minuten(heft(gut)) - minuten(heft(gut).replace('../shared/figuren/Grundlagen.jsx', './figuren/KleineSkizzen.jsx')), 2);
 });

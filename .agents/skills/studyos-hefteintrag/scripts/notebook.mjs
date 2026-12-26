@@ -12,7 +12,7 @@ export function check(ok, message) {
 export const folder = process.argv[2]
 if (!folder) throw new Error('Modulordner als erstes Argument angeben')
 export const file = name => resolve(folder, name)
-const source = readFileSync(file('hefteintrag.mdx'), 'utf8')
+const source = readFileSync(file('hefteintrag/index.mdx'), 'utf8')
 const tree = createProcessor().parse(source)
 export const sections = new Map()
 

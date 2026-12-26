@@ -2,7 +2,7 @@
 // dem MDX, damit Aussagen und Belege dort zusammenstehen.
 import { Cite } from '@/components/learning/notebook/NotebookParts.jsx';
 import { useCopyMode } from '@/components/learning/notebook/notebookMode.js';
-import { Klassenskala } from './FigurenA.jsx';
+import { Klassenskala } from './figuren/Grundlagen.jsx';
 import './heft.css';
 
 // Beleg mit Rückfall: Fehlt ein Linkziel, erscheint im Lesemodus das volle Label.

@@ -1,6 +1,6 @@
 // Große Skizzen der Zusammenfassung: mehr als acht Kästen oder viele Zahlen. Sie kosten so viel
-// Zeit wie eine Heftfigur. Der Ordnername enthält „heft“, damit das Prüfskript sie mit vier Minuten zählt.
-import { Box, Fig, Raute, T } from '../../heft/Zeichnen.jsx';
+// Zeit wie eine Heftfigur (vier Minuten im Prüfskript).
+import { Box, Fig, Raute, T } from '../../shared/Zeichnen.jsx';
 
 /* ---------- 1 · Kosten, Preis, Rendite ---------- */
 

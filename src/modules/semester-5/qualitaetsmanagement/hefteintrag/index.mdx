@@ -1,14 +1,29 @@
 import { Abgeleitet, NurLesen, Zeitbudget } from '@/components/learning/notebook/NotebookParts.jsx'
 import {
   HeftCite, Auftakt, Blatt, Raster, Doppel, Register, Eintrag, Strang, Etappe, Tafel, Kette, Bewertungsbogen,
-} from './heft/HeftParts.jsx'
+} from '../shared/HeftParts.jsx'
 import {
-  Landkarte, QtkDreieck, Zehnerregel, KanoModell, Messabweichungen, Gewichtsfluss,
-  FehlerKostenVersatz, Merkmalsbaum, Badewanne, Pruefdynamik, Lenkungsverlauf, Prozesskette, Turtle, Regelkreis,
-  PdcaSdca, SixSigma, Leistungsband, SchubZug, QfdHaus, TaguchiVerlust, RobustFigur, ScorecardKreuz,
-  Histogramm, Regelkarte, Kartenwahl, Pareto, Ishikawa, M7Skizzen, Netzplan, Prozessmodell, DokuPyramide, Efqm,
-} from './heft/Figuren.jsx'
-import { references } from './heftquellen.js'
+  QtkDreieck, Zehnerregel, KanoModell, Messabweichungen,
+} from '../shared/figuren/Grundlagen.jsx'
+import {
+  Badewanne, Pruefdynamik, Turtle, Regelkreis,
+} from '../shared/figuren/Prozesse.jsx'
+import {
+  Landkarte, Gewichtsfluss, FehlerKostenVersatz, Merkmalsbaum, Lenkungsverlauf,
+} from './figuren/Planung.jsx'
+import {
+  Prozesskette, PdcaSdca, SixSigma, Leistungsband, SchubZug,
+} from './figuren/ProzesseUndOptimierung.jsx'
+import {
+  QfdHaus, TaguchiVerlust, RobustFigur, ScorecardKreuz,
+} from './figuren/Techniken.jsx'
+import {
+  Histogramm, Regelkarte, Kartenwahl, Pareto, Ishikawa, M7Skizzen, Netzplan,
+} from './figuren/Werkzeuge.jsx'
+import {
+  Prozessmodell, DokuPyramide, Efqm,
+} from './figuren/Systeme.jsx'
+import { references } from '../shared/quellen.js'
 
 export const cite = key => <HeftCite {...references[key]} />
 

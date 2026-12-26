@@ -1,7 +1,7 @@
 // Kleine Merkskizzen der Zusammenfassung. Höchstens acht Kästen, in zwei Minuten nachzuzeichnen.
-// Größere Skizzen liegen in heftgross/.
-import { Box, Fig, Raute, T } from '../heft/Zeichnen.jsx';
-import { glocke, kurve } from '../heft/kurven.js';
+// Größere Skizzen liegen in GrosseSkizzen.jsx.
+import { Box, Fig, Raute, T } from '../../shared/Zeichnen.jsx';
+import { glocke, kurve } from '../../shared/kurven.js';
 
 /* ---------- 3 · Prozesse ---------- */
 

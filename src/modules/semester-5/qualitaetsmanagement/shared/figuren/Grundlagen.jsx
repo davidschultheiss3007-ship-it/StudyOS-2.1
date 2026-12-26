@@ -1,8 +1,6 @@
-// Figuren zu den Heftabschnitten 1 bis 4.
-import { Fig, T, Box } from './Zeichnen.jsx';
-import { glocke, komma } from './kurven.js';
-
-/* ---------- 1 · Qualität und Erfolg ---------- */
+// Gemeinsame Figuren zu Qualität, Kundenzufriedenheit, Einflussfaktoren und Lieferantenbewertung.
+import { Fig, T } from '../Zeichnen.jsx';
+import { glocke, komma } from '../kurven.js';
 
 export function QtkDreieck({ title }) {
   const ecke = (x, y, k) => (
@@ -63,8 +61,6 @@ export function Zehnerregel({ title, stufen }) {
   );
 }
 
-/* ---------- 2 · Kundenzufriedenheit ---------- */
-
 export function KanoModell({ title }) {
   return (
     <Fig title={title} w={560} h={446} max={760}
@@ -99,8 +95,6 @@ export function KanoModell({ title }) {
   );
 }
 
-/* ---------- 3 · Einflussfaktoren ---------- */
-
 export function Messabweichungen({ title }) {
   return (
     <Fig title={title} w={560} h={214} max={720}
@@ -122,46 +116,6 @@ export function Messabweichungen({ title }) {
           <T x={510} y={158} a="middle" c="t-b t-warn" t="grob" />
         </>
       )}
-    </Fig>
-  );
-}
-
-/* ---------- 4 · Lieferantenbewertung ---------- */
-
-// Zwei Gewichtungsstufen als Bänder. Bandbreite = gedrucktes Gewicht.
-export function Gewichtsfluss({ title }) {
-  const band = (x0, a, x1, b, h) => {
-    const m = (x0 + x1) / 2;
-    return `M${x0} ${a} C${m} ${a} ${m} ${b} ${x1} ${b} V${b + h} C${m} ${b + h} ${m} ${a + h} ${x0} ${a + h} Z`;
-  };
-  const links = [
-    ['QZ1 · Serie', '0,5', 24, 65, 60], ['QZ2 · ppm', '0,3', 103, 39, 125],
-    ['QZ3 · Zertifizierung', '0,1', 156, 13, 164], ['QZ4 · Muster', '0,1', 183, 13, 177],
-  ];
-  return (
-    <Fig title={title} w={764} h={312} max={940}
-      note="Eigene Weiterentwicklung. Die Bandbreiten folgen den gedruckten Gewichten beider Stufen."
-      label="Flussbild der Gewichte. QZ1 mit 0,5, QZ2 mit 0,3, QZ3 mit 0,1 und QZ4 mit 0,1 laufen zuerst in Q zusammen. Q mit 0,65 und Logistik L mit 0,35 laufen danach in G zusammen. G führt zu den Klassen A, AB, B oder C.">
-      {links.map(([n, g, y, h, ziel], i) => (
-        <g key={n}>
-          <path d={band(200, y, 400, ziel, h)} className={i % 2 ? 'flaeche-ton' : 'flaeche-ton2'} />
-          <T x={0} y={y + h / 2 + 4} c="t-b" t={n} />
-          <T x={192} y={y + h / 2 + 4} a="end" t={`× ${g}`} />
-        </g>
-      ))}
-      <path d={band(410, 60, 610, 60, 130)} className="flaeche-ton2" />
-      <path d={band(200, 232, 610, 190, 70)} className="flaeche-teal" />
-      <T x={0} y={271} c="t-b" t="L · Logistik" />
-      <T x={192} y={271} a="end" t="× 0,35" />
-      <rect x="400" y="60" width="10" height="130" className="fill-ton" />
-      <rect x="610" y="60" width="10" height="200" className="fill-ink" />
-      <T x={405} y={48} a="middle" c="t-b" t="Q · Qualitätsnote" />
-      <T x={510} y={130} a="middle" c="t-b" t="× 0,65" />
-      <T x={615} y={34} a="middle" c="t-b" t="G" />
-      <T x={615} y={50} a="middle" t="Gesamtpunkte" />
-      <T x={634} y={92} dy={24} t={['A · 90 bis 100', 'AB · 80 bis unter 90', 'B · 60 bis unter 80', 'C · unter 60']} />
-      <T x={300} y={306} a="middle" c="t-m" t="Stufe 1" />
-      <T x={510} y={306} a="middle" c="t-m" t="Stufe 2" />
     </Fig>
   );
 }

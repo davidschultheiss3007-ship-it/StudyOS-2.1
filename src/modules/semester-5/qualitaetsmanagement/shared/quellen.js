@@ -1,4 +1,4 @@
-import { module } from './module.js';
+import { module } from '../module.js';
 
 // Belege des Hefteintrags. Schlüssel = PDF-Seite im Gesamtskript (ab Deckblatt)
 // bzw. 'AB1'–'AB7' für die Arbeitsblätter Prozessmanagement. Jede Zeile bindet

@@ -29,7 +29,7 @@ Nutze `figures.json` für den Abgleich mit dem Skript. Verknüpfe aussagekräfti
 
 ## Nachweise
 
-`coverage.json` enthält ein Array prüfbarer Konzepte. Eine ID kann mehrere Herkunftskapitel haben. `section` ist der Heftanker, `refs` enthält die Schlüssel aus heftquellen.js. Bei ausgelassenen C/D-Konzepten entfallen section, refs und evidence. Die Quelle bleibt erhalten.
+`coverage.json` enthält ein Array prüfbarer Konzepte. Eine ID kann mehrere Herkunftskapitel haben. `section` ist der Heftanker, `refs` enthält die Schlüssel aus `shared/quellen.js`. Bei ausgelassenen C/D-Konzepten entfallen section, refs und evidence. Die Quelle bleibt erhalten.
 
 Der Autor ergänzt `evidence` passend zur fertigen Darstellung. Möglich sind ein eindeutiger Text- oder Formelausschnitt als String, ein im Abschnitt einmal verwendetes Element per `{"component":"KanoModell"}` oder eine statische ID per `{"elementId":"kano-kurven"}`. Beide Felder zusammen bezeichnen dasselbe Element. Bei Wiederholungen eignet sich eine ID am konkreten Element oder einem eng zugehörigen Wrapper. Für Markdown-Tabellen genügt auch eine charakteristische Zeile. Mehrere Konzepte dürfen dieselbe Grafik nutzen. Der jeweilige Lerninhalt steht in `detail`.
 

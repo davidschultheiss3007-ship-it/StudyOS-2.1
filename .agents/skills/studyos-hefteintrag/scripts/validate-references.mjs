@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url'
 import { check, file, sections } from './notebook.mjs'
 
 const load = name => import(pathToFileURL(file(name)).href)
-const { references } = await load('heftquellen.js')
+const { references } = await load('shared/quellen.js')
 const { module: mod } = await load('module.js')
 const targets = new Set()
 for (const name of readdirSync(file('topics')).filter(n => /^\d+-.*\.mdx$/.test(n))) {

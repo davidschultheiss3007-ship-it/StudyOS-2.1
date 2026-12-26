@@ -3,8 +3,8 @@ import { topics } from './topics/index.js';
 import { questions } from './questions.js';
 import { exams } from './exams.js';
 
-import Notebook from './hefteintrag.mdx';
-import Summary from './zusammenfassung.mdx';
+import Notebook from './hefteintrag/index.mdx';
+import Summary from './zusammenfassung/index.mdx';
 import { meta as overview } from './topics/00-qm-gesamtansicht.js';
 
 // The third field keeps existing notebook bookmarks usable.
