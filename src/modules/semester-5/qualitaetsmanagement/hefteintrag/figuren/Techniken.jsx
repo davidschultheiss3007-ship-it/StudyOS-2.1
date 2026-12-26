@@ -1,6 +1,6 @@
 // Heftfiguren zu Qualitätstechniken.
-import { Fig, T, Box } from '../../shared/Zeichnen.jsx';
-import { glocke, kurve } from '../../shared/kurven.js';
+import { Fig, T, Box } from '@/components/learning/notebook/Zeichnen.jsx';
+import { glocke, kurve } from '@/components/learning/notebook/kurven.js';
 
 export function QfdHaus({ title }) {
   const nr = (x, y, n) => (

@@ -1,6 +1,6 @@
 // Große Skizzen der Zusammenfassung: mehr als acht Kästen oder viele Zahlen. Sie kosten so viel
 // Zeit wie eine Heftfigur (vier Minuten im Prüfskript).
-import { Box, Fig, Raute, T } from '../../shared/Zeichnen.jsx';
+import { Box, Fig, Raute, T } from '@/components/learning/notebook/Zeichnen.jsx';
 
 /* ---------- 1 · Kosten, Preis, Rendite ---------- */
 

@@ -1,6 +1,6 @@
 // Heftfiguren zu Überblick, Lieferantenbewertung und Qualitätsplanung.
-import { Fig, T, Box } from '../../shared/Zeichnen.jsx';
-import { kurve, schiefeGlocke } from '../../shared/kurven.js';
+import { Fig, T, Box } from '@/components/learning/notebook/Zeichnen.jsx';
+import { kurve, schiefeGlocke } from '@/components/learning/notebook/kurven.js';
 
 // Roter Faden des Hefts mit Abschnittsnummern.
 export function Landkarte({ title }) {

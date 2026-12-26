@@ -1,9 +1,11 @@
-/* Ergänzungen zur Gestaltung aus ../shared/heft.css. Farben nur aus tokens.css. */
+/* Ergänzungen zur Gestaltung aus heft.css. Farben nur aus tokens.css. */
 #zf-k2.qmh-sec, #zf-k5.qmh-sec { --ton: var(--color-module-purple); }
 #zf-k3.qmh-sec { --ton: var(--color-module-teal); }
 #zf-k4.qmh-sec { --ton: var(--color-module-green); }
 #zf-k6.qmh-sec { --ton: var(--color-module-pink); }
 #zf-k7.qmh-sec { --ton: var(--color-module-orange); }
+#zf-k8.qmh-sec { --ton: var(--color-module-teal); }
+#zf-k9.qmh-sec { --ton: var(--color-module-purple); }
 
 .zf-station { display: flex; flex-direction: column; gap: 1rem; min-width: 0; margin-top: 1.25rem; }
 .zf-station > p, .zf-station > ul, .zf-station > ol { max-width: 46rem; }
@@ -22,6 +24,8 @@
 #zf-k5 h4 { padding: 0.45rem 0; border-bottom: 2px solid var(--ton); color: var(--ton-text); font-size: 1.45rem; }
 #zf-k6 h4 { padding: 0.35rem 0; border-top: 1px solid var(--color-border-strong); border-bottom: 1px solid var(--color-border-strong); box-shadow: 0 3px 0 var(--color-bg-card), 0 4px 0 var(--ton); }
 #zf-k7 h4 { display: flex; align-items: center; justify-content: center; gap: 1rem; text-align: center; font-weight: 600; }
+#zf-k8 h4 { padding-top: 0.6rem; border-top: 2px solid var(--tinte); }
+#zf-k9 h4 { padding-left: 0.8rem; border-left: 4px solid var(--ton); }
 #zf-k7 h4::before, #zf-k7 h4::after { content: ''; flex: 1 1 1rem; height: 1px; background: var(--color-border-strong); }
 
 .zf-station .qmh-doppel { align-items: start; }

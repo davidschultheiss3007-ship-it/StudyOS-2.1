@@ -17,10 +17,14 @@ for (const id of fs.readdirSync(root)) {
   }
 }
 routes.push({ url: '/module/qualitaetsmanagement?ansicht=hefteintrag', key: 'heft', selector: '.topic-prose' });
-const summary = fs.readFileSync(path.join(root, 'qualitaetsmanagement/zusammenfassung/index.mdx'), 'utf8');
-for (const mode of ['Lesemodus', 'Abschreibmodus']) {
-  routes.push({ url: '/module/qualitaetsmanagement?ansicht=zusammenfassung', key: 'zusammenfassung-' + mode.toLowerCase(),
-    selector: '.topic-prose', anchors: [...summary.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]), mode });
+for (const id of fs.readdirSync(root)) {
+  const file = path.join(root, id, 'zusammenfassung/index.mdx');
+  if (!fs.existsSync(file)) continue;
+  const anchors = [...fs.readFileSync(file, 'utf8').matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
+  for (const mode of ['Lesemodus', 'Abschreibmodus']) {
+    routes.push({ url: '/module/' + id + '?ansicht=zusammenfassung', key: 'zusammenfassung-' + id + '-' + mode.toLowerCase(),
+      selector: '.topic-prose', anchors, mode });
+  }
 }
 
 function measure(anchors) {

@@ -1,8 +1,8 @@
-// Bausteine, die nur die Zusammenfassung braucht. Alles Übrige kommt aus ../shared/.
+// Bausteine, die nur die Zusammenfassung braucht. Alles Übrige kommt aus ../shared/ und components/learning/notebook/.
 import { useCopyMode } from '@/components/learning/notebook/notebookMode.js';
 import { SourceLink } from '@/components/learning/visuals/SourceNote.jsx';
 import { references } from '../shared/quellen.js';
-import './zusammenfassung.css';
+import '@/components/learning/notebook/zusammenfassung.css';
 
 const kurz = seite => String(seite).startsWith('AB') ? `AB\u00a0${seite.slice(2)}` : `S.\u00a0${seite}`;
 const folie = seite => references[seite].label.split(' · F. ')[1];

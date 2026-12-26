@@ -1,5 +1,5 @@
 // Heftfiguren zu QM-Systemen.
-import { Fig, T, Box } from '../../shared/Zeichnen.jsx';
+import { Fig, T, Box } from '@/components/learning/notebook/Zeichnen.jsx';
 
 export function Prozessmodell({ title, l }) {
   return (

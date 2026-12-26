@@ -1,0 +1,1292 @@
+import { NurLesen, Zeitbudget } from '@/components/learning/notebook/NotebookParts.jsx'
+import { Auftakt, Tafel, Kette } from '@/components/learning/notebook/HeftParts.jsx'
+import { Formula } from '@/components/learning/visuals/Formula.jsx'
+import {
+  Reaktionen, VerlustVergleich, Ertragsgesetz, ErtragZuKosten, PafLage, GewinnVerlust, Angebotskurve, KonkurrenzModell, Konsumentenrente, Preistreppe, Umlage, PunktQ, GammaSkala, Preisverfall, Quersubvention, Kreditkarten,
+} from './figuren/KleineSkizzen.jsx'
+import {
+  Monopol, Kostenkurven, Standardfall, RentenVergleich, Eintritt, VierFormen, Preisreaktion, FlachereReaktion, Lebenszyklus,
+} from './figuren/GrosseSkizzen.jsx'
+import { Seite, Station } from './Bausteine.jsx'
+
+export const seite = (...p) => <Seite p={p.map(String)} />
+
+<section id="zf-k1" className="qmh-sec">
+
+<Auftakt>
+
+## 1 · Einführung und Grundlagen
+
+<Zeitbudget min={69} />
+
+</Auftakt>
+
+<NurLesen title="So gehst du im Skript mit">
+
+Die Nummern sind die **gedruckten Folien**, Teil und PDF-Seite stehen am Stationskopf. Ohne Eintrag bleiben F. 1–5 (Titel, Gliederung), 16 (Vorwissen), 58 und 70 (offene Aufgaben) und 117 (gleich wie 116). F. 26 und 30 fehlen im PDF, F. 200 gibt es zweimal. Kapitel 14 e–g und 15–17 liegen noch nicht vor.
+
+**Kürzel:** p Preis, x Menge, a Reservationspreis, b Steigungsbetrag, GE Grenzerlös, GK Grenzkosten, FK Fixkosten, π Gewinn, PAF Preis-Absatz-Funktion.
+
+</NurLesen>
+
+<Station von={6} bis={10}>
+
+### Struktur, Verhalten, Ergebnis
+
+<Kette label="Structure-Conduct-Performance" steps={[
+  { t: <>Marktstruktur {seite(6)}</>, d: 'Wie viele Anbieter und Nachfrager? Differenzierung, Kosten, Marktschranken?' },
+  { t: 'Marktverhalten', d: 'Welche Strategien wählen die Unternehmen?' },
+  { t: 'Marktergebnis', d: 'Menge, Produktvielfalt, Wohlfahrt' },
+]} />
+
+- Klassische Mikroökonomie: nur **eine** Strategie, Gewinnmaximierung bei vielen Teilnehmern. {seite(7)} Industrieökonomik: Strategien bei **unvollständigem Wettbewerb**, näher an der Realität {seite(10)}
+
+<Tafel art="register">
+
+| Vollkommener Wettbewerb | Merkmale |
+|---|---|
+| **Annahmen** {seite(8)} | viele Anbieter und Nachfrager · freier Ein- und Austritt · vollständige, kostenlose Information · homogenes Gut (keine Markenvorlieben) · privates Gut ohne externe Effekte · keine Transaktionskosten |
+| **Folgen** {seite(9)} | Nur der Preis entscheidet: Wer teurer ist, verliert alle Kunden. Billiger geht, ist aber nicht gewinnmaximal → alle sind **Preisnehmer** |
+
+</Tafel>
+
+</Station>
+
+<Station von={11} bis={15}>
+
+### Marktformen
+
+- **Ergänzungen für unvollkommenen Wettbewerb:** wenige oder nur ein Anbieter (Oligopol, Monopol) oder ein Nachfrager (Monopson) · Eintritt zu teuer (Natürliches Monopol) · Güter horizontal oder vertikal differenziert {seite(11)}
+
+<Tafel art="matrix">
+
+| Merkmal {seite(12, 13)} | Vollkommene Konkurrenz | Monopolistische Konkurrenz | Oligopol | Monopol |
+|---|---|---|---|---|
+| **Anbieter** | unendlich viele kleine | viele kleine | einige wenige | einer |
+| **Produkte** | vollkommen substituierbar | differenziert, begrenzt substituierbar | vollkommen oder begrenzt substituierbar | nur eines |
+| **Preissetzung** | keine | monopolistischer Spielraum | Reaktionsverbundenheit | komplett, Preisdiskriminierung möglich |
+| **Regel** | GE = p = GK | im Spielraum GE = GK, außerhalb p = GK | Nash-Gleichgewicht, Stackelberg | GE = GK |
+| **Preisabsprache** | – | nicht möglich, Produkte zu verschieden | möglich, Produkte sehr ähnlich | – |
+| **Eintrittsbarrieren** | keine | gering | hoch | hoch, auch hohe Fixkosten |
+| **Gewinn** | nur Unternehmerlohn | Überschussgewinn nur im Spielraum | abhängig von der Reaktion der anderen | Unternehmerlohn + Überschussgewinn |
+
+</Tafel>
+
+- **Unternehmerlohn** = „Geschäftsführergehalt“, zählt zu den Kosten {seite(13)}
+- Bei unvollständigem Wettbewerb handelt keiner ohne Rücksicht auf Mitbewerber. {seite(14)} Die Nachfrage reagiert nur {seite(15)}
+
+</Station>
+
+<Station von={17} bis={18}>
+
+### Ableiten und Maximum
+
+<Tafel art="matrix">
+
+| Funktion {seite(17)} | Ableitung | Regel | Ableitung |
+|---|---|---|---|
+| $c$ (Konstantenregel) | $0$ | Summenregel $g+h$ | $g'+h'$ |
+| $x^n$ (auch $x$, $x^2$, $x^3$) | $n\cdot x^{n-1}$ | Faktorregel $k\cdot g$ | $k\cdot g'$ |
+| $\frac{1}{x}$ | $-\frac{1}{x^2}$ | Produktregel $g\cdot h$ | $g\cdot h'+g'\cdot h$ |
+| $\sqrt{x}$ | $\frac{1}{2\sqrt{x}}$ | Potenzregel $g^n$ | $n\cdot g^{n-1}\cdot g'$ |
+| $\sin x$, $\cos x$ | $\cos x$, $-\sin x$ | Quotientenregel $\frac{g}{h}$ | $\frac{h\cdot g'-g\cdot h'}{h^2}$ |
+| $\tan x$ | $\frac{1}{\cos^2x}$ | Kettenregel $h(g(x))$ | $h'(g(x))\cdot g'(x)$ |
+| $e^x$, $a^x$ | $e^x$, $\ln a\cdot a^x$ | Logarithmus $\ln x$ | $\frac{1}{x}$ |
+
+</Tafel>
+
+<Formula title={<>Maximum: 1. Ableitung = 0, 2. Ableitung kleiner 0 {seite(18)}</>} expr="\begin{aligned} \pi=ax-bx^2 \;&\Rightarrow\; \frac{\partial\pi}{\partial x}=a-2bx=0 \\ &\Rightarrow\; x=\frac{a}{2b} \end{aligned}" />
+
+- Zweite Ableitung $-2b<0$ → Maximum (eigene Probe) {seite(18)}
+
+</Station>
+
+<Station von={19} bis={23}>
+
+### Wie entscheidet ein Unternehmer?
+
+<Tafel art="register">
+
+| Annahme | Inhalt |
+|---|---|
+| **Unternehmer** {seite(19)} | kennt Kostenstruktur, Markt und Absatzchancen · produziert effizient (maximale Menge aus gegebenen Faktoren) · handelt als homo oeconomicus |
+| **Homo oeconomicus** {seite(20)} | nur ökonomische Motive, feste Vorlieben, maximiert Nutzen oder Gewinn · vollkommene Information, volle Markttransparenz |
+| **Kritik** {seite(20)} | realitätsfern, unvollkommene Information fehlt → Informationstheorie. Aber: als Modell zweckmäßig |
+
+</Tafel>
+
+<Kette label="Entscheidung über die nächste Einheit" steps={[
+  { k: 'Frage', t: 'Nächste Einheit herstellen?', d: 'Zusatzumsatz mit Zusatzkosten vergleichen' },
+  { k: 'GE > GK', t: <>Produktion ausdehnen {seite(21)}</>, d: 'Einheit bringt noch Gewinn' },
+  { k: 'GE = GK', t: 'Stopp', d: 'Gewinn ist maximal' },
+]} loop="Solange GE > GK, weiter prüfen" />
+
+- **Grenzerlös** = zusätzlicher Umsatz. Hängt an der Marktform: Monopolist legt Preise weitgehend fest, im Oligopol zählt die Reaktion der anderen, bei sehr vielen Anbietern ist der Preis (fast) gegeben {seite(22)}
+- **Grenzkosten** = Zusatzkosten der nächsten Einheit. Sinken durch Mengenrabatt und Arbeitsteilung, steigen durch Überstundenzuschläge und Wartung {seite(23)}
+
+</Station>
+
+<Station von={24} bis={28}>
+
+### Produktionsfunktion
+
+<Ertragsgesetz title={<>Ertragsgesetz: immer mehr Saatgut auf einem Acker {seite(24)}</>} />
+
+- Ertrag steigt erst überproportional, ab A schwächer, nach C schadet Saatgut dem Boden. Kosten je Kilogramm umgekehrt: erst sinkend, dann steigend {seite(24)}
+- **Neoklassischer Abschnitt** = abnehmende Grenzerträge. Davor hört niemand auf: Mehr Input bringt überproportional mehr {seite(25)}
+- **Weinlese:** Der erste Helfer nimmt die vollsten Rebstöcke, der zweite erntet weniger dazu {seite(27)}
+
+<Formula title={<>Cobb-Douglas: Arbeit und Kapital begrenzt ersetzbar {seite(28)}</>} expr="f(x_1,x_2)=\beta x_1^{\alpha}x_2^{1-\alpha},\quad 0<\alpha<1" />
+
+- **Grenzprodukt** $MP=\frac{\partial f}{\partial x_1}$: positiv, aber abnehmend, wenn $x_2$ fest bleibt. Man braucht immer beide Faktoren {seite(28)}
+- Gegenfall **(linear-)limitational:** Faktoren in strengem Verhältnis, nicht ersetzbar {seite(28)}
+
+</Station>
+
+<Station von={29} bis={33}>
+
+### Vom Ertrag zu den Kosten
+
+<Tafel art="gegenueber">
+
+| Skalenerträge: **alle** Faktoren steigen im gleichen Verhältnis {seite(29)} | Output | Grund |
+|---|---|---|
+| steigend | überproportional | Spezialisierung, Produktivität |
+| konstant | proportional | keine Produktivität mehr herauszuholen |
+| fallend | unterproportional | Overhead wächst, produziert aber nicht |
+
+</Tafel>
+
+- **Nicht verwechseln:** abnehmendes Grenzprodukt = nur **ein** Faktor steigt {seite(29)}
+
+<ErtragZuKosten title={<>Ertragskurve → Achsen tauschen → Kostenkurve {seite(31)}</>} />
+
+- **Variable Kosten** (kurzfristig änderbar, etwa Personal) steigen überproportional. Fixkosten fehlen im Bild {seite(32)}
+- **Grenzkosten** = Kosten der nächsten Einheit = Ableitung $C'(x)$ (näherungsweise). Beispiel: 8 → 9 Stück, Kosten 3 → 5, also GK = 5 − 3 = 2 {seite(33)}
+
+</Station>
+
+<Station von={34} bis={38}>
+
+### Kostenkurven und Gewinnmaximum
+
+- **Kurzfristig** gibt es Fixkosten (Fabrikhalle). Gesamtkosten = fix + variabel, bei Menge 0 nur fix. GK steigen mit der Auslastung (Sonn- und Feiertage) {seite(34)}
+
+<Kostenkurven title={<>MC schneidet ATC im Minimum = Minimalkostenmenge {seite(35)}</>} />
+
+- **MC** = Grenzkosten. **AFC** = fixe Kosten je Stück: fallen, weil sie sich auf mehr Stück verteilen (Fixkostendegression). **AVC** = variable Kosten je Stück: steigen mit den GK {seite(35)}
+- **ATC** = gesamte Kosten je Stück: fallen erst durch die Fixkostendegression, dann überwiegen steigende GK {seite(35)}
+- Fehlt noch die Preissetzung: Sie bestimmt den Grenzerlös {seite(36)}
+
+<Formula title={<>Gewinn = Erlös − Kosten {seite(38)}</>} expr="\begin{aligned} \pi(x) &= p\cdot x-K(x) \\ \Delta\pi &= GE-GK=0 \end{aligned}" />
+
+- **Optimale Menge: Grenzerlös = Grenzkosten**. {seite(37)} Alles Produzierte wird verkauft {seite(38)}
+
+</Station>
+
+<Station von={39} bis={43}>
+
+### Preis-Absatz-Funktion
+
+- Der Umsatz hängt an der Nachfrage zum jeweiligen Preis. {seite(39)} Nachfrage $x(p)=a-bp$, ihre Umkehrfunktion ist $p(x)=\frac{a-x}{b}$ {seite(40)}
+- Das Skript schreibt kurz $p(x)=a-bx$ = **Preis-Absatz-Funktion**: x unabhängig, p abhängig. a und b haben hier neue Werte, „Umsatz“ meint die **Menge** {seite(40)}
+
+<PafLage title={<>p = 5 − ½x und ihre Verschiebungen {seite(41)}</>} />
+
+<Tafel art="register">
+
+| Größe | Bedeutung und Wirkung |
+|---|---|
+| **a** {seite(41)} | Reservationspreis: ab hier fragt niemand mehr nach |
+| **−b** {seite(41)} | Steigung: Eine Einheit mehr Absatz nur, wenn der Preis um b sinkt (hier ½) |
+| **a/b** {seite(41)} | Marktgröße, Sättigungsmenge bei p = 0 |
+| **b sinkt** {seite(42)} | PAF dreht um a nach außen → Markt größer |
+| **a sinkt** {seite(43)} | PAF verschiebt parallel nach links → weniger Zahlungsbereitschaft, Markt kleiner |
+
+</Tafel>
+
+</Station>
+
+<Station von={44} bis={47}>
+
+### Vollkommene Konkurrenz
+
+- **Annahmen** wie F. 8. Dazu: keine Preissetzung, Anpassung nur über die Menge = **Preisnehmer und Mengenanpasser** {seite(44)}
+- **Beispiele:** teilweise Restaurants, AirBnB-Wohnungen, Zeitungskioske, Lieferdienste: gleichartig, fast volle Information. Anzeichen: Man redet über Preissenkungen der Wettbewerber und Kosten statt über Innovation {seite(45)}
+- Grenzerlös = **gegebener Preis** → ausdehnen, bis GK dem gegebenen Preis gleichen {seite(46)}
+
+<Formula title={<>Gleichungen (1.1) bis (1.6) {seite(47)}</>} expr="\begin{aligned} p&=a-bx \\ K&=GK\cdot x+FK \\ \pi&=p\cdot x-GK\cdot x-FK \\ \frac{\partial\pi}{\partial x}&=p-GK=0 \;\Rightarrow\; p^*=GK \\ GK&=a-bx \;\Rightarrow\; x^*=\frac{a-GK}{b} \\ \pi^*&=(p-GK)\cdot x=0 \end{aligned}" />
+
+- **x beim Ableiten** = Menge **einer Firma**. Sie ist zu klein, um den Preis zu bewegen, also bleibt p fest (eigene Erklärung) {seite(47)}
+- **x in $GK=a-bx$** = Menge **aller Firmen**, denn $a-bx$ ist die Nachfrage des ganzen Marktes (eigene Erklärung) {seite(47)}
+- **Gewinn erhöhen** (eigene Folgerung): Bei GK = p bringt mehr Menge nichts. Es bleibt 0, mit Fixkosten −FK. Dann hilft nur **Kosten senken** {seite(47)}
+
+</Station>
+
+<NurLesen title="Selbsttest: Vertiefung 1">
+
+Aufgabe 1 → F. 38, 47 · Aufgabe 2 → F. 18, 38 · Aufgabe 3 → F. 44 · Aufgabe 4 → F. 41 · Aufgabe 5 → F. 40 · Aufgabe 6 → F. 40 · Aufgabe 7 → F. 42, 43 · Aufgabe 8 → F. 45 · Aufgabe 9 → F. 46–49
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k2" className="qmh-sec">
+
+<Auftakt>
+
+## 2 · Konkurrenzmodell und Einstieg Monopol
+
+<Zeitbudget min={30} />
+
+</Auftakt>
+
+<Station von={48} bis={50}>
+
+### Überleben und Angebot
+
+<GewinnVerlust title={<>p = GK bestimmt die Menge, nicht den Gewinn {seite(48)}</>} />
+
+- Umsatz $p\cdot x^*$ über den Kosten $ATC\cdot x^*$ → Firma überlebt. Liegt p unter den **Durchschnittskosten**, verlässt sie den Markt langfristig {seite(48)}
+
+<Angebotskurve title={<>Höherer Preis → größere Menge {seite(50)}</>} />
+
+- Firmen weiten aus, solange GK kleiner als p sind. GK geben also zu jedem Preis die angebotene Menge an: **Grenzkostenkurve = Angebotskurve** {seite(49)}
+
+</Station>
+
+<Station von={51} bis={53}>
+
+### Gesamtmodell
+
+<KonkurrenzModell title={<>Schnittpunkt von Nachfrage und GK {seite(51, 53)}</>} />
+
+- **p\* steigt**, wenn GK oder Reservationspreis steigen. Kleineres b → flachere Nachfrage, größerer Markt, mehr Menge, höherer Preis (bei steigenden GK). Im Skript ist p\* zu tief eingezeichnet {seite(51)}
+
+- **Annäherung an die Kapazitätsgrenze:** GK steigen, variable Kosten wachsen überproportional. **Kapazität reicht aus:** GK konstant und waagerecht, variable Kosten steigen als Gerade {seite(52)}
+
+- Welche Kurve man nimmt, ist eine Frage der Zweckmäßigkeit {seite(53)}
+
+</Station>
+
+<Station von={54} bis={57}>
+
+### Rechenbeispiel
+
+<Tafel art="rechnung">
+
+| Gegeben {seite(54)} | $a=100$, $b=0{,}5$, $GK=20$, Fixkosten FK |
+|---|---|
+| b) Preis {seite(55)} | $\pi=p\cdot x-20x-FK$ → $p-20=0$ → $p^*=20$ |
+| a) Menge {seite(55)} | $20=100-0{,}5x$ → $x^*=\frac{100-20}{0{,}5}=160$ |
+| c) Gewinn ohne FK {seite(55)} | $(20-20)\cdot 160=0$ |
+| d) a fällt auf 80 {seite(55)} | $x^*=\frac{80-20}{0{,}5}=120$ |
+
+</Tafel>
+
+- 160 ist die **Gesamtmenge** aller Firmen. {seite(56)} Mit Fixkosten wäre es ein Verlust in Höhe von FK {seite(55)}
+- **Kein Überschussgewinn** heißt nicht pleite: Der Unternehmerlohn steckt als normaler Posten in den Kosten {seite(57)}
+
+</Station>
+
+<Station von={59} bis={61}>
+
+### Konsumentenrente
+
+- Ist eine Marktform gut oder schlecht? Erster Maßstab ist die **Konsumentenrente** (Gegenstück: Produzentenrente) {seite(59)}
+- **Konsumentenrente** = maximale Zahlungsbereitschaft minus Preis, den man tatsächlich zahlen muss. Rente = Surplus (Überschuss), Wohlfahrt = Welfare (Wohlergehen), nicht Altersrente oder Wohlfahrtsstaat {seite(60)}
+
+<Konsumentenrente title={<>Fläche zwischen Nachfrage und Preis {seite(61)}</>} />
+
+- a fällt → Nachfrage rutscht nach innen, Rente schrumpft. Mit $a=80$: $\frac{1}{2}\cdot 60\cdot 120=3.600$ statt $\frac{1}{2}\cdot 80\cdot 160=6.400$ (eigene Rechnung) {seite(61)}
+
+</Station>
+
+<Station von={62} bis={65}>
+
+### Monopol: Grundidee
+
+<Tafel art="register">
+
+| Monopol | Merkmale |
+|---|---|
+| **Annahmen** {seite(62)} | ein Anbieter, viele Nachfrager · hohe Eintrittsbarrieren · ein Produkt · Preissetzungsmöglichkeit |
+| **Beispiele** {seite(63)} | Lizenzen, (halb-)staatlich · natürliches Monopol durch Größenvorteile (Bahn, früher Post) · nicht imitierbare Fähigkeiten · Patente |
+
+</Tafel>
+
+- **Einzelanbieter = Monopolist** im Skript. Widerspruch: Der Text spricht ihm Preissetzungsmacht ab, die Annahmen nennen sie. Auflösung: Er wählt Preis **oder** Menge, die Nachfrage bestimmt das andere {seite(62)}
+
+<Kette label="Korrektureffekt" steps={[
+  { t: <>Mehr Menge {seite(64)}</>, d: 'Monopolist bedient die gesamte Nachfrage' },
+  { t: 'Preis sinkt', d: 'Bei Konkurrenz bliebe er gegeben' },
+  { t: <>Alle Einheiten billiger {seite(65)}</>, d: 'Korrektureffekt' },
+  { t: 'Grenzerlös < Preis', d: 'Bei Konkurrenz: Grenzerlös = Preis' },
+]} />
+
+- Er entscheidet, **bevor** er anbietet, und senkt den Preis nicht erst nachträglich {seite(65)}
+
+</Station>
+
+<NurLesen title="Selbsttest: Vertiefung 2">
+
+Aufgabe 1 → F. 49, 50 · Aufgabe 2 → F. 52 · Aufgabe 3 → F. 57 · Aufgabe 4 → F. 60 · Aufgabe 5 → F. 61
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k3" className="qmh-sec">
+
+<Auftakt>
+
+## 3 · Monopol und Preisdiskriminierung
+
+<Zeitbudget min={55} />
+
+</Auftakt>
+
+<Station von={66} bis={69}>
+
+### Grenzerlös
+
+- Gleicher Markt, nur **ein** Anbieter. Die Nachfrage begrenzt seinen Preis {seite(66)}
+- **Grenzerlös** = zusätzlicher Umsatz durch **eine Einheit mehr**: $x_2p_2-x_1p_1$ mit $x_2=x_1+1$ und $p_2<p_1$ {seite(68)}
+
+<Tafel art="matrix">
+
+| Menge | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| **Konkurrenz:** Preis = GE {seite(67)} | 20 | 20 | 20 | 20 | 20 | 20 | 20 |
+| Umsatz | 20 | 40 | 60 | 80 | 100 | 120 | 140 |
+| **Monopol:** Preis {seite(69)} | 18 | 16 | 14 | 12 | 10 | 8 | 6 |
+| Umsatz | 18 | 32 | 42 | 48 | 50 | 48 | 42 |
+| **Grenzerlös** | 18 | 14 | 10 | 6 | 2 | −2 | −6 |
+
+</Tafel>
+
+- **Preiseffekt:** GE < p, weil alle Einheiten billiger werden. Umgekehrt: Preis erhöhen bringt mehr je Stück, aber weniger Absatz. {seite(69)} Bei Konkurrenz endet das Ausweiten bei p = GK {seite(67)}
+
+</Station>
+
+<Station von={71} bis={74}>
+
+### Monopollösung
+
+<Formula title={<>Preis hängt jetzt von der Menge ab {seite(71)}</>} expr="\begin{aligned} \pi&=(a-bx)x-GK\cdot x-FK \\ \frac{\partial\pi}{\partial x}&=\underbrace{a-2bx}_{GE}-GK=0 \\ x_m&=\frac{a-GK}{2b} \\ p_m&=a-b\,x_m=\frac{a+GK}{2} \\ \pi_m&=(p_m-GK)\,x_m-FK \\ &=\frac{(a-GK)^2}{4b}-FK \end{aligned}" />
+
+- Gegen Konkurrenz ($x^*=\frac{a-GK}{b}$, $p^*=GK$, $\pi^*=0$): Menge **halb so groß**, Preis und Gewinn höher. Zum Vergleich ohne FK rechnen {seite(72)}
+
+<Monopol title={<>Erst GE = GK, dann Preis an der Nachfrage ablesen {seite(74)}</>} />
+
+- GE ist **doppelt so steil** wie die Nachfrage ($a-2bx$). Nachfrage = Durchschnittserlös {seite(74)}
+- Punkt D = Konkurrenz: Preis ist gesetzt, ausgeweitet wird bis p\* = GK {seite(73)}
+
+</Station>
+
+<Station von={75} bis={77}>
+
+### Rechenbeispiel
+
+<Tafel art="gegenueber">
+
+| $a=100$, $GK=20$, ohne FK {seite(75)} | b = 0,5 {seite(76)} | b = 0,1 {seite(76)} |
+|---|---|---|
+| a) Menge | $\frac{80}{2\cdot 0{,}5}=80$ | $\frac{80}{2\cdot 0{,}1}=400$ |
+| b) Preis | $\frac{100+20}{2}=60$ | 60, unverändert |
+| c) Gewinn | $\frac{80^2}{4\cdot 0{,}5}=3.200$ | $\frac{80^2}{4\cdot 0{,}1}$ = 16.000 |
+| Marktgröße $\frac{a}{b}$ | 200 | 1.000 |
+
+</Tafel>
+
+- d) Kleineres b → größerer Markt, Menge und Gewinn steigen, Preis bleibt. Im Skript steht dazu „Für a = 0“, gemeint ist p = 0 {seite(76)}
+- Konkurrenz zum Vergleich: Menge 160, Preis 20, Gewinn 0 {seite(77)}
+
+</Station>
+
+<Station von={78} bis={83}>
+
+### Renten und Wohlfahrt
+
+- Gut oder schlecht? Das zeigt der Rentenvergleich mit der Konkurrenz {seite(78)}
+- **Produzentenrente** = tatsächlicher Preis minus Preis, zu dem man gerade noch anbietet (= GK). {seite(79)} Im Bild das Rechteck über GK, beim Monopol zwischen pₘ und p\* {seite(80, 81)}
+
+<Tafel art="gegenueber">
+
+| Flächen aus der Skizze F. 74 {seite(82)} | Konkurrenz | Monopol |
+|---|---|---|
+| Konsumentenrente KR | ADH | ABE |
+| Produzentenrente PR | 0 | HBEG |
+| Gesamtwohlfahrt KR + PR | ADH | AEGH |
+| Wohlfahrtsverlust | – | GED, bekommt niemand |
+
+</Tafel>
+
+- Weniger Menge, höherer Preis → KR sinkt, PR steigt (Monopolist nimmt sich einen Teil der KR), Summe kleiner → **nicht pareto-optimal** {seite(83)}
+- p\* heißt hier immer Konkurrenzpreis. Das Skript nennt auf F. 80 auch den Preis des Einzelunternehmens so {seite(80, 81)}
+
+</Station>
+
+<Station von={84} bis={86}>
+
+### Standardfall mit steigenden Grenzkosten
+
+<Standardfall title={<>Auch Konkurrenz hat jetzt eine Produzentenrente {seite(85)}</>} />
+
+<Tafel art="gegenueber">
+
+| Rente {seite(85)} | im Marktgleichgewicht D | beim Monopol |
+|---|---|---|
+| Konsumentenrente | ACD | ABE |
+| Produzentenrente | HDC | HBEG |
+| Gesamtwohlfahrt | ADH | AEGH, Verlust GED |
+
+</Tafel>
+
+- In D ist die Summe beider Renten **maximal** und pareto-effizient: Keiner gewinnt, ohne dass ein anderer verliert {seite(84)}
+- Der Standardfall ist nicht die vollkommene Konkurrenz mit konstanten GK, dort ist PR = 0 {seite(86)}
+
+</Station>
+
+<Station von={87} bis={91}>
+
+### Preisdiskriminierung
+
+- **Problem:** Mehr Menge drückt den Preis aller Einheiten. **Trick:** Jeder Kunde zahlt einen eigenen Preis, z. B. smartes Ticketing → mehr Output ohne Preissenkung für alle {seite(87)}
+
+<Preistreppe title={<>Preistreppe: Konsumentenrente ganz abgeschöpft {seite(89)}</>} />
+
+- **Perfekt:** Der Preis muss nicht insgesamt sinken. {seite(90)} Also bringt jede weitere Einheit genau ihren eigenen Preis als Grenzerlös. Er verkauft, bis bei der letzten Einheit p = GK ist {seite(88)}
+- Output wie bei Konkurrenz, aber die ganze KR geht an den Monopolisten. {seite(88)} Gegenstück: gleicher Preis für alle {seite(89)}
+
+<Tafel art="gegenueber">
+
+| Grad {seite(91)} | Preis | Beispiele | Konsumentenrente |
+|---|---|---|---|
+| **1.** perfekt | höchster erzielbarer Preis je Einheit | individueller Preis | komplett abgeschöpft |
+| **2.** nach Art der Nachfrage | nicht individuell | Mengenrabatt, Grundgebühr, Eintritt je nach Uhrzeit | wie 3. Grad |
+| **3.** nach Gruppen | je Gruppe verschieden | Kinder, Studenten, Rentner, Familien, Bewohner | kleiner als bei Konkurrenz, bei wenigen Kategorien evtl. größer als beim Monopol |
+
+</Tafel>
+
+</Station>
+
+<Station von={92} bis={94}>
+
+### Wohlfahrt im Vergleich
+
+<RentenVergleich title={<>Vier Fälle, KR = Konsumenten-, PR = Produzentenrente {seite(93)}</>} />
+
+- **Gering:** Eine zusätzliche Kundengruppe zahlt weniger, die bisherigen Kunden zahlen wie vorher → KR **und** PR bekommen je ein Stück dazu, beide sind hier größer als beim Monopol {seite(92)}
+- **Lücke:** Einige würden mehr als GK zahlen, aber nicht den Gruppenpreis. Sie zu GK zu bedienen, brächte **keinen zusätzlichen Gewinn**, also bleibt ein Verlust {seite(92)}
+- **Fast perfekt:** Jeder ist eine eigene Gruppe, kleine Reste von KR und Verlust bleiben {seite(92)}
+
+- **Gesamturteil:** Konkurrenz versorgt besser und billiger. Ihre KR und Wohlfahrt sind höher, ihre PR ist 0. Ausnahme: Bei perfekter Diskriminierung ist die Wohlfahrt gleich hoch {seite(94)}
+
+</Station>
+
+<NurLesen title="Selbsttest: Vertiefung 3">
+
+Aufgabe 1 → F. 66, 68 · Aufgabe 2 → F. 69, 71 · Aufgabe 3 → F. 71, 74 (a, b), 67 (c) · Aufgabe 4 → F. 71 · Aufgabe 5 → F. 82
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k4" className="qmh-sec">
+
+<Auftakt>
+
+## 4 · Monopolistische Konkurrenz und Oligopol
+
+<Zeitbudget min={28} />
+
+</Auftakt>
+
+<Station von={95} bis={98}>
+
+### Monopolistische Konkurrenz
+
+- **Annahmen:** viele Anbieter und Nachfrager, geringe Eintrittsbarrieren, geringe Rückwirkungen untereinander, Güter begrenzt substituierbar (ähnlicher Zweck), keine Transaktionskosten, Preissetzung in einem Spielraum {seite(95)}
+- **Beispiele:** Fast-Food-Läden im Einkaufszentrum, Hotels an der Promenade: gleicher Ort, verschiedene Produkte {seite(96)}
+
+<Tafel art="gegenueber">
+
+| Preis steigt {seite(97)} | Spielraum: Kunde bleibt | über der Fühlbarkeitsschwelle: Kunde wechselt |
+|---|---|---|
+| Pizza 6 € | 7,50 € | 12 € → Hamburger für 5 € |
+| stylisches Hotel 170 € | 195 € | 250 € → einfacheres Hotel für 150 € |
+
+</Tafel>
+
+<Kette label="Markteintritt" steps={[
+  { t: <>Gewinn lockt an {seite(98)}</>, d: 'Eintrittsbarrieren sind niedrig' },
+  { t: 'Mehr Firmen teilen den Markt' },
+  { t: 'Nachfrage je Firma nach links', d: 'Preis, Menge und Gewinn sinken' },
+]} loop="Weiter, solange Übergewinn da ist" />
+
+</Station>
+
+<Station von={99} bis={100}>
+
+### Durchschnittskosten
+
+<Umlage title={<>Umlage-Effekt gegen steigende Grenzkosten {seite(100)}</>} />
+
+- Gesamtkosten = fix + variabel. GK steigen mit der Auslastung {seite(99)}
+
+</Station>
+
+<Station von={101} bis={103}>
+
+### Vom Gewinn zum Nullgewinn
+
+<Eintritt title={<>Regel bleibt GE = GK, die Nachfrage dreht nach innen {seite(101, 103)}</>} />
+
+- **1 · First Mover:** ohne Konkurrenz wie ein Monopolist. Menge aus GE = GK, Preis P\* bei C, A = Durchschnittskosten. Gewinn $X^*\cdot(P^*-A)$ {seite(101)}
+- **2 · Ein zweites Unternehmen** mit ähnlichem Produkt: Nachfrage- und GE-Kurve verschieben sich nach links. X\*, P\* und Gewinn sinken {seite(102)}
+- **3 · Ende:** So viele Firmen, dass kein Übergewinn über den Unternehmerlohn hinaus bleibt. Preis = Durchschnittskosten, Nachfrage berührt ATC {seite(103)}
+
+</Station>
+
+<Station von={104} bis={106}>
+
+### Vergleich mit der Konkurrenz
+
+<PunktQ title={<>Gleichgewicht C liegt links von Punkt Q {seite(105)}</>} />
+
+- **Konkurrenz (langfristig):** Preis muss GK **und** ATC decken → p = GK = Minimum der Durchschnittskosten = Q {seite(104)}
+- **Monopolistische Konkurrenz:** ebenfalls Gewinn 0, aber weniger Menge und höherer Preis. Q brächte mehr Wohlfahrt, dafür gibt es hier mehr **Auswahl** {seite(105)}
+
+<Tafel art="gegenueber">
+
+| Vergleich {seite(106)} | Monopol | Monopolistische Konkurrenz | Vollkommener Wettbewerb |
+|---|---|---|---|
+| Gesamtmenge | am kleinsten | dazwischen | am größten |
+| Preis | am höchsten | dazwischen | am niedrigsten |
+| Gewinn | am höchsten | kurzfristig kleiner Spielraum, langfristig 0 | 0 |
+
+</Tafel>
+
+</Station>
+
+<Station von={107} bis={108}>
+
+### Oligopol
+
+<Tafel art="register">
+
+| Oligopol | Merkmale |
+|---|---|
+| **Annahmen** {seite(107)} | Einige wenige Anbieter, viele Nachfrager · hohe Eintrittsbarrieren · Gut je nach Modell voll oder begrenzt substituierbar · **Reaktionsverbundenheit:** Entscheidung und Gewinn hängen von den Mitbewerbern ab |
+| **Branchen** {seite(108)} | Auto, Stahl, Mineralöl, Computer, Fluggesellschaften |
+
+</Tafel>
+
+</Station>
+
+<NurLesen title="Selbsttest: Vertiefung 4">
+
+Aufgabe 1 → F. 89 · Aufgabe 2 → F. 87 · Aufgabe 3 → F. 88 · Aufgabe 4 → F. 91 · Aufgabe 5 → F. 103 · Aufgabe 6 → F. 97 · Aufgabe 7 → F. 102 · Aufgabe 8 → F. 103 (a), 104–105 (b, c)
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k5" className="qmh-sec">
+
+<Auftakt>
+
+## 5 · Cournot
+
+<Zeitbudget min={36} />
+
+</Auftakt>
+
+<Station von={109} bis={113}>
+
+### Oligopolmodelle und Annahmen
+
+- Oligopolisten teilen sich den Markt **ohne Absprache**. Jeder rechnet die erwartete Reaktion der anderen mit ein, das ändert das Gleichgewicht {seite(109)}
+- Ausweg: **Produktdifferenzierung** macht unabhängiger von den Reaktionen {seite(109)}
+
+<Tafel art="gegenueber">
+
+| Was wird gewählt? {seite(110)} | gleichzeitig (simultan) | nacheinander (sequenziell) |
+|---|---|---|
+| Menge | **Cournot** | Stackelberg-Mengenmodell |
+| Preis | **Bertrand** | Stackelberg-Preismodell |
+
+</Tafel>
+
+<Tafel art="register">
+
+| Cournot | simultane Mengenentscheidung |
+|---|---|
+| **Annahmen** {seite(111)} | zwei Anbieter, viele Nachfrager · hohe Eintrittsbarrieren · substituierbares Gut · eigener Gewinn hängt von der Reaktion des anderen ab · Preis folgt aus den Mengen |
+| **Beispiele** {seite(112)} | Kapazitäten sind teuer und nicht schnell anpassbar: Energienetze, Stromversorger, Flughäfen |
+| **Funktionsweise** {seite(113)} | Jeder kennt Marktgröße und Kostenstruktur des anderen (ähnlich der eigenen) → wählt die gewinnmaximale Menge als Reaktion auf dessen gewinnmaximale Menge |
+
+</Tafel>
+
+</Station>
+
+<Station von={114} bis={118}>
+
+### Von der Nachfrage zur Reaktionsfunktion
+
+<Formula title={<>Gewinn ableiten, ohne Fixkosten, GK konstant {seite(114)}</>} expr="\begin{aligned} p &= a-b(x_1+x_2) \\ \pi_1 &= p\,x_1-GK_1x_1 \\ &= ax_1-bx_1^2-bx_1x_2-GK_1x_1 \\ \frac{\partial\pi_1}{\partial x_1} &= a-2bx_1-bx_2-GK_1=0 \end{aligned}" />
+
+- Beim Ableiten bleibt $x_2$ fest. Für Unternehmen 2 die Indizes tauschen {seite(114)}
+
+<Formula title={<>Nach der eigenen Menge auflösen → Reaktionsfunktionen {seite(115)}</>} expr="\begin{aligned} x_1&=\frac{a-GK_1}{2b}-\frac{x_2}{2} \\ x_2&=\frac{a-GK_2}{2b}-\frac{x_1}{2} \end{aligned}" />
+
+- **Reaktionsfunktion** = beste eigene Menge zu jeder Menge des anderen. {seite(116)} Kurz: $RF_1$, $RF_2$ {seite(118)}
+- $x_2=0$ → Monopolmenge {seite(114)}
+
+<Formula title={<>RF₂ in RF₁ einsetzen → Gleichgewicht {seite(115)}</>} expr="\begin{aligned} x_1&=\frac{a-GK_1}{2b}-\frac{a-GK_2}{4b}+\frac{x_1}{4} \\ x_1^*&=\frac{1}{3}\cdot\frac{a-2GK_1+GK_2}{b} \\ x_2^*&=\frac{1}{3}\cdot\frac{a-2GK_2+GK_1}{b} \end{aligned}" />
+
+</Station>
+
+<Station von={119} bis={120}>
+
+### Reaktionsfunktionen zeichnen
+
+<Reaktionen title={<>Schnittpunkt = beide wählen ihre beste Antwort {seite(119)}</>} />
+
+- **Achsenabschnitte:** $\frac{a-GK_1}{2b}$ für RF₁ auf der $x_1$-Achse, $\frac{a-GK_2}{2b}$ für RF₂ auf der $x_2$-Achse {seite(119)}
+- **Steigung:** Menge des anderen +1 → **eigene** Menge $-\frac{1}{2}$. Im Bild ($x_1$ waagerecht) hat RF₂ die Steigung $-\frac{1}{2}$, RF₁ aber $-2$ {seite(119)}
+
+- **Unternehmensspezifisch:** $GK_1$ sinkt → nur RF₁ nach außen, Unternehmen 1 produziert mehr, Unternehmen 2 weniger {seite(120)}
+- **Branchenspezifisch:** $a$ steigt oder $b$ sinkt → beide nach außen, insgesamt mehr Menge {seite(120)}
+
+</Station>
+
+<Station von={121} bis={123}>
+
+### Preis, Gewinn und Vergleich
+
+<Formula title={<>Mengen addieren, in die Preis-Absatz-Funktion einsetzen {seite(121)}</>} expr="\begin{aligned} x^* &= x_1^*+x_2^* = \frac{1}{3}\cdot\frac{2a-GK_1-GK_2}{b} \\ p^* &= a-b\,x^* = \frac{1}{3}(a+GK_1+GK_2) \\ \pi_1 &= (p^*-GK_1)\,x_1^* \\ &= \frac{1}{9b}(a-2GK_1+GK_2)^2 \end{aligned}" />
+
+- $\pi_2$ mit getauschten Indizes, Gesamtgewinn = $\pi_1+\pi_2$ {seite(121)}
+- Der Vergleich nimmt **gleiche Grenzkosten** an, plausibel in derselben Branche {seite(122)}
+
+<Tafel art="gegenueber">
+
+| Gesamtmarkt {seite(122, 123)} | Monopol | Oligopol ($GK_1=GK_2$) | Vollkommene Konkurrenz |
+|---|---|---|---|
+| Menge | $\frac{1}{2}\cdot\frac{a-GK}{b}$ | $\frac{2}{3}\cdot\frac{a-GK}{b}$ | $\frac{a-GK}{b}$ |
+| Preis | $\frac{a+GK}{2}$ | $\frac{1}{3}(a+2GK)$ | $GK$ |
+| Gewinn ohne FK | $\frac{(a-GK)^2}{4b}$ | $\frac{2}{9b}(a-GK)^2$ | 0 |
+
+</Tafel>
+
+- **Cournotsche Zwei-Drittel-Lösung:** Beide zusammen liefern $\frac{2}{3}$ der Konkurrenzmenge. Preis und Gewinn liegen zwischen Monopol und Konkurrenz, denn $\frac{2}{9}<\frac{1}{4}$ {seite(123)}
+
+</Station>
+
+<Station von={124} bis={127}>
+
+### Rechenbeispiel und Wohlfahrt
+
+<Tafel art="rechnung">
+
+| Gegeben {seite(124)} | $a=100$, $b=0{,}5$, $GK=20$, keine Fixkosten |
+|---|---|
+| a) Menge {seite(125)} | $x_1=x_2=\frac{1}{3}\cdot\frac{100-40+20}{0{,}5}$ ≈ 53,33 → zusammen 106,67 |
+| b) Preis {seite(125)} | $\frac{1}{3}(100+20+20)$ ≈ 46,67 |
+| c) Gewinn {seite(125)} | je $\frac{1}{4{,}5}\cdot 80^2$ ≈ 1.422,22 → zusammen 2.844,44 |
+
+</Tafel>
+
+<Tafel art="gegenueber">
+
+| Ergebnis {seite(126)} | Monopol | Oligopol | Vollkommener Wettbewerb |
+|---|---|---|---|
+| Menge (gedruckt 106,6) | 80 | 106,67 | 160 |
+| Preis | 60 | 46,67 | 20 |
+| Gewinn | 3.200 | 2.844,44 | 0 |
+
+</Tafel>
+
+<VerlustVergleich title={<>Wohlfahrtsverlust: Cournot (dunkel) kleiner als Monopol (beide Flächen) {seite(127)}</>} />
+
+- **Achtung:** Der einzelne Oligopolist produziert weniger als der Monopolist (53,3 statt 80), beide zusammen mehr. Die Grenzerlöskurve des Gesamtmarkts passt nicht zu ihm, richtig wäre seine **Residualnachfrage** {seite(127)}
+
+</Station>
+
+<NurLesen title="Selbsttest: Vertiefung 5">
+
+Aufgabe 1 → F. 114 · Aufgabe 2 → F. 114 (Indizes tauschen) · Aufgabe 3 → F. 114–115 · Aufgabe 4 → F. 114 · Aufgabe 5 → F. 115 · Aufgabe 6 → F. 121 · Aufgabe 7 → F. 121
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k6" className="qmh-sec">
+
+<Auftakt>
+
+## 6 · Spieltheorie
+
+<Zeitbudget min={51} />
+
+</Auftakt>
+
+<Station von={128} bis={132}>
+
+### Warum sprechen sich Oligopolisten nicht ab?
+
+- **Idee:** Jeder produziert nur die **halbe Monopolmenge** (40 statt 53⅓). Künstliche Verknappung hebt den Preis, beide verdienen mehr. In Deutschland verboten {seite(128, 130)}
+- **Problem:** Hält sich der andere daran, verdient man mit mehr Menge noch mehr → ständiger Anreiz zum Abweichen {seite(129, 130)}
+
+<Tafel art="rechnung">
+
+| a = 100, b = 0,5, GK = 20 {seite(129, 131)} | Mengen | Preis | Gewinn UN 1 | Gewinn UN 2 |
+|---|---|---|---|---|
+| Beide halten die Absprache | 40 / 40 | 60 € | 1.600 € | 1.600 € |
+| Beide Cournot | 53⅓ / 53⅓ | ≈ 46,67 € | ≈ 1.422,22 € | ≈ 1.422,22 € |
+| **Nur UN 2 weicht ab** | 40 / 53,3 | 53,35 € | 1.334 € | ≈ 1.780 € |
+
+</Tafel>
+
+<Formula title={<>Rechnung zum Abweichen {seite(131)}</>} expr="\begin{aligned} p &= 100-0{,}5\,(40+53{,}3)=53{,}35 \\ \pi_1 &= (53{,}35-20)\cdot 40 = 1.334 \\ \pi_2 &= (53{,}35-20)\cdot 53{,}3 \approx 1.777{,}56 \end{aligned}" />
+
+- Das Skript rechnet hier mit 53,3 statt 53⅓ und rundet auf 1.780 €. Der Ehrliche bekommt sogar weniger als bei Cournot {seite(131)}
+- Nicht jede Menge über 40 lohnt: Am besten sind 60 (1.800 €), bei 80 sind es wieder nur 1.600 € (eigene Rechnung) {seite(130)}
+- Bindende Verträge sind nicht erlaubt → jeder wählt gleich die **sichere** Oligopolmenge. Beispiel: OPEC {seite(132)}
+
+</Station>
+
+<Station von={133} bis={140}>
+
+### Das Spiel als Matrix
+
+<Tafel art="matrix">
+
+| Normalform: Gewinn UN 1 / Gewinn UN 2 {seite(133)} | UN 2: Oligopolmenge (53,3) | UN 2: halbe Monopolmenge (40) |
+|---|---|---|
+| **UN 1:** Oligopolmenge (53,3) | **1.422** / **1.422** | **1.780** / 1.334 |
+| **UN 1:** halbe Monopolmenge (40) | 1.334 / **1.780** | 1.600 / 1.600 |
+
+</Tafel>
+
+<Kette label="So löst man die Matrix" steps={[
+  { t: <>Spalte für Spalte: UN 1 {seite(134, 135)}</>, d: '1.422 > 1.334 und 1.780 > 1.600 → beide Male Oligopolmenge' },
+  { t: <>Zeile für Zeile: UN 2 {seite(136, 137)}</>, d: 'spiegelbildlich dieselben Zahlen → beide Male Oligopolmenge' },
+  { t: <>Feld mit zwei fetten Werten {seite(138)}</>, d: '1.422 / 1.422 ist die stabile Lösung' },
+]} />
+
+- **Dominante Strategie:** Sie ist die beste Wahl, **egal was der andere tut** {seite(138)}
+- **Absprachefeld** 1.600 / 1.600: Heimliches Abweichen lohnt für jeden (1.780) → nicht stabil. Von der Oligopolmenge weg lohnt es nicht {seite(139, 140)}
+
+</Station>
+
+<Station von={141} bis={145}>
+
+### Gefangenendilemma
+
+- Zwei Bankräuber sitzen **getrennt**, ohne Geständnis fehlt der Nachweis. Verabredet war Schweigen {seite(141)}
+
+<Tafel art="matrix">
+
+| Haftjahre als Minus: Gefangener 1 / Gefangener 2 {seite(141, 142)} | 2 gesteht | 2 gesteht nicht |
+|---|---|---|
+| **1 gesteht** | **−6** / **−6** | **−1** / −10 |
+| **1 gesteht nicht** | −10 / **−1** | −3 / −3 |
+
+</Tafel>
+
+- Wer gesteht, steht immer besser da (6 statt 10 Jahre, 1 statt 3). Stabil ist also: **Geständnis** von beiden {seite(142)}
+- Zusammen besser wäre Schweigen (je 3 Jahre). Markiert ist trotzdem Geständnis: Nur dort will keiner allein wechseln. Schweigen braucht eine **verbindliche** Absprache {seite(143)}
+
+- **Individuelle Rationalität:** Jeder optimiert für sich → zusammen −12 Jahre bzw. 2 · 1.422,22 €. **Kollektive:** Beide koordinieren sich → nur −6 Jahre bzw. 2 · 1.600 € {seite(144)}
+
+- Ob Betrug lohnt, liegt an den **Auszahlungen**. Hat nur einer eine dominante Strategie, richtet sich der andere danach {seite(145)}
+
+</Station>
+
+<Station von={146} bis={149}>
+
+### Dominante Strategie und beste Antwort
+
+<Tafel art="matrix">
+
+| Neuprodukt einführen? Gewinn L'Oréal / Unilever {seite(146)} | Unilever: neu | Unilever: nicht neu |
+|---|---|---|
+| **L'Oréal:** neu | **10** / **5** | 15 / 0 |
+| **L'Oréal:** nicht neu | 6 / **8** | **20** / 2 |
+
+</Tafel>
+
+- **Unilever:** 5 > 0 und 8 > 2 → Neuprodukt ist **dominante Strategie** {seite(147)}
+- **L'Oréal:** 10 > 6, aber 20 > 15 → **keine** dominante Strategie, die Wahl hängt von Unilever ab {seite(148)}
+- L'Oréal weiß, dass Unilever einführt → **beste Antwort:** auch einführen. Ergebnis 10 / 5 ist stabil {seite(149)}
+
+</Station>
+
+<Station von={150} bis={155}>
+
+### Nash-Gleichgewicht
+
+- **Nash-Gleichgewicht:** Feld der wechselseitig besten Antworten. **Keiner kann sich allein verbessern.** Hier hat keiner eine dominante Strategie {seite(150)}
+
+<Tafel art="matrix">
+
+| Fabrikgröße: Gewinn Toyota / Volkswagen {seite(151, 155)} | VW klein | VW mittel | VW groß |
+|---|---|---|---|
+| **Toyota klein** | 105 / 105 | 85 / **125** | **50** / 105 |
+| **Toyota mittel** | **125** / 85 | **100** / **100** | 40 / 70 |
+| **Toyota groß** | 105 / **50** | 70 / 40 | 0 / 0 |
+
+</Tafel>
+
+- **VW klein** → Toyota mittel → VW mittel {seite(152)}
+- **VW mittel** → Toyota mittel → VW mittel {seite(153)}
+- **VW groß** → Toyota klein → VW mittel → Toyota mittel {seite(154)}
+
+- Alle drei Wege enden bei **[mittel; mittel]**. In diesem Spiel verliert sogar, wer allein abweicht: 85 oder 70 statt 100 {seite(155)}
+
+</Station>
+
+<Station von={156} bis={163}>
+
+### Cournot, Nash und Adam Smith
+
+- **Neu** gegenüber der Konkurrenz: Reaktionsverbundenheit (Cournot). Und: Die individuell beste Wahl kann für alle schlechter enden (Nash) {seite(156)}
+
+<Tafel art="register">
+
+| Wer? | Gedanke und Grenze |
+|---|---|
+| **Adam Smith,** „Wealth of Nations“ {seite(160, 161)} | Eigennutz (Metzger, Brauer, Bäcker) + **unsichtbare Hand** = Koordination über den Preis → maximaler Wohlstand, kein Marktversagen |
+| **Heutige Sicht darauf** {seite(162)} | Gilt wohl bei sehr vielen Teilnehmern: vollkommener Wettbewerb = atomistische Konkurrenz, das Ur-Modell |
+| **Monopol** {seite(157)} | Ebenfalls Cournot. Ein einziger Anbieter muss auf niemanden achten |
+| **Cournot** (1801–1877) {seite(158, 159)} | Duopol: Reaktion des anderen einrechnen. Nimmt Nash vorweg, nur anders hergeleitet |
+| **Chamberlin, Robinson** (1933) {seite(158)} | Monopolistische Konkurrenz als Modell zwischen den Extremen (Satz im Skript beschädigt) |
+| **Nash** {seite(163)} | Reaktionen beachten reicht nicht, auch das **Gesamtwohl** zählt. Sonst schadet man am Ende sich selbst |
+
+</Tafel>
+
+</Station>
+
+<Station von={164} bis={167}>
+
+### Beispiel Zeitschriftenladen
+
+- Du eröffnest den sechsten Zeitschriftenladen einer Straße. **Nach Smith:** Überangebot → Preise sinken → Versorgung besser. Schließende Läden bleiben unbeachtet {seite(164)}
+
+<Kette label="In der Realität" steps={[
+  { t: <>Andere reagieren {seite(165)}</>, d: 'billigere Angebote, um dich zu verdrängen, oder zusätzlich Coffee to go' },
+  { t: 'Du reagierst', d: 'andere Produkte oder andere Preise' },
+  { t: 'Ende', d: 'einige geben auf, Gewinne fallen, fast wie vollkommener Wettbewerb' },
+]} loop="Gegenreaktion, bis einige aufgeben" />
+
+- **Smith:** Maximiert jeder seinen Gewinn, ist das Ergebnis optimal. **Cournot und Nash:** ohne Koordination nicht unbedingt {seite(166)}
+- Kooperation bringt mehr, siehe halbe Monopolmenge. Film: „A Beautiful Mind“ {seite(167)}
+
+</Station>
+
+<NurLesen title="Selbsttest: Vertiefung 6">
+
+Aufgabe 1 → F. 40 · Aufgabe 2 → F. 40 (a), F. 121 (b) · Aufgabe 3 → F. 133–140 · Aufgabe 4 → F. 138. Kontrolle, eigene Rechnung: Aufgabe 1 p = 50 − 0,3 · 100 = 20 · Aufgabe 2 p = 50 − 0,3 · 120 = 14, Gewinn (14 − 10) · 120 = 480 · Aufgabe 3 stabil bei 800 / 800
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k7" className="qmh-sec">
+
+<Auftakt>
+
+## 7 · Differenzierung, Stackelberg, Preiskampf
+
+<Zeitbudget min={55} />
+
+</Auftakt>
+
+<Station von={168} bis={173}>
+
+### Produktdifferenzierung
+
+<Tafel art="gegenueber">
+
+| Produktdifferenzierung {seite(168, 171)} | vertikal | horizontal |
+|---|---|---|
+| Unterschied | Funktion und Qualität | kaum Qualität, eher Geschmack (Look and Feel) |
+| Beispiel | BMW 3er, 5er, 7er | gleichwertige Produkte, anderes Design |
+| Im Modell | verschiedene $a$ (Maximalpreis) und $b$ (Steigungsbetrag), Marktgröße $\frac{a}{b}$ | gleiche $a$ und $b$, dazu ein Proportionalitätsfaktor $\gamma$ |
+
+</Tafel>
+
+- **Ähnliche Anbieter:** Raiffeisenbank/Sparkasse, BMW/Mercedes, Lufthansa/Delta {seite(169)}
+- Wie im Oligopol, aber die Menge des Konkurrenten wirkt nur noch unterproportional auf den eigenen Preis {seite(170)}
+
+<GammaSkala title={<>γ = 0 völlig verschieden, γ = 1 gleich {seite(172)}</>} />
+
+<Formula title={<>Preis-Absatz-Funktion von Unternehmen 1, 0 &lt; γ &lt; 1 {seite(173)}</>} expr="p_1 = a-b(x_1+\gamma x_2)" />
+
+</Station>
+
+<Station von={174} bis={176}>
+
+### Modell mit Gamma
+
+<Formula title={<>Gewinn nach x₁ ableiten → Reaktionsfunktion {seite(174)}</>} expr="\begin{aligned} \pi_1 &= (a-bx_1-\gamma bx_2)\,x_1 \\ &\quad -GK\,x_1-FK \\ \frac{\partial\pi_1}{\partial x_1} &= a-2bx_1-\gamma bx_2-GK=0 \\ x_1 &= \frac{a-GK}{2b}-\gamma\,\frac{x_2}{2} \end{aligned}" />
+
+- Für Unternehmen 2 symmetrisch: $x_2=\frac{a-GK}{2b}-\gamma\frac{x_1}{2}$ {seite(174)}
+
+<Formula title={<>x₂ einsetzen und nach x₁ auflösen {seite(175)}</>} expr="\begin{aligned} x_1 &= \frac{a-GK}{2b}-\gamma\,\frac{a-GK}{4b}+\frac{\gamma^2}{4}x_1 \\ x_1^* &= \frac{(a-GK)(2-\gamma)}{b\,(4-\gamma^2)} \end{aligned}" />
+
+- **Grenzfälle:** $\gamma=1$ → $x_1^*=\frac{a-GK}{3b}$ wie Cournot. $\gamma=0$ → $x_1^*=\frac{a-GK}{2b}$, die Monopolmenge {seite(175)}
+
+- **Gesamtmenge** $x^*=2x_1^*$. Jeder erzielt seinen **eigenen Preis:** $p_1=a-b(x_1+\gamma x_2)$. Nie die Gesamtmenge in die Klammer setzen. Gewinn $\pi_1=(p_1-GK)\,x_1^*$ (ohne FK) {seite(176)}
+
+</Station>
+
+<Station von={177} bis={180}>
+
+### Unterschiedliche a, b und GK
+
+<Formula title={<>Zwei Preis-Absatz-Funktionen, gleicher Rechenweg {seite(177, 178)}</>} expr="\begin{aligned} p_1 &= a_1-b_1x_1-\gamma b_2x_2 \\ p_2 &= a_2-b_2x_2-\gamma b_1x_1 \\ x_1 &= \frac{a_1-GK_1}{2b_1}-\gamma\,\frac{b_2x_2}{2b_1} \end{aligned}" />
+
+<Formula title={<>x₂ einsetzen, mal 4b₁, x₁ ausklammern {seite(179)}</>} expr="\begin{aligned} & b_1x_1(4-\gamma^2) \\ &= 2(a_1-GK_1)-\gamma(a_2-GK_2) \\ x_1^* &= \frac{2(a_1-GK_1)-\gamma(a_2-GK_2)}{b_1(4-\gamma^2)} \end{aligned}" />
+
+- **Probe** mit gleichen a und b: $\gamma=1$ → $\frac{1}{3}\cdot\frac{a-2GK_1+GK_2}{b}$ = Cournot-Menge, $\gamma=0$ → $\frac{a-GK_1}{2b}$ = Monopolmenge {seite(180)}
+
+</Station>
+
+<Station von={181} bis={184}>
+
+### Rechenbeispiel mit Gamma
+
+<Tafel art="rechnung">
+
+| Gegeben: a = 100, b = 0,5, GK = 20, γ = 0,5 {seite(181, 182)} | Rechnung | Ergebnis |
+|---|---|---|
+| Menge je Unternehmen | $\frac{80\cdot 1{,}5}{0{,}5\cdot 3{,}75}$ | 64, zusammen 128 |
+| Preis | $100-0{,}5\,(64+0{,}5\cdot 64)$ | 52 € für beide, weil a, b und GK gleich sind |
+| Gewinn je Unternehmen | $(52-20)\cdot 64$ | 2.048 €, zusammen 4.096 € |
+
+</Tafel>
+
+- **Vergleich:** Menge 128 (Cournot 106,67, Monopol 80, Konkurrenz 160) · Preis 52 € (46,67 / 60 / 20) · Gewinn 4.096 € (2.844,44 / 3.200 / 0) {seite(183)}
+
+- **Warum mehr Menge und Gewinn?** Man teilt sich nicht mehr denselben Markt, manche Kunden kaufen bei beiden {seite(183)}
+- Im Extrem hat jedes Unternehmen ein Monopol mit Monopolmenge, -preis und -gewinn {seite(184)}
+
+</Station>
+
+<Station von={185} bis={188}>
+
+### Stackelberg: Führer und Folger
+
+- **Achtung:** Auf F. 185–197 steht „nicht Bestandteil des Stoffes WS 25-26“. Das Skript ist aus WS 26/27. Ob es jetzt Stoff ist, bleibt offen {seite(185)}
+
+<Tafel art="register">
+
+| Stackelberg | Mengen nacheinander |
+|---|---|
+| **Annahmen** {seite(185)} | Zwei Anbieter, hohe Barrieren, substituierbares Gut. Preis folgt aus den Mengen. **Bei gleichen GK** verdient der Führer doppelt so viel wie der Folger (F. 191). Das „immer“ im Skript gilt nicht bei viel billigerem Folger |
+| **Nötig sind** {seite(186)} | klare Rollenverteilung · glaubwürdiges Commitment des Führers (hohe Kosten) · hohe Transparenz |
+| **Beispiele** {seite(187)} | Führungsrolle aus der Vergangenheit: Bahn, Telekom · Barrieren: Pfizer, Flughäfen · Transparenz: Quartalsberichte, Standards von Intel oder Linux |
+
+</Tafel>
+
+<Kette label="Entscheidung nacheinander" steps={[
+  { t: <>Führer rechnet vor {seite(188)}</>, d: 'kennt die Reaktionsfunktion des Folgers' },
+  { t: 'Führer legt die Menge fest' },
+  { t: 'Folger reagiert', d: 'bedient die übrige Nachfrage gewinnmaximal' },
+]} />
+
+</Station>
+
+<Station von={189} bis={193}>
+
+### Stackelberg rechnen
+
+<Formula title={<>Reaktion des Folgers in den Gewinn des Führers einsetzen {seite(189)}</>} expr="\begin{aligned} x_2 &= \frac{a-GK_2}{2b}-\frac{x_1}{2} \\ \pi_1 &= \Big(a-b\big(x_1+x_2\big)\Big)x_1-GK_1x_1 \\ &= ax_1-\frac{b}{2}x_1^2 \\ &\quad -\frac{a-GK_2}{2}x_1-GK_1x_1 \\ \frac{\partial\pi_1}{\partial x_1} &= a-bx_1-\frac{a-GK_2}{2}-GK_1=0 \\ x_1^{SL} &= \frac{a-GK_1}{b}-\frac{a-GK_2}{2b} \end{aligned}" />
+
+- Im Skript steht ein quadratischer Term doppelt, das Ergebnis stimmt trotzdem {seite(189)}
+
+<Formula title={<>Einsetzen, danach GK₁ = GK₂ = GK {seite(190, 191)}</>} expr="\begin{aligned} x_2^{SF} &= \frac{a-3GK_2+2GK_1}{4b} \\ x_1^{SL} &= \frac{1}{2}\cdot\frac{a-GK}{b} \\ x_2^{SF} &= \frac{1}{4}\cdot\frac{a-GK}{b} \\ x^S &= \frac{3}{4}\cdot\frac{a-GK}{b} \\ p^S &= \frac{1}{4}(a+3GK) \end{aligned}" />
+
+<Tafel art="gegenueber">
+
+| Gesamtmarkt {seite(192, 193)} | Monopol | Cournot | Stackelberg | Konkurrenz |
+|---|---|---|---|---|
+| Menge, Anteil von $\frac{a-GK}{b}$ | $\frac{1}{2}$ | $\frac{2}{3}$ | $\frac{3}{4}$ | 1 |
+| Preis | $\frac{a+GK}{2}$ | $\frac{a+2GK}{3}$ | $\frac{a+3GK}{4}$ | $GK$ |
+| Gewinn, Faktor vor $(a-GK)^2$ | $\frac{1}{4b}$ | $\frac{2}{9b}$ | $\frac{3}{16b}$ (Führer $\frac{1}{8b}$, Folger $\frac{1}{16b}$) | 0 |
+
+</Tafel>
+
+- **Rangfolge:** Von links nach rechts steigt die Menge, Preis und Gewinn sinken. {seite(193)} Ein Rechenbeispiel folgt entgegen F. 192 doch, siehe F. 194–196 {seite(192)}
+
+</Station>
+
+<Station von={194} bis={197}>
+
+### Beispiel und Wohlfahrt
+
+<Tafel art="rechnung">
+
+| a = 100, b = 0,5, GK = 20 {seite(194)} | Monopol | Cournot | Stackelberg | Konkurrenz |
+|---|---|---|---|---|
+| Menge {seite(195, 196)} | 80 | 106,67 | 80 + 40 = 120 | 160 |
+| Preis | 60 € | 46,67 € | 40 € | 20 € |
+| Gewinn | 3.200 € | 2.844,44 € | 1.600 + 800 = 2.400 € | 0 € |
+
+</Tafel>
+
+<VierFormen title={<>Je mehr Menge, desto kleiner das Verlustdreieck {seite(197)}</>} />
+
+- **Wohlfahrtsverlust:** Monopol HDE > Cournot GCE > Stackelberg FBE > Konkurrenz null {seite(197)}
+
+</Station>
+
+<Station von={198} bis={200}>
+
+### Preiskampf
+
+- **Annahmen** wie bei Cournot (F. 111), aber: Gewählt wird der Preis, die **Mengen folgen aus den Preisen** {seite(198)}
+- **Beispiele:** fast gleiche Güter, bei denen der Preis zählt: Flüge, Mineralöl, Kontoführung {seite(199)}
+
+<Kette label="Unterbieten" steps={[
+  { t: <>UN 1 senkt den Preis minimal {seite(200)}</> },
+  { t: 'Die ganze Nachfrage wechselt', d: 'UN 2 geht leer aus' },
+  { t: 'UN 2 unterbietet', d: 'und jagt die Kunden wieder ab' },
+]} loop="immer weiter → ruinöser Preiswettbewerb" />
+
+- **Ausweg:** spürbare Produktdifferenzierung → nicht voll substituierbar, beide können Gewinn machen {seite(200)}
+
+</Station>
+
+<NurLesen title="Selbsttest: Vertiefung 7">
+
+Aufgabe 1 → F. 168 · Aufgabe 2 → F. 173 (a), F. 174 (b, c) · Aufgabe 3 → F. 175 (a, b), F. 176 (d) · Aufgabe 4 → F. 183. Zu 3b: Maximal verschieden heißt γ = 0, also Monopolmenge. Setzt man dagegen γ = 1, kommt Cournot heraus. Kontrolle zu 3d, eigene Herleitung: p₁ = (a + (1 + γ) · GK) / (2 + γ), im Beispiel (100 + 30) / 2,5 = 52
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k8" className="qmh-sec">
+
+<Auftakt>
+
+## 8 · Bertrand und Auswege
+
+<Zeitbudget min={43} />
+
+</Auftakt>
+
+<Station von="200b" bis={203}>
+
+### Nachfrage und Bertrand-Paradoxon
+
+- Gleiche Produkte → alle kaufen beim billigeren Anbieter. Ausgangspunkt ist $x_1=\frac{a-p}{b}-x_2$ {seite('200b')}
+
+<Tafel art="register">
+
+| Preis von Unternehmen 1 {seite(201)} | Menge $x_1$ |
+|---|---|
+| $p_1>p_2$ **oder** $p_1>a$: zu teuer | 0 |
+| $p_1=p_2\le a$: gleich teuer | $\frac{a-p_1}{2b}$, also die Hälfte |
+| $p_1<p_2$ und $p_1\le a$: billiger | $\frac{a-p_1}{b}$, also alles wie ein Monopolist |
+
+</Tafel>
+
+- Das Skript schreibt im ersten Fall „und“, gemeint ist „oder“. Über a kauft niemand, deshalb gelten die anderen Zeilen nur bis a {seite(201)}
+- **Untergrenze** des Preiskampfs: Unter den Grenzkosten macht man Verlust. Bei gleichen GK endet es bei $p_1=p_2=GK$ und $\pi_1=\pi_2=0$ (ohne FK) {seite(202)}
+
+- **Bertrand-Paradoxon:** Nur zwei Anbieter, trotzdem ein Ergebnis wie bei vollkommener Konkurrenz: Preis = Grenzkosten, Überschussgewinn null {seite(203)}
+
+</Station>
+
+<Station von={204} bis={208}>
+
+### Preisreaktion
+
+<Preisreaktion title={<>Drei Abschnitte, in der Mitte 45° {seite(206, 208)}</>} />
+
+<Tafel art="register">
+
+| Preis von Unternehmen 2 {seite(204, 205)} | Reaktion von Unternehmen 1 |
+|---|---|
+| $p_2>p_M$ | $p_M$: Der Monopolpreis ist der **Maximalpreis** |
+| $GK<p_2\le p_M$ | $p_2-\varepsilon$: knapp unterbieten, aber über GK bleiben |
+| $p_2\le GK$ | $GK$: Die Grenzkosten sind der **Minimalpreis** |
+
+</Tafel>
+
+- **Symmetrieannahme:** Für Unternehmen 2 gilt dasselbe, die Kurve ist an der 45°-Linie gespiegelt {seite(205, 207)}
+- **Randfall:** Das Skript zählt $p_2=GK$ zur mittleren Zeile. $GK-\varepsilon$ wäre aber Verlust, deshalb hier unten {seite(205)}
+
+</Station>
+
+<Station von={209} bis={211}>
+
+### Preisverfall und Best-Preis-Garantie
+
+<Preisverfall title={<>Unterbieten vom Monopolpreis bis GK {seite(209)}</>} />
+
+- **Ausweg 1, Best-Preis-Garantie:** Findet der Kunde das Produkt woanders billiger, zahlt der Verkäufer die Differenz aus {seite(210)}
+
+<Kette label="Beispiel ohne Kosten" steps={[
+  { t: <>Start {seite(210)}</>, d: 'je 10 Stück zu 100 € = 1.000 € Gewinn' },
+  { t: 'UN 1 geht auf 98 €', d: 'und hofft auf alle Kunden' },
+  { t: <>UN 2 erstattet 2 € {seite(211)}</>, d: 'Kunden bleiben, Markt weiter geteilt' },
+  { t: 'Beide nur noch 980 €', d: 'eigene Rechnung: 10 · 98 €' },
+]} />
+
+- Unterbieten lohnt nicht, der höchstmögliche Preis lohnt für beide. Ergebnis wie beim **Kartell**, nur ohne Absprache {seite(211)}
+
+</Station>
+
+<Station von={212} bis={216}>
+
+### Ausweg 2: Differenzierung rechnen
+
+- Zwei Arten, vertikal und horizontal (F. 168). {seite(212)} Gerechnet wird horizontal: $0<\gamma<1$, gleiche a und b {seite(213)}
+
+<Formula title={<>Nach Mengen umstellen, x₂ in x₁ einsetzen {seite(214, 215)}</>} expr="\begin{aligned} x_1 &= \frac{1}{b}(a-\gamma bx_2-p_1) \\ x_2 &= \frac{1}{b}(a-\gamma bx_1-p_2) \\ x_1 &= \frac{1}{b}\big(a-\gamma(a-\gamma bx_1-p_2)-p_1\big) \\ x_1 &= \frac{(1-\gamma)a+\gamma p_2-p_1}{(1-\gamma^2)\,b} \end{aligned}" />
+
+- In der ersten Einsetzzeile des Skripts ist eine Klammer falsch gesetzt. Die Endformel stimmt {seite(215)}
+
+<Formula title={<>Gewinn nach dem eigenen Preis ableiten {seite(216)}</>} expr="\begin{aligned} \pi_1 &= (p_1-GK)\,x_1 \\ 0 &= (1-\gamma)a+\gamma p_2-2p_1+GK \\ p_1 &= \frac{(1-\gamma)a+GK}{2}+\frac{\gamma}{2}\,p_2 \end{aligned}" />
+
+- Je verschiedener die Produkte (γ klein), desto weniger wirkt der Preis des anderen. Für $p_2$ die Indizes tauschen {seite(216)}
+
+</Station>
+
+<Station von={217} bis={221}>
+
+### Wirkung von a und Gamma
+
+<FlachereReaktion title={<>Kein Preiskampf: flacher und mit höherem Start {seite(217, 218)}</>} />
+
+- **Flacher:** Steigung $\frac{\gamma}{2}$ statt 1. {seite(217)} Das Gleichgewicht ist der Schnittpunkt {seite(218)}
+- **Höherer Start:** Bei $p_2=0$ nimmt Unternehmen 1 noch $\frac{(1-\gamma)a+GK}{2}$, im Bild 35 statt GK = 20. Über GK liegt das nur, wenn $(1-\gamma)a>GK$ {seite(217, 218)}
+
+- **a steigt:** Achsenabschnitt größer, Steigung gleich → höherer Minimalpreis {seite(219)}
+- **a steigt und γ sinkt:** Achsenabschnitt noch größer **und** Kurve flacher → beide sind unabhängiger voneinander {seite(220)}
+
+<Formula title={<>p₂ in p₁ einsetzen → Gleichgewichtspreis {seite(221)}</>} expr="\begin{aligned} p_1 &= \frac{(1-\gamma)a+GK}{2}\Big(1+\frac{\gamma}{2}\Big)+\frac{\gamma^2}{4}p_1 \\ p_1^* &= p_2^* = \frac{(2+\gamma)\big((1-\gamma)a+GK\big)}{4-\gamma^2} \end{aligned}" />
+
+- $\gamma\to 1$: $p^*$ nähert sich GK wie bei vollkommener Konkurrenz (genau 1 geht nicht, F. 215 teilt dann durch 0). $\gamma=0$: $p^*=\frac{a+GK}{2}$, der Monopolpreis. „Komplemente“ im Skript meint hier **unabhängige** Produkte {seite(221)}
+
+</Station>
+
+<Station von={222} bis={223}>
+
+### Ausweg 3: Quersubventionierung
+
+- Produkt 1 hat eine hohe Gewinnmarge. Sein Gewinn deckt den Verlust von Produkt 2 im Preiskampf {seite(222)}
+
+<Quersubvention title={<>Preis unter GK, der Abstand wird bezuschusst {seite(223)}</>} />
+
+</Station>
+
+<NurLesen title="Selbsttest: Vertiefung 8">
+
+Aufgabe 1 → F. 203 · Aufgabe 2 → F. 204 · Aufgabe 3 → F. 205 · Aufgabe 4 → F. 216 (a–c), F. 217 und 220 (d) · Aufgabe 5 → F. 223 (GK als Untergrenze). Kontrolle zu 4a, eigene Herleitung: p₁ steigt, wenn a, GK oder p₂ steigt oder wenn γ sinkt (solange p₂ kleiner als a ist)
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k9" className="qmh-sec">
+
+<Auftakt>
+
+## 9 · Produktwettbewerb und zweiseitige Märkte
+
+<Zeitbudget min={29} />
+
+</Auftakt>
+
+<Station von={224} bis={230}>
+
+### Preispolitik
+
+- Produktwettbewerb = **Preispolitik** + **Produktdifferenzierung**. Ein aussichtsloser Produktwettbewerb kann den Marktzutritt verhindern {seite(224)}
+- Preispolitik gehört zum Marketing-Mix (alle absatzfördernden Maßnahmen) und hat vier Ausrichtungen {seite(225)}
+
+<Tafel art="gegenueber">
+
+| Orientiert an | Leitfrage | VWL-Sicht | BWL-Sicht |
+|---|---|---|---|
+| **Kosten** {seite(226)} | Wie tief darf der Preis sinken? | Grenz- bzw. Durchschnittskosten | Selbstkosten ohne Gewinnzuschlag |
+| **Nachfrage** {seite(227)} | Was gibt der Markt her? | Preis-Absatz-Funktion | Preise testen und herantasten, Lebenszyklus beachten |
+| **Wettbewerb** {seite(229)} | Welche Preise setzt die Konkurrenz? | Ruinöser Wettbewerb droht, zumindest kein Überschussgewinn (Bertrand). Bei vollkommener Konkurrenz ist der Preis fest | Ohne USP kein beliebiger Preis |
+| **Kunden** {seite(230)} | Was zahlt welche Kundengruppe? | Reservationspreis, Preisdiskriminierung, evtl. monopolistischer Spielraum | Marktforschung |
+
+</Tafel>
+
+<Lebenszyklus title={<>Produktlebenszyklus {seite(228)}</>} />
+
+- **Einführung und Wachstum** begünstigen hohe Preise, denn Marktgröße (im Bild 1/b) und Zahlungsbereitschaft wachsen. Nach der Reife lässt das nach. Trotzdem sinkt p schon früh: „Begünstigt“ heißt nicht „steigt“ {seite(228)}
+
+</Station>
+
+<Station von={231} bis={233}>
+
+### Produkte und Marktzutritt
+
+- **Eigenschaften, für die Kunden zahlen:** Haltbarkeit, Farbe, Geschmack, Ort der Verfügbarkeit, Material, Fassungsvermögen, Produktvielfalt {seite(231)}
+
+<Tafel art="gegenueber">
+
+| Differenzierung {seite(232)} | vertikal | horizontal |
+|---|---|---|
+| Wettbewerb über | Qualität | Design |
+| Beispiel | BMW 3er, 5er | rote, grüne, blaue Gummibärchen |
+
+</Tafel>
+
+- **Marktzutritt hängt ab von:** 1. Marktbeschränkungen und ihren Kosten, 2. Substituierbarkeit im Oligopol, 3. Verkaufsstandorten, 4. Produktvielfalt, 5. bestehenden Anbietern, 6. eigenen Grenzkosten {seite(233)}
+
+</Station>
+
+<Station von={234} bis={236}>
+
+### Zweiseitige Märkte
+
+- **Definition:** Der Nutzen jeder Marktseite hängt davon ab, **wie viele und welche** Teilnehmer die andere Seite hat. Ein **Intermediär** (Plattform) verbindet beide und kann steuern {seite(234)}
+- Weitere Beispiele: Einkaufszentrum (Betreiber), Zeitung (Leser und Anzeigenkunden) {seite(234)}
+
+<Kreditkarten title={<>Kreditkarten: Beide Seiten ziehen sich an {seite(235)}</>} />
+
+- **Interdependenz:** Die Entscheidungen hängen über den reinen Preis hinaus voneinander ab. {seite(235)} Die Teilnehmerzahl wirkt auf die eigene Gruppe oder die andere {seite(236)}
+
+</Station>
+
+<Station von={237} bis={239}>
+
+### Netzwerkeffekte
+
+<Tafel art="gegenueber">
+
+| Netzwerkeffekt | direkt {seite(237)} | indirekt {seite(238)} |
+|---|---|---|
+| Wirkt auf | dieselbe Gruppe | die andere Gruppe |
+| Beispiel | Social Media: mehr Mitglieder, mehr Reichweite für alle | Windows: mehr Entwickler → bessere Programme, mehr Anwender → bessere Geschäfte |
+
+</Tafel>
+
+- Neue Teilnehmer bedenken diese Wirkung nicht → **externe Effekte** (Externalitäten) {seite(238)}
+
+<Tafel art="gegenueber">
+
+| Indirekter Effekt durch {seite(239)} | + positiv | − negativ |
+|---|---|---|
+| **Marktgröße:** die reine Anzahl | mehr Unternehmen → mehr Wettbewerb → niedrigere Preise für Konsumenten | mehr Kunden → Überfüllung → schlechter Ruf |
+| **Sortierung:** die Zusammensetzung | St. Moritz wird durch reiche Zuzügler aufgewertet | wohlhabende Zuzügler mindern den Nutzen der Alteingesessenen in der Altstadt |
+
+</Tafel>
+
+- Überfüllung trifft die Kunden selbst, also **direkt** (F. 237). **Indirekt** wird es erst, wenn der schlechte Ruf auch Händlern schadet (eigene Einordnung) {seite(239)}
+
+</Station>
+
+</section>

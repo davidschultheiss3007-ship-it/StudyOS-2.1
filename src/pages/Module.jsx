@@ -92,18 +92,20 @@ export function Module() {
   const sheet = sheets.find(s => s.id === params.get('ansicht'));
   const sheetId = sheet?.id;
   useEffect(() => {
-    if (mod?.Notebook) window.scrollTo({ top: 0, behavior: 'instant' });
+    if (mod?.Notebook || mod?.Summary) window.scrollTo({ top: 0, behavior: 'instant' });
   }, [mod, sheetId]);
 
   if (!mod) return <PageError message="Modul nicht gefunden." />;
 
   const semester = getSemesterById(mod.semesterId);
-  const views = mod.Notebook && (
+  const views = sheets.length > 0 && (
     <nav aria-label="Lernansichten" className="mt-5 flex flex-wrap gap-2 print:hidden">
       <Link to={`/module/${moduleId}`} aria-current={!sheet ? 'page' : undefined}
         className={buttonVariants({ variant: sheet ? 'secondary' : 'primary', size: 'sm' })}>Einzelthemen</Link>
-      <Link to={`/topic/${moduleId}/${mod.overviewId}`}
-        className={buttonVariants({ variant: 'secondary', size: 'sm' })}>Gesamtansicht</Link>
+      {mod.overviewId && (
+        <Link to={`/topic/${moduleId}/${mod.overviewId}`}
+          className={buttonVariants({ variant: 'secondary', size: 'sm' })}>Gesamtansicht</Link>
+      )}
       {sheets.map(s => (
         <Link key={s.id} to={`?ansicht=${s.id}`} aria-current={s === sheet ? 'page' : undefined}
           className={buttonVariants({ variant: s === sheet ? 'primary' : 'secondary', size: 'sm' })}>{s.title}</Link>

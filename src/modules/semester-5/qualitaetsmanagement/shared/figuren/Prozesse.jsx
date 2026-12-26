@@ -1,5 +1,5 @@
 // Gemeinsame Figuren zu Qualitätsplanung und Prozessmanagement.
-import { Fig, T, Box } from '../Zeichnen.jsx';
+import { Fig, T, Box } from '@/components/learning/notebook/Zeichnen.jsx';
 
 export function Badewanne({ title }) {
   return (

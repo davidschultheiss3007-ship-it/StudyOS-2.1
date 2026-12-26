@@ -1,6 +1,6 @@
 // Gemeinsame Figuren zu Qualität, Kundenzufriedenheit, Einflussfaktoren und Lieferantenbewertung.
-import { Fig, T } from '../Zeichnen.jsx';
-import { glocke, komma } from '../kurven.js';
+import { Fig, T } from '@/components/learning/notebook/Zeichnen.jsx';
+import { glocke, komma } from '@/components/learning/notebook/kurven.js';
 
 export function QtkDreieck({ title }) {
   const ecke = (x, y, k) => (

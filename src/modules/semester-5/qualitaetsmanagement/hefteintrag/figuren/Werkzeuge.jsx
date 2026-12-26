@@ -1,6 +1,6 @@
 // Heftfiguren zu Qualitätswerkzeugen.
-import { Fig, T, Box, Raute } from '../../shared/Zeichnen.jsx';
-import { komma } from '../../shared/kurven.js';
+import { Fig, T, Box, Raute } from '@/components/learning/notebook/Zeichnen.jsx';
+import { komma } from '@/components/learning/notebook/kurven.js';
 
 export function Histogramm({ title, klassen }) {
   return (

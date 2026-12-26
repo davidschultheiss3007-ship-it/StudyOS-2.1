@@ -1,6 +1,6 @@
 // Heftfiguren zu Prozessen und Optimierung.
-import { Fig, T, Box } from '../../shared/Zeichnen.jsx';
-import { glocke, komma } from '../../shared/kurven.js';
+import { Fig, T, Box } from '@/components/learning/notebook/Zeichnen.jsx';
+import { glocke, komma } from '@/components/learning/notebook/kurven.js';
 
 export function Prozesskette({ title }) {
   return (
