@@ -13,6 +13,7 @@ import { meta as topic12 } from './topics/13-cfm-sonderformen-fremdfinanzierung.
 import { meta as topic13 } from './topics/14-cfm-kapitalstrukturpolitik.js';
 import { meta as topic14 } from './topics/15-cfm-ausschuettungspolitik.js';
 import { meta as topic15 } from './topics/16-cfm-risikomanagement.js';
+import { meta as overview } from './topics/00-cfm-gesamtansicht.js';
 
 export const module = {
   id: "corporate-financial-management",
@@ -89,7 +90,7 @@ export const module = {
       "detail": "Originalskript · 21 Folien · V26-12-14"
     }
   ],
-  topics: [topic1, topic2, topic3, topic4, topic5, topic6, topic7, topic8, topic9, topic10, topic11, topic12, topic13, topic14, topic15].map(meta => ({
+  topics: [topic1, topic2, topic3, topic4, topic5, topic6, topic7, topic8, topic9, topic10, topic11, topic12, topic13, topic14, topic15, overview].map(meta => ({
     ...meta, status: 'available', hasContent: true,
   })),
 };

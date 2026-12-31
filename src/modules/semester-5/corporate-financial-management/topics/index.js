@@ -14,6 +14,7 @@ import { meta as topic12 } from './13-cfm-sonderformen-fremdfinanzierung.js';
 import { meta as topic13 } from './14-cfm-kapitalstrukturpolitik.js';
 import { meta as topic14 } from './15-cfm-ausschuettungspolitik.js';
 import { meta as topic15 } from './16-cfm-risikomanagement.js';
+import { meta as overview } from './00-cfm-gesamtansicht.js';
 
 export const topics = [
   { ...topic1, Content: lazyContent(() => import('./01-cfm-einfuehrung.mdx')) },
@@ -31,4 +32,5 @@ export const topics = [
   { ...topic13, Content: lazyContent(() => import('./14-cfm-kapitalstrukturpolitik.mdx')) },
   { ...topic14, Content: lazyContent(() => import('./15-cfm-ausschuettungspolitik.mdx')) },
   { ...topic15, Content: lazyContent(() => import('./16-cfm-risikomanagement.mdx')) },
+  { ...overview, Content: lazyContent(() => import('./00-cfm-gesamtansicht.mdx')) },
 ];

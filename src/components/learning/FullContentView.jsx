@@ -30,7 +30,8 @@ export function FullContentView({ topic, showPosition = false }) {
     if (showPosition) {
       // A direct jump to the recap may skip every section in the intersection band.
       const targets = sections.map(s => document.getElementById(s.id)).filter(Boolean);
-      const review = document.querySelector('.s5-reader .chapter-review');
+      // Embedded chapters have their own reviews inside the topic body.
+      const review = document.querySelector('.s5-reader article > .chapter-review');
       let frame;
       const update = () => {
         if (clickScrolling.current) return;

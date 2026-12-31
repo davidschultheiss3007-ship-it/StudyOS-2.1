@@ -1,5 +1,9 @@
 # Corporate Financial Management: Quellen und Umsetzung
 
+30.12.2026 · Das 16. Topic `cfm-gesamtansicht` bindet alle 109 Abschnitte der 15 Einzelthemen in Lernreihenfolge ein (01, 02, 04, 03, 05, 07–16). Die 15 Kapitelanker und Rückblicke verweisen auf denselben Stoff. Die 15 PDFs umfassen 440 Seiten, davon 420 ohne die Dublette PDF 6. Die Lernzeit der Einzelthemen beträgt zusammen 1.520 Minuten und fällt bei Nutzung der Gesamtansicht nur einmal an.
+
+30.12.2026 · Zusammenfassung zum Abschreiben: `zusammenfassung/index.mdx` im Modul, Seitenplan `docs/cfm/zusammenfassung-seiten.json` mit 420 Folien (356 mit Inhalt, 64 frei mit Grund). Neun Inhaltsfolien stehen nur im Leseteil (`teil: "lesen"`: 2.39, 8.15, 8.16, 10.8, 11.10, 12.12, 12.15, 14.18, 14.21), fünf in beiden Teilen (`nachweisLesen`: 1.11, 4.24, 11.14, 12.13, 12.14). Rund 462 Minuten, Grenze für CFM 470 (von David am 30.12.2026 freigegeben). Seitenkennung `PDF.Folie`, zum Beispiel 8.12. PDF 6 entfällt als Dublette von PDF 4, F. 15–34. Prüfung: `node tools/check-zusammenfassung.mjs --modul corporate-financial-management`.
+
 Stand 22.12.2026 · 15 PDFs, 15 Topics und 109 Abschnitte. PDF 6 ist eine Dublette. Kapitel 5 ergibt zwei Topics. Neu hinzugekommen ist Kapitel 6 mit 21 Folien. Ursprünglicher Workflow: `CFM_WORKFLOW.md`; Ergänzung Kapitel 5 einschließlich Quellenabgleich und QA: `CFM_KAPITEL_5_BUILD_REPORT.md`.
 
 Aktualisiert: 2026-12-11. PDFs sind die Primärquelle; Markdown dient ausschließlich der Klärung und Gegenprüfung. Quellenordner: `sources/semester-5/Corporate Financial Management/`.

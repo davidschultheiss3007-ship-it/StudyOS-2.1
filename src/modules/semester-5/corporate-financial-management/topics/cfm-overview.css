@@ -1,0 +1,4 @@
+/* Keep the section numbering of each standalone lesson inside the overview. */
+[id^="cfm-gesamt-kapitel-"] > .topic-prose {
+  counter-reset: chapter;
+}

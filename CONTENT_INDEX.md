@@ -14,7 +14,7 @@
 | Modul | Topic-Verzeichnis | Fragen | Prüfungen | Status |
 | --- | --- | --- | --- | --- |
 | Analyse von Finanzdaten & Data Science | `src/modules/semester-5/data-science/topics/` | 75 | Hausarbeit und Präsentation | 11 Topics, Kapitel 1–7. Zu Kapitel 8 fehlt die Quelle. Siehe `docs/DS_KAPITEL_6_7_SOURCE_MAP.md`. |
-| Corporate Financial Management | `src/modules/semester-5/corporate-financial-management/topics/` | 98 | 4 Trainings | 15 Topics bis Kapitel 6 einschließlich Risikomanagement. Siehe `docs/CFM_SOURCE_MAP.md`. |
+| Corporate Financial Management | `src/modules/semester-5/corporate-financial-management/topics/` | 98 | 4 Trainings | 15 Einzelthemen bis Kapitel 6 einschließlich Risikomanagement und eine Gesamtansicht mit 15 Sprungzielen; Zusammenfassung zum Abschreiben (11 Kapitel, PDF 1–15 ohne Dublette 6, rund 462 Minuten, 9 Randfolien nur im Leseteil). Siehe `docs/CFM_SOURCE_MAP.md`. |
 | Industrieökonomik | `src/modules/semester-5/industrieoekonomik/topics/` | 38 | Prüfungsform nicht belegt | 9 Vorlesungsteile bis Folie 239, Vertiefungen 1–8; Zusammenfassung zum Abschreiben (Teile 1–9, F. 6–239). Siehe `docs/IOEK_SOURCE_MAP.md`. |
 | Multidimensional Leadership | `src/modules/semester-5/multidimensional-leadership/topics/` | 65 | 3 Probe-Cases | 16 Topics mit Prüfungsvorbereitung, Controllingvertiefungen, Teamarbeiten und Selbsttest |
 | Qualitätsmanagement | `src/modules/semester-5/qualitaetsmanagement/topics/` | 61 | 2 Trainings | 7 Kapitel plus Gesamtansicht und eigener Hefteintrag ohne Fortschritts-ID; Zusammenfassung zum Abschreiben (Kapitel 1–7, S. 1–327 und AB1–AB7) |

@@ -20,7 +20,8 @@ const browser = await chromium.launch({ headless: true, channel: process.env.PLA
 const ensure = (condition, message) => { if (!condition) failures.push(message); };
 async function settled(page, meta) {
   await page.locator(`#${meta.sections[0].id}`).waitFor();
-  await page.waitForFunction(count => document.querySelectorAll('.topic-prose section').length === count, meta.sections.length);
+  // Only the outer sections belong to the TOC. The overview embeds complete lessons.
+  await page.waitForFunction(count => document.querySelector('.topic-prose').querySelectorAll(':scope > section').length === count, meta.sections.length);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForFunction(() => !document.body.innerText.includes('Visualisierung wird geladen'));
   await page.waitForFunction(() => [...document.querySelectorAll('[aria-label="Diagramm"]')].every(e => e.querySelector('svg')));
@@ -74,7 +75,8 @@ try {
       for (let i=0;i<exerciseCount;i++) await exerciseButtons.first().click();
       actual = { ...actual, expanded: await page.evaluate(metrics) };
       for (const m of [actual,actual.expanded]) ensure(!m.overflow && !m.katexErrors && !m.duplicateIds.length && !m.clippedText.length && !m.svgClips.length && !m.smallLabels.length && !m.invalidParagraphs.length && !m.diagramErrors.length && m.images.every(i=>i.ok&&i.alt), {mode:mode.name,topic:meta.id,metrics:m});
-      for (let i=0;i<meta.sections.length;i++) await page.locator(`#${meta.sections[i].id}`).screenshot({path:`${output}/${mode.name}-${file.slice(0,2)}-section-${i+1}.png`});
+      const sections = page.locator('.topic-prose section:not(:has(section))');
+      for (let i=0;i<await sections.count();i++) await sections.nth(i).screenshot({path:`${output}/${mode.name}-${file.slice(0,2)}-section-${i+1}.png`});
       const figures = page.locator('.topic-prose figure');
       const figureCaptions = await figures.evaluateAll(els=>els.map(e=>e.querySelector('figcaption')?.textContent ?? e.getAttribute('aria-label') ?? 'Formel/Abbildung'));
       for (let i=0;i<await figures.count();i++) {

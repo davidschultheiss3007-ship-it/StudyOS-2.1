@@ -72,6 +72,11 @@ export default function DiagramImpl({ chart, code, minWidth }) {
       .then(result => {
         if (result && !cancelled && ref.current) {
           ref.current.innerHTML = result.svg;
+          // Mermaid derives self-loop label IDs from node names alone. Two
+          // flowcharts with the same nodes can share a page in an overview.
+          for (const label of ref.current.querySelectorAll('svg.flowchart .edgeLabel[id*="---"]')) {
+            label.id = `${id}-${label.id}`;
+          }
           fitReducedMotionFlowchart(ref.current);
           // Opt-in source schematics keep their measured label size. The
           // surrounding region scrolls instead of shrinking dense legal text.

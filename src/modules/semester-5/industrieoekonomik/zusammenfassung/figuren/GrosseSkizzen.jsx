@@ -1,6 +1,6 @@
 // Große Skizzen: mehr als acht Beschriftungen oder mehrere Flächen. Das Prüfskript zählt sie mit vier Minuten.
 import { Fig, T } from '@/components/learning/notebook/Zeichnen.jsx';
-import { Achsen, Feld, Flaeche, Kurve, Linie, Lot, Punkt } from './Achsen.jsx';
+import { Achsen, Feld, Flaeche, Kurve, Linie, Lot, Punkt } from '@/components/learning/notebook/Achsen.jsx';
 
 // Monopol gegen vollkommene Konkurrenz, gezeichnet mit a = 100, b = 0,5, GK = 20 (F. 74, 81–83).
 export function Monopol({ title }) {

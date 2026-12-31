@@ -1,6 +1,7 @@
 // Source mapping and numerical content-contract checks for the CorpFM bundle.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { registerHooks } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { compile } from '@mdx-js/mdx';
@@ -10,7 +11,8 @@ import remarkMath from 'remark-math';
 const root = 'src/modules/semester-5/corporate-financial-management';
 const read = file => fs.readFileSync(file, 'utf8');
 const load = file => import(pathToFileURL(path.resolve(file)));
-const files = fs.readdirSync(`${root}/topics`).filter(f => /^\d\d-.*\.js$/.test(f)).sort();
+const overviewFile = '00-cfm-gesamtansicht.js';
+const files = fs.readdirSync(`${root}/topics`).filter(f => /^\d\d-.*\.js$/.test(f) && f !== overviewFile).sort();
 const ids = new Set(), anchors = new Set();
 let sections = 0, exercises = 0, figures = 0;
 assert.equal(files.length, 15, 'Fifteen topics; duplicate PDF 6 stays mapped to topic 03');
@@ -39,8 +41,26 @@ for (const file of files) {
   figures += (body.match(/<(?:DataChart|Diagram|SchematicFigure|DataTable|Formula)\b/g) ?? []).length;
 }
 const { module } = await load(`${root}/module.js`);
-assert.equal(module.topics.length, ids.size);
-assert(module.topics.every(t => ids.has(t.id) && t.hasContent && t.status === 'available'));
+const chapters = module.topics.slice(0, -1);
+const overview = module.topics.at(-1);
+assert.equal(chapters.length, ids.size);
+assert.deepEqual(new Set(chapters.map(t => t.id)), ids);
+assert(module.topics.every(t => t.hasContent && t.status === 'available'));
+assert.equal(overview.id, 'cfm-gesamtansicht');
+assert.equal(overview.estimatedMinutes, chapters.reduce((sum, t) => sum + t.estimatedMinutes, 0));
+const body = read(`${root}/topics/00-cfm-gesamtansicht.mdx`);
+await compile(body, { remarkPlugins: [remarkGfm, remarkMath] });
+const sectionIds = chapters.map((_, i) => `cfm-gesamt-kapitel-${i + 1}`);
+assert.deepEqual(overview.sections.map(s => s.id), sectionIds);
+assert.deepEqual([...body.matchAll(/<section\s+id="([^"]+)"/g)].map(m => m[1]), sectionIds);
+assert(sectionIds.every(id => !anchors.has(id)));
+const imports = [...body.matchAll(/^import (\w+) from ['"]\.\/([^'"]+\.mdx)['"]/gm)];
+assert.deepEqual(imports.map(m => m[2]), chapters.map(t =>
+  files.find(f => f.slice(3, -3) === t.id).replace(/\.js$/, '.mdx')), 'Overview imports in learning order');
+assert.deepEqual([...body.matchAll(/<TopicContent Content=\{(\w+)\}/g)].map(m => m[1]), imports.map(m => m[1]));
+for (const key of ['keyTakeaways', 'examFocus', 'pitfalls']) {
+  assert(overview[key].length && overview[key].every(item => chapters.some(t => t[key].includes(item))));
+}
 assert.equal(module.sources.length, 15, 'All source files are bibliographically mapped');
 assert(module.sources.every(s => s.title && s.detail && !s.href));
 const { questions } = await load(`${root}/questions.js`);
@@ -74,7 +94,20 @@ for (const exam of exams) {
   }
   assert.equal(total, exam.totalPoints, `${exam.id}: total points`);
 }
-assert(read(`${root}/index.js`).includes('{ module, topics, questions, exams }'));
-console.log(JSON.stringify({ result: 'PASS', topics: ids.size, sections, figures, exercises,
+// As in check-semester-5, leave MDX opaque while loading the actual bundle.
+registerHooks({
+  load(url, context, next) {
+    if (url.endsWith('.mdx')) return { format: 'module', source: 'export default import.meta.url', shortCircuit: true };
+    return next(url, context);
+  },
+});
+const { bundle } = await load(`${root}/index.js`);
+const { topics } = await load(`${root}/topics/index.js`);
+assert.equal(bundle.questions, questions);
+assert.equal(bundle.exams, exams);
+assert.equal(bundle.topics, topics);
+assert.deepEqual(topics.map(t => t.id), module.topics.map(t => t.id));
+assert.deepEqual(bundle.module, { ...bundle.module, ...module, overviewId: overview.id });
+console.log(JSON.stringify({ result: 'PASS', topics: topics.length, chapters: ids.size, overviewSections: sectionIds.length, sections, figures, exercises,
   sourceFiles: module.sources.length, questions: questions.length, exams: exams.length, tasks,
   limits: 'Structural and score checks only; PDF fidelity and visual comparison are documented separately.' }, null, 2));

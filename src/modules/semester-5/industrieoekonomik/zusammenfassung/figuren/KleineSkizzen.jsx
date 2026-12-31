@@ -1,6 +1,6 @@
 // Kleine Skizzen: höchstens acht Beschriftungen. Das Prüfskript zählt sie mit zwei Minuten.
 import { Box, Fig, T } from '@/components/learning/notebook/Zeichnen.jsx';
-import { Achsen, Feld, Flaeche, Kurve, Linie, Lot, Punkt } from './Achsen.jsx';
+import { Achsen, Feld, Flaeche, Kurve, Linie, Lot, Punkt } from '@/components/learning/notebook/Achsen.jsx';
 
 // Cournot-Reaktionsfunktionen, gezeichnet mit a = 100, b = 0,5, GK = 20 (F. 119).
 export function Reaktionen({ title }) {

@@ -9,6 +9,8 @@ import remarkMath from 'remark-math';
 export const MODULE = {
   qualitaetsmanagement: { kapitel: 7, seiten: 'docs/qm/zusammenfassung-seiten.json' },
   industrieoekonomik: { kapitel: 9, seiten: 'docs/ioek/zusammenfassung-seiten.json' },
+  // Eigene Zeitgrenze, von David am 30.12.2026 freigegeben. Ohne Angabe gilt REGELN.gesamt.
+  'corporate-financial-management': { kapitel: 11, seiten: 'docs/cfm/zusammenfassung-seiten.json', gesamt: [240, 470] },
 };
 
 export const REGELN = {
@@ -25,9 +27,11 @@ const attribut = (node, name) => {
 };
 // 'AB3' liegt hinter Seite 193, damit die Arbeitsblätter Kapitel 3 abschließen.
 // '200b' ist die zweite Folie mit der gedruckten Nummer 200 (IÖK Teil 8).
+// '2.10' ist PDF 2, Folie 10 (CFM) und muss Text bleiben, sonst wird daraus 2.1.
 export const rang = seite => {
   const s = String(seite);
   if (s.startsWith('AB')) return 193 + Number(s.slice(2)) / 10;
+  if (s.includes('.')) { const [pdf, folie] = s.split('.').map(Number); return pdf * 1000 + folie; }
   return s.endsWith('b') ? Number(s.slice(0, -1)) + 0.5 : Number(s);
 };
 // Zeichen, die man wirklich schreibt. Bruchstrich und griechische Buchstaben zählen einmal, Satzbefehle nicht.
@@ -67,11 +71,17 @@ function sammle(node, teil, figuren) {
     else if (kind && typeof kind === 'object') sammle(kind, teil, figuren);
   }
 }
+// Lesekästen stehen direkt hinter ihrer Station. Jeder wird für sich gesammelt.
+function sammleLesen(node, figuren) {
+  const kasten = leer();
+  node.children.forEach(kind => sammle(kind, kasten, figuren));
+  return kasten;
+}
 const leer = () => ({ text: '', belege: [], absaetze: [], skizzen: 0, zeichnen: 0, tafeln: 0, formeln: 0, tex: '', budget: 0 });
 const glatt = text => text.normalize('NFC').toLowerCase().replace(/[\s\u00ad]+/g, ' ');
 const ohneLeer = tex => tex.replace(/\s+/g, '');
 
-export function pruefe({ mdx, seiten, kapitel, anzahl = 7 }) {
+export function pruefe({ mdx, seiten, kapitel, anzahl = 7, gesamt = REGELN.gesamt }) {
   const fehler = [];
   // Jeder Import aus einem Pfad mit /figuren/ zählt als Skizze: KleineSkizzen.jsx mit 2 Minuten, alle übrigen mit 4.
   const figuren = new Map([...mdx.matchAll(/import\s*\{([^}]+)\}\s*from\s*'([^']*\/figuren\/[^']+)'/g)].flatMap(([, namen, pfad]) =>
@@ -92,10 +102,12 @@ export function pruefe({ mdx, seiten, kapitel, anzahl = 7 }) {
     for (const absatz of ganz.absaetze) {
       if (zaehle(absatz) > REGELN.woerterJeAbsatz) fehler.push(`Kapitel ${nummer} · Fließtext mit ${zaehle(absatz)} Wörtern: ${absatz.trim().slice(0, 50)}`);
     }
-    for (const node of section.children.filter(n => n.name === 'Station')) {
+    for (const node of section.children) {
+      if (node.name === 'NurLesen') stationen.findLast(st => st.nummer === nummer)?.lesen.push(sammleLesen(node, figuren));
+      if (node.name !== 'Station') continue;
       const teil = leer();
       sammle(node, teil, figuren);
-      stationen.push({ ...teil, nummer, von: attribut(node, 'von'), bis: attribut(node, 'bis') });
+      stationen.push({ ...teil, lesen: [], nummer, von: attribut(node, 'von'), bis: attribut(node, 'bis') });
     }
   }
   const soll = seiten.filter(s => s.art === 'inhalt' && (!kapitel || s.kapitel === kapitel));
@@ -108,24 +120,41 @@ export function pruefe({ mdx, seiten, kapitel, anzahl = 7 }) {
     if (eigene.length > REGELN.seitenJeStation) fehler.push(`${name} · ${eigene.length} Inhaltsseiten, teilen`);
     if (!st.skizzen && !st.tafeln && !st.formeln) fehler.push(`${name} · keine Darstellung`);
     const dichte = zaehle(st.text) + st.skizzen * REGELN.woerterJeSkizze + formelzeichen(st.tex) / 5;
-    if (dichte < eigene.length * REGELN.woerterJeSeite) fehler.push(`${name} · zu dünn für ${eigene.length} Seiten`);
+    const heft = eigene.filter(s => s.teil !== 'lesen').length;
+    if (dichte < heft * REGELN.woerterJeSeite) fehler.push(`${name} · zu dünn für ${heft} Seiten`);
     for (const beleg of st.belege) {
       if (beleg.length > REGELN.seitenJeBeleg) fehler.push(`${name} · Sammelbeleg ${beleg.join(', ')}`);
       for (const s of beleg) if (!eigene.some(e => e.seite === s)) fehler.push(`${name} · Seite ${s} gehört nicht hierher`);
     }
   }
+  const fehlt = (teil, worte) => worte.filter(wort => !glatt(teil.text).includes(glatt(wort)) && !ohneLeer(teil.tex).includes(ohneLeer(wort)));
+  // teil: 'lesen' = Folie steht ganz im Lesekasten. nachweisLesen = Folie steht im Heft und zusätzlich im Lesekasten.
+  const pruefeLesen = (s, st, worte) => {
+    const kaesten = st?.lesen.filter(k => k.belege.some(b => b.includes(s.seite))) ?? [];
+    if (!kaesten.length) { fehler.push(`Seite ${s.seite} · fehlt im Leseteil: ${s.kern}`); return; }
+    const offen = kaesten.map(k => fehlt(k, worte)).sort((a, b) => a.length - b.length)[0];
+    for (const wort of offen) fehler.push(`Seite ${s.seite} · Nachweis fehlt im Leseteil: ${wort}`);
+  };
   for (const s of soll) {
+    if (s.teil !== undefined && s.teil !== 'lesen') { fehler.push(`Seite ${s.seite} · unbekannter Teil: ${s.teil}`); continue; }
     if (!['A', 'B', 'C'].includes(s.stufe) || !s.kern || !s.nachweis?.length) { fehler.push(`Seite ${s.seite} · Seitenplan unvollständig`); continue; }
     const st = stationen.find(x => rang(s.seite) >= rang(x.von) && rang(s.seite) <= rang(x.bis));
-    if (!st?.belege.some(b => b.includes(s.seite))) { fehler.push(`Seite ${s.seite} · fehlt: ${s.kern}`); continue; }
-    for (const wort of s.nachweis) if (!glatt(st.text).includes(glatt(wort)) && !ohneLeer(st.tex).includes(ohneLeer(wort))) fehler.push(`Seite ${s.seite} · Nachweis fehlt: ${wort}`);
+    const imHeft = st?.belege.some(b => b.includes(s.seite));
+    if (s.teil === 'lesen') {
+      if (imHeft) fehler.push(`Seite ${s.seite} · als Leseteil gekennzeichnet, steht aber im Abschreibteil`);
+      pruefeLesen(s, st, s.nachweis);
+      continue;
+    }
+    if (s.nachweisLesen) pruefeLesen(s, st, s.nachweisLesen);
+    if (!imHeft) { fehler.push(`Seite ${s.seite} · fehlt: ${s.kern}`); continue; }
+    for (const wort of fehlt(st, s.nachweis)) fehler.push(`Seite ${s.seite} · Nachweis fehlt: ${wort}`);
   }
   const summe = bilanz.reduce((n, b) => n + b.Minuten, 0);
   if (!kapitel) {
     if (bilanz.length !== anzahl) fehler.push(`${bilanz.length} statt ${anzahl} Kapitel`);
-    if (summe < REGELN.gesamt[0] || summe > REGELN.gesamt[1]) fehler.push(`Gesamtzeit ${summe} min außerhalb ${REGELN.gesamt.join('–')}`);
+    if (summe < gesamt[0] || summe > gesamt[1]) fehler.push(`Gesamtzeit ${summe} min außerhalb ${gesamt.join('–')}`);
   }
-  return { fehler, bilanz, summe, soll: soll.length };
+  return { fehler, bilanz, summe, soll: soll.length, lesen: soll.filter(s => s.teil === 'lesen').length };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -134,14 +163,16 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const modul = MODULE[id];
   if (!modul) throw new Error(`Unbekanntes Modul ${id}`);
   const kapitel = option('--kapitel');
-  const { fehler, bilanz, summe, soll } = pruefe({
+  const { fehler, bilanz, summe, soll, lesen } = pruefe({
     mdx: readFileSync(`src/modules/semester-5/${id}/zusammenfassung/index.mdx`, 'utf8'),
     seiten: JSON.parse(readFileSync(modul.seiten, 'utf8')),
     kapitel: kapitel ? Number(kapitel) : undefined,
     anzahl: modul.kapitel,
+    gesamt: modul.gesamt,
   });
   console.table(bilanz);
   fehler.forEach(f => console.error(f));
+  if (lesen) console.log(`${soll - lesen} Seiten im Heft · ${lesen} Seiten im Leseteil`);
   console.log(`${soll} Inhaltsseiten · ${summe} min · ${fehler.length} Fehler`);
   if (fehler.length) process.exitCode = 1;
 }

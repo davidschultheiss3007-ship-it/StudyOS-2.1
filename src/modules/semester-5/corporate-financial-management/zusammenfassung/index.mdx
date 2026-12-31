@@ -1,0 +1,1647 @@
+import { NurLesen, Zeitbudget } from '@/components/learning/notebook/NotebookParts.jsx'
+import { Auftakt, Tafel, Kette } from '@/components/learning/notebook/HeftParts.jsx'
+import {
+  Diversifikation, Zieldreieck, Cashbruecke, PrinzipalAgent, JKurve, Buergschaft, Merton, CDS, Wandelanleihe, Factoring, WaccVerlauf, OptimaleVerschuldung, PeckingTreppe, DividendenTheorien,
+} from './figuren/KleineSkizzen.jsx'
+import {
+  Werttreiber, Kapitalmarktlinie, Abschluss, Finanzmaerkte, Phasen, PEStruktur, ABSStruktur,
+} from './figuren/GrosseSkizzen.jsx'
+import { Formula, Gleich, Seite, Station } from './Bausteine.jsx'
+
+export const seite = (...p) => <Seite p={p} />
+
+<section id="zf-k1" className="qmh-sec">
+
+<Auftakt>
+
+## 1 · Einführung
+
+<Zeitbudget min={16} />
+
+</Auftakt>
+
+<NurLesen title="So gehst du im Skript mit">
+
+**F. 8.12** heißt PDF 8, Folie 12. Jede PDF beginnt wieder bei Folie 1. Der Stationskopf nennt PDF und Folien ausgeschrieben. PDF 6 fehlt, weil sie PDF 4, Folien 15–34 wiederholt.
+
+**Diese Folien haben keinen Eintrag:**
+
+- **Titel und Agenda:** 1.1, 1.2, 1.6, 1.8, 1.9, 2.1–2.3, 3.1, 3.2, 4.1, 4.15, 5.1, 7.1, 8.1, 8.2, 8.7, 9.1, 10.1, 10.2, 10.9, 10.12, 10.39, 11.1, 12.1, 13.1–13.3, 13.13, 13.15, 13.22, 13.29, 13.37, 13.41, 14.1–14.3, 14.37, 15.1, 15.2
+- **Organisation:** 1.3 Studium, 1.4 Modulziele, 1.5 Prüfung (unten), 1.7 Literatur, 15.21 Schlussfolie
+- **Wiederholungen:** 4.2 wie 1.13 · 9.2 wie 8.18 · 12.2 wie 10.14 · 12.3 wie 10.16 · 12.4 wie 10.18 · 12.5 und 12.7 wie 10.37 · 12.6 wie 10.38 · 14.27–14.31 wie 7.6–7.10
+- **Nur Bild oder Video:** 8.8, 8.40, 13.43, 13.48, 13.56
+- **Aufgabe:** 2.15, gelöst auf 2.16
+
+**Diese Folien stehen nur in grauen Kästen „Nur lesen“** und fehlen im Abschreibmodus: 2.39, 8.15, 8.16, 10.8, 11.10, 12.12, 12.15, 14.18, 14.21. Teilweise dort: 1.11, 4.24, 11.14, 12.13, 12.14. Die Kästen stehen direkt hinter der jeweiligen Station.
+
+**Prüfung (F. 1.5):** Klausur, 90 Minuten, 100 % der Note. Wissensfragen, praxisbezogene Fragen und Single Choice. Laut Skript gibt es eine Formelsammlung.
+
+**Kürzel:** EK Eigenkapital, FK Fremdkapital, AV Anlagevermögen, UV Umlaufvermögen, UN Unternehmen. „Skriptfehler“ markiert eine Stelle, an der die Folie sich widerspricht oder falsch rechnet. „Eigenes Beispiel“ und „eigene Rechnung“ stehen nicht im Skript. Markt- und Rechtsangaben geben den Stand des Skripts wieder.
+
+</NurLesen>
+
+<Station von="1.10" bis="1.16">
+
+### Finanzwirtschaft, Ziele, Kennzahlen
+
+<Tafel art="gegenueber">
+
+| Finanzwirtschaft {seite('1.10')} | Finanzierung = Kapitalaufbringung | Investition = Kapitalanlage |
+|---|---|---|
+| **Definition** | EK und FK bereitstellen | Umwandlung von Kapital in Vermögen |
+| **Teilaufgaben** | Kapitalvolumen, Akquisition, Kapitalstruktur, Disposition, Kapitalkosten | Was beschaffen? Wertumfang, Anlagedauer |
+| **Bilanz** {seite('1.11')} | Passiva: **Herkunft** (EK, FK) | Aktiva: **Verwendung** (AV, UV) |
+
+</Tafel>
+
+- Beide **bedingen einander**. Nebenfunktion: Zahlungsverkehr {seite('1.10')}
+- **Oberziel** langfristige Existenz- und Erfolgssicherung ↔ Interessen von Eigentümern, Gläubigern, Management, Arbeitnehmern, Kunden/Lieferanten, Gesellschaft. **Sachziele:** Qualität, exklusive Dienste · **Finanzziele:** Unternehmenswert, Gewinn, Zahlungsfähigkeit · **Sozialziele:** Umwelt, Mitarbeiterbeteiligung {seite('1.12')}
+
+<Zieldreieck title={<>Vier Entscheidungskriterien: Dreieck + Unabhängigkeit {seite('1.13')}</>} />
+
+<Abschluss title={<>Woher kommen Liquiditätskennzahlen und Rentabilitätskennzahlen? {seite('1.14')}</>} />
+
+- **Liquidität** = laufende Zahlungen fristgerecht und betragsgenau leisten. **Unterliquidität:** vorübergehend. **Illiquidität:** dauerhaft zahlungsunfähig/überschuldet. Insolvenzen meist liquiditätsbedingt {seite('1.15')}
+
+<Tafel art="register">
+
+| Kennzahl | Zähler | Nenner |
+|---|---|---|
+| **Liquidität 1. Grades** (bar) {seite('1.15')} | liquide Mittel | kurzfristige Verbindlichkeiten |
+| **2. Grades** (kurzfristig) | + kurzfristige Forderungen | gleich |
+| **3. Grades** (mittelfristig) | + Vorräte | gleich |
+| **Umsatzrentabilität** {seite('1.16')} | ordentlicher Betriebserfolg | Umsatz |
+| **EK-Rentabilität** | Jahresüberschuss | Ø EK |
+| **GK-Rentabilität** | Jahresüberschuss + FK-Zinsen | Ø Gesamtkapital |
+
+</Tafel>
+
+</Station>
+
+<NurLesen title="Zahlen zur Bilanz">
+
+- Bilanzbeispiel 2009: beide Seiten 19.812 {seite('1.11')}
+
+</NurLesen>
+
+<NurLesen title="Selbsttest">
+
+Alle sieben Prüfungsschwerpunkte: Finanzierung und Investition 1.10, Bilanz 1.11, Ziele 1.12, Kriterien 1.13, Abschluss 1.14, Liquiditätsgrade 1.15, Rentabilität 1.16. Gerechnet wird mit Global in Kapitel 2.
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k2" className="qmh-sec">
+
+<Auftakt>
+
+## 2 · Finanzberichte und Kennzahlen
+
+<Zeitbudget min={51} />
+
+</Auftakt>
+
+<Station von="2.4" bis="2.11">
+
+### Bilanz
+
+- **Finanzberichte** zeigen die vergangene Leistung, vergleichbar durch US-GAAP/IFRS. AG brauchen Wirtschaftsprüfer {seite('2.4')}
+- **Vier Berichte**: Bilanz, GuV, Kapitalflussrechnung, Eigenkapitalveränderungsrechnung {seite('2.5')}
+- **Bilanz** = Momentaufnahme {seite('2.6')} · **Vermögen = Schulden + EK**, EK ist die Differenz {seite('2.7')}
+
+<Tafel art="rechnung">
+
+| Global, Mio. € {seite('2.6')} | 2018 | Bedeutung |
+|---|---|---|
+| Barmittel | 21,2 | UV: innerhalb eines Jahres zu Geld |
+| Forderungen | 18,5 | von Kunden geschuldet |
+| Bestand | 15,3 | |
+| Sonstiges UV | 2,0 | z. B. Vorauszahlungen {seite('2.8')} |
+| UV gesamt | 57,0 | |
+| Sachanlagen netto | 79,7 | **Buchwert** = Beschaffungskosten − Abschreibung (nicht Grundstücke) {seite('2.9')} |
+| Goodwill, sonstiges AV | 41,0 | Übernahmen: Marken, Patente, Kunden {seite('2.10')} |
+| Kurzfristige Schulden | 48,0 | bis 1 Jahr: Lieferanten (LuL) 29,2, Kredite, Löhne {seite('2.11')} |
+| Langfristige Schulden | 107,5 | Kredite 99,9, Leasing, Latente Steuern {seite('2.11')} |
+| **EK** | 22,2 | Bilanzsumme 177,7 − Schulden |
+
+</Tafel>
+
+</Station>
+
+<Station von="2.12" bis="2.16">
+
+### Buchwert und Marktwert
+
+- **Buchwert des EK** ungenau: historische Kosten, Erfahrung und Ruf fehlen. **Marktwert** (Marktkapitalisierung) = Kurs × Aktien, hängt an künftigen Erträgen {seite('2.12')}
+- **Liquidationswert** = Verkaufserlös aller Güter − Schulden. Marktwert schätzt ihn meist besser als der Buchwert {seite('2.13')}
+
+<Formula title={<>Global: 3,6 Mio. Aktien zu 14 € {seite('2.14', '2.16')}</>} expr="KBV=\frac{\text{Marktwert EK}}{\text{Buchwert EK}}=\frac{3{,}6\cdot14}{22{,}2}=\frac{50{,}4}{22{,}2}=2{,}27" />
+
+- **Value Stock:** KBV niedrig. **Growth Stock:** deutlich über 1 oder negativer Buchwert, viel Humankapital {seite('2.14')}
+
+</Station>
+
+<Station von="2.17" bis="2.21">
+
+### Gewinn- und Verlustrechnung
+
+<Tafel art="rechnung">
+
+| GuV Global: Zeitraum statt Zeitpunkt {seite('2.17')} | 2018 | |
+|---|---|---|
+| Umsatz | 186,7 | |
+| − Umsatzkosten | 153,4 | nur direkte Herstellung {seite('2.18')} |
+| = **Bruttogewinn** | 33,3 | |
+| − Operativer Aufwand | 22,9 | Vertrieb, Verwaltung, F&E, Abschreibung 1,2 {seite('2.18')} |
+| = **Betriebsergebnis** | 10,4 | ± Sonstige Erträge = **EBIT** (hier gleich) {seite('2.19')} |
+| − Zinsen | 7,7 | = Ergebnis vor Steuern 2,7 {seite('2.19')} |
+| − Steuern | 0,7 | |
+| = **Nettoergebnis** | 2,0 | für die Eigentümer |
+
+</Tafel>
+
+<Formula title={<>Gewinn pro Aktie {seite('2.20')}</>} expr="EPS=\frac{\text{Nettoergebnis}}{\text{Aktien}}=\frac{2{,}0}{3{,}6}=0{,}556" />
+
+- **Liquiditätsgrade** wie F. 1.15. Höher → weniger Risiko einer Mittelknappheit {seite('2.21')}
+
+</Station>
+
+<Station von="2.22" bis="2.28">
+
+### Kapitalflussrechnung
+
+<Cashbruecke title={<>Global 2018: Barmitteländerung aus drei Teilen {seite('2.22')}</>} />
+
+<Tafel art="register">
+
+| Bereich | Regel | Global 2018 |
+|---|---|---|
+| **Operativ** | Nettoergebnis + unbare Aufwendungen: Abschreibung, latente Steuern {seite('2.23')} | 2,0 + 1,2 + 0,2 |
+| | Betriebskapital: Forderungen ↑ −, Verbindlichkeiten ↑ +, Bestand ↑ − {seite('2.24')} | −(18,5 − 13,2) + (29,2 − 24,5) − (15,3 − 14,3) − 3,0 (sonstige) → Summe **−1,2** trotz Gewinn {seite('2.25')} |
+| **Investition** | Anlagen und Übernahmen voll abziehen {seite('2.26')} | −14,0 − 7,0 = **−21,0** |
+| **Finanzierung** | Dividende und Aktienrückkauf −, Aktienverkauf und Kredit + {seite('2.27', '2.28')} | −1,0 + 24,9 = **+23,9** |
+
+</Tafel>
+
+- **Gewinnrücklagen** = Nettoergebnis − Dividende: 2 − 1 = 1 (50 %). Folie schreibt „2012“, gemeint 2018 {seite('2.27')}
+- Saldo +1,7 nur dank Kredit → Sorge {seite('2.28')}
+
+</Station>
+
+<Station von="2.29" bis="2.34">
+
+### Margen und Betriebskapital
+
+<Tafel art="register">
+
+| Kennzahl | Formel | Global 2018 und Deutung |
+|---|---|---|
+| **Bruttomarge** {seite('2.29')} | Bruttogewinn ÷ Umsatz | 33,3 ÷ 186,7 = 17,8 %. Mit ähnlichen UN vergleichen |
+| **Operative Marge** {seite('2.30')} | Betriebsergebnis ÷ Umsatz | 10,4 ÷ 186,7 = 5,57 % (2017: 7,1 ÷ 176,1 = 4,03 %) |
+| **Nettoumsatzrendite** {seite('2.30')} | Nettoergebnis ÷ Umsatz | 2,0 ÷ 186,7 = 1,07 % |
+| **Debitorenlaufzeit** (DSO) {seite('2.31')} | Forderungen ÷ Tagesumsatz | 186,7 ÷ 365 = 0,51 → 18,5 ÷ 0,51 = 36 Tage. Anstieg kann heißen: Saison, schlechte Eintreibung, großzügige Zahlungsziele {seite('2.32')} |
+| **Kreditorenlaufzeit** (DPO) {seite('2.33')} | Verbindlichkeiten ÷ Tagesumsatz | Gut: DSO kürzer als DPO |
+| **Bestandstage** {seite('2.33')} | Bestand ÷ tägliche Umsatzkosten | niedrig deutet auf Effizienz |
+| **EBITDA** {seite('2.34')} | EBIT + Abschreibung, Amortisation | 10,4 + 1,2 = 11,6. Grobes Maß der Barmittel |
+
+</Tafel>
+
+</Station>
+
+<Station von="2.35" bis="2.40">
+
+### Verschuldung, Bewertung, Rendite
+
+<Tafel art="register">
+
+| Kennzahl | Formel | Global 2018 und Deutung |
+|---|---|---|
+| **Zinsdeckung** {seite('2.35')} | EBIT oder EBITDA ÷ Zinsaufwand | hoch = gut. 10,4 ÷ 7,7 = 1,35 (eigene Rechnung) |
+| **Verschuldungsgrad** {seite('2.36')} | Finanzschulden ÷ EK | Buchwert: (3,5 + 13,3 + 99,9 = 116,7) ÷ 22,2 = 5,3. Marktwert: 116,7 ÷ 50,4 = 2,3 {seite('2.37')} |
+| **KGV** {seite('2.38')} | Marktkapitalisierung ÷ Nettoergebnis = Kurs ÷ EPS | 50,4 ÷ 2,0 = 25,2. Über- oder unterbewertet? |
+| **ROE** {seite('2.40')} | Nettoergebnis ÷ Buchwert EK | 2,0 ÷ 22,2 = 9,0 %. **Skriptfehler:** gedruckt „2,9 ÷ 22,2“ |
+| **ROA** {seite('2.40')} | Nettoergebnis ÷ Gesamtvermögen | 2,0 ÷ 177,7 = 1,1 % (eigene Rechnung) |
+
+</Tafel>
+
+</Station>
+
+<NurLesen title="KGV am Markt">
+
+- KGV am 11.10.2026: DAX 17,1, S&P 500 26,0 {seite('2.39')}
+
+</NurLesen>
+
+<Station von="2.41" bis="2.47">
+
+### Vergleich und Corporate Governance
+
+- **Quartile:** darunter liegen 25, 50 (Median), 75 % der Firmen. Bruttomarge 28 / 43 / 67 %: Global mit 17,8 % im untersten Viertel (eigener Vergleich) {seite('2.41')}
+
+<Tafel art="register">
+
+| Median, US-Aktien über 1 Mrd. $ Börsenwert, 2018 | Definition weicht ab |
+|---|---|
+| Brutto 43 %, netto 7 % {seite('2.41')} | „Liquidität 1. Grades“ (1,8) = UV ÷ kurzfristige Schulden, also etwa 3. Grad (F. 1.15) |
+| DSO 51, DPO 43 Tage. Zinsdeckung 5,7 {seite('2.42')} | DPO teilt durch Tagesumsatz**kosten** |
+| Verschuldung Buch 62 %, Markt 21 %. KGV 23,7 {seite('2.43')} | EK-Multiplikator 2,5 = Vermögen ÷ EK |
+| ROE 10 %, ROA 3 %, ROIC 12 % {seite('2.44')} | ROA mit + Zinsaufwand. **ROIC** = EBIT(1 − t) ÷ (EK + Nettoschulden) |
+
+</Tafel>
+
+- **Skandale:** Enron, WorldCom → Sarbanes-Oxley Act, Dodd-Frank · Steinhoff, Wirecard → „Bilanzpolizei“ {seite('2.45')}
+- **Trennung von Eigentum und Kontrolle** → Moral Hazard: Privatjet, Intransparenz, Bilanzmanipulation {seite('2.46')}
+- **Corporate Governance** = wie Geldgeber eine angemessene Rendite sicherstellen (Shleifer/Vishny). Deutscher Kodex: jährlich geprüfte Standards {seite('2.47')}
+
+</Station>
+
+<Station von="3.3" bis="3.7">
+
+### Übung Global
+
+- **Basel** → Kreditkosten hängen an der Bonität. I (1988): 8 % EK auf Kredite nach Risiko · II (2006): EK nach Bonität · III (2010): Mindestliquidität {seite('3.3')}
+- **Aufgabe 1:** Buchwert 21,2 → 22,2 (+1,0). Marktwert auch? **Nein**, er folgt den Erwartungen der Investoren {seite('3.4')}
+
+<Formula title={<>Aufgabe 2: 1. Grad gerundet gleich, 2. Grad besser {seite('3.5')}</>} expr="\begin{aligned} L_1&:\ \tfrac{19{,}5}{44{,}0}=0{,}44\ \to\ \tfrac{21{,}2}{48{,}0}=0{,}44 \\ L_2&:\ \tfrac{19{,}5+13{,}2}{44{,}0}=0{,}74\ \to\ \tfrac{21{,}2+18{,}5}{48{,}0}=0{,}83 \end{aligned}" />
+
+- **Aufgabe 3 für 2019:** Umsatz +15 %, operative Marge 4,5 %, Zinsen, Steuerquote, KGV, Aktienzahl wie 2018 {seite('3.6')}
+
+<Formula title={<>Lösung in Mio. €, Kurs in € {seite('3.7')}</>} expr="\begin{aligned} EBIT&=186{,}7\cdot1{,}15\cdot4{,}5\,\%=9{,}66 \\ \text{Netto}&=(9{,}66-7{,}7)\cdot(1-\tfrac{0{,}7}{2{,}7})=1{,}45 \\ \text{Kurs}&=\tfrac{1{,}45}{3{,}6}\cdot25{,}2=10{,}2 \end{aligned}" />
+
+</Station>
+
+<NurLesen title="Selbsttest">
+
+- Bilanz einordnen: 2.6–2.11. KBV und EPS: 2.14–2.16, 2.20. GuV-Staffel ohne Vorlage: 2.17–2.19. Kapitalflussrechnung: 2.22–2.28
+- Margen, DSO, DPO, EBITDA: 2.29–2.34. Verschuldung, KGV, ROE, ROA: 2.35–2.40. Widersprüche in den US-Tabellen: 2.41–2.44. Governance: 2.45–2.47
+- Aufgaben selbst rechnen: 2.15 (Lösung 2.16), 3.4, 3.5, 3.6 (Lösung 3.7)
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k3" className="qmh-sec">
+
+<Auftakt>
+
+## 3 · Shareholder Value, WACC und CAPM
+
+<Zeitbudget min={55} />
+
+</Auftakt>
+
+<Station von="4.3" bis="4.9">
+
+### Shareholder oder Stakeholder?
+
+<Gleich folie="4.2" wie="1.13" />
+
+- **Sicherheit** = finanzielle Risiken begrenzen. Risiko = Verlustgefahr durch Abweichung vom Wunsch: Gegenpartei-, Marktpreis-, Liquiditäts-, Operationelle Risiken. Hohe Rentabilität ↔ geringe Liquidität ↔ hohes Risiko {seite('4.3')}
+- **Unabhängigkeit:** Neues Kapital bringt Mitspracherechte → Sicherheiten begrenzen. **Oberziel** Shareholder Value: Kapital rentabel verwenden, günstig aufnehmen. Nebenbedingung: Liquidität, Flexibilität {seite('4.4')}
+- **Shareholder Value** = **Marktwert** des EK, zukunftsorientiert. Börse: Marktkapitalisierung. Sonst Veräußerungserlös per DCF. Nur im Rahmen der Gesetze (Wirecard) {seite('4.5')}
+- **Stakeholder** = alle Betroffenen oder Einflussreichen, direkt oder indirekt {seite('4.6')}
+
+<Tafel art="register">
+
+| Stakeholder | Wer? {seite('4.7')} | Anspruch und Grundlage {seite('4.8')} |
+|---|---|---|
+| **intern**, um die Geschäftsführung | Anteilseigner, Mittleres Management, Mitarbeiter, Aufsichtsrat | Arbeitnehmer: Lohn ← Tarifvertrag. **Anteilseigner:** Rendite, Einfluss, Sicherheit ← nur **Residualanspruch** |
+| **extern** | Öffentliche Hand, Banken, Kreditversicherer, Lieferanten, Berater, Kunden | Gläubiger: Zins, Tilgung ← Kreditvertrag. Lieferanten ← Kaufvertrag |
+
+</Tafel>
+
+- **Kritik:** Andere werden vernachlässigt. **Aber:** Ihre Ansprüche regeln Verträge, das Risiko tragen die Aktionäre {seite('4.8')}
+- **Kreislauf:** Shareholder Value maximieren → braucht langfristigen Erfolg → braucht zufriedene Stakeholder → dient den Anteilseignern {seite('4.9')}
+
+</Station>
+
+<Station von="4.10" bis="4.14">
+
+### Unternehmenswert berechnen (DCF)
+
+<Werttreiber title={<>Werttreiber → Bewertungskomponenten → Shareholder Value {seite('4.10')}</>} />
+
+<Formula title={<>1. Free Cashflow = Überschuss für EK- und FK-Geber {seite('4.11')}</>} expr="FCFU^*=\underbrace{EBIT(1-t)+AfA+\Delta RST-\Delta WC}_{OCF^*}+CFI" />
+
+- RST = Rückstellungen, WC = Betriebskapital, CFI = Investitions-Cashflow (meist negativ). „Cash is King“: Einzahlungsüberschüsse {seite('4.11')}
+
+<Formula title={<>2. Fortführungswert als ewige Rente {seite('4.12')}</>} expr="UW_T=\frac{FCFU_{n+1}}{WACC-g}=\frac{FCFU_n(1+g)}{WACC-g},\quad WACC>g" />
+
+- Nach Detailplanung (meist 3–5 Jahre, maximal 10), Wachstum g konstant {seite('4.12')}
+
+<Formula title={<>3. Unternehmenswert = Barwert Planung + Barwert Fortführung {seite('4.13')}</>} expr="UW=\sum_{t=1}^{n}\frac{FCFU_t}{(1+WACC)^t}+\frac{UW_T}{(1+WACC)^n}" />
+
+- **Skriptfehler:** gedruckt $\frac{FCF_n+UW_T}{WACC-g}$. Richtig abzinsen wie in 5.4 {seite('4.13')}
+
+<Formula title={<>4. WACC = Opportunitätskosten aller Kapitalquellen, minimieren {seite('4.14')}</>} expr="WACC=r_{EK}\cdot\frac{EK}{EK+FK}+i\cdot(1-t)\cdot\frac{FK}{EK+FK}" />
+
+- i = Zins auf zinstragendes FK, t = Steuersatz. Eigenes Beispiel: 60 % EK zu 11,8 %, 40 % FK zu 5 %, $t=30\,\%$ → $7{,}08+1{,}4=8{,}48\,\%$ {seite('4.14')}
+
+</Station>
+
+<Station von="4.16" bis="4.21">
+
+### CAPM: Welches Risiko wird bezahlt?
+
+- **CAPM** (Sharpe, Lintner, Mossin; Basis Markowitz): Rendite aus risikoloser Anlage und Marktportfolio {seite('4.16')}
+- **Annahmen:** keine Steuern, Transaktionskosten, kein Kurseinfluss Einzelner · Leihen und Verleihen zu $r_f$ · effiziente Portfolios · homogene Erwartungen {seite('4.17')}
+
+<Diversifikation title={<>Unsystematisches Risiko verschwindet durch Streuung {seite('4.18')}</>} />
+
+- **Systematisch** = Marktrisiko, nicht wegstreubar. Nur dafür gibt es eine Prämie: **erwartete Überrendite** (über $r_f$) proportional zu β (effizienter Markt) {seite('4.19')}
+
+<Kapitalmarktlinie title={<>Kapitalmarktlinie tangiert Effizienzkurve in M {seite('4.20')}</>} />
+
+- **A–M:** Teil risikolos anlegen. **M–C:** Kredit zu $r_f$ aufnehmen. **X** ineffizient: Risiko wie B, weniger Rendite {seite('4.20')}
+- **Skriptfehler:** „Security Market Line“. Mit σ-Achse ist es die **Capital** Market Line, die SML hat β als Achse {seite('4.20')}
+- **Marktportfolio** = alle Assets nach Marktwert, Praxis: breiter Index (CDAX). Mischung mit $r_f$ nach Risikoneigung {seite('4.21')}
+
+</Station>
+
+<Station von="4.22" bis="4.28">
+
+### Beta und Eigenkapitalkosten
+
+<Formula title={<>Eigenkapitalkosten = Renditeforderung der Eigentümer {seite('4.22')}</>} expr="r_e=r_f+\beta\,(r_m-r_f)\qquad \beta=\rho_{em}\,\frac{\sigma_e}{\sigma_m}" />
+
+- $r_f$: Svensson-Zinskurve, einfach Bundesanleihe 10/30 Jahre. $r_m$: langfristiger Durchschnitt. ρ = Korrelation Aktie – Markt, σ = Standardabweichung der Rendite (e Aktie, m Markt) {seite('4.22')}
+- Soll: zukünftige Betas. Praxis: historische (250 Tage), 80 % in Deutschland zwischen 0,75 und 1,25. **Kritik:** nur ex post, schwankt {seite('4.23')}
+
+<Tafel art="register">
+
+| β {seite('4.24')} | Reaktion auf den Markt | Beispiel |
+|---|---|---|
+| = 0 | keine. Folie: „risikolos“, genauer: kein Marktrisiko | AAA-Staatsanleihe, Bargeld |
+| zwischen 0 und 1 | schwächer | Consumer Staples |
+| = 1 | wie der Markt | breiter Index |
+| über 1 | stärker | IT, Zykliker |
+| unter 0 | entgegengesetzt | Short Position |
+
+</Tafel>
+
+- Tech teils nahe 2, Haushaltsprodukte nahe 0,5 {seite('4.25')}
+
+<Formula title={<>Beta schätzen = Steigung der Regressionsgeraden {seite('4.26')}</>} expr="R_i-r_f=\alpha_i+\beta_i(r_m-r_f)+\varepsilon_i" />
+
+- α = Achsenabschnitt, ε = diversifizierbare Abweichung, Erwartungswert 0. Cisco: β = 1,56, $R^2=0{,}43$ {seite('4.26')} · schwankt: 2,5 (2002) → etwa 1,25 {seite('4.27')}
+
+<Formula title={<>Beispiel: Bund 4 %, β 1,3, Markt 10 % {seite('4.28')}</>} expr="r_e=4\,\%+1{,}3\cdot(10\,\%-4\,\%)=11{,}8\,\%" />
+
+</Station>
+
+<NurLesen title="Branchen-Beta">
+
+- Branchen-Beta 2024/25: Automotive 1,25, Energie 0,87 {seite('4.24')}
+
+</NurLesen>
+
+<Station von="4.29" bis="4.34">
+
+### Risikoprämie und Grenzen
+
+<Tafel art="register">
+
+| Baustein | Aussage |
+|---|---|
+| **Risikoloser Zins** {seite('4.29')} | Praxis: 10 bis 30 Jahre, Deutschland 10 |
+| **Risikoprämie (ERP)** {seite('4.30')} | $E[r_m]-r_f$. Erwartet immer positiv, steigt tendenziell mit Risikoaversion und Risiko. Tatsächlich auch negativ |
+| **1900–2010** {seite('4.31')} | Deutschland Ø 9,8 % arithmetisch, 5,9 % geometrisch, von −45,3 bis 131,4 % |
+| **KPMG-Studie** {seite('4.32')} | WACC (nicht ERP, wie die Überschrift sagt): 6,6 → 8,5 % (2020/21–2024/25) |
+| **Noise** {seite('4.33')} | Selbst 100 Jahre: Standardfehler $\frac{20\,\%}{\sqrt{100}}=2\,\%$ |
+| **Vergangenheit** {seite('4.33')} | vielleicht nicht repräsentativ für heutige Erwartungen |
+| **Fazit** {seite('4.34')} | Annahmen vereinfacht, trotzdem sinnvolle Annäherung |
+
+</Tafel>
+
+</Station>
+
+<Station von="5.2" bis="5.4">
+
+### Rechenbeispiel Kenneth Cole
+
+- **Gegeben:** Umsatz 2005 518 Mio. $, Wachstum 9 %, jährlich −1 Punkt bis 4 % · EBIT 9 % · Steuer 37 % · Zunahme Netto-UV 10 %, Nettoinvestitionen 8 % **der Umsatzsteigerung** · WACC 11 % · Kasse 100, Schulden 3, 21 Mio. Aktien {seite('5.2')}
+
+<Tafel art="rechnung">
+
+| Mio. $ {seite('5.3')} | 2006 | … | 2011 |
+|---|---|---|---|
+| Umsatz | 564,6 | +8, 7, 6, 5 % | 755,3 |
+| EBIT | 50,8 | | 68,0 |
+| − Steuer | 18,8 | | 25,1 |
+| − Nettoinvestition | 3,7 | | 2,3 |
+| − Zunahme Netto-UV | 4,7 | | 2,9 |
+| = FCFU | 23,6 | 26,4 / 29,3 / 32,2 / 35,0 | 37,6 |
+
+</Tafel>
+
+- FCFU 2011 genau gerechnet: 37,594 ≈ 37,6 (aus gerundeten Posten 37,7). Fortführungswert mit 37,6 {seite('5.3')}
+
+<Formula title={<>Fortführungswert {seite('5.3')} → Unternehmenswert → Aktienwert {seite('5.4')}</>} expr="\begin{aligned} UW_{2011}&=\frac{37{,}6\cdot1{,}04}{0{,}11-0{,}04}=558{,}6 \\ UW&=\frac{23{,}6}{1{,}11}+\dots+\frac{35{,}0}{1{,}11^5}+\frac{37{,}6+558{,}6}{1{,}11^6}=424{,}8 \\ P&=\frac{424{,}8+100-3}{21}=24{,}85\ \$ \end{aligned}" />
+
+</Station>
+
+<NurLesen title="Selbsttest">
+
+- Marktwert und Buchwert, Shareholder und Stakeholder: 4.5–4.9. Zielkonflikte: 4.3, 4.4. Werttreiber: 4.10. DCF und WACC: 4.11–4.14
+- CAPM-Annahmen und Risikoarten: 4.17–4.20. Beta und Eigenkapitalkosten: 4.22–4.28. Cisco: 4.26, 4.27. Grenzen: 4.31–4.34
+- Kenneth Cole komplett rechnen: Angaben aus 5.2 nehmen, Tabelle und drei Schritte aus 5.3 und 5.4 selbst aufstellen
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k4" className="qmh-sec">
+
+<Auftakt>
+
+## 4 · Principal-Agency-Theorie
+
+<Zeitbudget min={30} />
+
+</Auftakt>
+
+<Station von="7.2" bis="7.7">
+
+### Vom vollkommenen Markt zum Agenten
+
+<Tafel art="register">
+
+| Lehre | Kern |
+|---|---|
+| **Traditionell** {seite('7.2')} | Auswahl nach Herkunft, Fristigkeit, Kosten, Mitspracherechte, Risiken, Steuer/Recht |
+| **Neoklassisch** {seite('7.3')} | Markt **vollkommen:** freier Zugang, Transparenz, ein Zins, keine Transaktionskosten. Risikoscheu → Risikoprämie (CAPM) |
+| **Realität** {seite('7.3')} | Intermediäre lösen Fristen-, Risiko-, Losgrößen-, Informationsprobleme |
+| **Neue Institutionenökonomie** {seite('7.4')} | Opportunismus, begrenzte Rationalität, asymmetrische Information. Institutionen senken Reibungsverluste (Coase, Williamson) |
+
+</Tafel>
+
+- **Beispiel Autoreparatur:** Kunde (Prinzipal) will billige Reparatur, besser informierte Werkstatt (Agent) mehr abrechnen {seite('7.5')}
+
+<PrinzipalAgent title={<>Prinzipal und Agent: Ziel sind Anreize im Sinne des Prinzipals {seite('7.6')}</>} />
+
+- **Vor Vertrag, Hidden Information:** Management verschweigt Aussichten, Wert von Firma und Sicherheiten → Anleger fürchten Überbewertung → **Adverse Selection** {seite('7.7')}
+
+</Station>
+
+<Station von="7.8" bis="7.15">
+
+### Probleme, Lösungen, Kontrolle
+
+<Kette label="Lemon-Modell" steps={[
+  { k: 'Akerlof', t: <>Nobelpreis 2001 {seite('7.8')}</> },
+  { k: 'Käufer', t: <>erkennt gute Wagen (Peaches) nicht, zahlt zu wenig {seite('7.9')}</> },
+  { k: 'Peaches', t: 'verlassen den Markt' },
+  { k: 'Lemons', t: 'bleiben: Marktversagen' },
+  { k: 'Finanzierung', t: <>gute Unternehmen ohne fairen Zugang {seite('7.9')}</> },
+]} />
+
+<Tafel art="gegenueber">
+
+| | Vor Vertrag: Hidden Information {seite('7.10')} | Nach Vertrag: Hidden Action {seite('7.11')} |
+|---|---|---|
+| **Problem** | Adverse Selection | **Moral Hazard:** Agent nutzt schwer beobachtbares Handeln zum eigenen Vorteil |
+| **Lösungen** | **Screening:** Prinzipal oder Dritter prüft · **Self Selection:** Agent wählt aus Alternativen · **Signalling:** Agent zeigt Qualität | **Monitoring:** (Zwischen-)Ziele · **Bonding:** Vertragsklauseln · **Incentives:** Prämien |
+| **Durch** {seite('7.12')} | Kapitalstruktur, Ausschüttung | Großaktionäre, FK-Geber |
+
+</Tafel>
+
+- **Beispiele für Folgen:** negative Kursreaktion (etwa auf neue Aktien, F. 14.33). **Pecking Order:** intern → FK → EK {seite('7.10')}
+- **Corporate Governance** = Ordnungsrahmen guter Führung und Kontrolle. Ziele: Kursprämie, soziale Verantwortung {seite('7.13')}
+- **Bestandteile:** One share – one vote · Aktionäre entscheiden über Übernahmeangebote · Vorstand informiert Aufsichtsrat, stimmt Strategie ab · Interessenkonflikte offenlegen {seite('7.14')}
+- **Hausbank kontrolliert:** Skaleneffekte, gute Information. **Aber:** Kontrollanreiz wächst erst mit Misserfolgsgefahr. Interessenkonflikt Eigner ↔ Gläubiger {seite('7.15')}
+
+</Station>
+
+<Station von="7.16" bis="7.19">
+
+### Finanzmärkte und Finanzierungsformen
+
+<Finanzmaerkte title={<>Finanzmärkte: Mittel beschaffen, anlegen, Risiken übernehmen {seite('7.16')}</>} />
+
+- Kapitalmarkt sorgt für Allokation, Bewertung, Information. Auch Absicherung von Risiken {seite('7.16')}
+
+<Tafel art="gegenueber">
+
+| | | |
+|---|---|---|
+| **Organisation** {seite('7.17')} | **organisiert:** Börse, Standardisierung, Fungibilität, geringe Kosten | **frei:** Kredite, Beteiligungen, hohe Transaktionskosten |
+| **Stufe** {seite('7.18')} | **Primärmarkt** = Emissionsmarkt: neue Papiere | **Sekundärmarkt** = Zirkulationsmarkt: Weiterverkauf |
+
+</Tafel>
+
+<Tafel art="register">
+
+| Finanzierung {seite('7.19')} | Instrumente |
+|---|---|
+| **Außen: Eigenkapital** | Gesellschaftereinlagen, GmbH-Anteile, Aktien |
+| **Außen: Hybrid/Mezzanine** | Nachrangdarlehen, Wandel-/Optionsanleihe, Genussrecht, stille Beteiligung |
+| **Außen: Fremdkapital** | Lieferantenkredit, Bankkredit, Darlehen, Anleihe, Leasing, Factoring |
+| **Innen: Umsatzprozess** | Gewinne, Abschreibungen, Rückstellungen |
+| **Innen: Vermögensumschichtung** | Desinvestition, weniger Kapitalbindung, Sale-and-lease-back |
+
+</Tafel>
+
+- Auch nach Anlass (Gründung bis Sanierung) und Dauer (kurz bis 1, mittel bis 5 Jahre) {seite('7.19')}
+
+</Station>
+
+<NurLesen title="Selbsttest">
+
+- Drei Lehren abgrenzen: 7.2–7.4. Beziehung zeichnen: 7.6. Vor und nach Vertrag mit je drei Lösungen: 7.7, 7.10, 7.11. Lemon-Modell: 7.9
+- Governance und Grenzen der Bankkontrolle: 7.13–7.15. Marktbaum zeichnen: 7.16. Instrumente zuordnen: 7.19
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k5" className="qmh-sec">
+
+<Auftakt>
+
+## 5 · Eigenkapital und Private Equity
+
+<Zeitbudget min={50} />
+
+</Auftakt>
+
+<Station von="8.3" bis="8.6">
+
+### Eigenkapital gegen Fremdkapital
+
+<Tafel art="gegenueber">
+
+| Idealtypisch {seite('8.3')} | Eigenkapital | Fremdkapital |
+|---|---|---|
+| **Haftung** | mindestens Einlage | nein, Gläubiger |
+| **Ertrag** | Gewinn und Verlust | fester Zins |
+| **Befristung** | nein | ja |
+| **Mitsprache** | ja | nein |
+| **Vermögensanspruch** | quotal, nachrangig | nominal, vorrangig |
+| **Steuer** | Gewinn wird besteuert | Zins absetzbar |
+| **Liquidität** | Ausschüttung nur bei Gewinn | Zins auch ohne Gewinn |
+| **Rechtsverhältnis** | Beteiligung | Schuldverhältnis |
+
+</Tafel>
+
+- **Eigenfinanzierung** = Außenfinanzierung mit EK. Trägt Verluste zuerst → Geber fordern höhere Rendite und Mitsprache {seite('8.4')}
+- **Haftung:** Einzelfirma, Personengesellschaft unbegrenzt (KG: nur Vollhafter), Kapitalgesellschaft nur Einlage. Ziele: Wertsteigerung, Einfluss {seite('8.4')}
+- **Nicht emissionsfähig** (GmbH, OHG, KG …). Kein organisierter Sekundärmarkt, schwer bewertbar → Bewertungsabschläge. Alteigentümer: neue Mitsprache {seite('8.5')}
+- **Still:** stets am Gewinn beteiligt, Verlust bis Einlage · **OHG:** neue Gesellschafter · **KG:** Kommanditisten · **GmbH:** Stammkapital erhöhen {seite('8.6')}
+
+</Station>
+
+<Station von="8.9" bis="8.14">
+
+### Formen der Beteiligung
+
+- **Private Equity (PE):** meist zeitlich begrenzte EK-Beteiligung an nicht börsennotierten Unternehmen. Seed und VC = Early Stage, PE im engeren Sinn = Later Stage {seite('8.9')}
+
+<Tafel art="register">
+
+| Form | Phase, Funktion | Betreuung, Risiko |
+|---|---|---|
+| **PE** {seite('8.10')} | Wachstum, Buy-outs etablierter Firmen | institutionelle Investoren. An 45 % der DACH-M&A-Deals 2025 beteiligt {seite('8.14')}. Aktiv, illiquide (F. 8.22) |
+| **Venture Capital (VC)** {seite('8.10')} | Gründung, Aufbau: junge Firmen, z. B. Hochtechnologie | Wagniskapital: Fonds diversifiziert, betreut mit Know-how. Jahreshonorar 1,5–2,5 % des **zugesagten Kapitals** + **Carried Interest** 20–30 % der **Gewinne** {seite('8.13')} |
+| **Business Angels** {seite('8.10')} | Gründung, Aufbau: vermögende Privatleute direkt | oft Unternehmer in Netzwerken, helfen beim Aufbau {seite('8.11')}. Weniger gestreut (abgeleitet) |
+| **Crowdfunding** {seite('8.12')} | Idee, Produkt: viele Geldgeber über Plattform | EK-, FK- oder belohnungsbasiert. Keine professionelle Kreditprüfung („grauer Kapitalmarkt“) |
+
+</Tafel>
+
+</Station>
+
+<Station von="8.15" bis="8.22">
+
+### Markt, Phasen, Struktur
+
+- **Spektrum:** meist 10 Mio. bis 1 Mrd. € Umsatz, insolvent bis Cash Cow. Haltedauer: wenige Monate, etwa 3–7 Jahre oder dauerhaft {seite('8.17')}
+
+<Phasen title={<>Phasen: Risiko früh am höchsten, sinkt mit der Reife {seite('8.18')}</>} />
+
+- **Kriterien:** Wachstum, plausibler Businessplan, positive Due Diligence, EK der Gründer, Break-even nach 3–4 Jahren, Exit. Wichtigstes: Branchenerfahrung, Unternehmerpersönlichkeit (je 97,7 %) {seite('8.19')}
+
+<PEStruktur title={<>Limited Partners finanzieren, General Partners investieren über Vehikel, Rückfluss beim Exit {seite('8.20', '8.21')}</>} />
+
+- **Berater:** Gatekeeper zwischen LP und GP, M&A-Berater zwischen GP und Firma. Corporate Ventures, Angels investieren direkt {seite('8.20')}
+- **Rund 25 % p. a. gefordert:** Insolvenzgefahr, aktive Hilfe (Smart Money), illiquid, Ertrag vor allem beim Exit, Informationsasymmetrie {seite('8.22')}
+
+</Station>
+
+<NurLesen title="PE in Deutschland">
+
+- Deutschland: PE nur 0,27 % des BIP (USA 1,88 %), Durchschnitt 2021–2025 {seite('8.15')}
+- 74,5 Mrd. € 2020–2024 investiert {seite('8.16')}
+
+</NurLesen>
+
+<Station von="8.23" bis="8.28">
+
+### Ablauf bis zum Exit
+
+<Kette label="PE-Beteiligung" steps={[
+  { k: 'Vorprüfung', t: <>Kontakt, Angebotscheck {seite('8.23')}</> },
+  { k: 'Hauptprüfung', t: 'Businessplan, Markt, Rendite' },
+  { k: 'Entscheidung', t: 'Letter of Intent, Due Diligence, SWOT' },
+  { k: 'Verhandlung', t: 'Bewertung, Gremien, Beteiligungsvertrag' },
+  { k: 'Management', t: 'Controlling, Exit' },
+]} />
+
+- **Trichter:** 100 Chancen → 30 Komitee → 13 Endkomitee → 7 Gebote → 1–2 Abschlüsse {seite('8.24')}
+- **Due Diligence:** Commercial (Markt, Betrieb, Technik, Logistik, Organisation) · Financial (Vermögenslage, Finanzen, Ertrag, Planung) · Legal, Tax, Umwelt, HR, IT {seite('8.25')}
+- **Exit:** IPO · **Trade Sale** an Strategen · **Secondary Purchase** an Finanzinvestor · **Buy Back** an Alteigentümer · **MBO** ans Management · ungewollt: Insolvenz {seite('8.26')}
+
+<JKurve title={<>J-Curve (Schema): erst Kapitalabrufe, Jahr 5 beides, dann Rückflüsse möglich {seite('8.27')}</>} />
+
+- Deshalb ist die **zeitgewichtete Rendite** wenig aussagekräftig. Auch Marktbewertung fehlt {seite('8.28')}
+
+</Station>
+
+<Station von="8.29" bis="8.34">
+
+### Performance messen
+
+- **Net IRR** = kapitalgewichtet, nach Gebühren. **Entry-IRR:** Prognose. **Realised IRR** laut Folie: zunächst negativ (noch keine Rückzahlungen), nach einigen Jahren positiv {seite('8.29')}
+
+<Formula title={<>IRR = Zinssatz r, bei dem der Kapitalwert null ist {seite('8.30')}</>} expr="0=\sum_{t=0}^{n}\frac{CF_t}{(1+r)^t}+\frac{NAV_T}{(1+r)^T}" />
+
+- **Hergeleitet:** Ohne Rückfluss und Restwert (NAV) keine IRR. Nur bei einem einzigen Vorzeichenwechsel (erst −, dann +): Rückflüsse + NAV unter Einzahlungen → negativ, darüber → positiv {seite('8.30')}
+- Anleger zahlt ein −, erhält +. **Eigenes Beispiel** (Jahre 0, 1, 2, NAV 0): −100, +60, +72 → $r=20\,\%$. 132 erst Ende Jahr 2 → 14,9 %. **Problem:** Frühe Rückzahlung oder später Abruf hebt IRR ohne Mehrgewinn {seite('8.30')}
+
+<Formula title={<>Multiples: D Ausschüttung, NAV Restwert, PIC eingezahlt {seite('8.31')}</>} expr="DPI=\frac{D}{PIC}\quad RVPI=\frac{NAV}{PIC}\quad TVPI=\frac{D+NAV}{PIC}=DPI+RVPI" />
+
+- **Eigenes Beispiel:** PIC 100, D 80, NAV 50 → 0,8 + 0,5 = 1,3 {seite('8.31')}
+- **Es fehlen:** Markt, Risiko. Hängt am Vintage Year. 75 % der Manager werben mit „Top Quartile“ = bestes Viertel (Folie: „oberes Drittel“) {seite('8.32')}
+- **PME:** gleiche Ein- und Auszahlungen im Aktienmarkt. Über 1 = PE besser. Nicht risikoadjustiert, mehr FK hebt PME im Schnitt, Benchmark entscheidet {seite('8.33')}
+- **Indizes** für Benchmarking und Risikomessung. **Listed:** Börsenkurse. **Appraisal-based:** Cashflows und NAV geschlossener Fonds {seite('8.34')}
+
+</Station>
+
+<Station von="8.35" bis="8.39">
+
+### PE-Markt weltweit
+
+<Tafel art="register">
+
+| Größe | Stand im Skript |
+|---|---|
+| **Fundraising** {seite('8.35')} | 616 Mrd. $ (2025), −17 %. Hoch 2021: 1.044 |
+| **Exit-Art** {seite('8.36')} | 2024: 50 % Unternehmen, 45 % Finanzinvestoren (Hoch), 5 % IPO und Reverse Merger |
+| **Exit-Wert** {seite('8.37')} | 1.259 Mrd. $ (2025), +41 %, getrieben von IPOs inkl. Reverse Merger (2024: 170 → 2025: 325) |
+| **Rendite** {seite('8.38')} | 2025 zum dritten Mal unter der Börse |
+| **Jahrgang** {seite('8.39')} | 2015–17 2,3 %, 2022–24 14,6 % (meist Buchwerte) |
+
+</Tafel>
+
+</Station>
+
+<NurLesen title="Selbsttest">
+
+- EK und FK nach acht Kriterien: 8.3. Vier Formen abgrenzen: 8.9–8.13. Phasen und Struktur zeichnen: 8.18, 8.20, 8.21. Prozess und Exit: 8.23–8.26
+- J-Curve erklären: 8.27, 8.28. IRR und Multiples rechnen: 8.30, 8.31. PME, Indizes, Vintage: 8.32–8.34, 8.39
+- Bildfolie 8.8, aufgelöst auf 8.40: das Microsoft-Team von 1978
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k6" className="qmh-sec">
+
+<Auftakt>
+
+## 6 · IPO und Kapitalerhöhung
+
+<Zeitbudget min={35} />
+
+</Auftakt>
+
+<Station von="9.3" bis="9.9">
+
+### Börsengang: Motive und Bedenken
+
+<Gleich folie="9.2" wie="8.18" />
+
+- **IPO** = Aktien erstmals öffentlich anbieten, begleitet vom Emissionskonsortium, Regeln je Marktsegment {seite('9.3')}
+- **SPO** = Kapitalerhöhung börsennotierter AG. **Underwriter** = Emissionsbank. **Underpricing** = Abschlag zum geschätzten Wert {seite('9.4')}
+
+<Tafel art="register">
+
+| Motiv {seite('9.5')} | Im Einzelnen |
+|---|---|
+| **Finanzierung** | EK-Quote, Akquisitionswährung · Wachstum ohne Sicherheiten, bessere Kreditwürdigkeit {seite('9.6')} · Zugang zu Wandelanleihen {seite('9.7')} |
+| **Eigentümer** | Nachfolge, Exit für VC, Privatisierung · Trennung von Führung und Eigentum {seite('9.8')} |
+| **Unternehmen** | Bekanntheit, Image, Absatz {seite('9.8')} · Mitarbeiter: Aktienoptionen, Belegschaftsaktien {seite('9.7')} |
+| **Dagegen** {seite('9.9')} | Transparenz für Wettbewerber, weniger Einfluss, feindlicher Takeover, Kosten |
+
+</Tafel>
+
+</Station>
+
+<Station von="9.10" bis="9.17">
+
+### Kosten, Ablauf, Markt
+
+- **Kosten bei 100 Mio. €:** Vorbereitung 0,2–0,4 + Einführung 4,8–8 + laufend 0,4–0,6 = 5,4–9 Mio. € im IPO-Jahr {seite('9.10')}
+- Stichprobe 1990–94: relative Kosten sinken mit der Größe, IPO 17 % (unter 10 Mio. $) → 6 % (ab 500). Standardanleihen meist am günstigsten {seite('9.11')}
+
+<Tafel art="register">
+
+| Phase {seite('9.12')} | Inhalt | Beispiel: 5 Monate {seite('9.13')} |
+|---|---|---|
+| **1 Planung** | Zeitplan, Berater, Börsensegment | Monat 1 |
+| **2 Vorbereitung** | Businessplan, Equity Story, Due Diligence, Bewertung, Prospekt | Prospekt 8–12 Wochen, Monat 2–4 |
+| **3 Emissionsstruktur** | Syndikat, Angebot, Provision, Timing, Recht | Billigung etwa 15 Börsentage |
+| **4 Marketing** | Research, Presse, Pre-Marketing | Monat 3–5 |
+| **5 Verkauf** | Roadshow, Bookbuilding, Pricing, Zuteilung | Monat 5, dann Handel |
+
+</Tafel>
+
+- Deutschland, Prime Standard 2001–24: Höchstwert 11,6 Mrd. € (2018), 1,5 (2024) {seite('9.14')}
+- **Zwei Achsen (EY):** links Volumen (Mrd. €), rechts Anzahl. 2021: 11,1 bei 32 IPOs → 2025: 1,2 bei 7 → 2026 nur bis 29. September: 0,9 bei 8 {seite('9.15')}
+- **Größte:** Porsche 9,4 Mrd. € (2022), Telekom dreimal ab 10 {seite('9.16')} · USA: SpaceX 75 Mrd. $ (2026). Titel „seit 2000“, Daten ab 1996 {seite('9.17')}
+</Station>
+
+<Station von="9.18" bis="9.25">
+
+### Preis, Segment, Folgepflichten
+
+- **Emissionsvolumen** = Emissionspreis × emittierte Aktien. Verfahren: Festpreis (oft Übernahmegarantie), Auktion, Bookbuilding {seite('9.18')}
+
+- **Auktion:** Höchste Gebote zuerst bis ausverkauft. **Problem:** Wird die ganze Zahlungsbereitschaft abgeschöpft, steigt der Kurs kaum noch → Kaufanreiz fehlt (Google 2004) {seite('9.19')}
+
+<Kette label="Bookbuilding" steps={[
+  { k: 'Bewertung', t: <>indikative Spanne: DCF, Vergleich {seite('9.20')}</> },
+  { k: 'Pre-Marketing', t: 'Institutionelle → Zeichnungsspanne' },
+  { k: 'Marketing', t: 'Spanne öffentlich, Roadshow' },
+  { k: 'Order-Taking', t: 'Aufträge mit/ohne Limit' },
+  { k: 'Closing', t: 'Preis. Überzeichnet: Zuteilung, ggf. Greenshoe' },
+]} />
+
+- **Greenshoe:** Bankoption auf meist 15 % Zusatzaktien zum Emissionspreis. Kurspflege 4–6 Wochen, lohnt nur über Ausgabekurs {seite('9.21')}
+
+<Tafel art="gegenueber">
+
+| | Prime / General Standard | Scale |
+|---|---|---|
+| **Markt** {seite('9.22')} | EU-reguliert | börsenreguliert (Open Market) |
+| **Zulassung** {seite('9.23')} | mindestens: 3 Jahre Historie, Börsenwert 1,25 Mio. €, 10.000 Aktien, 25 % Streubesitz (EU/EWR) und 100 Aktionäre | mindestens: 2 Jahre Historie, erwarteter Börsenwert 30 Mio. €, 20 % Streubesitz oder 1 Mio. Aktien (Nennbetrag ab 1 €) |
+| **Für** {seite('9.24')} | Prime: internationale Investoren. General: deutsche | Wachstum |
+
+</Tafel>
+
+- **Scale zusätzlich 3 von 5:** Umsatz ab 10 Mio. €, Jahresüberschuss ab 0, EK positiv, ab 20 Mitarbeiter, kumuliertes EK vor IPO ab 5 Mio. € {seite('9.23')}
+- **F. 9.24 weicht ab:** Beispiele ohne „3 von 5“, Überschuss positiv (nicht ab 0), bilanzielles EK vor IPO ab 5 Mio. € {seite('9.24')}
+- **Prime-Pflichten:** Gesetz: Ad-hoc, Insiderlisten, Directors' Dealings, Meldeschwellen, IFRS-Berichte. Börse: Analystenkonferenz, Kalender {seite('9.25')}
+</Station>
+
+<Station von="9.26" bis="9.32">
+
+### Investor Relations und Kapitalerhöhung
+
+- **Investor Relations:** Zwei-Wege-Kommunikation mit Kapitalgebern und Multiplikatoren (Rating, Analysten, Medien) {seite('9.26')}
+- Freiwillige Zusatzberichte → weniger Asymmetrie, Transaktionskosten → geringere Renditeforderung → Shareholder Value ↑ {seite('9.27')}
+
+- Reichen Gewinnrücklagen nicht: neue Aktien (**SEO**) {seite('9.28')}
+
+<Tafel art="gegenueber">
+
+| | Ordentlich {seite('9.29')} | Genehmigt {seite('9.31')} |
+|---|---|---|
+| **Recht** | §§ 182 ff. AktG | §§ 202 ff. AktG |
+| **Beschluss** | Hauptversammlung, konkret | Vorrat: Vorstand höchstens 5 Jahre ermächtigt |
+| **Folge** | junge Aktien mit Abschlag, meist über Bankenkonsortium | flexibel, aber Kontrollverlust. Praxis: dominiert |
+
+</Tafel>
+
+- **Bezugsrecht** schützt vor Verwässerung: je alte Aktie eines. Recht, nicht die Pflicht {seite('9.30')}. Ausüben oder verkaufen {seite('9.29')}
+
+<Formula title={<>Bezugsverhältnis a : n (alte : neue), Wert des Bezugsrechts. Eigenes Beispiel: 4 : 1, Kurse 50 und 40 {seite('9.32')}</>} expr="BR=\frac{K_a-K_n}{\frac{a}{n}+1}\qquad\frac{50-40}{\frac{4}{1}+1}=2\ \text{EUR}" />
+
+- Ausgabepreis zwischen Nennwert (rechtlich) und Kurs (ökonomisch). Praxis: 10–20 % Abschlag {seite('9.32')}
+
+</Station>
+
+<NurLesen title="Selbsttest">
+
+- Motive und Bedenken: 9.5–9.9. Fünf Phasen: 9.12. Auktion gegen Bookbuilding: 9.19, 9.20. Greenshoe: 9.21. Segmente: 9.22–9.24
+- Ordentlich gegen genehmigt: 9.29, 9.31. Bezugsrecht ohne Vorlage rechnen: 9.32
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k7" className="qmh-sec">
+
+<Auftakt>
+
+## 7 · Kredite und kurzfristige Finanzierung
+
+<Zeitbudget min={45} />
+
+</Auftakt>
+
+<Station von="10.3" bis="10.11">
+
+### ESG und Fremdfinanzierung
+
+- **E** Klima-, Transitionsrisiken · **S** Menschenrechte, Arbeitssicherheit · **G** Korruption, Whistleblowing {seite('10.3')}
+- 2015 Paris (1,5 °C) → 2022 Taxonomie → 2023 CSRD → 2026 Omnibus {seite('10.4')} · Normen: EU-Richtlinie → VAG → BaFin-Rundschreiben → Merkblatt {seite('10.5')}
+
+<Tafel art="register">
+
+| Treiber | Wirtschaft → Werte | Finanzsystem |
+|---|---|---|
+| **Physisch:** Extremwetter, Klimawandel {seite('10.6')} | Betriebsstörungen, Rohstoffpreise → Immobilien, Gewinne ↓ | Markt-, Kreditverluste, Versicherungsschäden |
+| **Transition:** Klimapolitik, Technik, Verbraucher {seite('10.7')} | wertlose fossile Anlagen, Energiepreise → Unternehmenswerte ↓ | Verluste. **Rückweg:** Kreditverknappung trifft Wirtschaft |
+
+</Tafel>
+
+- **Fremdfinanzierung** = Außenfinanzierung durch Gläubiger: wollen Zins und Tilgung, in der Insolvenz vorrangig {seite('10.10')}
+- **Plus:** keine unmittelbare Mitsprache, kein Gewinnanspruch, günstiger, Tax Shield (Zinsschranke). **Minus:** belastet Liquidität {seite('10.10')}
+- **Geber:** Lieferanten, Kunden (Anzahlung) · Banken, Nichtbanken (Schuldschein, Anleihe), Staat (Förderkredit) {seite('10.11')}
+
+</Station>
+
+<NurLesen title="Beispiel zu ESG">
+
+- Studie: grüne Immobilien 6 % mehr Miete {seite('10.8')}
+
+</NurLesen>
+
+<Station von="10.13" bis="10.20">
+
+### Kreditprozess und Rating
+
+<Kette label="Kreditprozess" steps={[
+  { k: 'Kreditantrag', t: <>Unternehmen, schriftlich {seite('10.13')}</> },
+  { k: 'Kreditwürdigkeit', t: 'Bank prüft Risiko' },
+  { k: 'Kreditzusage', t: <>schriftlich: Art, Höhe, Laufzeit, Zins, Sicherheiten {seite('10.20')}</> },
+  { k: 'Kreditkontrolle', t: <>Lage, Wertminderung der Sicherheit, Verwendung {seite('10.20')}</> },
+]} />
+
+- **Rating** = Benotung der künftigen Rückzahlungsfähigkeit → Ausfallwahrscheinlichkeit → FK-Kosten {seite('10.14')}
+
+<Tafel art="register">
+
+| Rating | Einteilung |
+|---|---|
+| **Arten** {seite('10.15')} | Produkt, Aktie, Land, **Kredit:** Emittent (ohne Sicherheiten), Emission (mit), Projekt (Cashflow), Sovereign (Staat) |
+| **Varianten** {seite('10.16')} | **intern:** Bank, nicht öffentlich, stichtagsbezogen. **extern:** Agentur (S&P, Moody's, Fitch, Creditreform), öffentlich, permanent |
+| **Klassen** {seite('10.17')} | **Investment Grade** AAA bis BBB− (Moody's Aaa bis Baa3). **Speculative Grade** ab BB+ (Ba1), D = Zahlungsverzug des **Schuldners** (Folie: „Gläubiger“) |
+| **Bankintern** {seite('10.18')} | **Hardfacts:** Vermögen, Ertrag, Cashflow, Kontodaten. **Softfacts:** Planung, Management, Markt |
+| **Prüfung** {seite('10.19')} | Finanz- + Potenzialanalyse + Branche = Bonitätsrating. Mit Besicherung, Struktur, Kundenbeziehung → Kreditrating |
+
+</Tafel>
+
+</Station>
+
+<Station von="10.21" bis="10.26">
+
+### Sicherheiten: zwei Einteilungen
+
+- **Kritik am Rating:** through the cycle → schwach bei kurzfristigem Risiko, konjunkturelle Schwankung der Ausfälle fehlt · retrospektiv, Risiko aber prospektiv {seite('10.21')}
+
+<Tafel art="matrix">
+
+| | Personal: schuldrechtlich gegen Person {seite('10.22')} | Real: dingliches Recht an Sache oder Recht {seite('10.22')} |
+|---|---|---|
+| **Akzessorisch:** erlischt mit der Forderung {seite('10.23')} | Bürgschaft | Pfandrecht, Hypothek |
+| **Fiduziarisch:** unabhängig, auf neue Kredite übertragbar {seite('10.23')} | Garantie | Eigentumsvorbehalt, Sicherungsübereignung, Zession, Grundschuld |
+
+</Tafel>
+
+<Buergschaft title={<>Bürgschaft (§§ 765 ff. BGB): Vertrag Bürge – Gläubiger {seite('10.24')}</>} />
+
+<Tafel art="gegenueber">
+
+| {seite('10.25')} | Gewöhnlich | Selbstschuldnerisch | Ausfallbürgschaft |
+|---|---|---|---|
+| **Einrede der Vorausklage** | möglich, verzichtbar | nein | nicht erforderlich |
+| **Bürge zahlt** | bei erwiesenem Verlust durch Zahlungsunfähigkeit | sofort, wenn fällig und unbezahlt | nach erfolgloser Vollstreckung |
+| **Vollstreckung** | bewegliche Sachen am Hauptwohnsitz | – | gesamtes Vermögen |
+
+</Tafel>
+
+- **Garantie:** einstehen für künftigen Erfolg oder Schaden, formfrei. **Patronatserklärung:** Mutter an Kreditgeber der Tochter, z. B. Zusage, sie finanziell auszustatten {seite('10.26')}
+
+</Station>
+
+<Station von="10.27" bis="10.32">
+
+### Realsicherheiten an beweglichem Vermögen
+
+- Rechte an beweglichem Vermögen: Tabelle. An unbeweglichem: Grundpfandrechte {seite('10.27')}
+
+<Tafel art="register">
+
+| Sicherheit | Eigentum | Besitz | Merkpunkt |
+|---|---|---|---|
+| **Eigentumsvorbehalt** {seite('10.28')} | Verkäufer | Käufer | bis zur vollständigen Zahlung, typisch Lieferantenkredit |
+| **Pfandrecht** {seite('10.29')} | Kreditnehmer | Kreditgeber | Faustpfand: Forderung + Einigung + Übergabe (Folie: „Abtretung“) |
+| **Sicherungsübereignung** {seite('10.31')} | Kreditgeber | Kreditnehmer nutzt weiter | Besitzkonstitut (§ 930 BGB) |
+| **Zession** {seite('10.32')} | Forderung an Zessionar (Bank) | – | Zedent (Kreditnehmer) tritt ab, Drittschuldner schuldet dann der Bank |
+
+</Tafel>
+
+- **Pfand verwerten:** fällig → androhen → 1 Monat warten (beide Kaufleute und beidseitiges Handelsgeschäft: 1 Woche). Praxis: Lombardkredit {seite('10.30')}
+
+</Station>
+
+<Station von="10.33" bis="10.40">
+
+### Grundpfandrechte und Covenants
+
+<Tafel art="gegenueber">
+
+| Eintrag im Grundbuch, öffentlicher Glaube {seite('10.33')} | Hypothek {seite('10.34')} | Grundschuld {seite('10.35')} |
+|---|---|---|
+| **BGB** | §§ 1113–1190 | §§ 1191–1198 |
+| **Bindung** | akzessorisch, Höhe folgt der Forderung | fiduziarisch, verknüpft per Sicherungsvertrag |
+| **Entsteht durch** | Einigung, Grundbucheintrag, ggf. Briefübergabe | gleiche Vorschriften |
+| **Anspruch** | dinglich + persönlich | nur dinglich |
+
+</Tafel>
+
+- **Grundschuld beliebter:** keine Einwendungen aus Grundgeschäft, bleibt bei geänderter Kredithöhe, kann abgetreten werden {seite('10.36')}
+- **Covenants:** Zusatzpflichten begrenzen Handlungsspielraum. **Information:** berichten · **Financial:** Kennzahlen dauerhaft einhalten · **Non-financial:** unternehmenspolitische Verhaltenspflichten {seite('10.37')}
+
+<Formula title={<>Wichtige Financial Covenants, dazu CAPEX Limit = Investitionsobergrenze {seite('10.38')}</>} expr="\begin{aligned}\text{Zinsdeckung}&=\tfrac{EBITDA}{\text{Zinsaufwand}}\\ \text{Schuldendienstdeckung}&=\tfrac{\text{dafür verfügbarer Cashflow}}{\text{Tilgung}+\text{Zins}}\\ \text{Leverage}&=\tfrac{\text{Nettoschulden}}{EBITDA}\end{aligned}" />
+
+- Günstig: beide Deckungen hoch, Leverage niedrig (abgeleitet) {seite('10.38')}
+- **Kurzfristig:** Handelskredit (Lieferant, Kunde) · Bank (Geldleihe, Kreditleihe) · Factoring {seite('10.40')}
+
+</Station>
+
+<Station von="10.41" bis="10.48">
+
+### Kurzfristige Kredite
+
+- **Lieferantenkredit:** Ziel meist 30 Tage. Kosten = entgangener Skonto, oft sehr hoch {seite('10.41')}
+
+<Formula title={<>Holzwurm: 60.000 €, 2 % Skonto in 5 Tagen, Ziel 30 {seite('10.43')}</>} expr="i_L=\frac{SB\cdot365}{(RB-SB)(z-s)}=\frac{1{.}200\cdot365}{58{.}800\cdot25}=29{,}8\,\%" />
+
+- SB Skontobetrag, RB Rechnung, z Ziel, s Skontofrist. Folgerung: Kostet ein Bankkredit weniger → Skonto nutzen {seite('10.43')}
+
+<Tafel art="register">
+
+| Kredit | Prinzip | Plus | Minus |
+|---|---|---|---|
+| **Lieferant** {seite('10.42')} | Ware jetzt, Geld später | schnell, formlos, entlastet Banklinie. Geber: fördert Absatz | teuer, Abhängigkeit. Geber: Bonitätsrisiko |
+| **Kunde** {seite('10.44')} | Anzahlung, v. a. Großprojekte | Liquidität, Abnahmeinteresse gesichert, Zinsen nur einkalkuliert {seite('10.45')} | Preiszugeständnisse, Abhängigkeit. Sicherheit: Bankbürgschaft |
+| **Kontokorrent** {seite('10.46')} | Konto überziehen bis Kreditlinie | sehr flexibel, hilft Skonto nutzen | |
+| **Aval** {seite('10.47')} | Bank leiht Bonität, kein Bargeld | **Mietaval** (Kaution), **Gewährleistungsaval** (Produktmängel), **Zahlungsaval** (Kaufpreis) {seite('10.48')} | Bank zahlt bei Ausfall: Eventualverbindlichkeit |
+
+</Tafel>
+
+</Station>
+
+<NurLesen title="Selbsttest">
+
+- Wirkungskette Klima → Bank: 10.6, 10.7. Kreditprozess und Ratingarten: 10.13–10.19. Kritik: 10.21
+- Matrix der Sicherheiten leer zeichnen und füllen: 10.22, 10.23. Bürgschaft mit Pfeilen: 10.24, 10.25. Wer ist Eigentümer, wer Besitzer? 10.28–10.32. Hypothek gegen Grundschuld: 10.34–10.36
+- Covenants deuten: 10.38. Skonto rechnen: 10.43
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k8" className="qmh-sec">
+
+<Auftakt>
+
+## 8 · Langfristige Finanzierung und Ratings
+
+<Zeitbudget min={43} />
+
+</Auftakt>
+
+<Station von="11.2" bis="11.9">
+
+### Darlehen, Schuldschein, Effektivzins
+
+<Tafel art="gegenueber">
+
+| {seite('11.2')} | Darlehen {seite('11.3')} | Schuldschein {seite('11.7')} | Anleihe |
+|---|---|---|---|
+| **Form** | unverbrieft: Vertrag | unverbrieft: Beweisurkunde | verbrieft: Wertpapier |
+| **Handel** | im Prinzip nicht | nur außerbörslich (Zession) | handelbar, Kapitalmarkt |
+| **Betrag** | flexibel | meist ab 20 Mio. € | |
+| **Laufzeit** | 5–30 Jahre | 1–15 Jahre | |
+| **Nehmer** | alle, meist besichert | hohe Bonität, meist unbesichert | |
+| **Plus** | flexibel, Kosten | niedriger Zins, keine Publizität | |
+
+</Tafel>
+
+- **Disagio** = Nominalbetrag − Auszahlung. **Skriptfehler:** Folie dreht die Differenz um {seite('11.3')}
+
+<Formula title={<>Effektivzins = interner Zinsfuß, darunter Näherung bei Endfälligkeit und konstantem Zins {seite('11.4')}</>} expr="\begin{aligned}0&=-A_0+\sum_{t=1}^{n}\frac{Z_t}{(1+i_{eff})^t}+\frac{R_n}{(1+i_{eff})^n}\\ i'_{eff}&=\frac{Z+\frac{R_n-A_0}{n}}{A_0}\end{aligned}" />
+
+- A Auszahlung, Z Zins je Jahr, R Rückzahlung, n Laufzeit {seite('11.4')}
+
+<Formula title={<>Näherung: 100.000 €, 8 %, 5 % Disagio, 5 Jahre {seite('11.5')}</>} expr="i'_{eff}=\frac{8{.}000+\frac{100{.}000-95{.}000}{5}}{95{.}000}=9{,}47\,\%" />
+
+<Formula title={<>Exakt: 1.000 €, 5 %, 5 % Disagio, 2 Jahre, q = 1 + i {seite('11.6')}</>} expr="-950q^2+50q+1{.}050=0\ \Rightarrow\ q=\tfrac{50+\sqrt{50^2+4\cdot950\cdot1{.}050}}{1{.}900}\ \Rightarrow\ 7{,}80\,\%" />
+
+- **Schuldscheinmarkt:** 2025 (geschätzt) etwa 21 Mrd. € (linke Achse) bei knapp 100 Emissionen (rechte Achse) {seite('11.8')} · 66 % der Emissionen deutsch {seite('11.9')}
+
+</Station>
+
+<Station von="11.10" bis="11.16">
+
+### Anleihen
+
+- Anleihen der US-Plattformfirmen: 2026 bis Juli rund 200 Mrd. $ {seite('11.12')}
+- **Anleihe** = verbrieftes Forderungsrecht (Bond, Obligation). Zins und Tilgung unbedingt. Inhaberpapier (Börse, Normalfall) oder Namenspapier. Verkauf ohne Zustimmung des Schuldners (Folie: „Gläubigers“) {seite('11.11')}
+
+<Tafel art="gegenueber">
+
+| {seite('11.13')} | Aktie | Unternehmensanleihe |
+|---|---|---|
+| **Ertrag** | Dividende | Zins auf Nominalwert |
+| **Finanzprobleme** | Hauptversammlung kann kürzen | Kupon nicht kürzbar, Zinsausfall laut Folie nur bei Insolvenz |
+| **Insolvenz** | letzter Rang | Gläubiger, vor Aktionären (Nachrang/Hybrid später) |
+| **Exit** | Zeitpunkt und Erlös ungewiss | Fälligkeit und Betrag meist bekannt |
+| **Handel** | täglich, liquide | täglich Börse/OTC, oft wenig liquide |
+
+</Tafel>
+
+- **Straight Bond:** fester Zins, Tilgung am Ende. {seite('11.14')}
+- **Kosten:** Marktzins + Bonitätsaufschlag, einmalig ca. 2,5 %. Negativklausel. 8–15 Jahre. **Minus:** langsam, Emissionsfähigkeit nötig {seite('11.15')}
+- **Floater:** meist EURIBOR + Credit-Spread (Ausfallwahrscheinlichkeit, Recovery Rate), alle 3/6 Monate angepasst → wenig Kursrisiko. Cap schützt Emittenten, Floor Anleger (abgeleitet) {seite('11.16')}
+
+</Station>
+
+<NurLesen title="Beispiele zu Schuldschein und Anleihe">
+
+- Test: Blockchain-Schuldschein {seite('11.10')}
+- Straight Bond: BASF 2,5 % (2014/2024), Ausgabe 99,42 % {seite('11.14')}
+
+</NurLesen>
+
+<Station von="11.17" bis="11.22">
+
+### Sonderanleihen und Markt
+
+<Tafel art="register">
+
+| Anleihe | Kennzeichen |
+|---|---|
+| **Zero Bond** {seite('11.17')} | ohne Kupon, Zins = Rückzahlung − Ausgabe, 10–30 Jahre. Emittent braucht keine laufenden Cashflows, Anleger kein Wiederanlagerisiko. Zinsen ↓ → Kurs ↑↑ |
+| **Mittelstandsanleihe** {seite('11.18')} | hohe Ausfallraten. Scale: Rating Pflicht, kein Mindestrating, ab 20 Mio. € |
+| **Ausstattung** {seite('11.19')} | meist 5 Jahre, 500–700 Basispunkte über Bund. Meist AG, einige GmbH |
+| **Green Bond** {seite('11.22')} | Umweltprojekte. Stufen: Green → ICMA-konform → + Assurance (extern geprüft). **Greenium:** 4 Basispunkte weniger Rendite. 2 % Marktanteil |
+
+</Tafel>
+
+- Marktvolumen Welt 2025: Aktien 157,8, Anleihen 160,7 Bio. $ {seite('11.20')}
+- **Nichtfinanzunternehmen 2025.** Gesamte Finanzierung: EK in den USA 73,8 %, im Euroraum 58,4 %. Nur Schulden: USA 77,5 % Anleihen, Euroraum 88,1 % Bankkredite {seite('11.21')}
+
+</Station>
+
+<Station von="12.8" bis="12.15">
+
+### Marktimplizite Ratings und Merton
+
+<Gleich folie="12.2–12.4" wie="10.14, 10.16, 10.18" />
+
+<Gleich folie="12.5–12.7" wie="10.37, 10.38" />
+
+- **Ratingdefekte:** Macht (Moral Hazard), Oligopol, kaum Haftung, Herdenverhalten, Rating-Shopping, Vorteil für Große, langsam {seite('12.8')}
+- **Marktimplizit** = Kreditrisiko aus Marktpreisen, weil Ratings meist zu langsam reagieren. Setzt halbstrenge Informationseffizienz voraus. Aus Aktienkurs, Bond-Spread, CDS-Spread {seite('12.9')}
+- Kreditrenditen sind linksschief: oft kleiner Gewinn, selten hoher Verlust {seite('12.10')}
+
+<Merton title={<>Prüfungsrelevant: EK ist ein Call auf die Aktiva, Basispreis = Schulden F (eigenes Schema nach F. 12.13/14) {seite('12.11')}</>} />
+
+- **Bei Fälligkeit:** Aktiva unter F → Ausfall: EK null, FK erhält Aktiva. Sonst: FK erhält F, EK den Rest {seite('12.13', '12.14')}
+- **Überlebenswahrscheinlichkeit:** Aktiva bei Fälligkeit nicht unter F {seite('12.11')}
+- F. 12.12–12.15 laut Skript nur Vertiefung {seite('12.11')}
+
+</Station>
+
+<NurLesen title="Merton-Vertiefung, F. 12.12–12.15">
+
+- **Annahmen:** vollkommener Markt, Modigliani-Miller, konstanter Zins, Ausfall nur bei Fälligkeit {seite('12.12')}
+
+<Formula title={<>UW über F → FK voll, EK Rest. UW darunter → Insolvenz, EK null {seite('12.13', '12.14')}</>} expr="\begin{aligned}E_T&=\max[UW_T-F;0]\qquad D_T=\min[UW_T;F]\\ E_0&=UW_0N(d_1)-Fe^{-rT}N(d_2)\end{aligned}" />
+
+- **Skriptfehler:** $F-\max[V-F;0]$. Richtig: $F-\max[F-UW;0]$. Im Preis steht D statt F {seite('12.14')}
+- Insolvenzwahrscheinlichkeit $N(-d_2)$ (N = Standardnormalverteilung) steigt mit Leverage und meist mit Volatilität. **Skriptfehler:** In $-d_2=\sigma\sqrt T-d_1$ fehlt beim Ausschreiben die Klammer um $d_1$ {seite('12.15')}
+
+Folie 12.15, mit F statt D wie auf 12.14 vereinbart. σ ist die Volatilität des Unternehmenswerts, T die Zeit bis zur Rückzahlung, r der risikofreie Zins.
+
+$$d_1=\frac{\ln(UW_0e^{rT}/F)}{\sigma\sqrt T}+0{,}5\,\sigma\sqrt T\qquad d_2=d_1-\sigma\sqrt T$$
+
+Daraus folgt $-d_2=-\frac{\ln(UW_0e^{rT}/F)}{\sigma\sqrt T}+0{,}5\,\sigma\sqrt T$. Die Folie schreibt $\sigma\sqrt T-\frac{\ln(\dots)}{\sigma\sqrt T}+0{,}5\,\sigma\sqrt T$ und zieht damit den zweiten Teil von $d_1$ nicht ab. $N(-d_2)$ ist die Ausfallwahrscheinlichkeit im Modell (risikoneutral), eine Ergänzung zum Skript.
+
+</NurLesen>
+
+<Station von="12.16" bis="12.23">
+
+### Ausfallrisiko messen und handeln
+
+<Formula title={<>Distance to Default (KMV): Abstand in Standardabweichungen {seite('12.16')}</>} expr="DD=\frac{MV_A-D}{\sigma_A}=\frac{120-90}{15}=2" />
+
+- Normalverteilt: DD 2 → 2,3 % Ausfall (Folie: ca. 2,5 %), DD 1 → 16 %. Annahme: stark positive Korrelation Aktienkurs/Aktiva {seite('12.16')}
+
+<Formula title={<>Bond-Spread = Renditedifferenz bei gleicher Laufzeit: 1 Jahr, 5 % sicher, 5,25 % Unternehmen {seite('12.17')}</>} expr="\begin{aligned}100e^{-0{,}05}&=95{,}1229\qquad 100e^{-0{,}0525}=94{,}8854\\ p&=\frac{95{,}1229-94{,}8854}{95{,}1229}=0{,}25\,\%\end{aligned}" />
+
+- Gilt nur, wenn der Spread allein Ausfallrisiko ist (nicht Liquidität), ohne Recovery {seite('12.17')}
+- **Kreditderivat** macht Ausfallrisiko separat handelbar: CDS, Credit Spread Option, Total Return Swap {seite('12.18')}
+
+<CDS title={<>CDS: Prämie gegen Schutz vor dem Referenzschuldner {seite('12.20')}</>} />
+
+- **CDS** (OTC): Sicherungsnehmer kauft Schutz. ISDA-Verträge klären, wann ein Credit Event vorliegt {seite('12.19')}
+
+<Tafel art="register">
+
+| Bei Kreditereignis | |
+|---|---|
+| **Physical** {seite('12.21')} | Aktivum liefern ↔ Nominalwert |
+| **Cash** | Nominalwert − Marktwert |
+| **Binary** | Festbetrag |
+| **Credit Events** {seite('12.22')} | **Bankruptcy:** Insolvenz. **Failure to Pay:** Nichtzahlung, oft mit Mindestsumme und Nachfrist. **Restructuring:** Zins oder Tilgung gekürzt, verschoben, im Rang herabgestuft |
+
+</Tafel>
+
+- CDS-Markt 2025: 41,8 Bio. $, 93 % Indizes {seite('12.23')}
+
+</Station>
+
+<NurLesen title="Selbsttest">
+
+- Darlehen, Schuldschein, Anleihe: 11.2–11.7, 11.11. Effektivzins beide Wege rechnen: 11.5, 11.6. Aktie gegen Anleihe: 11.13. Floater, Zero, Mittelstand, Green: 11.16–11.19, 11.22
+- Merton in zwei Sätzen und als Skizze: 12.11. Folien 12.12–12.15 sind laut 12.11 nur Vertiefung. DD und Spread rechnen: 12.16, 12.17. CDS-Pfeile und Abwicklung: 12.20–12.22
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k9" className="qmh-sec">
+
+<Auftakt>
+
+## 9 · Sonderformen der Fremdfinanzierung
+
+<Zeitbudget min={59} />
+
+</Auftakt>
+
+<Station von="13.4" bis="13.11">
+
+### Mezzanine, Wandel- und Optionsanleihe
+
+- **Mezzanine** = hybride Mischung aus EK und FK, im Bilanzschema der Folie 10–20 % der Passiva {seite('13.4')}
+
+<Tafel art="register">
+
+| Kriterium {seite('13.5')} | Mezzanine (EK und FK wie F. 8.3, Sicherheiten nur beim FK) |
+|---|---|
+| **Haftung, Sicherheit** | Rangrücktritt hinter FK, unbesichert |
+| **Geschäftsführung** | Kontrollrechte möglich |
+| **Dauer** | befristet |
+| **Vermögen, Erfolg** | Wertsteigerung optional, fester + erfolgsabhängiger Zins |
+| **Liquidität, Steuer** | geringere feste Last, Zins = Betriebsausgabe |
+
+</Tafel>
+
+- **Risiko und Rendite steigen:** FK → Hochzinsanleihe → Nachrangdarlehen → Optionsanleihe → Wandelanleihe → typisch still → Genussrecht → atypisch still → Vorzugsaktien → EK {seite('13.6')}
+
+<Tafel art="register">
+
+| {seite('13.8')} | Nachrangdarlehen | Options-/Wandelanleihe | Genussrecht | Stille Beteiligung |
+|---|---|---|---|---|
+| **Bilanz-EK** | nein | nach Umtausch (Option: nur neue Aktien) | nein | nur atypisch |
+| **Wirtschaftliches EK** | ja | mit Rangrücktritt | ja | ja |
+| **Haftung bei Insolvenz** | nein, Rangrücktritt | nein, ggf. Rangrücktritt | nein, Rangrücktritt | typisch nein, Rangrücktritt; atypisch ja |
+| **Verlust** | nein | nein | meist ja | ja (typisch: grundsätzlich) |
+| **Vergütung** | fest + variabel | Zins + Tausch- oder Optionsrecht | Zins + Gewinn | Zins + Gewinn |
+| **Rendite** | 9–17 % | 10–15 % | 12–20 % | 15–20 % |
+| **Recht** | §§ 607 ff. BGB | § 221 AktG | nicht geregelt | §§ 230 ff. HGB |
+
+</Tafel>
+
+- **Debt Mezzanine:** Nachrang, typisch still (privat), Wandel-/Optionsanleihe (Kapitalmarkt). **Equity Mezzanine:** Genussrecht, atypisch still (privat), Genussschein (Kapitalmarkt) {seite('13.7')}
+- **Wandelanleihe:** Anleihe in Aktien tauschbar, Zins unter Markt. 3/4-Mehrheit, bedingte Kapitalerhöhung, Bezugsrecht {seite('13.9')}
+
+<Wandelanleihe title={<>Schema: Wert 1.000 € oder 15 Aktien, Wandelpreis 1.000 ÷ 15 = 66,67 € {seite('13.10')}</>} />
+
+- Ausgabebedingungen: Wandlungsverhältnis, Zuzahlung, Umtauschfrist {seite('13.10')}
+- **Optionsanleihe:** Aktien zusätzlich, Anleihe bleibt bestehen. Optionsschein meist abtrennbar {seite('13.11')}
+- **Bei beiden:** Kurschance → Anleger akzeptieren weniger Zins. Umtausch oder Ausübung kann neue Aktien schaffen → Verwässerung: Anteil der Altaktionäre sinkt {seite('13.11')}
+
+</Station>
+
+<Station von="13.12" bis="13.21">
+
+### Leasing
+
+- **Mezzanine plus:** wirtschaftliches EK, unabhängiger. **Minus:** Transaktionskosten, Reporting, teuer, etwa 7 Jahre {seite('13.12')}
+- **Kreditsurrogate** = Leasing, Factoring, ABS: Liquidität ohne bilanzwirksames FK → bessere Bilanzstruktur. {seite('13.14')} Leasing: nur wenn Geber bilanziert (abgeleitet) {seite('13.18', '13.21')}
+- **Leasing** = Nutzung gegen Leasingrate, rechtlich nicht eindeutig {seite('13.16')}. Arten: direkt/indirekt, Konsum-/Investitionsgüter {seite('13.17')}
+
+<Tafel art="gegenueber">
+
+| | Operate {seite('13.18')} | Finance {seite('13.19')} | Sale-and-lease-back {seite('13.20')} |
+|---|---|---|---|
+| **Prinzip** | Miete, kündbar | feste Grundmietzeit, unkündbar | verkaufen, sofort zurückmieten |
+| **Dauer** | unter 40 % der Nutzungsdauer | 40–50 bis 75–90 % | meist Immobilien |
+| **Risiko** | Leasinggeber | Leasingnehmer | |
+| **Folge** | Geber aktiviert, Nehmer: Aufwand | Voll- oder Teilamortisation | Erlös über Buchwert hebt stille Reserven → Steuer, außer Verluste gleichen aus |
+
+</Tafel>
+
+- **Plus:** schont Liquidität, flexibel, klare Kalkulation, Steuern (wenn Geber bilanziert). **Minus:** meist teurer, Vertragsbindung {seite('13.21')}
+
+</Station>
+
+<Station von="13.23" bis="13.28">
+
+### Factoring
+
+- **Factoring** = laufender Ankauf kurzfristiger Forderungen, dazu Inkasso, Mahnwesen {seite('13.23')}
+
+<Factoring title={<>Unternehmen verkauft Forderung, Factor zahlt vor, Drittschuldner zahlt an Factor {seite('13.24')}</>} />
+
+- **Ablauf:** Rahmenvertrag → Bonitätsprüfung Firma und Abnehmer, Limits → Abnehmer informieren (Normalfall) → Rechnung an Factor → 80–90 % sofort, Rest Sperrkonto → frei nach Zahlung **oder** Delkrederefall (90–120 Tage nach Fälligkeit) {seite('13.25')}
+- **Funktionen:** Dienstleistung, Delkredere (Ausfallschutz), Finanzierung. **Echt** mit, **unecht** ohne Delkredere. Fälligkeitsfactoring ohne Vorschuss. **Offen:** Abnehmer weiß davon, **still:** nicht (Erklärungen ergänzt) {seite('13.26')}
+- **Voraussetzung:** Mindestumsatz ca. 1,5 Mio. €, Ø Rechnung mindestens 200 €, möglichst gleichbleibender Abnehmerkreis, Zahlungsziel 30–120 Tage. Kosten: Gebühr, Diskont, Prüfung {seite('13.27')}
+
+- **Holzmüller:** Factor übernimmt Forderungen bis 3 Mio. € samt Ausfallrisiko. Zins 8,5 % + 1,5 % Risikoprämie, 30 Tage, hier vernachlässigt {seite('13.28')}
+
+<Tafel art="rechnung">
+
+| Bilanz, Mio. € {seite('13.28')} | vorher | nach Verkauf (3,0) | nach Tilgung |
+|---|---|---|---|
+| **Aktiva:** AV + sonstiges UV | 4,5 + 3,5 | gleich | gleich |
+| Forderungen LuL | 4,0 | 1,0 | 1,0 |
+| Sperrkonto (10 %) = sonstige Forderung | – | 0,3 | 0,3 |
+| Liquide Mittel | – | 2,7 | – |
+| **Passiva:** EK + Bank + Rückstellungen | 1,5 + 4,5 + 2,5 | gleich | gleich |
+| Verbindlichkeiten LuL | 3,5 | 3,5 | 0,8 |
+| Bilanzsumme (beide Seiten) | 12,0 | 12,0 | 9,3 |
+| = **EK-Quote** (EK 1,5) | 12,5 % | 12,5 % | 16,1 % |
+
+</Tafel>
+
+</Station>
+
+<Station von="13.30" bis="13.36">
+
+### Asset Backed Securities
+
+- **ABS** (Folie auch „Asset **Based**“) = mit Forderungen besicherte Wertpapiere. Zweckgesellschaft (SPV) haftet nur mit dem Asset-Pool, zahlt aus dessen Cashflows {seite('13.30')}
+
+<ABSStruktur title={<>Originator verkauft Forderungen, SPV refinanziert sich, Bankenkonsortium platziert {seite('13.33')}</>} />
+
+- **ABS i. e. S.:** Konsumenten-, Kreditkarten-, Leasingforderungen · **MBS:** Immobilien (RMBS: „Retail“, richtig Residential) · **CDO:** Forderungen, oft Anleihen {seite('13.31')}. CLO Firmenkredite, CBO Anleihen, MBS auch Bauspardarlehen {seite('13.32')}
+
+<Tafel art="register">
+
+| Tranche {seite('13.35')} | Rating, Zins | Rolle |
+|---|---|---|
+| **Senior** 20 Mio. € | AAA, 5 % | zuerst bedient, kleinstes Risiko |
+| Mittlere 2 + 2 Mio. € | A 6 %, BB 8 % | nachrangig |
+| **Junior** 1 Mio. € | CCC, 15 % | Verlustpuffer wie EK: Zins nur, wenn nichts ausfällt |
+
+</Tafel>
+
+- Pool streut Risiko, Tranchen AAA/A/BBB. Riskante Tranchen wurden erneut als CDO gebündelt {seite('13.34')}
+- **Plus:** Forderungen werden am Kapitalmarkt handelbar, Bilanzentlastung, Risiko getrennt. **Minus:** komplex, hohe Kosten und Mindestvolumen {seite('13.36')}
+
+</Station>
+
+<Station von="13.38" bis="13.47">
+
+### Private Credit und Weg in die Subprime-Krise
+
+<Tafel art="register">
+
+| Thema | Aussage |
+|---|---|
+| **Private Credit USA** {seite('13.38')} | Fondsmittel 2009–23: Direct Lending gewinnt Anteil. Größte Geber: Pensionsfonds, 31 % (Ende 2021) |
+| **Global** {seite('13.39')} | Kredite 2024: USA über 1.000 Mrd. $ (linke Achse), Europa, UK, Rest zusammen rund 150 (rechte). Anteile am Dealvolumen 2010–23: viele Branchen |
+| **BDC gegen Bank** {seite('13.40')} | Business Development Companies, Kapitalkosten 2005–25: EK billiger, FK teurer, Gesamtkosten gleichen sich an |
+| **MBS** {seite('13.42')} | CMBS gewerblich, RMBS (Residential) privat |
+| **Hauspreise** {seite('13.44')} | +105 % (2000–2006), dann Einbruch |
+| **Subprime** {seite('13.45')} | schlechte Bonität, ohne Einkommensnachweis, EK oft unter 10 %. Grund: Niedrigzins, kleine Margen |
+| **Anteil** {seite('13.46')} | 2,4 → 13,6 % (1998–2007), 70 % variabel. Trug nur, solange Preise stiegen |
+| **Weitergabe** {seite('13.47')} | Hypothekenbank → MBS → Investmentbanken bündeln → Investoren |
+
+</Tafel>
+
+</Station>
+
+<Station von="13.49" bis="13.55">
+
+### Subprime-Krise
+
+<Kette label="Abwärtsspirale" loop="weitere Ausfälle" steps={[
+  { k: 'Leitzins ab 2004', t: <>etwa +3 % {seite('13.49')}</> },
+  { k: 'Raten steigen', t: <>Verzug ab 60 Tagen: bis 44 % {seite('13.50')}</> },
+  { k: 'Zwangsversteigerung', t: 'Angebot ↑' },
+  { k: 'Hauspreise ↓', t: <>Schuld über Hauswert, Nevada über 50 % {seite('13.51')}</> },
+  { k: 'ABS-Kurse ↓', t: <>selbst AAA {seite('13.52')}</> },
+]} />
+
+- **Hypothekenbanken:** eigene Kredite, First Loss Pieces, Liquiditätszusagen an SPV {seite('13.53')}
+- **Investmentbanken:** alle Tranchen herabgestuft → ABS unverkäuflich {seite('13.54')}
+- **Bankensystem:** Interbankenhandel stockt. IKB, Sachsen LB, 2008 Lehman {seite('13.55')}
+
+</Station>
+
+<NurLesen title="Selbsttest">
+
+- Mezzanine einordnen: 13.5–13.8. Wandel- gegen Optionsanleihe: 13.9–13.11. Drei Leasingformen: 13.18–13.20
+- Factoring zeichnen und die drei Bilanzen aus der ersten herleiten: 13.24, 13.25, 13.28. ABS zeichnen: 13.33. Wer trägt den ersten Verlust? 13.35
+- Subprime als Kette erzählen: 13.44–13.55. Bei Folie 13.39 auf die zwei Achsen achten
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k10" className="qmh-sec">
+
+<Auftakt>
+
+## 10 · Kapitalstruktur und Ausschüttung
+
+<Zeitbudget min={53} />
+
+</Auftakt>
+
+<Station von="14.4" bis="14.11">
+
+### Irrelevanztheorem: ein Projekt, zwei Finanzierungen
+
+- **Optimal** = höchster Unternehmenswert (EV). Theorien: Irrelevanz (Modigliani-Miller), Trade-Off, Pecking-Order {seite('14.4')}
+- **Im vollkommenen Markt** ist der Wert von der Kapitalstruktur **unabhängig**. Annahmen: keine Steuern, Transaktions-, Emissionskosten · gleiche Papiere zum Barwert für alle · Finanzierung ändert weder Cashflows noch Informationen {seite('14.5')}
+
+<Formula title={<>Projekt: 800 € heute, je ½ Chance auf 1.400 € oder 900 €; 5 % + 10 % Risiko = 15 % {seite('14.6', '14.7')}</>} expr="BW=\frac{1.150}{1{,}15}=1.000 \qquad KW=-800+1.000=200" />
+
+- Nur EK: verkauft Anteile für 1.000 €, behält 200 € {seite('14.8')}
+
+<Tafel art="rechnung">
+
+| € | heute | stark | schwach | Renditen | erwartet |
+|---|---|---|---|---|---|
+| FK, vorrangig {seite('14.10')} | 500 | 525 | 525 | 5 % | 5 % |
+| EK verschuldet {seite('14.10')} | 500 | 875 | 375 | 75 %, −25 % | **25 %** |
+| = **Ohne FK** {seite('14.9')} | 1.000 | 1.400 | 900 | 40 %, −10 % | **15 %** |
+
+</Tafel>
+
+- **Gesetz des einheitlichen Preises:** gleiche Cashflows, gleicher Wert → EK = 1.000 − 500 = 500 € {seite('14.11')}
+
+</Station>
+
+<Station von="14.12" bis="14.18">
+
+### Mehr Schulden, teureres Eigenkapital
+
+- Unternehmer erhält beide Male 1.000 € → indifferent {seite('14.12')}. Verschuldetes EK schwankt stärker (75 % oder −25 %) → höhere Rendite {seite('14.14')}
+
+<Formula title={<>Durchschnitt (WACC) konstant, Folie nennt fälschlich EK-Kosten {seite('14.13')}</>} expr="WACC=\tfrac12\cdot 25\,\%+\tfrac12\cdot 5\,\%=15\,\%" />
+
+<WaccVerlauf title={<>Teureres EK kompensiert günstiges FK sofort {seite('14.15')}</>} />
+
+- **These Verwässerung:** mehr Aktien, weniger je Aktie. Übersieht: Emissionserlös erhöht das Vermögen {seite('14.16')}
+
+<Formula title={<>JSA: 500 Mio. Aktien zu 16 $, Bedarf 1 Mrd. $ {seite('14.17')}</>} expr="\frac{1.000}{16}=62{,}5 \qquad \frac{8.000+1.000}{500+62{,}5}=\frac{9.000}{562{,}5}=16" />
+
+- Kurs bleibt 16 $, **solange** der Ausgabepreis fair ist und Pläne schon eingepreist sind {seite('14.17')}
+
+</Station>
+
+<NurLesen title="Bild zur Verwässerung">
+
+- Pizza: mehr Stücke, nicht mehr Pizza {seite('14.18')}
+
+</NurLesen>
+
+<Station von="14.19" bis="14.26">
+
+### Trade-Off: Steuervorteil gegen Insolvenzkosten
+
+<Tafel art="rechnung">
+
+| Macy's 2014 in $ (Folie ohne „Mio.“) {seite('14.19')} | mit FK | ohne FK |
+|---|---|---|
+| EBIT | 2.800 | 2.800 |
+| − Zins, − Steuer 35 % | 400, 840 | 0, 980 |
+| = Ertrag | 1.560 | 1.820 |
+| = **An alle Geber** (gerechnet: + Zins) | 1.960 | 1.820 |
+
+</Tafel>
+
+- **Steuervorteil** = 35 % × 400 = 140 {seite('14.19')}. **Grenzen:** Gewinn nötig. Zinsschranke (§ 4h EStG): Nettozinsen grundsätzlich bis 30 % des steuerlichen EBITDA. Rein steuerlich optimal: Zinsen = Einkommensgrenze {seite('14.20')}
+- **Vortrag:** Folie: 5 Jahre für Zins und EBITDA. Eigener Abgleich (§ 4h Abs. 1 EStG): nur für EBITDA {seite('14.20')}
+- **Insolvenzkosten. Direkt:** Beratung, Opportunitätskosten. **Indirekt:** Verlust von Mitarbeitern, Kunden, Lieferanten, Forderungsausfall, Panikverkäufe {seite('14.22')}
+
+<Formula title={<>Wert mit Schulden = ohne Schulden + BW Steuerersparnis − BW Insolvenzkosten {seite('14.23')}</>} expr="V_L=V_U+BW(S)-BW(I)" />
+
+- **BW(I) steigt** mit Verschuldung und Volatilität, ist kleiner bei verwertbarem Sachkapital {seite('14.23')}
+
+<OptimaleVerschuldung title={<>Schema: Optimum D* maximiert Unternehmenswert. Insolvenzkosten ↑ → D* ↓ {seite('14.25')}</>} />
+
+- Bei D* wird der zusätzliche Steuervorteil durch zusätzliche Insolvenzkosten **aufgehoben** {seite('14.24')}
+- **Erklärt**, warum Unternehmen den Steuervorteil nicht ausschöpfen und Branchen abweichen. **Mehr FK:** Größe, Alter, Profitabilität, Steuersatz, Beleihungswert. **Weniger:** operatives Risiko. Branche +/− {seite('14.26')}
+
+</Station>
+
+<NurLesen title="Zahlen zur Kapitalstruktur">
+
+- Deutschland 2023: Eigenmittelquote in fast allen Branchen gestiegen {seite('14.21')}
+
+</NurLesen>
+
+<Station von="14.32" bis="14.36">
+
+### Pecking Order
+
+<Gleich folie="14.27–14.31" wie="7.6–7.10" />
+
+- **Hackordnung** (Donaldson 1961, Myers/Majluf 1984): geringster Aufwand. Management handelt für **Altaktionäre**, die nicht mitzeichnen, und weiß mehr als Anleger {seite('14.32')}
+- Neue Aktien gelten als überbewertet → Kurs fällt. Regel: Innenfinanzierung vor außen, FK vor EK {seite('14.33')}
+
+<PeckingTreppe title={<>Wechsel erst an der Kapazitätsgrenze: nicht verfügbar oder zu teuer {seite('14.34')}</>} />
+
+<Tafel art="gegenueber">
+
+| {seite('14.35')} | Trade-Off | Pecking Order |
+|---|---|---|
+| **Optimum** | D* | keine optimale Struktur {seite('14.32')} |
+| **Steuersatz, Größe** | positiv | kein Einfluss |
+| **Profitabilität, Alter** | positiv | negativ |
+
+</Tafel>
+
+- **Quintessenz:** Kapitalstruktur zählt nur wegen Marktunvollkommenheiten: Steuern (am stärksten), Insolvenz-, Agency-Kosten, asymmetrische Information {seite('14.36')}
+
+</Station>
+
+<Station von="14.38" bis="14.45">
+
+### Einbehalten oder ausschütten
+
+<Tafel art="gegenueber">
+
+| | Thesaurierung | Ausschüttung |
+|---|---|---|
+| **Formen** {seite('14.38')} | Projekte (bei Wachstumspotenzial), Barreserve (Sicherheit, Kriegskasse), Tilgung | Dividende, Aktienrückkauf |
+| **Dafür** {seite('14.39')} | Covenants, CAPEX, Kapitaldienst, weniger Insolvenzrisiko | positives Signal, diszipliniert, sicheres Geld. Laut Folie zwingend, wenn Projekte mit positivem NPV fehlen (kann negativ wirken) |
+
+</Tafel>
+
+- Studie Deutschland, 2022 geschätzt: rund 70 Mrd. € nach 47 Mrd. 2021 (+49,3 %). 326 von 638 Emittenten zahlen (51 %) {seite('14.40')}
+- **Rückkauf** (§ 71 AktG, seit KonTraG 1998): Hauptversammlung ermächtigt Vorstand bis 10 %, höchstens fünf Jahre {seite('14.41')}
+- **Wege:** meist Börse zum Marktpreis. **Tender Offer** (v. a. USA): Festpreis, 2–3 Wochen, 10–20 % Aufschlag {seite('14.42')}
+
+<DividendenTheorien title={<>Drei Theorien: Kurs je nach Ausschüttungsquote {seite('14.43')}</>} />
+
+- **Bird-in-Hand:** Anleger risikoscheu, Kursgewinne unsicher → fordern bei Einbehalt mehr Rendite. **Signalling:** Erhöhung = gutes Zeichen, Dividendensenkung = geringere Rentabilität erwartet {seite('14.44')}
+- **MM, nur vollkommener Markt:** Dividende irrelevant, beide Wege perfekte Substitute. **Homemade Dividends:** Geldbedarf → Aktien verkaufen, Überschuss → kaufen {seite('14.45')}
+
+</Station>
+
+<Station von="14.46" bis="14.51">
+
+### Dividende oder Rückkauf?
+
+<Tafel art="gegenueber">
+
+| Dividende wirkt | Positiv {seite('14.46')} | Negativ {seite('14.47')} |
+|---|---|---|
+| **Signal** | Stärke für uninformierte Anleger, schwächer als mehr Schulden | kein Wachstumspotenzial |
+| **Finanzierung** | gilt als sicher → EK-Kosten sinken (Theorie) | höhere Beschaffungskosten, Covenants, Dividenden-Puzzle: Konflikt mit Wachstum |
+| **Anleger** | brauchen laufend Cash | Anlegergruppen verschieden besteuert → Dividendenpolitik folgt den Steuerwünschen der eigenen Anleger: **Klienteleffekt** (US-Pensionskassen teils steuerfrei) |
+
+</Tafel>
+
+<Tafel art="gegenueber">
+
+| | Dividende | Aktienrückkauf |
+|---|---|---|
+| **Charakter** {seite('14.49')} | quasi-verpflichtend | Recht |
+| **Verlauf, Signal** {seite('14.49')} | geglättet, deutlich stärker | nicht geglättet, schwächer |
+| **Unternehmen** {seite('14.48')} | größer, stabilere Cashflows | Anteil wächst, während der der Dividendenzahler sinkt |
+
+</Tafel>
+
+- **Prospect Theory:** Kürzung schmerzt → Kurs stark negativ, Erhöhung nur leicht positiv → anheben nur, wenn spätere Kürzung unwahrscheinlich: **Dividend Smoothing** {seite('14.50')}
+- **GM 1985–2008, je Aktie (abgelesen):** Gewinn +3 bis unter −5 Dollar. Dividende in Stufen: etwa 1997–2006 bei 0,50, dann 0,25, zuletzt null {seite('14.51')}
+
+</Station>
+
+<NurLesen title="Selbsttest">
+
+- Projekt mit und ohne Schulden rechnen, WACC prüfen: 14.6–14.13. Verwässerung widerlegen: 14.16, 14.17
+- D* zeichnen und erklären: 14.23–14.25. Beide Theorien vergleichen: 14.26, 14.35. Dividende gegen Rückkauf: 14.45–14.50
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k11" className="qmh-sec">
+
+<Auftakt>
+
+## 11 · Risikomanagement
+
+<Zeitbudget min={26} />
+
+</Auftakt>
+
+<Station von="15.3" bis="15.10">
+
+### Risiko, Pflichten, Prozess
+
+- **Risiko** = Unsicherheit, die Ziele gefährdet, mit Eintrittswahrscheinlichkeit. **Symmetrisch:** Standardabweichung. **Asymmetrisch:** Wahrscheinlichkeit von Verlust oder Zielverfehlung (Shortfall) {seite('15.3')}
+- **Elemente:** internes Kontrollsystem, Risikocontrolling, Frühwarnsystem. Sicherung: Vier-Augen-Prinzip, Funktionstrennung, Software-Plausibilitäten {seite('15.3')}
+- **Ökonomisch:** Kapitalkosten, Insolvenzwahrscheinlichkeit, Agency-Kosten ↓ · Dividende, Wettbewerbsposition stabil {seite('15.4')}
+
+<Tafel art="register">
+
+| Rolle, Risiko | Aufgabe, Beispiele |
+|---|---|
+| **Vorstand** {seite('15.5')} | informiert Aufsichtsrat (§ 90 AktG), Frühwarnsystem (§ 91 II AktG), Risiken im Lagebericht |
+| **Aufsichtsrat** {seite('15.5')} | kontrolliert Abschluss und Frühwarnsystem → hohe Qualifikation |
+| **Revision** {seite('15.6')} | prüft Erfassung und Kontrollen. Unabhängig vom Risikomanagement, zunehmend zukunftsorientiert |
+| **Compliance** {seite('15.7')} | sichert Gesetz, Richtlinien, Moral. Codes of Conduct gegen dolose Handlungen (Untreue, Bilanzmanipulation) |
+| **Risiken:** Extern {seite('15.8')} | Umwelt, Politik, Markt/Kunde, Konkurrenz/Technologie |
+| Leistungswirtschaftlich | Beschaffung, Logistik, Produktion, Absatz |
+| Finanzwirtschaftlich | Kapitalbeschaffung, Überschuldung, Liquidität, Kundenbonität |
+| Management, Organisation | Planung, Personal, Struktur, Managementqualität |
+
+</Tafel>
+
+<Kette label="Risikomanagementprozess" loop="5 Prozesskontrolle begleitet alle Schritte" steps={[
+  { k: '1 Identifizieren', t: <>und klassifizieren {seite('15.9')}</> },
+  { k: '2 Messen', t: 'Wahrscheinlichkeit, Höhe' },
+  { k: '3 Strategie', t: 'nach Risikoneigung und Unternehmensstrategie' },
+  { k: '4 Methoden', t: 'vermeiden, reduzieren (Diversifikation), transferieren, absichern (Versicherung, Derivate)' },
+]} />
+
+- **Instrumente:** Identifikation (Brainstorming, Checklisten, Szenarien) → Bewertung (Risk Maps, Sensitivität, Cash Flow at Risk, Stresstest) → Überwachung (Berichte, Abweichungen). Übergreifend: Risikobudgets, Balanced Scorecard {seite('15.10')}
+
+</Station>
+
+<Station von="15.11" bis="15.17">
+
+### Anforderungen und Hedging
+
+- **Auslöser:** Betriebswirtschaft, Gesetz, Wirtschaftsprüfer. **Bausteine:** Risikoinventur · Berichte mit Schwellenwerten · Strategie und Verantwortliche · Risikoausschuss, Prüfung. **Ziel:** Bestand sichern {seite('15.11')}
+- **Natürlich hedgen:** Schulden in der Währung des Vermögens, Kosten in der Währung der Erlöse, Flexibilität, Diversifikation, Prognosen, Versicherung, Joint Ventures. **Finanziell:** Futures, Forwards, Optionen {seite('15.12')}
+
+<Tafel art="gegenueber">
+
+| Kassamarkt: sofort erfüllt. Terminmarkt: später {seite('15.13')} | Unbedingt | Bedingt |
+|---|---|---|
+| **Pflicht** | beide Parteien | eine Partei |
+| **Standardisiert** | Future | Option |
+| **Individuell** | Forward | individuelle Option |
+
+</Tafel>
+
+- **Ablauf:** Derivat und Laufzeit wählen → Hedge-Ratio bestimmen → Monitoring {seite('15.14')}
+
+<Tafel art="register">
+
+| Hedge | Bedeutung |
+|---|---|
+| **Long** {seite('15.15')} | gegen steigende Kurse: Future kaufen vor Mittelzufluss (Erwerbsvorbereitung) |
+| **Short** {seite('15.15')} | gegen fallende Kurse: Future verkaufen, Gewinn gleicht Kursverlust aus |
+| **Mikro** {seite('15.16')} | einzelne Position, eindeutig zugeordnet |
+| **Makro** {seite('15.16')} | Gesamtportfolio, globale Nettoposition, nicht eindeutig |
+| **Portfolio** {seite('15.16')} | Quasi-Makro für abgegrenztes Portfolio |
+| **Pure** {seite('15.17')} | Basiswert = gesicherte Position |
+| **Cross** {seite('15.17')} | Basiswert verschieden: Kerosin über Öl. Unvollkommene Korrelation → Basisrisiko ↑, Hedge-Ratio 1 ggf. suboptimal |
+
+</Tafel>
+
+</Station>
+
+<Station von="15.18" bis="15.20">
+
+### Lohnt sich Hedging mit Derivaten?
+
+<Tafel art="register">
+
+| Sicht | Argument |
+|---|---|
+| **Management: dafür** {seite('15.18')} | Kerngeschäft, weniger abhängig von Inputpreisen und Wechselkursen, Agency-Kosten ↓ |
+| **Aktionäre: dagegen** {seite('15.18')} | können im vollkommenen Markt selbst hedgen, ggf. diversifiziert. **Aber:** Management weiß mehr, Unternehmen hat meist geringere Transaktionskosten |
+| **Wettbewerb: dagegen** {seite('15.19')} | Annahmen: harter Wettbewerb, Branche gibt Inputpreise weiter, Konkurrenz hedgt nicht, Termingeschäft unbedingt. Folge: Marge steigt und fällt mit Inputpreis, schwankt stärker |
+
+</Tafel>
+
+- Hedging beseitigt **nur** das Preisrisiko, beim Cross Hedge bleibt Basisrisiko. **Neu:** Kreditrisiko (OTC) · Liquiditätsrisiko (Glattstellung) · Bewertungsrisiko (Wetterderivate) · Moral Hazard (CDS: Kreditgeber hat keinen Anreiz mehr zu überwachen → Finanzkrise) {seite('15.20')}
+
+</Station>
+
+<NurLesen title="Selbsttest">
+
+- Risikobegriffe, Pflichten, Abgrenzung: 15.3–15.7. Kategorien und Prozess aufsagen: 15.8, 15.9
+- Hedge-Arten je mit Beispiel: 15.15–15.17. Für und gegen Hedging aus drei Sichten: 15.18–15.20
+
+</NurLesen>
+
+</section>

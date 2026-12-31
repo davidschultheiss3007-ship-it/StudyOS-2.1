@@ -1,6 +1,6 @@
-// Zeichenhilfen für Preis-Mengen- und Reaktionsdiagramme. Koordinaten sind Modellwerte, keine Pixel:
-// Wer a = 100, b = 0,5 und GK = 20 einsetzt, bekommt die Schnittpunkte aus dem Rechenbeispiel.
-import { Fig, T } from '@/components/learning/notebook/Zeichnen.jsx';
+// Zeichenhilfen für Diagramme mit Modellwerten statt Pixeln, gemeinsam für alle Zusammenfassungen.
+// Beispiel Industrieökonomik: Wer a = 100, b = 0,5 und GK = 20 einsetzt, bekommt die Schnittpunkte aus dem Rechenbeispiel.
+import { Fig, T } from './Zeichnen.jsx';
 
 const RAND = { links: 46, rechts: 110, oben: 32, unten: 40 };
 

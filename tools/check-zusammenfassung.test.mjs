@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { formelzeichen, pruefe, rang } from './check-zusammenfassung.mjs';
+import { formelzeichen, MODULE, pruefe, rang } from './check-zusammenfassung.mjs';
 
 const seiten = [
   { seite: '1', kapitel: 1, art: 'frei' },
@@ -59,3 +59,51 @@ test('doppelte Foliennummer folgt auf die erste', () =>
   assert.deepEqual(['201', '200b', '200'].sort((a, b) => rang(a) - rang(b)), ['200', '200b', '201']));
 test('Kapitelzahl je Modul', () =>
   assert.ok(pruefe({ mdx: heft(gut), seiten, anzahl: 9 }).fehler.includes('1 statt 9 Kapitel')));
+test('PDF.Folie sortiert nach PDF, dann Folie', () =>
+  assert.deepEqual(['10.1', '2.10', '3.1', '2.9', '2.1'].sort((a, b) => rang(a) - rang(b)), ['2.1', '2.9', '2.10', '3.1', '10.1']));
+test('PDF.Folie als Kennung einer Station', () => {
+  const plan = seiten.map((s, i) => ({ ...s, seite: ['2.8', '2.9', '2.10'][i] }));
+  const mdx = heft(gut.replace('seite(2)', "seite('2.9')").replace('seite(3)', "seite('2.10')")).replace('von={2} bis={3}', 'von="2.9" bis="2.10"');
+  assert.deepEqual(fehler(mdx, plan), []);
+});
+
+// Folie 3 steht nur zum Lesen hinter der Station.
+const lesen = (block, station = gut.split('\n\n')[0] + '\n\n- Noch ein paar Wörter zur Regel') => heft(station)
+  .replace('</Station>\n', `</Station>\n\n<NurLesen title="Lesen">\n\n${block}\n\n</NurLesen>\n`);
+const lesePlan = [...seiten.slice(0, 2), { ...seiten[2], teil: 'lesen' }];
+test('Folie im Leseteil: Beleg und Nachweis gelten dort', () =>
+  assert.deepEqual(fehler(lesen('- Das Klima {seite(3)}'), lesePlan), []));
+test('Folie im Leseteil: fehlender Beleg', () =>
+  assert.deepEqual(fehler(lesen('- Das Klima'), lesePlan), ['Seite 3 · fehlt im Leseteil: Klima']));
+test('Folie im Leseteil: fehlender Nachweis', () =>
+  assert.deepEqual(fehler(lesen('- Vieles {seite(3)}'), lesePlan), ['Seite 3 · Nachweis fehlt im Leseteil: Klima']));
+test('Folie im Leseteil: Nachweis aus einem anderen Lesekasten reicht nicht', () =>
+  assert.deepEqual(fehler(lesen('- Vieles {seite(3)}\n\n</NurLesen>\n\n<NurLesen title="B">\n\nDas Klima'), lesePlan), ['Seite 3 · Nachweis fehlt im Leseteil: Klima']));
+test('Folie im Leseteil steht nicht zugleich im Heft', () =>
+  assert.deepEqual(fehler(lesen('- Das Klima {seite(3)}', gut), lesePlan), ['Seite 3 · als Leseteil gekennzeichnet, steht aber im Abschreibteil']));
+test('ohne Kennzeichnung reicht der Leseteil nicht', () =>
+  assert.deepEqual(fehler(lesen('- Das Klima {seite(3)}')), ['Seite 3 · fehlt: Klima']));
+test('unbekannte Kennzeichnung', () =>
+  assert.deepEqual(fehler(heft(gut), [...seiten.slice(0, 2), { ...seiten[2], teil: 'Lesen' }]), ['Seite 3 · unbekannter Teil: Lesen']));
+test('Lesekasten gehört hinter die Station der Folie', () => {
+  const mdx = lesen('- Das Klima {seite(3)}').replace(/(<Station[\s\S]*<\/Station>)\n\n(<NurLesen[\s\S]*<\/NurLesen>)/, '$2\n\n$1');
+  assert.deepEqual(fehler(mdx, lesePlan), ['Seite 3 · fehlt im Leseteil: Klima']);
+});
+test('geteilte Folie braucht Nachweise in beiden Teilen', () => {
+  const plan = [...seiten.slice(0, 2), { ...seiten[2], nachweisLesen: ['Branchenwerte'] }];
+  assert.deepEqual(fehler(lesen('- Branchenwerte {seite(3)}', gut), plan), []);
+  assert.deepEqual(fehler(lesen('- Vieles {seite(3)}', gut), plan), ['Seite 3 · Nachweis fehlt im Leseteil: Branchenwerte']);
+  assert.deepEqual(fehler(lesen('- Branchenwerte {seite(3)}'), plan), ['Seite 3 · fehlt: Klima']);
+});
+test('Leseteil kostet keine Zeit', () => {
+  const summe = mdx => pruefe({ mdx, seiten: lesePlan, kapitel: 1 }).summe;
+  assert.equal(summe(lesen('- Das Klima ' + 'Wort '.repeat(30) + '{seite(3)}')), summe(lesen('- Das Klima {seite(3)}')));
+});
+test('Zeitgrenze je Modul', () => {
+  const zeit = gesamt => pruefe({ mdx: heft(gut), seiten, anzahl: 1, gesamt }).fehler;
+  assert.match(zeit(undefined).join(), /außerhalb 240–396/);
+  assert.deepEqual(zeit([1, 470]), []);
+  assert.deepEqual(MODULE['corporate-financial-management'].gesamt, [240, 470]);
+  assert.equal(MODULE.qualitaetsmanagement.gesamt, undefined);
+  assert.equal(MODULE.industrieoekonomik.gesamt, undefined);
+});
