@@ -1,0 +1,18 @@
+/* Normschema der WR-Zusammenfassung. Farben nur aus tokens.css, über die Variablen aus heft.css. */
+.zf-norm { min-width: 0; max-width: 52rem; padding: 0.1rem 0 0.1rem 0.95rem; border-left: 1px solid var(--ton); font-size: 0.94rem; line-height: 1.5; color: var(--tinte); }
+.zf-norm p { margin: 0; max-width: none; color: inherit; }
+.zf-norm-kopf b { color: var(--ton-text); text-decoration: underline; text-underline-offset: 0.2em; }
+.zf-norm-wenn { display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; margin: 0.45rem 0; padding: 0; list-style: none; }
+.zf-norm-wenn > li { display: flex; align-items: center; gap: 0.5rem; margin: 0; padding: 0; max-width: 100%; }
+.zf-norm-wenn > li::before, .zf-norm-wenn > li::marker { content: none; }
+.zf-norm-wenn > li > span { padding: 0.2rem 0.6rem; background: var(--ton-zart); border: 1px solid var(--linie); border-radius: var(--radius-sm); }
+.zf-norm i { flex: none; font-style: normal; font-weight: 700; color: var(--ton-text); }
+.zf-norm em { font-style: normal; font-weight: 700; color: var(--ton-text); }
+.zf-norm .zf-norm-dann { display: flex; gap: 0.5rem; font-weight: 600; }
+
+@media screen and (max-width: 640px) {
+  .zf-norm-wenn { flex-direction: column; }
+  .zf-norm-wenn > li { align-items: baseline; }
+  .zf-norm-wenn > li:first-child { padding-left: 1.1rem; }
+}
+@media print { .zf-norm { break-inside: avoid; } }

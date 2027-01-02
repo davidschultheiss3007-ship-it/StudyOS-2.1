@@ -1,0 +1,8 @@
+[id^="ioek-gesamt-teil-"] > .topic-prose {
+  counter-reset: chapter;
+}
+
+[id^="ioek-gesamt-teil-"] > :first-child > h2 {
+  font-size: clamp(1.125rem, 5.4vw, 1.5rem);
+  hyphens: auto;
+}

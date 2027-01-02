@@ -1,0 +1,10 @@
+[id^="wr-gesamt-kapitel-"] > .topic-prose {
+  counter-reset: chapter;
+}
+
+/* The right-aligned events extend left of their marker, even at 96%. */
+@media (min-width: 641px) {
+  #wr-gesamt-kapitel-6 .wr6-time__ev--right {
+    width: max-content;
+  }
+}

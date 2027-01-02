@@ -7,6 +7,7 @@ import { meta as partSix } from './topics/06-ioek-teil-6.js';
 import { meta as partSeven } from './topics/07-ioek-teil-7.js';
 import { meta as partEight } from './topics/08-ioek-teil-8.js';
 import { meta as partNine } from './topics/09-ioek-teil-9.js';
+import { meta as overview } from './topics/00-ioek-gesamtansicht.js';
 
 export const module = {
   id: 'industrieoekonomik',
@@ -36,7 +37,7 @@ export const module = {
     { title: 'Vertiefung und Wiederholung · Teil 7', detail: 'Originalmaterial · PDF' },
     { title: 'Vertiefung und Wiederholung · Teil 8', detail: 'Originalmaterial · Aufgaben 1–5 · 1 PDF-Seite' },
   ],
-  topics: [partOne, partTwo, partThree, partFour, partFive, partSix, partSeven, partEight, partNine].map(meta => ({
+  topics: [partOne, partTwo, partThree, partFour, partFive, partSix, partSeven, partEight, partNine, overview].map(meta => ({
     ...meta, status: 'available', hasContent: true,
   })),
 };

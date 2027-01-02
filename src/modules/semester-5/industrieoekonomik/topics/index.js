@@ -8,6 +8,7 @@ import { meta as partSix } from './06-ioek-teil-6.js';
 import { meta as partSeven } from './07-ioek-teil-7.js';
 import { meta as partEight } from './08-ioek-teil-8.js';
 import { meta as partNine } from './09-ioek-teil-9.js';
+import { meta as overview } from './00-ioek-gesamtansicht.js';
 
 export const topics = [
   { ...partOne, Content: lazyContent(() => import('./01-ioek-teil-1.mdx')) },
@@ -19,4 +20,5 @@ export const topics = [
   { ...partSeven, Content: lazyContent(() => import('./07-ioek-teil-7.mdx')) },
   { ...partEight, Content: lazyContent(() => import('./08-ioek-teil-8.mdx')) },
   { ...partNine, Content: lazyContent(() => import('./09-ioek-teil-9.mdx')) },
+  { ...overview, Content: lazyContent(() => import('./00-ioek-gesamtansicht.mdx')) },
 ];

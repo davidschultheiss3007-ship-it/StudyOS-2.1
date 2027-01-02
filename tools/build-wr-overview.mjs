@@ -1,4 +1,4 @@
-// Regenerate the unified view from the ten canonical topics, without copies.
+// Regenerate only the metadata from the ten canonical topics, without copies.
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -25,29 +25,5 @@ const meta = {
   examFocus: entries.slice(0, 9).map(entry => entry.meta.examFocus[0]),
   pitfalls: entries.slice(0, 9).map(entry => entry.meta.pitfalls[0]),
 };
-const body = entries.map(({ file, number }) => `import Kapitel${number} from './${file.replace(/\.js$/, '.mdx')}';
-import { meta as kapitel${number} } from './${file}';`).join('\n') + `
-import { proseComponents } from '@/components/learning/visuals/prose.jsx';
-
-export const List = proseComponents.ul;
-export const Item = proseComponents.li;
-
-` + entries.map(({ number, meta: item }) => `<section id="wr-gesamt-kapitel-${number}">
-
-<ChapterDivider number={${number}} title={${JSON.stringify(item.title)}} source={${JSON.stringify(item.source)}} />
-
-<Kapitel${number} />
-
-### Lernanker und Prüfungsschwerpunkte
-
-<Card title="Kernaussagen" tone="accent">
-<List>{kapitel${number}.keyTakeaways.map((text, index) => <Item key={index}>{text}</Item>)}</List>
-</Card>
-
-<ExamFocusBox examFocus={kapitel${number}.examFocus} pitfalls={kapitel${number}.pitfalls} />
-
-</section>
-`).join('\n');
 fs.writeFileSync(`${directory}/00-wr-gesamtansicht.js`, `export const meta = ${JSON.stringify(meta, null, 2)};\n`);
-fs.writeFileSync(`${directory}/00-wr-gesamtansicht.mdx`, body);
-console.log(`Unified view generated from ${entries.length} canonical MDX topics.`);
+console.log(`Overview metadata generated from ${entries.length} canonical MDX topics.`);

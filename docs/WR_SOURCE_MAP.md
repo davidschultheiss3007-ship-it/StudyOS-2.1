@@ -79,8 +79,10 @@ node tools/build-wr-overview.mjs
 ```
 
 Die erste Datei regeneriert ausschließlich das Quellen-Nachschlagewerk aus der
-bereitgestellten PDF; die zweite aktualisiert Metadaten und Imports der
-Gesamtansicht aus den zehn kanonischen Topics. Danach alle Prüfungen erneut
+bereitgestellten PDF. Die zweite aktualisiert nur die Metadaten der Gesamtansicht
+aus den zehn kanonischen Topics. Imports, Kapiteltrenner, Leitfragen und
+Wiederholungen in `00-wr-gesamtansicht.mdx` werden von Hand gepflegt.
+Danach alle Prüfungen erneut
 ausführen. Keine Änderungen an den Originalquellen.
 
 ## Vorlesung 9 · Integration und Quellenlücken
@@ -96,3 +98,11 @@ Die Gesetzessammlung endet beim Stand von VL 8. Für VL 9 relevante vorhandene E
 | SE | SE-VO, SEAG und SEBG fehlen vollständig als Gesetzestexte; vorhanden sind ausschließlich die Erläuterungen und Normschemata der Vorlesung 9, insbesondere Folien 51 und 55. |
 
 Keine vollständigen externen Gesetzesfassungen ergänzt. Drei gezielte Rechtsstandshinweise bei VL 9 ersetzen keine umfassende Aktualitätsprüfung. Quellenvorbehalte und Normschema-Charakter sind in Topic, Nachschlagewerk und Gesamtansicht sichtbar. Abbildungsinventar: `WR_INVENTORY_9.md`; Bau-, Fidelity-, Qualitäts- und Assessment-Nachweis: `WR_VL9_BUILD_REPORT.md`.
+
+## Zusammenfassung zum Abschreiben
+
+`zusammenfassung/index.mdx` fasst die Vorlesungen 1 bis 9 in neun Kapiteln zusammen (rund 396 Minuten, Grenze 396). `docs/wr/zusammenfassung-seiten.json` ordnet alle 489 Folien zu: 439 Inhaltsfolien, davon 123 nur im Leseteil, und 50 freie Folien. Das Nachschlagewerk ist nicht Teil der Zusammenfassung.
+
+BGB-Normen stehen nur mit Zweck und Folge da, weil das BGB nach Davids Kenntnis in die Klausur darf (nicht bestätigt). Normen anderer Gesetze stehen mit ihren Voraussetzungen im Heft. Abweichungen des Skripts vom geltenden Recht und Widersprüche zwischen Folien stehen in den Lesekästen. Ergänzungen aus dem Gesetz, die nicht im Skript stehen, tragen im Heft ein †.
+
+Prüfung: `node tools/check-zusammenfassung.mjs --modul wirtschaftsrecht`.

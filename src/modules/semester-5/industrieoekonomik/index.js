@@ -3,6 +3,7 @@ import { topics } from './topics/index.js';
 import { questions } from './questions.js';
 import { exams } from './exams.js';
 import Summary from './zusammenfassung/index.mdx';
+import { meta as overview } from './topics/00-ioek-gesamtansicht.js';
 
 const summarySections = [
   ['zf-k1', 'Grundlagen'],
@@ -16,4 +17,4 @@ const summarySections = [
   ['zf-k9', 'Preispolitik und Plattformen'],
 ];
 
-export const bundle = { module: { ...module, Summary, summarySections }, topics, questions, exams };
+export const bundle = { module: { ...module, overviewId: overview.id, Summary, summarySections }, topics, questions, exams };

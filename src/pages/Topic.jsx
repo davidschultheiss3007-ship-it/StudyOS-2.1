@@ -38,8 +38,12 @@ function TopicPage() {
 
   useEffect(() => {
     const id = hash.slice(1);
-    const section = id && topic?.sections?.some(s => s.id === id) && document.getElementById(id);
-    if (!section) {
+    const section = id && document.getElementById(id);
+    // Overview chapter links also target sections inside the registered chapters.
+    const embedded = mod?.overviewId === topicId && section?.tagName === 'SECTION';
+    if (!section || !topic?.sections?.some(s =>
+      s.id === id || (embedded && document.getElementById(s.id)?.contains(section))
+    )) {
       const frame = window.requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' }));
       return () => window.cancelAnimationFrame(frame);
     }
@@ -59,7 +63,7 @@ function TopicPage() {
     }
     events.forEach(event => window.addEventListener(event, stop, { passive: true }));
     return stop;
-  }, [moduleId, topicId, topic, hash]);
+  }, [moduleId, topicId, topic, hash, mod?.overviewId]);
 
   if (!mod || !topic) return <PageError message="Topic nicht gefunden." />;
 

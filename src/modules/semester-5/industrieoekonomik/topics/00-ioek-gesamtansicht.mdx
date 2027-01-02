@@ -1,0 +1,112 @@
+import './ioek-overview.css';
+import { TopicContent } from '../../../../components/learning/ContentSection.jsx';
+import { ChapterReview } from '../../../../components/learning/ChapterReview.jsx';
+import { meta } from './00-ioek-gesamtansicht.js';
+import Teil1 from './01-ioek-teil-1.mdx';
+import { meta as partOne } from './01-ioek-teil-1.js';
+import Teil2 from './02-ioek-teil-2.mdx';
+import { meta as partTwo } from './02-ioek-teil-2.js';
+import Teil3 from './03-ioek-teil-3.mdx';
+import { meta as partThree } from './03-ioek-teil-3.js';
+import Teil4 from './04-ioek-teil-4.mdx';
+import { meta as partFour } from './04-ioek-teil-4.js';
+import Teil5 from './05-ioek-teil-5.mdx';
+import { meta as partFive } from './05-ioek-teil-5.js';
+import Teil6 from './06-ioek-teil-6.mdx';
+import { meta as partSix } from './06-ioek-teil-6.js';
+import Teil7 from './07-ioek-teil-7.mdx';
+import { meta as partSeven } from './07-ioek-teil-7.js';
+import Teil8 from './08-ioek-teil-8.mdx';
+import { meta as partEight } from './08-ioek-teil-8.js';
+import Teil9 from './09-ioek-teil-9.mdx';
+import { meta as partNine } from './09-ioek-teil-9.js';
+
+<section id="ioek-gesamt-teil-1">
+
+<ChapterDivider label="Teil" number={1} title={meta.sections[0].title} source={partOne.source} />
+
+<TopicContent Content={Teil1} />
+
+<ChapterReview topic={partOne} />
+
+</section>
+
+<section id="ioek-gesamt-teil-2">
+
+<ChapterDivider label="Teil" number={2} title={meta.sections[1].title} source={partTwo.source} />
+
+<TopicContent Content={Teil2} />
+
+<ChapterReview topic={partTwo} />
+
+</section>
+
+<section id="ioek-gesamt-teil-3">
+
+<ChapterDivider label="Teil" number={3} title={meta.sections[2].title} source={partThree.source} />
+
+<TopicContent Content={Teil3} />
+
+<ChapterReview topic={partThree} />
+
+</section>
+
+<section id="ioek-gesamt-teil-4">
+
+<ChapterDivider label="Teil" number={4} title={meta.sections[3].title} source={partFour.source} />
+
+<TopicContent Content={Teil4} />
+
+<ChapterReview topic={partFour} />
+
+</section>
+
+<section id="ioek-gesamt-teil-5">
+
+<ChapterDivider label="Teil" number={5} title={meta.sections[4].title} source={partFive.source} />
+
+<TopicContent Content={Teil5} />
+
+<ChapterReview topic={partFive} />
+
+</section>
+
+<section id="ioek-gesamt-teil-6">
+
+<ChapterDivider label="Teil" number={6} title={meta.sections[5].title} source={partSix.source} />
+
+<TopicContent Content={Teil6} />
+
+<ChapterReview topic={partSix} />
+
+</section>
+
+<section id="ioek-gesamt-teil-7">
+
+<ChapterDivider label="Teil" number={7} title={meta.sections[6].title} source={partSeven.source} />
+
+<TopicContent Content={Teil7} />
+
+<ChapterReview topic={partSeven} />
+
+</section>
+
+<section id="ioek-gesamt-teil-8">
+
+<ChapterDivider label="Teil" number={8} title={meta.sections[7].title} source={partEight.source} />
+
+<TopicContent Content={Teil8} />
+
+<ChapterReview topic={partEight} />
+
+</section>
+
+<section id="ioek-gesamt-teil-9">
+
+<ChapterDivider label="Teil" number={9} title={meta.sections[8].title} source={partNine.source} />
+
+<TopicContent Content={Teil9} />
+
+<ChapterReview topic={partNine} />
+
+</section>

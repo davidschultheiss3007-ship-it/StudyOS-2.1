@@ -1,0 +1,2340 @@
+import { NurLesen, Zeitbudget } from '@/components/learning/notebook/NotebookParts.jsx'
+import { Auftakt, Tafel } from '@/components/learning/notebook/HeftParts.jsx'
+import { Statusbaum } from './figuren/GrosseSkizzen.jsx'
+import { Auszahlungsbalken, Filialgabel, Kapitalbalken, Schonfrist, Statuswechsel } from './figuren/KleineSkizzen.jsx'
+import { Norm, Seite, Station } from './Bausteine.jsx'
+
+export const seite = (...p) => <Seite p={p} />
+
+<section id="zf-k1" className="qmh-sec">
+
+<Auftakt>
+
+## 1 · Kaufleute
+
+<Zeitbudget min={40} />
+
+**+** alles nötig · **→** Rechtsfolge · **†** nicht im Skript, aus dem Gesetz ergänzt
+
+</Auftakt>
+
+<NurLesen title="So gehst du im Skript mit">
+
+**F. 6.23** heißt Vorlesung 6, Folie 23. Jede Vorlesung beginnt wieder bei Folie 1. Der Stationskopf nennt Vorlesung, Folien und die Station des Skripts.
+
+**Eine Station, ein Eintrag.** Das Skript braucht vier Folien: Fall, Normen, Lösung, Merksätze. Hier stehen sie zusammen: **Fall** in Stichworten, Norm als Schema, **A** und **B** als Antworten auf die beiden Fragen der Fallfolie.
+
+**Normschema lesen:** Alle Kästchen mit **+** müssen zusammen vorliegen, in dieser Prüfreihenfolge. Bei „oder“ genügt eines. Hinter dem Pfeil steht die Rechtsfolge.
+
+**Graue Kästen** sind nur zum Lesen und fehlen im Abschreibmodus. Einige Stationen stehen ganz darin, weil ihr Stoff schon an anderer Stelle im Heft steht oder kein Schwerpunkt ist. Der Kasten folgt immer direkt auf die Station davor.
+
+**BGB:** Das Heft geht davon aus, dass du in der Klausur ein BGB benutzen darfst. Bestätigt ist das nicht. BGB-Paragrafen stehen deshalb nur mit Zweck und Folge da. Für HGB, GmbHG, AktG und andere Gesetze stehen die Voraussetzungen da. Es sind Prüfschemata nach den Vorlesungsfällen, keine vollständigen Gesetzestexte.
+
+**Ohne Eintrag bleiben** je Vorlesung Titel, Rückblick, Lernziele und Ausblick: 1.1, 1.4, 1.57 · 2.1–2.5, 2.31 · 3.1–3.4, 3.55 · 4.1–4.5, 4.59 · 5.1–5.5, 5.55 · 6.1–6.5, 6.58 · 7.1–7.5, 7.58 · 8.1–8.5, 8.58 · 9.1–9.5, 9.58.
+
+**Die Gesetzessammlung** (356 Seiten) ist Nachschlagewerk und wird nicht zusammengefasst.
+
+**Rechtsstand** ist der des Skripts, Wintersemester 2026/2027. **†** markiert Ergänzungen aus dem Gesetz, die nicht im Skript stehen. „Skriptfehler“ und „Skript uneinheitlich“ markieren Stellen, die vom Gesetz oder von anderen Folien abweichen.
+
+**Kürzel:** GF Geschäftsführer, AR Aufsichtsrat, HV Hauptversammlung, BJR Business Judgment Rule.
+
+</NurLesen>
+
+<Station von="1.2" bis="1.3">
+
+### Handelsrecht: Sonderregeln für Kaufleute
+
+<Norm p="Art. 2 Abs. 1 EGHGB" beleg={seite('1.2')} wenn={['HGB = Sonderprivatrecht der Kaufleute regelt etwas anderes']} dann="HGB geht vor, sonst BGB" />
+
+- **Zweck:** Schnelligkeit (§§ 377, 362) · Rechtssicherheit (Register, Firma) · Vertrauensschutz (§§ 5, 15) · Eigenverantwortung (§§ 350, 347) {seite('1.3')}
+
+</Station>
+
+<NurLesen title="Die fünf Bücher">
+
+- 1 Handelsstand §§ 1–104a · 2 Handelsgesellschaften §§ 105–237 · 3 Handelsbücher §§ 238–342e · 4 Handelsgeschäfte §§ 343–475h · 5 Seehandel §§ 476 ff. {seite('1.2')}
+- **Skript uneinheitlich:** Folie 1.2 kündigt für dieses Semester „das Erste Buch“ an. Vorlesung 6 behandelt aber das Vierte und Vorlesung 7 das Zweite Buch. Vorlesungen 8 und 9 liegen außerhalb des HGB.
+
+</NurLesen>
+
+<Station von="1.5" bis="1.8">
+
+### Warum es auf den Status ankommt
+
+
+
+- **§ 377:** beiderseitiger Handelskauf, Ablieferung, Mangel erkennbar oder erkannt, nicht unverzüglich gerügt: Ware genehmigt, Mängelrechte weg {seite('1.6')}
+
+<Norm p="§ 350 HGB" beleg={seite('1.6')} wenn={['Bürgschaft', 'für den Bürgen Handelsgeschäft: er ist Kaufmann']} dann="mündlich wirksam, § 766 BGB gilt nicht" />
+
+- **§ 238:** Jeder Kaufmann führt Handelsbücher, Ausnahme § 241a {seite('1.6', '1.7')}
+- **Wer muss Kaufmann sein?** § 377: **beide**. § 350: nur der **Bürge**. Erst Status, dann die Rechtsfolge. Kaufleute: weniger Schutz {seite('1.8')}
+
+</Station>
+
+<NurLesen title="Fall: Warum es auf den Status ankommt">
+
+- **Fall:** Anna rügt defekte **Monitore** erst nach drei Wochen, bürgt am **Telefon** für ihren Bruder **Felix** und führt keine **Bücher**. Ob das schadet, hängt jedes Mal davon ab, ob sie Kauffrau ist. {seite('1.5')}
+
+</NurLesen>
+
+<Station von="1.9" bis="1.12">
+
+### Istkaufmann prüfen: zwei Schritte
+
+<Norm p="§ 1 HGB" beleg={seite('1.10')} wenn={['betreibt im eigenen Namen, Träger der Rechte und Pflichten', 'Gewerbe', <>kaufmännische Einrichtung erforderlich nach Art <b>oder</b> Umfang</>]} dann="Istkaufmann" />
+
+- **Fall:** Anna hilft Freunden gelegentlich, unentgeltlich {seite('1.9')} → kein Gewerbe {seite('1.11')}. Es zählt, was man tut, nicht was man kann {seite('1.12')}
+
+</Station>
+
+<Station von="1.13" bis="1.16">
+
+### Erster Schritt: Gewerbe?
+
+<Norm p="Gewerbe (im HGB nicht definiert)" beleg={seite('1.14', '1.15')} wenn={['selbständig (§ 84 Abs. 1 S. 2): Arbeit und Zeit frei', 'planmäßig, auf Dauer, viele Geschäfte', 'nach außen erkennbar', 'gegen Entgelt (Gewinnabsicht strittig)', 'kein freier Beruf (Kunst, Wissenschaft höherer Art)', 'keine private Vermögensverwaltung']} dann="Gewerbe" />
+
+- Technik nach Vorgabe ist kein freier Beruf: Die Leistung zählt, nicht die Bezeichnung {seite('1.16')}
+
+</Station>
+
+<NurLesen title="Fall: Annas erste Kunden">
+
+- **Fall:** Anna bietet auf ihrer **Webseite** laufend Webdesign zum **Festpreis** an, etwa für 1.200 € für einen Friseursalon. {seite('1.13')}
+- **A** Das ist ein Gewerbe: selbständig, auf Dauer, nach außen erkennbar, gegen Entgelt. **B** Ein freier Beruf ist es nicht, denn sie setzt Technik nach Vorgabe um und schafft keine Kunst höherer Art.
+
+</NurLesen>
+
+<Station von="1.17" bis="1.20">
+
+### Zweiter Schritt: Handels- oder Kleingewerbe?
+
+- **Art:** Schwierigkeit, Vielfalt, Kredit- und Lieferantenbeziehungen. **Umfang:** Umsatz, Vorgänge, Beschäftigte, Betriebsstätten, Lager {seite('1.18', '1.19')}
+
+<Norm p="Gesamtwürdigung" beleg={seite('1.19')} wenn={['Einrichtung erforderlich? keine Eurogrenze']} dann="ja: Handelsgewerbe, nein: Kleingewerbe" />
+
+- **Unternehmer (§ 14 BGB)** ist weiter als Kaufmann: auch Kleingewerbe {seite('1.20')}
+
+</Station>
+
+<NurLesen title="Fall: Der Küchentisch">
+
+- **Fall:** Anna arbeitet allein am **Küchentisch** und kauft Visitenkarten für ihr Geschäft. Als Buchführung genügt eine einfache Übersicht. {seite('1.17')}
+- **A** Istkauffrau ist sie nicht, ihr Betrieb braucht keine kaufmännische Einrichtung. **B** Beim Kauf der Visitenkarten ist sie trotzdem Unternehmerin nach § 14 BGB und nicht Verbraucherin.
+
+</NurLesen>
+
+<Station von="1.21" bis="1.24">
+
+### Kannkaufmann: Die Eintragung schafft den Status
+
+<Norm p="§ 2 HGB" beleg={seite('1.22')} wenn={['Kleingewerbe', 'Firma eingetragen, Antrag genügt nicht']} dann="Kannkaufmann, Eintragung wirkt konstitutiv" />
+
+<Statuswechsel title="Antrag 3. Februar, Eintragung 17. Februar" />
+
+- Antrag ist Recht, keine Pflicht {seite('1.21')}. **Zurück?** Löschung auf Antrag (S. 3), solange keine Einrichtung erforderlich {seite('1.23', '1.24')}
+
+</Station>
+
+<Station von="1.25" bis="1.28">
+
+### Istkaufmann: Der Betrieb schafft den Status
+
+- Das Gesamtbild entscheidet. Die Einrichtung muss erforderlich sein, nicht vorhanden: Auslagern an die Steuerberaterin ändert nichts {seite('1.27')}
+
+<Norm p="§ 29 HGB" beleg={seite('1.26')} wenn={['Kaufmann']} dann="muss Firma, Ort, Geschäftsanschrift anmelden; beim Istkaufmann nur deklaratorisch" />
+
+- Auch Hilfsgeschäfte (Büromiete) sind Handelsgeschäfte {seite('1.28')}
+
+</Station>
+
+<NurLesen title="Fall: Annas Betrieb wächst">
+
+- **Fall:** Anna hat jetzt ein **Büro**, stellt Bernd an, betreut **Hosting** und viele Projekte gleichzeitig, dazu Verträge mit mehreren Lieferanten. Den Lohn rechnet ihre Steuerberaterin ab. {seite('1.25')}
+- **A** Sie ist Istkauffrau, auch ohne Eintragung. **B** Dass die Steuerberaterin hilft, ändert daran nichts.
+
+</NurLesen>
+
+<Station von="1.29" bis="1.36">
+
+### Land- und Forstwirtschaft, § 3 HGB
+
+<Tafel art="register">
+
+| § 3 {seite('1.30', '1.34')} | Voraussetzung | Folge |
+|---|---|---|
+| **Abs. 1** | Bodennutzung, eigene Erzeugnisse | § 1 gilt nicht |
+| **Abs. 2** | Einrichtung nach Art **und** Umfang erforderlich + Eintragung | Kaufmann, konstitutiv |
+| **Abs. 3** | Nebengewerbe: verbundenes Unternehmen, derselbe Inhaber, wirtschaftlich abhängig und untergeordnet | wie der Hof |
+
+</Tafel>
+
+- Webshop nur für eigene Erzeugnisse: neuer Vertriebsweg, gehört zum Hof {seite('1.32')}. Löschung nur nach allgemeinen Regeln {seite('1.31')}
+- Viel Zukauf, eigenes Personal und Lager: Shop ist **verselbständigt**, für ihn gilt § 1, Hof bleibt § 3 {seite('1.35')}. Umsatz allein ist keine feste Grenze {seite('1.36')}
+
+</Station>
+
+<NurLesen title="Fälle 7 und 8: Der Hof und sein Webshop">
+
+- **Fall 7:** Ein großer **Hof** mit 600.000 € Umsatz ist nicht eingetragen. Über einen **Webshop** verkauft er für 150.000 € nur eigene Erzeugnisse. {seite('1.29')}
+- **A** und **B** Der Inhaber ist kein Kaufmann, er könnte sich aber eintragen lassen. Der Webshop ändert daran nichts.
+- **Fall 8:** Der Shop macht jetzt **1,8 Mio. €** Umsatz, davon 1,4 Mio. € mit zugekaufter Ware. Er hat eigenes Personal, ein eigenes Lager und rund 20.000 Bestellungen im Jahr. {seite('1.33')}
+- **A** Ein Nebengewerbe ist das nicht mehr
+- **B** Der Inhaber ist mit dem Shop Istkaufmann, mit dem Hof nicht.
+
+</NurLesen>
+
+<Station von="1.37" bis="1.40">
+
+### Geschrumpft, aber noch eingetragen
+
+<Norm p="§ 5 HGB" beleg={seite('1.38')} wenn={['Firma eingetragen', 'Gewerbe darunter tatsächlich betrieben', 'Gegner beruft sich auf Eintragung']} dann="Einwand „kein Handelsgewerbe“ ausgeschlossen" />
+
+- Folge: § 377 gilt weiter: unverzüglich untersuchen und rügen {seite('1.40')}, außer bei Arglist (Abs. 5) {seite('1.39')}
+
+</Station>
+
+<NurLesen title="Fall: Geschrumpft, aber eingetragen">
+
+- **Fall:** Annas Betrieb ist wieder klein, die Firma „Anna Weber e.K.“ steht aber noch im Register. Sie kauft drei Monitore, erkennt bei Lieferung einen Mangel und rügt erst nach **drei Wochen**. {seite('1.37')}
+- **A** Anna ist weiter Kauffrau (§§ 2, 5 HGB). **B** Ihre Mängelrechte sind weg, die Ware gilt als genehmigt.
+
+</NurLesen>
+
+<Station von="1.41" bis="1.44">
+
+### Formkaufmann: die GmbH, nicht Anna
+
+<Norm p="§ 6 HGB, § 13 Abs. 3 GmbHG" beleg={seite('1.42', '1.43')} wenn={[{ oder: ['GmbH', 'AG', 'OHG', 'KG'] }]} dann="Formkaufmann, Größe und Gegenstand unerheblich" />
+
+- Nur die GmbH ist Kaufmann, eigener Rechtsträger {seite('1.43')}. Beteiligung oder Geschäftsführung genügt nicht: Bürgschaft braucht Schriftform (§ 766 BGB) {seite('1.44')}
+
+</Station>
+
+<NurLesen title="Fall: Anna bürgt für ihre GmbH">
+
+- **Fall:** Anna ist Gesellschafterin und Geschäftsführerin der GmbH. Die GmbH hat erst zwei kleine Aufträge. Am **Telefon** bürgt Anna für deren Kontokorrentkredit über **20.000 €**. {seite('1.41')}
+- **A** Die GmbH ist Kaufmann kraft Rechtsform. **B** Anna selbst ist es nicht, ihre mündliche Bürgschaft ist nichtig.
+
+</NurLesen>
+
+<Station von="1.45" bis="1.48">
+
+### Gewerbeanzeige vergessen
+
+<Norm p="§ 7 HGB" beleg={seite('1.46')} wenn={['öffentliches Recht verbietet oder regelt das Gewerbe (§ 14 GewO)']} dann="Kaufmannseigenschaft bleibt unberührt" />
+
+- Gewerbeanzeige ist **nicht** Eintragung im Handelsregister. Fehlt sie: nur Bußgeld, Vertrag wirksam {seite('1.47')}, denn § 14 GewO ist kein Verbotsgesetz (§ 134 BGB) {seite('1.48')}
+
+
+</Station>
+
+<NurLesen title="Fall: Gewerbeanzeige vergessen">
+
+- **Fall:** Anna hat ihr Gewerbe nie angezeigt. Eine Bäckerei will deshalb **8.000 €** für ihren Onlineshop nicht zahlen. {seite('1.45')}
+- **A** Anna ist trotzdem Kauffrau. **B** Der Vertrag ist wirksam, die Bäckerei muss zahlen.
+
+</NurLesen>
+
+<Station von="1.49" bis="1.52">
+
+### Scheinkaufmann: kein Paragraf
+
+<Norm p="Rechtsschein (§ 242 BGB)" beleg={seite('1.50')} wenn={['Auftreten als Kaufmann', 'zurechenbar: selbst gesetzt oder geduldet', 'Dritter gutgläubig', 'Dritter handelt deshalb so (kausale Disposition)']} dann="wie Kaufmann, nur gegenüber diesem Dritten, nur dieses Geschäft, nie zum eigenen Vorteil" />
+
+- **Fall:** Lieferant sieht vor Vertragsschluss „e.K.“ und gibt deshalb Kredit statt Vorkasse {seite('1.49', '1.51')}. Zahlungsziel ist keine Rügefrist {seite('1.52')}
+
+</Station>
+
+<Station von="1.53" bis="1.56">
+
+### Das System
+
+<Tafel art="matrix">
+
+| Kaufmannsart {seite('1.53', '1.54')} | Norm | Eintragung {seite('1.55')} |
+|---|---|---|
+| Istkaufmann | § 1 | deklaratorisch |
+| Kannkaufmann | § 2 | konstitutiv, Rückweg S. 3 |
+| Landwirt | § 3 | konstitutiv, nur bei erforderlicher Einrichtung |
+| Fiktivkaufmann | § 5 | schützt jeden, der sich auf sie beruft |
+| Formkaufmann | § 6 | Rechtsform genügt |
+| Scheinkaufmann | keine | nur gegenüber geschütztem Dritten |
+
+</Tafel>
+
+- **Vier Fragen:** Tätigkeit, Organisation, Eintragung, Rechtsträger {seite('1.56')}
+
+</Station>
+
+<NurLesen title="Entscheidungsbaum">
+
+<Statusbaum title="Kaufmann? Sechs Fragen nacheinander" />
+
+- Die Reihenfolge der sechs Fragen ist eine eigene Herleitung aus den Folien 1.54 bis 1.56. Das Skript nennt nur die vier Prüfpunkte.
+- Was gilt, wenn ein eingetragener Landwirt keine kaufmännische Einrichtung braucht, behandelt das Skript nicht. Der Baum lässt das offen.
+- **Skript uneinheitlich:** Folie 1.54 fasst §§ 2 und 3 Abs. 2 zusammen und lässt „Einrichtung erforderlich“ weg. Nach 1.30 und 1.55 ist sie beim Landwirt Voraussetzung. Folie 1.55 schreibt zu § 5 „für und gegen jedermann“. Gemeint ist: Der Schutz greift nur, wenn sich jemand auf die Eintragung beruft.
+
+</NurLesen>
+
+<NurLesen title="Selbsttest">
+
+1. Nenne die Merkmale des Gewerbes und die Indizien für den Organisationsbedarf. (Stationen 3, 4)
+2. Bei wem wirkt die Eintragung konstitutiv, bei wem deklaratorisch? (Station 13)
+3. Wann wird der Webshop eines Hofes zum eigenen Handelsbetrieb? (Station 8)
+4. Warum verliert Anna ihre Mängelrechte, obwohl ihr Betrieb klein ist? (Stationen 9, 12)
+5. Warum ist die telefonische Bürgschaft der Geschäftsführerin nichtig? (Station 10)
+6. Worin unterscheiden sich § 5 und der Scheinkaufmann? (Station 13)
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k2" className="qmh-sec">
+
+<Auftakt>
+
+## 2 · Handelsregister
+
+<Zeitbudget min={28} />
+
+</Auftakt>
+
+<Station von="2.6" bis="2.9">
+
+### Einsicht und Funktionen
+
+<Norm p="§ 9 Abs. 1 HGB" beleg={seite('2.7')} wenn={['jeder, ohne besonderes Interesse', 'zu Informationszwecken']} dann="Einsicht in Register und Dokumente, Ausdruck (§ 9 Abs. 4)" />
+
+- Von Gerichten elektronisch geführt (§ 8) {seite('2.7')}
+- **Publizität:** jeder kann es lesen · **Beweis:** amtlicher Ausdruck † ist öffentliche Urkunde · **Kontrolle:** Gericht prüft · **Schutz:** § 15. Website und Gewerbeanmeldung belegen keine Vertretungsmacht {seite('2.8')}
+- Zeigt, **wer** die Gesellschaft ist und **wer sie vertritt**, nicht Bonität oder Umsatz {seite('2.9')}
+
+</Station>
+
+<NurLesen title="Fall: Der Großkunde">
+
+- **Fall:** Ein Großkunde will vor einem Vertrag über 280.000 € einen **Registerauszug** und einen Vertretungsnachweis. {seite('2.6')}
+- **A** Einsehen darf er das Register auch ohne Anna. **B** Website und Visitenkarte sind nur Selbstdarstellung. Ob die GmbH zahlen kann, sagt auch das Register nicht.
+
+</NurLesen>
+
+<Station von="2.10" bis="2.13">
+
+### Was steht wo?
+
+<Norm p="§ 10 Abs. 1 GmbHG" beleg={seite('2.11')} wenn={['Firma, Sitz', 'inländische Geschäftsanschrift', 'Gegenstand', 'Stammkapital', 'Tag des Gesellschaftsvertrags', 'GF und Vertretungsbefugnis']} dann="Pflichtinhalt des Registerblatts" />
+
+- **Abteilung A** (HRA): e.K., OHG, KG · **Abteilung B** (HRB): GmbH, AG, SE · eGbR: eigenes Gesellschaftsregister {seite('2.12', '2.13')}
+- **Für Lieferanten:** Nur Gesellschaftsvermögen haftet (§ 13 Abs. 2 GmbHG), Stammkapital beweist keine Solvenz {seite('2.12')}
+
+</Station>
+
+<NurLesen title="Fall: DataRack will liefern">
+
+- **Fall:** **DataRack** will der GmbH Server auf **Rechnung** liefern und sieht vorher ins Register. Dort steht Anna mit Einzelvertretungsbefugnis. {seite('2.10')}
+- **A** Dort steht, wer Schuldnerin ist und wer unterschreiben darf. **B** Ob die GmbH zahlen kann, steht dort nicht.
+
+</NurLesen>
+
+<Station von="2.14" bis="2.17">
+
+### Anmeldung und Eintragung
+
+<Norm p="§ 12 Abs. 1 HGB" beleg={seite('2.15')} wenn={['GF in vertretungsberechtigter Zahl (§ 78 GmbHG)', 'elektronisch über den Notar', 'öffentlich beglaubigte Unterschrift']} dann="Gericht prüft und trägt ein" />
+
+- **Fall:** neue Anschrift (§ 31 Abs. 1): E-Mail ans Gericht genügt nicht {seite('2.14')}. Auch die Anmeldung allein nicht, für Dritte zählt die **Eintragung** {seite('2.16')}
+- **Eintragungspflichtig:** §§ 29, 31, 53 (Prokura) · nur **eintragungsfähig:** § 2, § 25 Abs. 2 · **nicht** eintragungsfähig: § 54 (Handlungsvollmacht) {seite('2.16')}
+- Nur pflichtige Tatsachen lösen § 15 aus {seite('2.17')}
+
+</Station>
+
+<Station von="2.18" bis="2.21">
+
+### § 15 Abs. 1: Register schweigt
+
+<Norm p="§ 15 Abs. 1 HGB" beleg={seite('2.19', '2.20')} wenn={['einzutragende Tatsache, z. B. Erlöschen der Prokura (§ 53 Abs. 2)', 'nicht eingetragen und bekanntgemacht', 'Dritter: selbst unbeteiligt, im Geschäftsverkehr', 'Dritter kennt sie nicht, nur positive Kenntnis schadet']} dann="Unternehmer kann sie dem Dritten nicht entgegenhalten" />
+
+
+- **Beispiel:** Prokura widerrufen (§ 52), Löschung vergessen. An sich schwebend unwirksam (§ 177 BGB), aber Widerruf nicht entgegenhaltbar: Vertrag bindet die GmbH {seite('2.20')}
+- Fahrlässigkeit schadet nicht, Einsicht nicht nötig: Schutz ist **abstrakt**. Dritter darf sich auch auf die wahre Lage berufen {seite('2.20', '2.21')}
+
+</Station>
+
+<NurLesen title="Fall: Paula kauft weiter ein">
+
+- **Fall:** Anna widerruft **Paulas** Prokura, vergisst aber die Löschung im Register (§ 53 Abs. 2 HGB). Paula kauft bei der ahnungslosen **DataRack** für **60.000 €**. {seite('2.18')}
+- **A** und **B** Die GmbH muss zahlen. DataRack braucht das Register dafür nicht eingesehen zu haben.
+
+</NurLesen>
+
+<Station von="2.22" bis="2.25">
+
+### § 15 Abs. 2: Register richtig
+
+<Norm p="§ 15 Abs. 2 HGB" beleg={seite('2.23')} wenn={['einzutragende Tatsache', 'eingetragen und bekanntgemacht', 'Dritter']} dann="Dritter muss sie gegen sich gelten lassen" />
+
+<Schonfrist title="Paulas Prokura ist widerrufen. Löschung bekanntgemacht 1. Juni, Kauf 8. Juni oder 21. Juni" />
+
+- **Ausnahme (S. 2):** Geschäft binnen **15 Tagen** nach Bekanntmachung **und** Dritter beweist: weder Kenntnis noch Kennenmüssen {seite('2.22', '2.23')}
+- **Danach** hilft „nicht nachgesehen“ nicht mehr {seite('2.25')}: § 177 BGB. Ohne Genehmigung haftet Paula nach § 179 (Ausnahme: Vorlesung 4) {seite('2.24')}
+
+</Station>
+
+<Station von="2.26" bis="2.30">
+
+### § 15 Abs. 3: Register falsch
+
+<Norm p="§ 15 Abs. 3 HGB" beleg={seite('2.27')} wenn={['einzutragende Tatsache', 'unrichtig eingetragen † und bekanntgemacht', 'Unternehmer hat den Fehler veranlasst (ungeschrieben, h. M.)', 'Dritter kennt die Unrichtigkeit nicht']} dann="Dritter darf sich auf die Eintragung berufen" />
+
+- **Fall:** Gesamtprokura, eingetragen als Einzelprokura, Kauf 90.000 € {seite('2.26')}
+- **A Fehler in Annas Anmeldung:** bindet die GmbH, nach allen Ansichten {seite('2.28')}
+- **B Fehler nur des Gerichts:** h. M. bindet nicht (Veranlassungsprinzip), nur Amtshaftung {seite('2.29')}. Gegenansicht: bindet (Wortlaut) {seite('2.28')}
+
+<Tafel art="matrix">
+
+| § 15 {seite('2.30')} | Register | Risiko trägt | Ausnahme |
+|---|---|---|---|
+| **Abs. 1** | schweigt | Unternehmen | Dritter kannte Tatsache |
+| **Abs. 2** | spricht richtig | Dritter | 15 Tage + Beweis |
+| **Abs. 3** | spricht falsch | Unternehmen (str.: nur bei Zurechenbarkeit) | Dritter kannte Unrichtigkeit |
+
+</Tafel>
+
+</Station>
+
+<NurLesen title="Skript uneinheitlich">
+
+- **Folie 2.26 und 2.28:** Nach dem Fall wurde die Gesamtprokura richtig angemeldet und nur „versehentlich“ falsch eingetragen. Die Lösung geht dagegen von einem Fehler in Annas Anmeldung aus. Für die Antwort zählt, wer den Fehler veranlasst hat.
+- **Folie 2.23 und 2.25:** Die 15 Tage laufen einmal ab der Bekanntmachung, einmal ab der Eintragung. Die Norm auf 2.23 nennt die Bekanntmachung.
+- **Folie 2.19 und 2.20:** § 15 Abs. 1 wird mit vier und dann mit sechs Merkmalen geprüft. Inhaltlich ist es dasselbe. **Folie 2.27** schreibt „unrichtig bekanntgemacht“, das Gesetz verlangt heute eine bekanntgemachte Tatsache, die unrichtig **eingetragen** ist.
+
+</NurLesen>
+
+<NurLesen title="Selbsttest">
+
+1. Was sagt das Register über eine GmbH, was nicht? (Stationen 1, 2)
+2. Welche Tatsachen sind eintragungspflichtig, welche nur eintragungsfähig? (Station 3)
+3. Prokura widerrufen, nicht gelöscht: Wer trägt das Risiko und warum? (Station 4)
+4. Was muss der Dritte am siebten Tag nach der Löschung beweisen? (Station 5)
+5. Das Gericht trägt falsch ein. Welche zwei Ansichten gibt es? (Station 6)
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k3" className="qmh-sec">
+
+<Auftakt>
+
+## 3 · Firmenrecht
+
+<Zeitbudget min={31} />
+
+</Auftakt>
+
+<Station von="3.5" bis="3.8">
+
+### Was ist die Firma?
+
+<Norm p="§ 17 HGB" beleg={seite('3.6')} wenn={['Name des Kaufmanns', 'unter dem er Geschäfte betreibt und unterschreibt']} dann="Firma: klagt und wird unter ihr verklagt" />
+
+- **Aufbau:** Firmenkern + Rechtsformzusatz {seite('3.7')}
+- **Nicht Firma:** Unternehmen (wirtschaftliche Einheit) · Geschäftsbezeichnung, Marke (Kennzeichen für Betrieb oder Leistungen) · Domain (technische Adresse) {seite('3.7')}
+
+</Station>
+
+<NurLesen title="Fall: Drei Namen, eine Firma">
+
+- **Fall:** Anna tritt als „A-Digital“ auf, im Netz als annadigital.de, im Register steht „Anna’s Webdesign Agentur GmbH“. {seite('3.5')}
+- Nur der letzte Name ist die Firma. „A-Digital“ ist Branding und ersetzt keine Firmierung, annadigital.de ist eine technische Adresse. {seite('3.8')}
+
+</NurLesen>
+
+<Station von="3.9" bis="3.16">
+
+### Firma bilden: Unterscheidungskraft
+
+<Norm p="§ 18 Abs. 1 HGB, § 4 GmbHG" beleg={seite('3.10', '3.14')} wenn={['als Name tauglich, aussprechbar', 'Unterscheidungskraft: kein bloßer Gattungsbegriff', 'Rechtsformzusatz']} dann="eintragungsfähig, wenn auch §§ 18 Abs. 2, 30 passen" />
+
+- Personenfirma, Sachfirma, Fantasiefirma (Lumiwerk), Mischfirma {seite('3.11')}: seit 1998 ist jede Art frei {seite('3.12')}
+- „Webdesign GmbH“: nein, Branchenbegriff. „WDS GmbH“: ja, aussprechbare Buchstaben {seite('3.15')}. Individualisierender Zusatz hilft: „Weber Webdesign“ {seite('3.16')}
+- Logo und Bildzeichen sind nie Firma {seite('3.15')}
+
+</Station>
+
+<NurLesen title="Fälle 2 und 3: Namen für die GmbH">
+
+- **Fall 2:** Zur Wahl stehen Anna Weber (Personenfirma), Webdesign (Sachfirma), Lumiwerk (Fantasiefirma) und Anna Digital Studio (Mischfirma). {seite('3.9')} Alle vier Arten sind erlaubt.
+- **Fall 3:** Auch „Webdesign GmbH“ und „WDS GmbH“ werden geprüft. {seite('3.13')} Die erste scheitert an der Unterscheidungskraft, die zweite nicht.
+
+</NurLesen>
+
+<Station von="3.17" bis="3.20">
+
+### Firmenwahrheit
+
+<Norm p="§ 18 Abs. 2 HGB" beleg={seite('3.18', '3.20')} wenn={['Angabe über geschäftliche Verhältnisse', 'wesentlich für die angesprochenen Verkehrskreise', 'zur Irreführung geeignet']} dann="unzulässig; Gericht prüft nur, was ersichtlich ist (S. 2)" />
+
+- „International Group“ bei nur einem Auslandskunden und ohne Verbund: unzulässig, auch wenn eingetragen. Unterlassung (§ 37 HGB, § 5 UWG) {seite('3.19')}
+
+</Station>
+
+<NurLesen title="Fall: Anna International Group">
+
+- **Fall:** Die GmbH will „**Anna International Group** GmbH“ heißen. Sie hat keine Tochtergesellschaft und im Ausland nur einen Kunden, ein Hotel in Salzburg. {seite('3.17')}
+- **A** Der Name täuscht über Größe und Auslandsgeschäft, er ist unzulässig. **B** Auch eine Eintragung macht ihn nicht erlaubt: Betroffene und Wettbewerber können Unterlassung verlangen.
+
+</NurLesen>
+
+<Station von="3.21" bis="3.24">
+
+### Rechtsformklarheit
+
+<Norm p="§ 19 Abs. 2 HGB" beleg={seite('3.22')} wenn={[{ oder: ['OHG', 'KG'] }, 'keine natürliche Person haftet persönlich']} dann="Firma zeigt die Beschränkung: GmbH & Co. KG" />
+
+- Sonst Zusatz e.K., OHG, KG (§ 19 Abs. 1), GmbH (§ 4 GmbHG), UG (haftungsbeschränkt) (§ 5a GmbHG), AG (§ 4 AktG) {seite('3.22', '3.23')}
+- Zusatz darf im Logo fehlen, nie in Firma und Verträgen {seite('3.23')}
+
+</Station>
+
+<NurLesen title="Fall: Der Zusatz stört">
+
+- **Fall:** Im **Logo** stört Anna der Zusatz „GmbH“. Außerdem soll eine KG, deren einzige Komplementärin eine GmbH ist, „**Weber Immobilien KG**“ heißen. {seite('3.21')}
+- **A** Im Logo darf er fehlen, in Firma und Verträgen nicht. **B** Nur „KG“ ist unzulässig, es muss „GmbH & Co. KG“ heißen. Das gilt auch für eine fortgeführte Firma. {seite('3.24')}
+
+</NurLesen>
+
+<Station von="3.25" bis="3.28">
+
+### Firmenausschließlichkeit
+
+<Norm p="§ 30 Abs. 1 HGB" beleg={seite('3.26')} wenn={['neue Firma', 'am selben Ort (Gemeinde)', 'andere Firma früher eingetragen (Priorität)', 'nicht deutlich unterschieden (Gesamteindruck)']} dann="Eintragung abgelehnt" />
+
+- Plural-s oder anderer Rechtsformzusatz reicht nicht {seite('3.28')}. Andere Stadt: Register frei, Kennzeichenrecht aber **bundesweit** (§§ 5, 15 MarkenG) {seite('3.27')}
+
+</Station>
+
+<NurLesen title="Fall: Ähnliche Namen in München und Hamburg">
+
+- **Fall:** In München ist schon die „Anna Digital Studios“ eingetragen, nur das Plural-s ist anders. Als Alternative käme „Weber Digital Studio“ in Frage. So heißt in **Hamburg** schon das Fotostudio von Lars Weber. {seite('3.25')}
+- **A** In München fehlt die deutliche Unterscheidung, die Eintragung wird abgelehnt. **B** Die Alternative „Weber Digital Studio“ ist in München frei. Dass es sie in Hamburg schon gibt, hindert die Eintragung nicht. Das Kennzeichenrecht ist gesondert zu prüfen.
+
+</NurLesen>
+
+<Station von="3.29" bis="3.32">
+
+### Firmeneinheit und Zweigniederlassung
+
+- **Eine GmbH, eine Firma** {seite('3.32')}, sonst Täuschung über Haftungsmassen. Einzelkaufmann: je getrenntem Unternehmen eine. Ausweg: Bereichsname ohne Rechtsformzusatz oder Tochtergesellschaft {seite('3.31')}
+
+- **Zweigniederlassung (§ 13 HGB):** räumlich getrennt, dauerhaft, eigene Leitung; anmelden beim Gericht des Sitzes {seite('3.30')}
+
+<Norm p="§ 30 Abs. 3 HGB" beleg={seite('3.30')} wenn={['dort schon gleiche Firma eingetragen']} dann="Filiale braucht unterscheidenden Zusatz: „…, Zweigniederlassung Hamburg – Hosting“" />
+
+</Station>
+
+<NurLesen title="Fall: Zwei Namen für eine GmbH">
+
+- **Fall:** Die GmbH will im Hosting als „**Weber Hosting GmbH**“ auftreten und eröffnet ein Büro in Hamburg. Dort ist schon eine fremde „Weber Digital Studio GmbH“ eingetragen. {seite('3.29')}
+- **A** Eine zweite Firma geht nicht. **B** Die **Zweigniederlassung** führt die Firma der GmbH mit einem unterscheidenden Zusatz.
+
+</NurLesen>
+
+<Station von="3.33" bis="3.36">
+
+### Firmenöffentlichkeit
+
+<Norm p="§ 35a GmbHG" beleg={seite('3.34')} wenn={['Geschäftsbrief jeder Form, auch E-Mail', 'an bestimmten Empfänger']} dann="Rechtsform, Sitz, Registergericht, HRB-Nummer, alle GF" />
+
+- **§ 54 Abs. 3 GmbHG:** Neue Firma gilt erst ab **Eintragung** {seite('3.34')}. Angebote davor binden die GmbH trotzdem {seite('3.35')}
+- **Angaben fehlen:** Zwangsgeld (§ 79 GmbHG), Abmahnung (§ 3a UWG, str.) {seite('3.35')}. Wer die **Haftungsbeschränkung** verschweigt, riskiert persönliche Haftung, analog § 179 BGB {seite('3.36')}
+
+</Station>
+
+<NurLesen title="Fall: Der neue Name vor dem 15. März">
+
+- **Fall:** Die neue Firma wird am **15. März** eingetragen. Jonas Feldmann verschickt schon ab 2. März per E-Mail Angebote unter dem neuen Namen, ohne Pflichtangaben. {seite('3.33')}
+- **A** Das war zu früh. Vertragspartnerin der Kunden ist trotzdem Annas GmbH. **B** Die Angebote sind Geschäftsbriefe und genügen § 35a GmbHG nicht.
+
+</NurLesen>
+
+<Station von="3.37" bis="3.40">
+
+### Keine Leerübertragung
+
+<Norm p="§ 23 HGB" beleg={seite('3.38')} wenn={['Firma veräußert', 'ohne das Handelsgeschäft']} dann="unzulässig" />
+
+- Das Unternehmen muss im prägenden Kern mitgehen {seite('3.40')}; auch keine Lizenz an der Firma. Anders die Marke: übertragbar (§ 27 MarkenG), lizenzierbar (§ 30 MarkenG) {seite('3.39')}
+
+</Station>
+
+<NurLesen title="Fall: Nur der Name PixelCraft">
+
+- **Fall:** Oliver will der GmbH für **30.000 €** nur den Namen **PixelCraft** verkaufen, sein Geschäft behält er. {seite('3.37')}
+- **A** Das geht nicht, auch nicht als Lizenz. **B** Eine Marke „PixelCraft“ könnte er verkaufen oder lizenzieren. Sie gibt der GmbH aber nicht das Recht, so zu firmieren.
+
+</NurLesen>
+
+<Station von="3.41" bis="3.45">
+
+### Firmenbeständigkeit
+
+<Norm p="§ 22 Abs. 1 HGB" beleg={seite('3.42')} wenn={['bestehendes Handelsgeschäft', 'unter Lebenden erworben', 'ausdrückliche Einwilligung des Inhabers']} dann="alte Firma darf bleiben" />
+
+- Der Zusatz folgt dem neuen Inhaber: PixelCraft GmbH, nicht e.K. {seite('3.43')}
+- Ebenso bei Namensänderung (§ 21) und Gesellschafterwechsel (§ 24) {seite('3.44')}
+
+</Station>
+
+<NurLesen title="Fall: PixelCraft wird ganz verkauft">
+
+- **Fall:** Die Weber Beteiligungs GmbH, eine Tochter von Annas GmbH, kauft das ganze Geschäft PixelCraft. **Oliver** willigt ausdrücklich in die Fortführung des Namens ein. {seite('3.41')}
+- **A** Die Tochter darf den Namen weiterführen. **B** Aus „PixelCraft e.K.“ wird „PixelCraft GmbH“.
+
+</NurLesen>
+
+<NurLesen title="Firmengrundsätze im System">
+
+Alle Grundsätze stehen schon bei ihrer Station. Die Übersicht hilft beim Wiederholen. {seite('3.45')}
+
+| Grundsatz | Norm | Bedeutung |
+|---|---|---|
+| Firmenklarheit und Unterscheidungskraft | § 18 Abs. 1 HGB | als Name geeignet, unterscheidet von anderen |
+| Firmenwahrheit | § 18 Abs. 2 HGB | keine Irreführung über wesentliche Verhältnisse |
+| Rechtsformklarheit | § 19 HGB, § 4 GmbHG | Zusatz zwingend, Haftungsbeschränkung erkennbar |
+| Firmenausschließlichkeit | § 30 Abs. 1, 2 HGB | deutliche Unterscheidung am selben Ort, Priorität |
+| Firmeneinheit | ungeschrieben, § 30 Abs. 3 HGB | ein Rechtsträger, eine Firma |
+| Firmenöffentlichkeit | §§ 29, 31 HGB, §§ 35a, 54 GmbHG | Eintragung, Angaben auf Geschäftsbriefen |
+| Keine Leerübertragung | § 23 HGB | nur mit dem Handelsgeschäft |
+| Firmenbeständigkeit | §§ 21, 22, 24 HGB | Fortführung trotz Namens-, Inhaber- oder Gesellschafterwechsel |
+
+</NurLesen>
+
+<Station von="3.46" bis="3.49">
+
+### Haftung für alte Schulden
+
+<Norm p="§ 25 Abs. 1 HGB" beleg={seite('3.47')} wenn={['Handelsgeschäft unter Lebenden erworben', 'Geschäft fortgeführt, im Wesentlichen unverändert', 'Firma fortgeführt', 'Altschuld des Betriebs']} dann="Erwerber haftet für die Altschuld" />
+
+- **Ausschluss (Abs. 2)** nur, wenn **unverzüglich** eingetragen und bekanntgemacht **oder** dem Gläubiger mitgeteilt {seite('3.47')}
+- Erwerber **und** Veräußerer haften als Gesamtschuldner. Intern trägt der Veräußerer alles nur kraft Kaufvertrags (§ 426 BGB) {seite('3.48')}
+- **§ 26:** Veräußerer haftet nur, wenn die Schuld binnen fünf Jahren ab Eintragung des Erwerbers † fällig und gesichert ist (wie § 728b BGB, Vorlesung 7). Kein § 25 beim Kauf vom Insolvenzverwalter {seite('3.49')}
+
+</Station>
+
+<NurLesen title="Fall: ServerPark will Geld">
+
+- **Fall:** **ServerPark** fordert **25.000 €** aus der Zeit vor dem Verkauf. Nach § 8 des Kaufvertrags bleiben die Altschulden bei Oliver. Das ist aber weder eingetragen noch ServerPark mitgeteilt. {seite('3.46')}
+- **A** Die PixelCraft GmbH haftet. **B** Oliver haftet auch. Im Innenverhältnis muss er wegen § 8 des Kaufvertrags alles zahlen. Muttergesellschaft und Anna haften nicht (§ 13 Abs. 2 GmbHG). {seite('3.48')}
+
+</NurLesen>
+
+<Station von="3.50" bis="3.54">
+
+### Vertragspartner im Register prüfen
+
+<Norm p="Vor der Unterschrift" beleg={seite('3.53', '3.54')} wenn={['HRB-Nummer und Firma genau bezeichnet', 'Geschäftsführer, Prokura noch eingetragen', 'Firma fortgeführt? Altschulden, § 25 HGB']} dann="Register geht Visitenkarte und Briefkopf vor" />
+
+</Station>
+
+<NurLesen title="Fall: Der Registerauszug der NorthCloud">
+
+- **Fall:** Anna will am 3. November einen Hostingvertrag über **4.800 €** im Monat schließen. Auf der Visitenkarte steht Sven Kurz als Geschäftsführer, **NorthCloud** wirbt mit „seit 2015“. {seite('3.50')}
+- **Ergebnis:** heute keine Unterschrift, erst mit Hartmann. {seite('3.53')}
+
+| Auszug {seite('3.51')} | Angebot und Auftritt | Folge {seite('3.52')} |
+|---|---|---|
+| AG München, **HRB 287415** | beides fehlt im Angebot | § 35a GmbHG; Partner genau bezeichnen |
+| **25.000 €** Stammkapital | – | nur das Gesellschaftsvermögen haftet, Bonität prüfen |
+| Geschäftsführer Sven abberufen am **06.10.2026**, Hartmann bestellt | Sven will am 3.11. unterschreiben | § 15 Abs. 2 HGB: Mehr als 15 Tage sind vorbei, das gilt gegen Anna |
+| Prokura Tobias Maier **Erloschen** 25.09. | Tobias Maier zeichnet das Angebot am 20.10. mit „ppa.“ | § 177 Abs. 1 BGB, schwebend unwirksam |
+| e.K. erworben, Firma fortgeführt, kein Ausschluss | „seit 2015“ | § 25 HGB: Altschulden |
+
+</NurLesen>
+
+<NurLesen title="Ergänzungen und Hinweise">
+
+- **Freihaltebedürfnis:** Folie 3.15 nennt es als drittes Merkmal. Die Norm auf 3.14 kennt nur zwei, dort steckt der Branchenbegriff schon in der Unterscheidungskraft. Am Ergebnis ändert das nichts. Auch „@“ ist nach 3.15 nur zulässig, wenn es als Wort gesprochen wird.
+- **Einzelkaufmann:** Er darf für jedes getrennte Unternehmen eine eigene Firma führen, die GmbH hat immer genau eine (Folie 3.31).
+- **Zusatz in Hamburg:** Bloßes „Zweigniederlassung Hamburg“ ist zweifelhaft, weil beide Firmen in Hamburg auftreten (Folie 3.31).
+
+</NurLesen>
+
+<NurLesen title="Selbsttest">
+
+1. Worin unterscheiden sich Firma, Unternehmen, Marke und Domain? (Station 1)
+2. Prüfe „Webdesign GmbH“ und „International Group GmbH“. (Stationen 3, 4)
+3. Schützt § 30 HGB vor einer gleichen Firma in einer anderen Stadt? (Station 6)
+4. Ab wann gilt eine geänderte Firma, was gehört auf den Geschäftsbrief? (Station 8)
+5. Wer haftet ServerPark, und wie hätte man die Haftung ausgeschlossen? (Station 11)
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k4" className="qmh-sec">
+
+<Auftakt>
+
+## 4 · Prokura und Handlungsvollmacht
+
+<Zeitbudget min={36} />
+
+</Auftakt>
+
+<Station von="4.6" bis="4.9">
+
+### Prokura erteilen
+
+<Norm p="§ 48 Abs. 1 HGB" beleg={seite('4.7', '4.8')} wenn={['vom Inhaber (Kaufmann) oder seinem gesetzlichen Vertreter', 'ausdrückliche Erklärung', 'an natürliche Person, nicht Organ']} dann="Prokura; sie und ihre Art anmelden (§ 53), aber nur deklaratorisch" />
+
+- Fehlender Gesellschafterbeschluss (§ 46 Nr. 7 GmbHG) betrifft nur das Innenverhältnis {seite('4.8')}. Nur geduldet: keine Prokura, aber Duldungsvollmacht im Umfang des gesetzten Scheins {seite('4.9')}
+- **Außen = Können** (Vertretungsmacht), **innen = Dürfen** (Arbeitsvertrag) {seite('4.8')}
+
+</Station>
+
+<NurLesen title="Fall: Ab morgen hast du Prokura">
+
+- **Fall:** Anna sagt zu Bernd: „**Ab morgen** hast du Prokura.“ **Carla** tritt seit Monaten wie eine Prokuristin auf, Anna weiß das und lässt es zu. {seite('4.6')}
+- **A** Bernd ist Prokurist, schon vor der Eintragung. **B** Carla ist es nicht, weil die ausdrückliche Erklärung fehlt. Die GmbH muss sich ihr Auftreten aber zurechnen lassen.
+
+</NurLesen>
+
+<Station von="4.10" bis="4.13">
+
+### Gesamtprokura, § 48 Abs. 2 HGB
+
+- **Einzel:** allein · **Gesamt:** nur gemeinschaftlich · **halbseitig:** A allein, B nur mit A · **gemischt:** Prokurist nur mit Geschäftsführer (GF) {seite('4.11', '4.12')}
+
+<Norm p="Gesamtprokurist handelt allein" beleg={seite('4.11', '4.12')} wenn={['ohne Vertretungsmacht']} dann="schwebend unwirksam (§ 177 Abs. 1 BGB), bis anderer Gesamtprokurist oder GF genehmigt" />
+
+- Genehmigt niemand, haftet er nach § 179 BGB, außer der Partner kannte den Mangel oder musste ihn kennen † {seite('4.12')}. Der einzige Geschäftsführer darf nicht an den Prokuristen gebunden sein {seite('4.13')}
+
+</Station>
+
+<NurLesen title="Fall: Lizenz für 60.000 €">
+
+- **Fall:** Bernd und Carla haben Gesamtprokura, eingetragen. Bernd unterschreibt allein eine Lizenz der **SoftLab** über **60.000 €**. {seite('4.10')}
+- **A** Der Vertrag ist schwebend unwirksam, bis Carla oder Anna genehmigt. SoftLab konnte die Gesamtprokura im Register sehen (§ 15 Abs. 2 HGB). **B** Ein Prokurist darf an den Geschäftsführer gebunden werden, der einzige Geschäftsführer aber nicht an ihn.
+
+</NurLesen>
+
+<Station von="4.14" bis="4.17">
+
+### Umfang der Prokura
+
+<Norm p="§ 49 Abs. 1 HGB" beleg={seite('4.15')} wenn={['alle Geschäfte, gerichtlich und außergerichtlich', 'Betrieb irgendeines Handelsgewerbes']} dann="gedeckt, auch Ungewöhnliches, Darlehen, Prozesse" />
+
+- Auch branchenfremde Geschäfte {seite('4.16', '4.17')}
+- **Nicht gedeckt:** Privatgeschäfte, Grundlagengeschäfte, Grundstücke nach Abs. 2 {seite('4.16')}
+
+</Station>
+
+<NurLesen title="Fall: 3D-Drucker und Kredit">
+
+- **Fall:** Bernd und Carla kaufen gemeinsam für die Digitalagentur ein 3D-Drucksystem für **120.000 €** und nehmen gemeinsam eine Kreditlinie über **250.000 €** auf. {seite('4.14')}
+- **A** und **B** Beides bindet die GmbH. Ein 3D-Drucker passt zu irgendeinem Handelsgewerbe, und Darlehen sind bei der Prokura gedeckt. Eine Handlungsvollmacht würde dafür nicht reichen (§ 54 Abs. 2 HGB).
+
+</NurLesen>
+
+<Station von="4.18" bis="4.21">
+
+### Grundstücke
+
+<Norm p="§ 49 Abs. 2 HGB" beleg={seite('4.19')} wenn={[{ oder: ['Veräußerung', 'Belastung'] }, 'ohne besondere Befugnis']} dann="nicht gedeckt, § 177 BGB" />
+
+- Erwerb ist stets gedeckt. Grundschuld nur zur Finanzierung des Kaufpreises: **umstritten** {seite('4.20')}
+- Inhaber kann genehmigen. Grundstücksermächtigung ist eintragungsfähig {seite('4.21')}
+
+</Station>
+
+<NurLesen title="Fall: Loft, Grundschuld, Lagerhalle">
+
+- **Fall:** Bernd und Carla handeln gemeinsam als Gesamtprokuristen: Sie kaufen für die GmbH ein **Loft**, bestellen daran eine **Grundschuld** und verkaufen eine **Lagerhalle**. Eine besondere Befugnis für Grundstücke haben sie nicht. {seite('4.18')}
+- **A** Der Kauf des Lofts bindet die GmbH. **B** Grundschuld und Verkauf der Halle sind von der Prokura nicht gedeckt. Ob die Grundschuld ausnahmsweise erlaubt ist, weil sie den Kaufpreis sichert, ist umstritten.
+
+</NurLesen>
+
+<Station von="4.22" bis="4.25">
+
+### Interne Grenzen und Missbrauch
+
+<Norm p="§ 50 Abs. 1 HGB" beleg={seite('4.23')} wenn={['interne Grenze (Betrag, Weisung)']} dann="nach außen unwirksam: Vertrag bindet" />
+
+- **Ausnahme Kollusion:** Prokurist und Dritter wirken bewusst zum Nachteil des Vertretenen zusammen: Vertrag nichtig (§ 138 Abs. 1 BGB) {seite('4.23')}
+- **Ausnahme Evidenz:** Überschreitung ist für den Dritten offensichtlich: keine Bindung (§ 242, §§ 177 ff. BGB analog) {seite('4.24')}
+
+
+- **Innen:** Schadensersatz (§ 280 BGB), Abmahnung, Widerruf {seite('4.24')}
+
+</Station>
+
+<NurLesen title="Fall: Verträge mit L und M">
+
+- **Fall:** Intern gilt eine Grenze von **50.000 €**. Bernd und Carla kaufen gemeinsam beim ahnungslosen Lieferanten L für **120.000 €** und bestellen gemeinsam bei M für 90.000 €. Ms Vertriebsleiter ist Carlas **Schwager**. Er und Carla kennen Annas Nein und umgehen es bewusst. {seite('4.22')}
+- **A** Der Vertrag mit L bindet die GmbH: Der Prokurist kann mehr, als er darf. {seite('4.25')} **B** Der Vertrag mit M ist nichtig, weil Carla und der Vertriebsleiter bewusst zum Nachteil der GmbH zusammenwirken.
+
+</NurLesen>
+
+<Station von="4.26" bis="4.33">
+
+### Was nie gedeckt ist, Filialprokura
+
+- **Grundlagengeschäft:** Organisation des Unternehmens, z. B. Firma, Satzung (§§ 53, 78 GmbHG) · **Prinzipalgeschäft:** dem Inhaber vorbehalten, z. B. Jahresabschluss (§ 245 HGB), Prokura erteilen (§ 48) {seite('4.27', '4.28')}
+
+- **Insichgeschäft (§ 181 BGB),** Vertreter auf beiden Seiten: schwebend unwirksam, außer gestattet oder bloße Erfüllung {seite('4.27')}
+
+- Insolvenzantrag für die GmbH: Organmitglieder, nicht der Prokurist (§ 15 Abs. 1 InsO). Handlungsvollmacht erteilen: ja {seite('4.28')}
+
+<Norm p="§ 50 Abs. 3 HGB Filialprokura" beleg={seite('4.31', '4.33')} wenn={['auf eine Niederlassung beschränkt', 'verschiedene Firmen, Zusatz genügt']} dann="Grenze wirkt auch nach außen" />
+
+<Filialgabel title={<>Danas Prokura nur für Hamburg: Büroflächen, Rechner für München {seite('4.30', '4.32')}</>} />
+
+</Station>
+
+<NurLesen title="Fall: Bernds Wochenende">
+
+- **Fall:** Anna ist ein **Wochenende** nicht erreichbar. Bernd hat jetzt Einzelprokura und will Firma und Satzung ändern, den Jahresabschluss unterschreiben, Prokura und Handlungsvollmacht erteilen, seinen eigenen Wagen an die GmbH verkaufen und Insolvenzantrag stellen. {seite('4.26')}
+- Erlaubt ist ihm davon nur, eine Handlungsvollmacht zu erteilen. Das Unternehmen umzubauen ist Chefsache. {seite('4.29')} Der Wagenverkauf ist ein Insichgeschäft und hängt von Annas Genehmigung ab.
+
+</NurLesen>
+
+<NurLesen title="Station 7: Dana in Hamburg">
+
+- **Fall:** Die Filiale heißt „Weber Digital Studio GmbH, Zweigniederlassung Hamburg – Hosting“. Dana mietet dort Büroflächen von der HafenCity Büro GmbH und kauft Rechner für die Münchner Zentrale. {seite('4.30')}
+- **A** Nur wegen des Zusatzes greift die Beschränkung nach außen: Die Büroflächen sind gedeckt, die Rechner nicht (§ 177 BGB, gegebenenfalls § 179). **B** Ohne Zusatz ist die Beschränkung unwirksam, beide Verträge binden. {seite('4.32')}
+
+</NurLesen>
+
+<Station von="4.34" bis="4.37">
+
+### Zeichnung
+
+<Norm p="§ 51 HGB" beleg={seite('4.35')} wenn={['Firma', 'Name', 'ppa.']} dann="nur Ordnungsvorschrift, Verstoß schadet nicht" />
+
+- **§ 164 BGB entscheidet:** im Namen des Vertretenen, mit Vertretungsmacht {seite('4.35')}. Unternehmensbezug erkennbar: im Zweifel wird der Unternehmensträger Partner, sonst Eigengeschäft {seite('4.36')}
+
+</Station>
+
+<NurLesen title="Station 8: Drei Unterschriften">
+
+- **Fall:** (1) Briefbogen mit „ppa.“ (2) Briefbogen, nur „Bernd Berger, Prokurist“ (3) private E-Mail über 8.000 €, nur „Bernd“. {seite('4.34')}
+- **A** Bei 1 und 2 wird die GmbH Vertragspartnerin, bei 2 aus den Umständen (§ 164 Abs. 1 S. 2 BGB). **B** Bei 3 ist kein Bezug zur GmbH erkennbar: Dann **haftet der Prokurist selbst**. {seite('4.37')}
+
+</NurLesen>
+
+<Station von="4.38" bis="4.41">
+
+### Prokura endet
+
+<Norm p="§ 52 HGB" beleg={seite('4.39', '4.41')} wenn={['Widerruf: jederzeit, formfrei']} dann="Prokura erlischt sofort; Löschung anmelden (§ 53 Abs. 2). Schutz Dritter: § 15 Abs. 1 und 2" />
+
+- **Endet auch:** Arbeitsvertrag endet (§ 168 BGB), Prokurist verzichtet oder stirbt, Insolvenzverfahren des Inhabers eröffnet † (§ 117 InsO) {seite('4.40')}
+- **Bleibt:** Tod des Inhabers, **kein Erlöschen** (§ 52 Abs. 3). Übertragung ausgeschlossen, keine Unterprokura {seite('4.39', '4.40')}
+
+</Station>
+
+<NurLesen title="Fall: Widerruf am Montag">
+
+- **Fall:** Anna widerruft Carlas Prokura am Montag, die Löschung ist noch nicht eingetragen. Am Dienstag schließt Carla einen Vertrag mit der **Service-IT** GmbH. Den **Widerruf** kennt dort niemand. {seite('4.38')}
+- **A** Der Vertrag bindet die GmbH nach § 15 Abs. 1 HGB, obwohl die Prokura schon erloschen ist. **B** Annas Tod würde Bernds Prokura nicht beenden. Weitergeben kann er sie nicht.
+
+</NurLesen>
+
+<Station von="4.42" bis="4.46">
+
+### Handlungsvollmacht
+
+- **Generalhandlungsvollmacht** (ganzer Betrieb), **Arthandlungsvollmacht** (bestimmte Art), **Spezialhandlungsvollmacht** (einzelnes Geschäft). Maßstab: derartiges Handelsgewerbe, § 54 Abs. 1 {seite('4.43', '4.44')}
+
+<Tafel art="gegenueber">
+
+| {seite('4.46')} | Prokura, §§ 48 ff. | Handlungsvollmacht, §§ 54 ff. |
+|---|---|---|
+| **Erteilung** | nur Inhaber oder gesetzlicher Vertreter, ausdrücklich | auch Prokurist oder befugter Handlungsbevollmächtigter; formfrei, stillschweigend |
+| **Register** | anzumelden | nicht eintragungsfähig |
+| **Umfang** | irgendein Handelsgewerbe | **gewöhnliche** Geschäfte eines derartigen |
+| **Besondere Befugnis** | Grundstücke veräußern, belasten | zusätzlich Darlehen, Wechsel, Prozesse |
+| **Interne Grenze** | außen unwirksam | wirkt, wenn Dritter sie kannte oder kennen musste |
+| **Zeichnung** | ppa. | üblich i.V., nie ppa. (§ 57); „i.A.“ schadet nicht {seite('4.45')} |
+
+</Tafel>
+
+
+</Station>
+
+<NurLesen title="Fall: Eva, Tom und Fiona">
+
+- **Fall:** **Eva** hat Generalhandlungsvollmacht, intern bis 20.000 €. Sie kauft einen Kopierer für 15.000 €, Software für 25.000 € und nimmt ein Darlehen über 30.000 € auf. **Tom** darf Standard-Hardware einkaufen und bestellt einen Serverschrank für 80.000 €. **Fiona** hat eine Vollmacht für ein einzelnes Geschäft und zeichnet „i.A.“. {seite('4.42')}
+- **A** Kopierer und Software binden: Die interne Grenze war dem Verkäufer unbekannt (§ 54 Abs. 3). Das Darlehen bindet nicht (Abs. 2). **B** Toms Serverschrank für **80.000 €** liegt außerhalb seiner Art von Geschäften. Fionas Vertrag bindet, „i.A.“ ist nur eine Frage der Auslegung. {seite('4.44')}
+
+</NurLesen>
+
+<Station von="4.47" bis="4.50">
+
+### Außendienst
+
+<Norm p="§ 55 HGB Abschlussvertreter" beleg={seite('4.48')} wenn={['Handelsvertreter oder Außendienst mit Abschlussvollmacht', 'außerhalb des Betriebs']} dann="abschließen und Mängelanzeige annehmen ja; keine Vertragsänderung; kassieren nur mit Inkassovollmacht" />
+
+</Station>
+
+<NurLesen title="Fall: Max im Außendienst">
+
+- **Fall Max:** Er stimmt nachträglich **60 statt** 14 Tagen Zahlungsziel zu, nimmt **2.000 €** bar an und hört sich eine Mängelrüge an. {seite('4.47')}
+- **A** Zahlungsziel und Barzahlung wirken nicht gegen die GmbH
+- **B** Die Rüge ist **zugegangen**, denn Max gilt als **empfangsermächtigt**. {seite('4.49')}
+- Kassieren darf er nur mit **Inkassovollmacht**, Rügen darf er immer annehmen. {seite('4.50')}
+
+</NurLesen>
+
+<Station von="4.51" bis="4.58">
+
+### Laden
+
+<Norm p="§ 56 HGB Laden" beleg={seite('4.52')} wenn={['Laden oder offenes Warenlager', 'mit Wissen und Wollen des Inhabers tätig', 'Verkäufe, Empfangnahmen', 'gewöhnlich']} dann="gilt als ermächtigt; Ankauf nie" />
+
+- Unüblicher Rabatt (15 % statt 3 %): nicht gewöhnlich, § 177 BGB. Kauf ohne Rabatt gültig? Auslegung (§ 139 BGB). § 56 gilt nicht im Onlineshop {seite('4.53')}
+
+</Station>
+
+<NurLesen title="Fall: Samstag im Laden">
+
+- **Fall Laden:** Lea verkauft und kassiert, Tim gibt **15 %** Rabatt statt höchstens 3 %, Paul kauft ein gebrauchtes Notebook für **400 €** an. {seite('4.51')}
+- **A** Leas Verkauf bindet, Tims Rabatt nicht. Ob der Kauf ohne Rabatt gilt, ist Auslegungssache (§ 139 BGB)
+- **B** Pauls Ankauf bindet nicht. {seite('4.53')}
+- **Einkaufen** für den Inhaber darf der Ladenangestellte nicht. {seite('4.54')}
+
+</NurLesen>
+
+<NurLesen title="Fall: Der Bankkredit">
+
+- **Fall:** Die Bank gibt **500.000 €** für das Münchner Loft und verlangt eine Grundschuld. Wer darf unterschreiben? {seite('4.55')}
+- Das Darlehen kann Bernd als Einzelprokurist allein aufnehmen. Die Grundschuld bestellt Anna, oder Bernd mit besonderer Ermächtigung. {seite('4.57')}
+- Immer erst die Stufe bestimmen (Organ, Prokura, Handlungsvollmacht, Außendienst, Laden), dann ihre Grenze prüfen. {seite('4.58')}
+
+| Person {seite('4.56', '4.57')} | Darlehen | Grundschuld |
+|---|---|---|
+| Geschäftsführer, § 35 Abs. 1 GmbHG: unbeschränkte Vertretung | ja | ja |
+| Einzelprokurist | ja | nein ohne besondere Befugnis, § 49 Abs. 2 |
+| Filialprokuristin Hamburg (§ 50 Abs. 3) | nein, Münchner Geschäft | nein |
+| Generalhandlungsvollmacht | nein, § 54 Abs. 2 | nein |
+| Abschlussvertreter, Laden | nein | nein |
+
+</NurLesen>
+
+<NurLesen title="Skript uneinheitlich">
+
+- **Folie 4.38:** Anna widerruft dort Carlas „Einzelprokura“. Carla hatte nach 4.10 aber nur Gesamtprokura, eine Umstellung wird nicht erzählt. Folie 4.38 ist als eigener Fall mit Einzelprokura zu lesen. Stünde noch Gesamtprokura im Register, trüge es Carlas Alleinabschluss nicht. Bei Bernd nennt Folie 4.26 den Wechsel zur Einzelprokura ausdrücklich.
+- **Folie 4.58** ordnet die Vertretungsmacht als Pyramide: Organ, Prokura, Handlungsvollmacht, Abschlussvertreter, Ladenangestellte. {seite('4.58')}
+
+</NurLesen>
+
+<NurLesen title="Selbsttest">
+
+1. Wer kann Prokura erteilen, und wann ist sie wirksam? (Station 1)
+2. Loft kaufen, Grundschuld bestellen, Halle verkaufen: Was deckt die Prokura? (Station 4)
+3. Wann schützt § 50 Abs. 1 den Dritten nicht? (Station 5)
+4. Welche Geschäfte sind dem Prokuristen immer verschlossen? (Station 6)
+5. Nenne fünf Unterschiede zwischen Prokura und Handlungsvollmacht. (Station 10)
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k5" className="qmh-sec">
+
+<Auftakt>
+
+## 5 · Handelsvertreter
+
+<Zeitbudget min={39} />
+
+</Auftakt>
+
+<Station von="5.6" bis="5.9">
+
+### Handelsvertreter oder Angestellter?
+
+<Norm p="§ 84 Abs. 1 HGB" beleg={seite('5.7')} wenn={['selbständiger Gewerbetreibender', 'ständig betraut', 'für anderen Unternehmer', 'vermitteln oder abschließen']} dann="Handelsvertreter; nicht selbständig: gilt als Angestellter (Abs. 2)" />
+
+- **Selbständig:** Tätigkeit und Arbeitszeit im Wesentlichen frei. Gesamtschau: gelebte Praxis, nicht Überschrift {seite('5.8', '5.9')}
+- **Angestellt:** feste Zeiten, Urlaubsplan, Fixgehalt. Folge: Arbeitsrecht, Sozialversicherung, kein § 89b {seite('5.8')}
+
+</Station>
+
+<NurLesen title="Fall: Max und Nina">
+
+- **Fall:** **Max** hat ein eigenes Büro in Rosenheim, mehrere Auftraggeber und bekommt nur Provision. **Nina** arbeitet von 9 bis 17 Uhr nach Urlaubsplan für fix **3.800 €**. {seite('5.6')}
+- **A** Max ist Handelsvertreter. **B** Nina ist Angestellte, auch wenn ihr Vertrag anders überschrieben ist.
+
+</NurLesen>
+
+<Station von="5.10" bis="5.13">
+
+### Vermitteln oder abschließen
+
+- **Vermittlungsvertreter** führt Kunden zu, **Abschlussvertreter** schließt mit Vollmacht im Namen des Unternehmers ab {seite('5.12')}
+
+<Norm p="§ 91a Abs. 1 HGB" beleg={seite('5.11')} wenn={['Vermittler schließt ohne Vollmacht im Namen des Unternehmers ab', 'Dritter gutgläubig', 'Unternehmer hat nach Benachrichtigung nicht unverzüglich abgelehnt, und zwar gegenüber dem Dritten']} dann="Geschäft gilt als genehmigt; bis dahin schwebend (§ 177 BGB)" />
+
+- Auch Kleingewerbe (§ 84 Abs. 4) {seite('5.11')}; eine Saison genügt bei unbestimmter Zahl von Geschäften {seite('5.13')}
+
+</Station>
+
+<NurLesen title="Fall: Lukas und die Wiesn-Wirte">
+
+- **Fall:** **Lukas** gewinnt von Mai bis Oktober Wirte für die GmbH, **10 %** Provision je Abschluss. Er betreibt ein kleines, nicht eingetragenes Gewerbe und darf nichts unterschreiben. {seite('5.10')}
+- **A** Er ist Handelsvertreter. **B** Er ist Vermittlungsvertreter. Unterschreibt er trotzdem, ist der Vertrag schwebend unwirksam, bis die GmbH genehmigt oder nach Benachrichtigung schweigt.
+
+</NurLesen>
+
+<Station von="5.14" bis="5.21">
+
+### Pflichten des Handelsvertreters
+
+- Vertrag **formfrei**; jeder Teil kann unterzeichnete Urkunde verlangen, nicht ausschließbar (§ 85) {seite('5.15')}. Form nur für Delkredere und Wettbewerbsabrede {seite('5.16')}
+
+<Norm p="§ 86 Abs. 1, 2 HGB" beleg={<>{seite('5.15', '5.16')} {seite('5.19')}</>} wenn={[{ oder: ['Bemühenspflicht verletzt', 'Interessen verletzt (kein Wettbewerb während des Vertrags)', 'erforderliche Nachrichten, jede Vermittlung, jeden Abschluss nicht unverzüglich gemeldet'] }]} dann="Unterlassung, Abmahnung, § 280 BGB" />
+
+- Mehrfirmenvertreter ist zulässig, bis die Firmen konkurrieren; dann auch Auskunft, notfalls § 89a {seite('5.20')}. Verbot gilt auch ohne ausdrückliche Vereinbarung {seite('5.21')}
+
+</Station>
+
+<NurLesen title="Fall: CloudNext zahlt mehr">
+
+- **Fall:** Max vertritt auch die **CloudNext** GmbH, eine Konkurrentin. Für preisbewusste Kunden empfiehlt er deren Paket, denn er bekommt 12 statt 8 % Provision. {seite('5.18')}
+- Das verletzt seine Pflicht, die Interessen der GmbH zu wahren. Anna kann Unterlassung, Auskunft und Schadensersatz verlangen. Sie mahnt ab und kann danach fristlos kündigen.
+
+</NurLesen>
+
+<NurLesen title="Fall: Handschlag und Funkstille">
+
+- **Fall:** Max und Anna einigen sich bei einem **Abendessen**. Drei Monate lang berichtet Max nichts, von **zwei Abschlüssen** erfährt die GmbH erst durch die Kunden. {seite('5.14')}
+- **A** Der Vertrag ist ohne Unterschrift wirksam, Max kann aber eine unterzeichnete Urkunde verlangen. **B** Ja, jeden Abschluss musste er unverzüglich melden. Selbständig heißt nur frei im Wie, nicht frei von Pflichten. {seite('5.17')}
+
+</NurLesen>
+
+<Station von="5.22" bis="5.25">
+
+### Bonität und Delkredere
+
+- **Grundsatz:** Das Ausfallrisiko trägt der Unternehmer. Vertreter muss aber die Bonität neuer Kunden mit Kaufmannssorgfalt prüfen (§ 86 Abs. 1, 3), sonst § 280 BGB {seite('5.23', '5.24')}
+
+<Norm p="§ 86b Abs. 1 HGB Delkredere" beleg={seite('5.23', '5.25')} wenn={['Vertreter steht für Kunden ein', { oder: ['bestimmtes Geschäft', 'bestimmte Dritte'] }, 'Schriftform, sonst nichtig']} dann="Vertreter haftet; Delkredereprovision, nicht vorab ausgeschlossen" />
+
+
+</Station>
+
+<NurLesen title="Fall: Bella zahlt nicht">
+
+- **Fall:** Die neue Kundin **Bella** zahlt **18.000 €** nicht. Die Creditreform warnte schon bei Vertragsschluss vor ihr, doch Max holte keine Auskunft ein. Am Telefon sagte er für zwei Prozent extra zu, für Bella und zwei weitere Neukunden einzustehen. {seite('5.22')}
+- **A** Eine Garantie schuldet Max nicht, wohl aber Schadensersatz, weil er die Bonität nicht sorgfältig geprüft hat. Ein Mitverschulden der GmbH mindert ihn (§ 254 BGB). **B** Die Zusage am Telefon ist nichtig (§ 86b HGB, § 125 BGB). {seite('5.24')}
+
+</NurLesen>
+
+<Station von="5.26" bis="5.29">
+
+### Pflichten des Unternehmers
+
+<Norm p="§ 86a HGB" beleg={seite('5.27')} wenn={[{ oder: ['nötige Unterlagen vorenthalten (Muster, Preislisten, AGB)', 'Annahme oder Ablehnung nicht unverzüglich mitgeteilt', 'erheblich geringerer Umfang möglicher Geschäfte nicht unverzüglich gemeldet'] }]} dann="Unternehmer verletzt seine Pflicht: Schadensersatz nach § 280 BGB" />
+
+- **Ablehnen selbst ist erlaubt:** unternehmerische Freiheit {seite('5.28')}, nur nicht willkürlich {seite('5.29')}
+- Abrechnung monatlich, höchstens vierteljährlich, Buchauszug (§ 87c). Bezirksprovision bei zugewiesenem Bezirk (§ 87 Abs. 2) {seite('5.28')}
+
+</Station>
+
+<NurLesen title="Fall: Max beschwert sich">
+
+- **Fall:** Neue Preislisten kamen nicht, das ausgebuchte Hosting wurde nicht gemeldet, drei **Großprojekte** wurden abgelehnt und das erst nach **sechs Wochen** mitgeteilt. {seite('5.26')}
+- **A** Preislisten und Auslastung: beides Pflichtverletzungen. **B** Die Ablehnung war erlaubt, die Mitteilung kam zu spät.
+
+</NurLesen>
+
+<Station von="5.30" bis="5.33">
+
+### Provision
+
+<Norm p="§ 87 Abs. 1 HGB" beleg={seite('5.31', '5.33')} wenn={['Geschäft während der Laufzeit', { oder: ['auf seine Tätigkeit zurückzuführen (mitursächlich)', 'Folgegeschäft gleicher Art mit geworbenem Kunden'] }]} dann="Provision dem Grunde nach; ohne Abrede üblicher Satz (§ 87b)" />
+
+- **§ 87a:** Anspruch entsteht mit Ausführung durch den Unternehmer. Er entfällt, wenn die Nichtleistung des Kunden feststeht {seite('5.31', '5.32')}
+
+</Station>
+
+<NurLesen title="Fall: Sonne, Huber und Bella">
+
+- **Fall:** Max bekommt **8 %**. **Sonne** bestellt für 9.000 €. Huber, von Max geworben, bestellt **online** für 6.000 € nach. **Bella** ist beliefert, hat aber nicht gezahlt. Laut Inkassobüro ist dort nichts mehr zu holen. {seite('5.30')}
+- **A** Sonne bringt 720 €, Huber 480 €, zusammen **1.200 €**. **B** Für Bella entfällt die Provision, weil feststeht, dass sie nicht leistet. {seite('5.32')}
+
+</NurLesen>
+
+<Station von="5.34" bis="5.37">
+
+### Kündigung
+
+- **Ordentlich, § 89** (unbestimmte Zeit {seite('5.35')}): 1. Jahr 1, 2. Jahr 2, 3. bis 5. Jahr 3, danach 6 Monate, zum Monatsende. Verlängerung erlaubt †, für den Unternehmer nie kürzer {seite('5.36')}
+
+<Norm p="§ 89a HGB fristlos" beleg={seite('5.35', '5.37')} wenn={['wichtiger Grund: Fortsetzung unzumutbar', 'bei Pflichtverletzung in der Regel Abmahnung']} dann="sofortiges Ende, unabdingbar; wer den Grund zu vertreten hat, zahlt Schadensersatz (§ 89a Abs. 2)" />
+
+
+
+</Station>
+
+<NurLesen title="Fall: Anna kündigt Max">
+
+- **Fall:** Max arbeitet trotz **Abmahnung** weiter für die Konkurrenz. Anna kündigt am **15. September** im dritten Vertragsjahr. {seite('5.34')}
+- **A** Die fristlose Kündigung ist wirksam. **B** Ordentlich gekündigt wären es drei Monate, also bis 15. Dezember. Das Ende fällt dann auf den Monatsschluss, den 31. Dezember (31.12.). {seite('5.36')}
+
+</NurLesen>
+
+<Station von="5.38" bis="5.41">
+
+### Ausgleichsanspruch
+
+<Norm p="§ 89b HGB" beleg={seite('5.39')} wenn={['Vertrag beendet', 'Unternehmer hat danach erhebliche Vorteile aus Kunden, die der Vertreter neu geworben hat', 'Billigkeit, v. a. entgehende Provisionen', 'kein Ausschluss (Abs. 3)', 'binnen eines Jahres nach Vertragsende geltend gemacht']} dann="Ausgleich, höchstens Jahresprovision im Schnitt der letzten fünf Jahre, bei kürzerem Vertrag der Laufzeit †" />
+
+- **Ausschluss 1:** Unternehmer kündigt aus wichtigem Grund wegen schuldhaften Verhaltens (Abs. 3 Nr. 2) {seite('5.39')}
+- **Ausschluss 2:** Eigenkündigung ohne Anlass des Unternehmers {seite('5.41')}
+- Vorab nicht ausschließbar (Abs. 4). **Rechnung:** (30.000 + 36.000 + 42.000) : 3 = höchstens 36.000 € {seite('5.40')}
+
+</Station>
+
+<NurLesen title="Fall: Max verlangt Ausgleich">
+
+- **Fall:** Max hat **60** neue Kunden gebracht und verlangt **40.000 €**. Im Vertrag steht „kein Ausgleich“. Variante für B: Die GmbH kündigt ordentlich, weil sie auf einen Onlineshop umstellt. {seite('5.38')}
+- Die Klausel ist unwirksam. **A** Nach der fristlosen Kündigung wegen der Konkurrenztätigkeit bekommt Max trotzdem nichts. **B** Bei ordentlicher Kündigung bekäme er höchstens 36.000 €, und die Konkurrenztätigkeit drückt den Betrag bei der Billigkeit.
+
+</NurLesen>
+
+<Station von="5.42" bis="5.45">
+
+### Nach Vertragsende
+
+- Konkurrieren erlaubt {seite('5.45')}. **Geheimnisse** aus der Tätigkeit (wertvoll, geschützt, nicht offenkundig) weiter nicht entgegen der Berufsauffassung eines ordentlichen Kaufmanns nutzen oder mitteilen (§ 90) {seite('5.43')}
+
+<Norm p="§ 90a Abs. 1 HGB Wettbewerbsabrede" beleg={seite('5.43', '5.44')} wenn={['Schriftform, vom Unternehmer unterzeichnete Urkunde ausgehändigt', 'nur bisherige Produkte, bisheriger Bezirk oder Kundenkreis †']} dann="bindet höchstens zwei Jahre ab Vertragsende; angemessene Entschädigung zwingend" />
+
+
+<Norm p="§ 90a Abs. 3 HGB Lossagung" beleg={seite('5.43')} wenn={['Kündigung aus wichtigem Grund wegen Verschuldens des anderen', 'Kündigender erklärt sie schriftlich binnen eines Monats nach Kündigung']} dann="Abrede entfällt" />
+
+</Station>
+
+<NurLesen title="Fall: Kundenliste und drei Jahre Verbot">
+
+- **Fall:** Max nutzt nach der fristlosen Kündigung eine exportierte **Kundenliste**. Die Abrede verbietet ihm **drei Jahre** lang Konkurrenz, ohne Entschädigung. Anna hat die Urkunde unterschrieben und Max hat sie erhalten. {seite('5.42')}
+- **A** Die Liste zu nutzen ist verboten (§ 90 HGB, GeschGehG). **B** Kündigung am 15.9., also kann sich die GmbH schriftlich bis 15.10. lossagen. An § 90 bleibt Max auch dann gebunden.
+
+</NurLesen>
+
+<Station von="5.46" bis="5.50">
+
+### Absatzmittler im Vergleich
+
+<Tafel art="matrix">
+
+| {seite('5.50')} | Name | Rechnung | Bindung | § 89b |
+|---|---|---|---|---|
+| **Angestellter Außendienst** | Unternehmer | Unternehmer | Arbeitsvertrag | nein |
+| **Handelsvertreter** | Unternehmer, oder vermittelt nur | Unternehmer | ständig betraut | ja |
+| **Handelsmakler** | vermittelt beide Seiten | Parteien | Einzelfall, nicht ständig betraut | nein |
+| **Vertragshändler** | eigener | eigene | eingegliedert | analog möglich |
+| **Franchisenehmer** | eigener | eigene | System, Gebühr | analog umstritten |
+
+</Tafel>
+
+- **Handelsmakler (§ 93):** vermittelt gewerbsmäßig Verträge über Gegenstände des Handelsverkehrs. Lohn ohne Abrede oder Ortsgebrauch: jede Partei zur Hälfte (§ 99) {seite('5.47')}
+- **Vertragshändler, § 89b analog:** eingegliedert **und** zur Überlassung des Kundenstamms verpflichtet {seite('5.47')}
+
+</Station>
+
+<NurLesen title="Station 11: Kraus und DigitalHaus">
+
+- **Fall:** Karl Kraus vermittelt der GmbH einmalig gebrauchte Server, tätig für beide Seiten, ohne Vergütungsabrede. Die DigitalHaus GmbH kauft Lizenzen und verkauft sie weiter; nach der Kündigung muss sie die Kundendaten übergeben. {seite('5.46')}
+- **A** Kraus ist gewerbsmäßiger Vermittler, aber **nicht ständig betraut**: Handelsmakler (**§ 93 Abs. 1** HGB). Käufer und Verkäufer zahlen je die Hälfte. **B** DigitalHaus ist eingegliedert und muss den Kundenstamm überlassen: Ausgleich analog § 89b. Der Handelsvertreter mit Abschlussvollmacht handelt in fremdem Namen und auf fremde Rechnung (**fremder Name, fremde Rechnung**); der **Franchisenehmer** im eigenen Namen mit dem System des Gebers. {seite('5.48')}
+- Vertragshändler und Franchisenehmer handeln im eigenen Namen und **auf eigene Rechnung**. {seite('5.49')} Gesetzliche Sonderregeln gibt es für beide nicht. {seite('5.48')}
+
+</NurLesen>
+
+<Station von="5.51" bis="5.54">
+
+### Vertragsklauseln prüfen
+
+<Norm p="Klausel zulasten des Vertreters" beleg={seite('5.52')} wenn={[{ oder: ['Kündigungsfrist verkürzt, Ausgleich ausgeschlossen', 'Delkredere pauschal oder nicht schriftlich', 'Wettbewerbsverbot ohne Schriftform'] }]} dann="unwirksam" />
+
+- **Wettbewerbsverbot drei Jahre, ohne Entschädigung:** hält nur zwei Jahre, angemessene Entschädigung geschuldet {seite('5.53')}
+
+</Station>
+
+<NurLesen title="Station 12: Der Vertrag für Nora">
+
+- **Fall:** Nora soll exklusiv und mit festen Bürozeiten arbeiten, ohne Ausgleich, mit **zwei Wochen** Kündigungsfrist, Haftung für alle Ausfälle und drei Jahren Wettbewerbsverbot ohne Entschädigung. {seite('5.51')}
+- Feste Bürozeiten gefährden die Selbständigkeit. Unwirksam sind die zwei Wochen Frist, der Ausschluss („Ausgleich ausgeschlossen“) und die Haftung für alle Ausfälle. Das Wettbewerbsverbot gilt nur zwei Jahre und nur gegen Entschädigung. {seite('5.53')}
+- Kündigungsfrist und Ausgleich sind zwingend. Delkredere und Wettbewerbsverbot gehen nur begrenzt, schriftlich und gegen Vergütung. Unzulässig ist die Haftung für alle Ausfälle, weil sie pauschal ist. {seite('5.52')}
+- Im Vertrag ergänzen: Bezirk, Provision und Abrechnung, Vollmacht, Berichtswege, Urkunde (§ 85).
+- Die meisten Schutzvorschriften sind **zwingend zugunsten** des Handelsvertreters. {seite('5.54')}
+
+</NurLesen>
+
+<NurLesen title="Hinweise zu Rechnung und Klauseln">
+
+- **Rechenhinweis zu 5.38 und 5.40:** Der Anwalt verlangt 40.000 €, der Höchstbetrag ist 36.000 €. Das ist kein Widerspruch: Die Forderung wird gekappt. Die 42.000 € des laufenden Jahres sind hochgerechnet, der Deckel ist eine Näherung. {seite('5.38', '5.40')}
+- **§ 89 Abs. 1, nicht im Skript:** Das Monatsende ist die Regel, der Vertrag kann einen anderen Termin nennen.
+- **§ 89b Abs. 3, nicht im Skript:** Eine Eigenkündigung wegen unzumutbaren Alters oder Krankheit schadet nicht. Dafür entfällt der Ausgleich auch, wenn nach Vertragsende vereinbart wird, dass ein anderer Vertreter eintritt.
+- **Zwei Aussagen zu 5.52 und 5.53:** Der Entwurf ist so, wie er dasteht, unwirksam. Übrig bleibt eine Abrede für zwei Jahre gegen Entschädigung. So löst es auch Station 10. {seite('5.44', '5.53')}
+
+</NurLesen>
+
+<NurLesen title="Selbsttest">
+
+1. Woran erkennst du Selbständigkeit? (Station 1)
+2. Wann haftet der Handelsvertreter für einen Kunden, der nicht zahlt? (Station 5)
+3. Rechne die Provision für Sonne, Huber und Bella. (Station 7)
+4. Welche Frist gilt im dritten Jahr, und wann braucht es gar keine? (Station 8)
+5. Ausgleich: fünf Voraussetzungen, zwei Ausschlüsse, Obergrenze, Frist. (Station 9)
+6. Wie lange bindet eine Wettbewerbsabrede, und was kostet sie? (Station 10)
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k6" className="qmh-sec">
+
+<Auftakt>
+
+## 6 · Handelsgeschäfte und Handelskauf
+
+<Zeitbudget min={49} />
+
+</Auftakt>
+
+<Station von="6.6" bis="6.9">
+
+### Handelsgeschäft: wer muss Kaufmann sein?
+
+<Norm p="§ 343 Abs. 1 HGB" beleg={seite('6.7')} wenn={['Geschäft, auch Mahnung', 'eines Kaufmanns', 'zum Betrieb gehörig, im Zweifel ja (§ 344 Abs. 1)']} dann="Handelsgeschäft" />
+
+- **Einseitiges Handelsgeschäft** genügt (§ 345), außer die Norm verlangt beide Seiten, z. B. § 353 „Kaufleute untereinander“ {seite('6.7')}
+- Hilfsgeschäfte zählen, Privates nicht {seite('6.8')}. Die GmbH hat keine Privatsphäre, ihre Geschäftsführerin schon {seite('6.9')}
+
+
+</Station>
+
+<NurLesen title="Fall: Kamera, Teeküche, E-Bike">
+
+- **Fall:** Die GmbH mietet ein Lager, kauft eine **Teeküche** und verschickt Mahnungen. Sie verkauft Hobbyfotograf **Jonas** eine Kamera für **1.800 €**, zahlbar am 1. Oktober. Anna kauft sich privat ein **E-Bike**. {seite('6.6')}
+- **A** Lagermiete, Teeküche und Mahnungen sind Handelsgeschäfte. Der Kameraverkauf ist ein einseitiges, denn Jonas ist kein Kaufmann. Das E-Bike ist Annas Privatsache. **B** Fälligkeitszinsen von 5 % schuldet Jonas nicht. Ab 2. Oktober ist er in Verzug und zahlt 5 Prozentpunkte über dem Basiszins (§§ 286, 288 Abs. 1 BGB). {seite('6.8')}
+
+</NurLesen>
+
+<Station von="6.10" bis="6.13">
+
+### Handelsbrauch
+
+<Norm p="§ 346 HGB" beleg={seite('6.11')} wenn={['unter Kaufleuten', 'Gewohnheiten und Gebräuche: einheitlich, dauerhaft, freiwillig geübt']} dann="Auslegungshilfe, kein Gesetz" />
+
+- **„netto“:** ohne Abzug, Skonto nur bei Vereinbarung {seite('6.13')}. **„frei Haus“:** Verkäufer zahlt den Versand, mehr nicht {seite('6.12')}
+- **Transportschaden** trägt beim Versendungskauf der Käufer ab Übergabe an die Transportperson (§ 447 Abs. 1 BGB) {seite('6.11')}; er hält sich an den Paketdienst (§ 421 Abs. 1 S. 2 HGB) {seite('6.12')}
+
+</Station>
+
+<NurLesen title="Fall: Fünf Laptops, frei Haus, netto">
+
+- **Fall:** Die GmbH kauft fünf **Laptops** für **9.000 €**, „frei Haus, netto“. Sie zieht 2 % Skonto ab. Der Verkäufer verlangt 60 € Versand. Ein Laptop wird beim Transport beschädigt. {seite('6.10')}
+- **A** Skonto war nicht vereinbart, 180 € sind noch zu zahlen. Den Versand trägt der Verkäufer. **B** Den Transportschaden trägt die GmbH: „Frei Haus“ regelt nur die Kosten und verlegt den Leistungsort nicht (§ 269 BGB). {seite('6.12')}
+
+</NurLesen>
+
+<Station von="6.14" bis="6.17">
+
+### Kaufmännisches Bestätigungsschreiben (KBS)
+
+<Norm p="Gewohnheitsrecht, § 346 HGB" beleg={seite('6.15')} wenn={['Kaufleute oder andere, in größerem Umfang am Geschäftsverkehr beteiligt', 'vorausgegangene Verhandlungen, aus Absendersicht Vertrag', 'Bestätigung des Inhalts geht zu, enger zeitlicher Zusammenhang', 'Absender redlich', 'kein unverzüglicher Widerspruch, in der Regel binnen ein bis drei Tagen']} dann="Vertrag mit Inhalt des Schreibens" />
+
+- **Auftragsbestätigung** nimmt erst ein Angebot an: Schweigen ohne Folge (§ 150 Abs. 2 BGB) {seite('6.16')}
+- Übliche Ergänzungen gelten. Wesentliche Abweichungen nicht {seite('6.17')}
+
+</Station>
+
+<NurLesen title="Fall: Drei Wochen Schweigen">
+
+- **Fall:** Nora Neumann verhandelt für die GmbH am Telefon mit dem Vorstand der Alpenland Logistik AG. Aus ihrer Sicht einigen sie sich auf **24.000 €**. Nora bestätigt am selben Tag per Mail und ergänzt: Hälfte bei Auftrag, Hälfte bei Abnahme. Die AG schweigt **drei Wochen**. {seite('6.14')}
+- **A** Der Vertrag gilt mit der üblichen Zahlungsregel. Der Kunde kommt nur noch durch Kündigung nach § 648 BGB heraus. **B** Hätte die GmbH 29.000 € bestätigt, würde das Schweigen nicht binden. {seite('6.16')}
+
+</NurLesen>
+
+<Station von="6.18" bis="6.21">
+
+### Schweigen als Annahme
+
+<Norm p="§ 362 Abs. 1 HGB" beleg={seite('6.19')} wenn={['Kaufmann, Geschäftsbesorgung für andere gehört zum Betrieb', 'Antrag genau darüber', { oder: ['Geschäftsverbindung mit dem Antragsteller', 'eigenes Erbieten: bot ihm solche Dienste an'] }, 'keine unverzügliche Antwort']} dann="Schweigen gilt als Annahme" />
+
+- Nicht, wenn jemand dem Kaufmann etwas verkaufen will {seite('6.21')}
+- **Wird die Leistung dann unmöglich** (§ 275 Abs. 1 BGB) {seite('6.19')}: Schadensersatz §§ 280, 283. Verschulden § 347 HGB, § 278 BGB; Kürzung § 254 BGB {seite('6.20')}
+
+</Station>
+
+<NurLesen title="Fall: Die Domain-Bestellung">
+
+- **Fall:** Stammkunde Huber bestellt per E-Mail **huber-brotzeit.de**. Die Nachricht bleibt in Evas Urlaub liegen, ein Konkurrent sichert die Domain, die Umbenennung kostet **4.500 €**. {seite('6.18')}
+- **A** Der Vertrag ist durch Schweigen zustande gekommen. **B** Die GmbH haftet, weil ein Postfach ohne Vertretung ein Organisationsmangel ist. Hubers Mitverschulden kann den Betrag mindern.
+
+</NurLesen>
+
+<Station von="6.22" bis="6.29">
+
+### Vertragsstrafe und Bürgschaft
+
+<Norm p="§ 348 HGB Vertragsstrafe" beleg={seite('6.23')} wenn={['Strafversprechen eines Kaufmanns im Betrieb', 'Verzug (§ 339 S. 1 BGB); Maßstab: Sorgfalt eines ordentlichen Kaufmanns (§ 347)']} dann="Strafe verwirkt, keine Herabsetzung nach § 343 BGB" />
+
+- Kein Schaden nötig. Grenzen: §§ 138, 242 BGB, AGB-Kontrolle {seite('6.24')}
+
+<Norm p="§§ 349, 350 HGB Bürgschaft" beleg={seite('6.27')} wenn={['Bürge ist Kaufmann', 'Bürgschaft gehört zum Betrieb']} dann="formfrei (statt § 766 S. 1 BGB), keine Einrede der Vorausklage; formfrei auch Schuldversprechen, Schuldanerkenntnis" />
+
+- Bürge zahlt sofort, Rückgriff § 774 BGB {seite('6.28')}
+
+</Station>
+
+<NurLesen title="Fall: Das Wochenende ohne Bereitschaft">
+
+- **Fall:** Reaktionszeit zwei Stunden, **1.000 €** je angefangene Stunde Überschreitung, höchstens 20.000 €, einzeln ausgehandelt. Einen messbaren Schaden gibt es nicht. Meldung um 9 Uhr, der Techniker meldet sich um **21 Uhr**. Die Weiterleitung war nicht eingerichtet, ein Organisationsverschulden. {seite('6.22')}
+- **A** Fällig war die Reaktion um 11 Uhr. Zehn angefangene Stunden ergeben **10.000 €**. **B** Das Gericht kann nicht herabsetzen, weil die GmbH Kaufmann ist. {seite('6.24')}
+
+</NurLesen>
+
+<NurLesen title="Stationen 5 und 6: Rechnen und Bürgen">
+
+- Vertragsstrafen **erst rechnen**, dann unterschreiben. {seite('6.25')}
+- **Fall:** Am Telefon bürgt die Weber Digital Studio GmbH, vertreten durch Anna, für alle Zahlungen ihrer Tochter **PixelCraft** bis 25.000 €. Ein Jahr später sind **18.000 €** offen. {seite('6.26')}
+- **A** Die GmbH ist Kaufmann: formfrei, keine Vorausklage, sie zahlt 18.000 € sofort und holt sie sich von PixelCraft zurück. **B** Bürgt Anna persönlich, ist sie keine Kauffrau; die Bürgschaft ist **mündlich nichtig** (§§ 766, 125 BGB). {seite('6.28')}
+- Formfrei heißt nicht beweisfrei: Wer die mündliche Bürgschaft behauptet, muss sie beweisen. {seite('6.29')}
+
+</NurLesen>
+
+<Station von="6.30" bis="6.33">
+
+### Zinsen und Vergütung
+
+<Tafel art="register">
+
+| Ab wann {seite('6.31', '6.32')} | Wer | Zins |
+|---|---|---|
+| **Fälligkeit**, §§ 352, 353 HGB | beide Kaufleute, beiderseitiges Geschäft | Fälligkeitszinsen 5 %, kein Zinseszins |
+| **Verzug**, § 286 Abs. 3 BGB: spätestens 30 Tage nach Fälligkeit und Zugang der Rechnung | kein Verbraucher, Entgeltforderung | 9 Prozentpunkte über Basiszins + 40 € (§ 288 Abs. 2, 5) |
+
+</Tafel>
+
+- **§ 354 HGB:** Kaufmann besorgt im Betrieb Geschäfte oder leistet Dienste für andere: ortsübliche Vergütung auch ohne Abrede {seite('6.31')}
+
+</Station>
+
+<NurLesen title="Fall: Späte Zahlung und ein Freitagabend">
+
+- **Fall:** Die Alpenland Logistik AG nimmt am 15. Dezember eine Leistung der GmbH ab und bekommt die Rechnung über **24.000 €**. Sie zahlt am 20. Februar. Für einen Notfalleinsatz der GmbH von vier Stunden am Freitagabend will die Sonne Gastro GmbH nichts zahlen, üblich sind **120 €** je Stunde. {seite('6.30')}
+- **A** Verzugszinsen gibt es nicht schon ab 15. Dezember, sondern erst ab 15. Januar. Bis dahin laufen Fälligkeitszinsen: 24.000 € × 5 % × 31/365 ≈ 102 €. **B** Vier Stunden zu 120 € sind **480 €**, geschuldet auch ohne Abrede (§ 354 HGB, ebenso § 632 BGB). {seite('6.32')} Ein Kaufmann arbeitet nicht umsonst. {seite('6.33')}
+
+</NurLesen>
+
+<Station von="6.34" bis="6.37">
+
+### Abtretung trotz Verbots
+
+<Norm p="§ 354a HGB" beleg={seite('6.35')} wenn={['Geldforderung', 'Abtretung vertraglich verboten (§ 399 Alt. 2 BGB)', { oder: ['beiderseitiges Handelsgeschäft', 'Schuldner öffentliche Hand'] }, 'kein Darlehen eines Kreditinstituts (Abs. 2)']} dann="Abtretung wirksam; Zahlung an den alten Gläubiger befreit trotzdem" />
+
+- Zahlung befreit den Schuldner, auch wenn er von der Abtretung weiß {seite('6.37')}, anders § 407 BGB. Der neue Gläubiger holt den Betrag vom alten (§ 816 Abs. 2 BGB) {seite('6.36')}
+
+</Station>
+
+<NurLesen title="Fall: Factoring">
+
+- **Fall:** Die GmbH tritt **30.000 €** gegen die Alpenland AG an ihre Bank ab, obwohl die AG das vertraglich verboten hat. Trotz Anzeige überweist die AG am **10. März** an die GmbH. {seite('6.34')}
+- **A** Die Abtretung ist wirksam. **B** Die AG muss nicht noch einmal zahlen, die Bank hält sich an die GmbH.
+
+</NurLesen>
+
+<NurLesen title="Achtung Manuskript">
+
+- **Achtung Manuskript**, so Folie 6.36 selbst: „nur bis zur Kenntnis“ gilt für § 407 BGB, nicht für § 354a HGB. Die Abtretung ist wirksam, die Zahlung befreit trotz Kenntnis. {seite('6.36')}
+
+</NurLesen>
+
+<Station von="6.38" bis="6.41">
+
+### Gutgläubiger Erwerb
+
+<Norm p="§ 366 Abs. 1 HGB" beleg={seite('6.39', '6.41')} wenn={['Kaufmann veräußert im Betrieb', 'fremde bewegliche Sache', 'Einigung und Übergabe', 'guter Glaube an die Verfügungsbefugnis, nicht grob fahrlässig', 'nicht abhandengekommen, z. B. gestohlen (§ 935 BGB)']} dann="Erwerber wird Eigentümer" />
+
+- § 932 BGB schützt nur: guter Glaube an das Eigentum {seite('6.39')}. § 366 schützt auch den Glauben an die Verfügungsbefugnis (darf verkaufen) {seite('6.40')}
+- Früherer Eigentümer bekommt den Erlös vom Verkäufer (§ 816 Abs. 1 S. 1) {seite('6.40')}
+
+</Station>
+
+<NurLesen title="Fall: Laptops aus dem Leasing">
+
+- **Fall:** ReTech Remarketing e.K. handelt mit gebrauchter IT. **LeaseOne** überlässt ReTech Laptops freiwillig, verkaufen darf ReTech sie nur mit Freigabe. Ohne Freigabe verkauft ReTech im laufenden Betrieb zehn davon für **6.000 €** an die GmbH und übergibt sie. Bernd weiß, dass sie LeaseOne gehören. {seite('6.38')}
+- **A** Die GmbH wird Eigentümerin. Bernds Wissen wird ihr zugerechnet (§ 166 Abs. 1 BGB), aber er durfte ReTech für verkaufsbefugt halten, denn es war ein marktüblicher Preis. **B** LeaseOne kann nur den Erlös von ReTech verlangen. {seite('6.40')}
+
+</NurLesen>
+
+<Station von="6.42" bis="6.45">
+
+### Zurückbehaltungsrecht
+
+<Norm p="§ 369 HGB" beleg={seite('6.43')} wenn={['beide Kaufleute', 'fällige Forderung, beiderseitiges Geschäft', 'bewegliche Sache oder Wertpapier des Schuldners', 'willentlicher Besitz aus Handelsgeschäft, noch fortbestehend', 'kein Ausschluss (Abs. 3): Behalten widerspricht keiner Anweisung und keiner übernommenen Pflicht; bloße Rückgabepflicht schadet nicht']} dann="behalten, auch ohne Zusammenhang" />
+
+<Norm p="§ 371 HGB Verwerten" beleg={seite('6.43')} wenn={['Zurückbehaltungsrecht', 'vollstreckbarer Titel auf Gestattung der Befriedigung (Abs. 3)', 'Verkauf angedroht, eine Woche gewartet']} dann="Verkauf wie ein Pfand" />
+
+- § 273 BGB verlangt dagegen denselben Zusammenhang {seite('6.45')}. Schuldner wendet ab durch Sicherheit, nicht durch Bürgen. § 647 BGB sichert nur den Werklohn {seite('6.44')}
+
+</Station>
+
+<NurLesen title="Fall: Workstations als Druckmittel">
+
+- **Fall:** Bergmann schuldet **12.000 €** für den Webshop und bringt **Workstations** zur Installation. Abholen will Bergmann gegen 1.200 € für die Installation. {seite('6.42')}
+- **A** Behalten ist erlaubt, denn die alte Forderung ist fällig und stammt aus einem beiderseitigen Handelsgeschäft. Die normale Rückgabepflicht ist kein Ausschluss nach Abs. 3. **B** Verkaufen geht erst nach einer Klage mit Titel.
+
+</NurLesen>
+
+<Station von="6.46" bis="6.49">
+
+### Käufer nimmt nicht ab
+
+- **Annahmeverzug (§§ 293, 295 BGB):** Ware angeboten (bei Abholung genügt wörtlich), Käufer nimmt nicht an, Verschulden egal {seite('6.47')}
+
+<Norm p="§ 373 Abs. 1 HGB" beleg={seite('6.47')} wenn={['Handelskauf, einseitig genügt', 'Annahmeverzug']} dann="Hinterlegung an sicherem Ort auf Gefahr und Kosten des Käufers" />
+
+<Norm p="§ 373 Abs. 2 bis 5 HGB" beleg={seite('6.47')} wenn={['wie Abs. 1', 'nach Androhung']} dann="Selbsthilfeverkauf für Rechnung des Käufers: öffentliche Versteigerung" />
+
+- **Benachrichtigung:** Versteigerungszeit und -ort vorher, jeden Vollzug unverzüglich † melden {seite('6.47')}
+- **Freihändig** nur bei Börsen- oder Marktpreis: zum laufenden Preis durch ermächtigten Handelsmakler oder Versteigerer {seite('6.49')}
+- **Danach** keine Lieferpflicht {seite('6.49')}. Käufer schuldet Preis minus Erlös {seite('6.48')}
+
+</Station>
+
+<NurLesen title="Fall: 200 Kioske">
+
+- **Fall:** FitPark holt 200 Kioske für **80.000 €** trotz gemeldeter Abholbereitschaft nicht ab. Ein Interessent bietet **70.000 €**, einen Marktpreis gibt es nicht. {seite('6.46')}
+- **A** Einlagern und nach Androhung versteigern lassen ist erlaubt, der Verkauf an den Interessenten nach § 373 HGB nicht. **B** FitPark bekommt keine Kioske mehr und schuldet den Kaufpreis minus Erlös.
+
+</NurLesen>
+
+<Station von="6.50" bis="6.53">
+
+### Fixhandelskauf
+
+<Norm p="§ 376 HGB" beleg={seite('6.51')} wenn={['Handelskauf, auch Werklieferung (§ 381 Abs. 2)', 'Fixabrede: Vertrag steht und fällt mit Termin', 'nicht rechtzeitig']} dann="Rücktritt ohne Nachfrist und Verschulden" />
+
+- **Erfüllung:** sofortige Anzeige nach Ablauf nötig. Verzug nur für Schadensersatz {seite('6.51')}. Rücktritt muss nicht sofort erklärt werden {seite('6.53')}
+- **Schaden ohne Marktpreis:** konkrete Mehrkosten des Ersatzkaufs (18.000 − 15.000 €), außer der Verkäufer entlastet sich (§ 286 Abs. 4 BGB) {seite('6.52')}
+- **Schaden mit Börsen- oder Marktpreis:** abstrakte Schadensberechnung ohne Ersatzkauf (Abs. 2): Marktpreis am Lieferort zur Lieferzeit † minus Kaufpreis {seite('6.51')}
+- Ersatzkauf dann nur **sofort** nach Fristablauf, durch öffentliche Versteigerung oder freihändig wie bei § 373 † (Abs. 3) {seite('6.51')}
+
+</Station>
+
+<NurLesen title="Fall: Encoder für den 14. April">
+
+- **Fall:** StreamTec soll Encoder, eigens nach Vorgaben der GmbH konfiguriert und deshalb ohne Börsen- oder Marktpreis, für **15.000 €** „fix“ zum **14. April** liefern und kommt zwei Tage zu spät. Die GmbH hat schon Ersatz für 18.000 € gekauft. {seite('6.50')}
+- **A** Abnehmen muss sie nicht mehr. Es ist ein relatives Fixgeschäft: Spätere Lieferung wäre möglich, der Käufer darf aber sofort zurücktreten. **B** Die 3.000 € Mehrkosten bekommt sie, wenn StreamTec sich nicht entlasten kann. {seite('6.52')}
+
+</NurLesen>
+
+<Station von="6.54" bis="6.57">
+
+### Untersuchung und Rüge
+
+<Norm p="§ 377 HGB" beleg={seite('6.55')} wenn={['beiderseitiger Handelskauf', 'Ware prüfbar abgeliefert', 'Mangel (§ 434 BGB), auch Falschlieferung', { oder: ['erkennbar: nicht unverzüglich nach Ablieferung gerügt', 'verdeckt: nicht unverzüglich ab Entdeckung gerügt'] }, 'keine Arglist (Abs. 5)']} dann="Ware gilt als genehmigt, Mängelrechte verloren" />
+
+- Käufer muss unverzüglich untersuchen, soweit tunlich. Rechtzeitig gerügt: § 437 BGB, z. B. Nacherfüllung {seite('6.55')}
+- Rechtzeitige Absendung genügt (Abs. 4) {seite('6.57')}. Streckengeschäft: Käufer muss Meldung seines Kunden sichern {seite('6.56')}
+
+</Station>
+
+<NurLesen title="Fall: Displays und Controller">
+
+- **Fall:** Lieferung am **3. November**. Displays sind sichtbar gesprungen, gerügt wird am 24. November. Controller stürzen nur unter Last ab, das wird am **12. Januar** entdeckt und am 13. Januar gerügt. {seite('6.54')}
+- **A** Die Displays gelten als genehmigt. **B** Bei den Controllern bleiben die Rechte erhalten. Ein Risiko bleibt: Schon die ersten Abstürze könnten als Entdeckung zählen. {seite('6.56')}
+
+</NurLesen>
+
+<NurLesen title="Hinweise zum Lesen des Skripts">
+
+- **Folie 6.47** reiht Hinterlegung und Selbsthilfeverkauf in einer Liste auf. Es sind **Alternativen**, der Verkäufer braucht nicht beides. Auch die Benachrichtigung steht dort in der Reihe. Fehlt sie, bleibt der Verkauf wirksam, der Verkäufer kann aber Schadensersatz schulden (§ 373 Abs. 5 HGB, nicht im Skript). Androhung und Benachrichtigung entfallen, wenn sie untunlich sind, die Androhung auch bei eiliger Verderbsgefahr (nicht im Skript). {seite('6.49')}
+- **Folie 6.51** nennt sofortige Anzeige und Verzug zwischen den Voraussetzungen. Für den **Rücktritt** braucht es beides nicht. {seite('6.53')}
+
+</NurLesen>
+
+<NurLesen title="Selbsttest">
+
+1. Welche Normen brauchen Kaufleute auf beiden Seiten? (§§ 346, 353, 354a im Grundfall, 369, 377)
+2. Bestätigungsschreiben oder Auftragsbestätigung: Wann schadet Schweigen? (Station 3)
+3. Ab wann laufen 5 %, ab wann 9 Prozentpunkte? (Station 7)
+4. Was schützt § 366 HGB, was § 932 BGB nicht schützt? (Station 9)
+5. Was braucht der Käufer beim Fixkauf für Rücktritt, Erfüllung und Schadensersatz? (Station 12)
+6. Wann ist ein verdeckter Mangel zu rügen? (Station 13)
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k7" className="qmh-sec">
+
+<Auftakt>
+
+## 7 · Personengesellschaften und stille Gesellschaft
+
+<Zeitbudget min={56} />
+
+</Auftakt>
+
+<Station von="7.6" bis="7.9">
+
+### GbR: entsteht auch ohne Papier
+
+<Norm p="§ 705 BGB" beleg={seite('7.7')} wenn={['Vertrag, auch stillschweigend', 'gemeinsamer Zweck', 'Förderpflicht']} dann="GbR; rechtsfähig, wenn Teilnahme am Rechtsverkehr gewollt (Abs. 2)" />
+
+- Grundstück der Gesellschafter gehört der GbR erst nach Auflassung und Eintragung (§§ 873, 925) {seite('7.8')}
+- Nur gemeinsames Eigentum ist noch keine Gesellschaft {seite('7.9')}, sondern § 741 {seite('7.7')}
+
+</Station>
+
+<NurLesen title="Fall: Weber Wohnen">
+
+- **Fall:** Anna und Felix gehört eine Wohnung je zur Hälfte. Als „**Weber Wohnen**“ vermieten sie sie für **2.400 €** im Monat. {seite('7.6')}
+- **A** Sie sind ohne schriftlichen Vertrag eine rechtsfähige GbR. **B** Die Wohnung bleibt trotzdem ihr Bruchteilseigentum. Konto, Mieten und Möbel gehören der GbR. {seite('7.8')}
+
+</NurLesen>
+
+<Station von="7.10" bis="7.13">
+
+### GbR: Dürfen und Können
+
+- **Innen** Geschäftsführung, § 715: gemeinschaftlich; außergewöhnlich: Beschluss aller. **Außen** Vertretung, § 720: gemeinschaftlich oder ermächtigt, Umfang unbeschränkbar {seite('7.11')}
+
+<Norm p="§ 715a BGB Notgeschäftsführung" beleg={seite('7.11', '7.13')} wenn={['Gefahr im Aufschub', 'erforderliches Geschäft']} dann="allein handeln erlaubt, aber keine Vertretungsmacht" />
+
+- Allein ohne Ermächtigung: schwebend unwirksam (§ 177). Genehmigung verweigert: GbR nicht gebunden, Handelnder haftet (§ 179). Im Notfall müssen die anderen aus Treuepflicht genehmigen; oder eigener Name, Ersatz § 716 Abs. 1 {seite('7.12')}
+
+</Station>
+
+<NurLesen title="Fall: Die Küche und der Rohrbruch">
+
+- **Fall:** Felix bestellt allein eine **Küche** für **18.000 €**, Anna lehnt ab. Bei einem Rohrbruch ist Anna nicht erreichbar, Felix ruft den Notdienst für **900 €**. {seite('7.10')}
+- **A** Die Küche muss die GbR nicht bezahlen, Felix haftet dem Verkäufer selbst. **B** Den Notdienst durfte Felix rufen. Anna muss genehmigen, dann zahlt die GbR. {seite('7.12')}
+
+</NurLesen>
+
+<Station von="7.14" bis="7.17">
+
+### GbR: Haftung
+
+<Norm p="§§ 721, 721a BGB" beleg={seite('7.15')} wenn={['Schuld der GbR', { oder: ['Gesellschafter', 'später eingetreten (§ 721a)'] }]} dann="persönlich als Gesamtschuldner, jeder aufs Ganze" />
+
+- Einwendungen der GbR nutzbar (§ 721b); fürs Privatvermögen eigener Titel nötig (§ 722) {seite('7.15', '7.17')}
+- Gläubiger darf Gesellschafter sofort verklagen (keine Subsidiarität). Wer zahlt, nimmt Regress bei GbR (§ 716) und Mitgesellschaftern (§ 426) {seite('7.16')}
+
+</Station>
+
+<NurLesen title="Fall: Der Maler">
+
+- **Fall:** Der **Maler** verlangt **12.000 €** für Arbeiten in der Wohnung. **Lea** ist erst danach in die GbR eingetreten. {seite('7.14')}
+- **A** Anna muss alles zahlen und holt sich den Anteil der anderen zurück (§ 426 BGB, Quote nach § 709 Abs. 3 BGB). **B** Auch Lea haftet auf die vollen 12.000 €. {seite('7.16')}
+
+</NurLesen>
+
+<Station von="7.18" bis="7.21">
+
+### Eingetragene GbR (eGbR)
+
+<Norm p="§ 707 BGB" beleg={seite('7.19')} wenn={['Anmeldung freiwillig', 'durch alle, notariell beglaubigt']} dann="eGbR im Gesellschaftsregister, § 15 HGB entsprechend" />
+
+- **Rechtsfähig** schon ab gemeinsamer Teilnahme am Rechtsverkehr (§ 719 Abs. 1) {seite('7.19')}, Eintragung nicht konstitutiv {seite('7.20')}
+- **Faktisch Pflicht** vor Grundbuch (§ 47 Abs. 2 GBO) {seite('7.19')}, GmbH-Anteilen {seite('7.21')}, Eintrag ins Aktienregister. Danach Transparenzregister. Zurück nur durch Liquidation oder Statuswechsel (§ 707c) {seite('7.20')}
+
+</Station>
+
+<NurLesen title="Fall: Der Notartermin">
+
+- **Fall:** Die Weber Wohnen GbR will eine Wohnung für **450.000 €** kaufen. Notar **Dr. Vogel** verlangt die Eintragung ins Gesellschaftsregister. {seite('7.18')}
+- Alle Gesellschafter melden Name, Sitz, Anschrift, Gesellschafter und Vertretung öffentlich beglaubigt beim Amtsgericht an. Erst die Eintragung macht die Gesellschaft zur eGbR. **A** Der Notar hat recht: Ohne Registereintrag kommt die GbR nicht ins Grundbuch. **B** Wer eingetragen ist, kann sich nicht einfach wieder abmelden. Soll die Schwabinger Wohnung in die GbR, braucht es Auflassung und Eintragung.
+
+</NurLesen>
+
+<Station von="7.22" bis="7.25">
+
+### GbR: Ausscheiden
+
+<Norm p="§ 725 BGB" beleg={seite('7.23')} wenn={['GbR unbefristet', 'Kündigung: drei Monate zum Kalenderjahresende']} dann="Ausscheiden, Abfindung in Geld nach Anteilswert und Befreiung von Schulden (§ 728)" />
+
+- Bleiben **mindestens zwei**, keine Auflösung {seite('7.25')}: Anwachsung bei ihnen {seite('7.23')}. Austritt sofort anmelden (§ 707 Abs. 3) {seite('7.24')}
+
+<Norm p="§ 728b BGB Nachhaftung" beleg={seite('7.23')} wenn={['Altschuld: Rechtsgrund vor dem Ausscheiden', 'fällig binnen fünf Jahren ab Kenntnis des Gläubigers oder Eintragung (eGbR)', 'und bis dahin gesichert: Titel, Vollstreckungsantrag oder schriftliches Anerkenntnis †']} dann="Ausgeschiedener haftet weiter, sonst frei" />
+
+
+
+</Station>
+
+<NurLesen title="Fall: Felix steigt aus">
+
+- **Fall:** Felix kündigt am **15. Oktober** zum 31. Dezember und will „seine Hälfte“ der Wohnung. Das Darlehen läuft noch **19 Jahre**. {seite('7.22')}
+- **A** Drei Monate Frist sind nicht mehr möglich, er scheidet erst zum Ende des Folgejahres aus. Anna und Lea machen weiter. **B** Felix bekommt eine Abfindung in Geld. Für Raten, die in den nächsten fünf Jahren fällig werden, haftet er weiter, wenn sie in dieser Zeit auch gesichert werden (§ 728b BGB). Für spätere Raten haftet er nicht. {seite('7.24')}
+
+</NurLesen>
+
+<Station von="7.26" bis="7.29">
+
+### OHG: Entstehung und Vertretung
+
+<Norm p="§ 105 HGB" beleg={seite('7.27')} wenn={['Gesellschaft', 'Handelsgewerbe (§ 1 Abs. 2)', 'gemeinschaftliche Firma', 'keine Haftungsbeschränkung']} dann="OHG kraft Gesetzes; Eintragung Pflicht (§ 106)" />
+
+- **Nach außen (§ 123)** ab Eintragung, vorher schon ab Geschäftsbeginn mit Zustimmung aller {seite('7.27')}
+- **§ 107:** Kleingewerbe, Vermögensverwaltung {seite('7.27')}, freie Berufe, soweit ihr Berufsrecht es erlaubt † {seite('7.29')}: OHG erst mit Eintragung (konstitutiv)
+- **§ 124:** Einzelvertretung {seite('7.27')}. Interne Betragsgrenzen wirken außen nicht (§ 124 Abs. 4). Gesamtvertretung möglich, aber einzutragen (§ 106 Abs. 2 Nr. 4), sonst § 15 Abs. 1 {seite('7.28')}
+
+</Station>
+
+<NurLesen title="Fall: Druckerei Rapp">
+
+- **Fall:** Die Geschwister **Rapp** führen eine Druckerei mit 12 Beschäftigten und 2 Mio. € Umsatz, nicht eingetragen. Lisa nimmt allein einen Auftrag über **40.000 €** an, intern müssen ab 20.000 € beide unterschreiben. {seite('7.26')}
+- **A** OHG kraft Gesetzes, die Eintragung ist Pflicht, aber nur deklaratorisch. **B** Der Vertrag ist wirksam: Lisa vertritt allein, die interne Grenze wirkt nicht nach außen.
+
+</NurLesen>
+
+<Station von="7.30" bis="7.33">
+
+### OHG: Haftung und Wechsel
+
+<Norm p="§§ 126, 127 HGB" beleg={seite('7.31')} wenn={['Verbindlichkeit der OHG', { oder: ['Gesellschafter (§ 126)', 'Eintretender, auch Altschulden (§ 127)'] }]} dann="persönlich, unbeschränkt, Gesamtschuldner" />
+
+- **§ 128:** Gesellschafter darf Einwendungen der OHG erheben und die Leistung verweigern, solange sie anfechten oder aufrechnen kann {seite('7.31')}
+
+- **§ 137 Nachhaftung** wie § 728b BGB: ab Gläubigerkenntnis † oder früherer Eintragung des Ausscheidens {seite('7.31')}
+
+- Anteil übertragen = Ausscheiden + Eintritt: Neuer haftet voll, Alter haftet 5 Jahre nach § 137 {seite('7.32')}
+
+</Station>
+
+<NurLesen title="Fall: Vorkasse an die OHG">
+
+- **Fall:** Ein Kunde zahlt im **November** 40.000 € **Vorkasse** an die OHG. **Karl** überträgt seinen Anteil zum 1. Januar an **Tom** (§ 711 Abs. 1 BGB). Im Februar tritt der Kunde zurück. {seite('7.30')}
+- Die Rückzahlung wird erst mit dem Rücktritt im Februar verlangt. Ihr Rechtsgrund ist aber der Vertrag vom November, also vor Karls Austritt. Deshalb ist sie für Karl eine Altschuld, für die er nachhaftet.
+- Lisa haftet nach § 126, Tom nach § 127, beide auf die vollen 40.000 €. {seite('7.32')} Der Kunde sucht sich den Zahlungskräftigsten aus. {seite('7.33')}
+
+</NurLesen>
+
+<Station von="7.34" bis="7.37">
+
+### KG: Haftung des Kommanditisten
+
+- **KG (§ 161):** mindestens ein Komplementär (haftet unbeschränkt) und ein Kommanditist, Handelsgewerbe oder Eintragung nach § 107 Abs. 1. Im Übrigen gilt OHG-Recht (§ 161 Abs. 2) {seite('7.35')}
+
+<Norm p="§ 171 Abs. 1 HGB" beleg={seite('7.35')} wenn={['Kommanditist eingetragen', 'Haftsumme im Register']} dann="haftet Gläubigern direkt bis zur Haftsumme, entfällt, soweit Einlage geleistet" />
+
+<Norm p="§ 176 Abs. 1 HGB" beleg={seite('7.35')} wenn={['KG mit Handelsgewerbe', 'Geschäfte vor Eintragung', 'Kommanditist stimmte zu', 'Gläubiger kannte seine Stellung nicht']} dann="haftet für diese Schulden wie Komplementär" />
+
+- **Haftsumme** gilt gegenüber Gläubigern, **Pflichteinlage** schuldet er intern der KG {seite('7.36')}
+- Vermögensverwaltende KG entsteht erst mit Eintragung {seite('7.37')}. Vorher GbR: unbeschränkt nach § 721 BGB, § 176 passt nicht {seite('7.36')}
+
+</Station>
+
+<NurLesen title="Fall: Weber Immobilien GmbH & Co. KG">
+
+- **Fall:** Die KG hat **80.000 €** Schulden. Anna und Felix sind Kommanditisten mit je 50.000 € Haftsumme. Anna hat alles gezahlt, Felix nur **20.000 €**. {seite('7.34')}
+- **A** Es haften die KG und die Komplementär-GmbH mit ihrem ganzen Vermögen, Anna mit 0 €, Felix mit 30.000 €. **B** Für einen Vertrag vor der Eintragung haftet Felix unbeschränkt, weil die Gesellschaft da noch eine GbR war. {seite('7.36')}
+
+</NurLesen>
+
+<Station von="7.38" bis="7.41">
+
+### KG: Entnahme, Kontrolle, Geschäftsführung
+
+<Norm p="§ 172 Abs. 4 HGB" beleg={seite('7.39')} wenn={[{ oder: ['Einlage zurückgezahlt', 'Gewinn entnommen, obwohl Kapitalanteil durch Verlust unter der Haftsumme † liegt oder dadurch darunter sinkt †'] }]} dann="Haftung lebt insoweit wieder auf" />
+
+<Kapitalbalken title={<>Felix hat 50.000 € eingezahlt: Verlust 60.000 € hälftig, Entnahme 15.000 € {seite('7.38', '7.40')}</>} />
+
+- **§ 166, zwingend:** Abschrift des Jahresabschlusses, Einsicht in Unterlagen zur Prüfung; Auskunft, soweit für seine Mitgliedsrechte erforderlich {seite('7.39')}
+- Keine Geschäftsführung, keine Vertretung (§§ 164, 170) {seite('7.41')}. Außergewöhnliches aber nur durch Beschluss aller (§ 116 Abs. 2) {seite('7.39')}
+- Ohne den Beschluss: außen wirksam (§ 124 Abs. 4), innen Schadensersatz, Entziehung (§ 116 Abs. 5) {seite('7.40')}
+
+</Station>
+
+<Station von="7.42" bis="7.45">
+
+### GmbH & Co. KG
+
+- **Haftung:** KG und Komplementär-GmbH unbeschränkt, Kommanditisten bis zur Haftsumme, kein Mensch voll. Zulässig {seite('7.44')}
+
+<Norm p="§ 19 Abs. 2 HGB" beleg={seite('7.43')} wenn={['keine natürliche Person haftet persönlich']} dann="Firma mit Haftungszusatz „GmbH & Co. KG“" />
+
+- **Geschäftsbriefe (§ 125), Impressum (§ 5 DDG):** Rechtsform, Sitz, Registergericht und -nummer der KG; dieselben Angaben zur GmbH samt Geschäftsführern (GF) {seite('7.43', '7.44')}
+- **Wie Kapitalgesellschaft:** Rechnungslegung {seite('7.45')} (§ 264a HGB) und Insolvenzantrag (§ 15a InsO) {seite('7.44')}
+- Kommanditist vertritt nicht (§ 170) {seite('7.43')}; Umweg: GF der GmbH (§ 6 GmbHG) oder Prokura {seite('7.44')}
+- **KG hält alle GmbH-Anteile:** Kommanditisten üben die Rechte daraus aus (§ 170 Abs. 2) {seite('7.43')}
+
+</Station>
+
+<NurLesen title="Fall: Die Bank will eine Bürgschaft">
+
+- **Fall:** Für **200.000 €** verlangt die Bank Annas Bürgschaft. Felix will **Geschäftsführer der KG** werden. {seite('7.42')}
+- **A** Unbeschränkt haftet nur die GmbH, und die nur mit ihrem Vermögen. Annas private Bürgschaft bräuchte Schriftform (§ 766 BGB). **B** Ein Kommanditist vertritt die KG nicht. Felix kann aber Geschäftsführer der GmbH oder Prokurist der KG werden. Gehören der KG selbst alle Anteile an der GmbH, üben die Kommanditisten die Rechte daraus aus (§ 170 Abs. 2 HGB).
+
+</NurLesen>
+
+<Station von="7.46" bis="7.49">
+
+### Stille Gesellschaft oder Darlehen?
+
+<Norm p="§ 230 HGB" beleg={seite('7.47')} wenn={['Handelsgewerbe eines anderen', 'gemeinsamer Zweck', 'Einlage geht in dessen Vermögen über', 'Gewinnbeteiligung (zwingend, § 231 Abs. 2)']} dann="stille Gesellschaft: nur Inhaber handelt außen" />
+
+- **Quote:** nach Vertrag, sonst angemessen; Verlust ausschließbar (§ 231) {seite('7.47')}
+- **Darlehen** (§ 488 BGB): fester Zins, ohne gemeinsamen Zweck {seite('7.49')}. **Partiarisch:** gewinnabhängiger Zins, kein Verlust, keine Kontrolle {seite('7.47', '7.48')}
+- **Rechte:** Kontrolle wie Kommanditist (§ 233) {seite('7.47')}. Zustimmungsvorbehalt nur, wenn vereinbart, dann atypisch {seite('7.48')}
+
+</Station>
+
+<NurLesen title="Fall: Vaters 50.000 €">
+
+- **Fall:** **Helmut** gibt der GmbH 50.000 €, bekommt **15 %** vom Gewinn und trägt Verluste bis zur Einlage. Später will er bei Krediten mitbestimmen und die Kundenliste sehen. {seite('7.46')}
+- **A** Er ist stiller Gesellschafter, denn er trägt Verlust und hat Kontrollrechte. **B** Mitbestimmen darf er nicht, das war nicht vereinbart. Die Kundenliste bekommt er nur, soweit er sie zur Prüfung des Abschlusses braucht.
+
+</NurLesen>
+
+<Station von="7.50" bis="7.53">
+
+### Stille Gesellschaft: Verlust und Ende
+
+- **§ 232:** jährlich abrechnen. Verlust nur bis zur Einlage, keine Nachschusspflicht; Gewinne füllen erst auf {seite('7.51')}, bezogene Gewinne bleiben {seite('7.53')}
+- **§ 234,** unbefristet: sechs Monate zum Geschäftsjahresende; Tod des Stillen löst nicht auf. **§ 235:** Guthaben in Geld {seite('7.51')}
+
+- **Rechnung:** Einlage 50.000 − Verlustanteil 30.000 + Gewinnanteil 15.000 = 35.000 € {seite('7.52')}
+- **Insolvenz des Inhabers, § 236:** Überschuss der Einlage über den Verlustanteil ist Insolvenzforderung (Abs. 1), offene Einlage nur bis zur Deckung des Verlustanteils zahlen (Abs. 2) {seite('7.51')}
+- Kein Nachrang (§ 39 InsO). Im letzten Jahr vor Insolvenzantrag oder danach vereinbarte † Rückgewähr anfechtbar (§ 136 InsO) {seite('7.52')}
+
+<Tafel art="matrix">
+
+| Vergleich | GbR | OHG | KG | Stille |
+|---|---|---|---|---|
+| **Entsteht** | Vertrag | Handelsgewerbe; sonst Eintragung | wie OHG | Vertrag |
+| **Vertritt** | alle gemeinsam | jeder allein | Komplementär | Inhaber |
+| **Haftet** | alle voll | alle voll | Komplementär voll, Kommanditist bis offene Haftsumme | Stiller nicht nach außen |
+
+</Tafel>
+
+</Station>
+
+<NurLesen title="Fall: Helmut kündigt">
+
+- **Fall:** Auf Helmuts Einlage von 50.000 € entfallen **30.000 €** Verlust. Er kündigt am **20. November**. {seite('7.50')}
+- **A** Am 20. November fehlen die sechs Monate Vorlauf. Ende erst am 31. Dezember des Folgejahres. Bis dahin macht die GmbH 100.000 € Gewinn, davon bekommt er 15 %. Ausgezahlt werden 35.000 €. **B** In der Insolvenz wäre er mit dem Rest seiner Einlage einfacher Insolvenzgläubiger.
+
+</NurLesen>
+
+<Station von="7.54" bis="7.57">
+
+### Unterbeteiligung
+
+<Norm p="§ 230 HGB entsprechend" beleg={seite('7.55')} wenn={['Hauptbeteiligter hält den Anteil', 'Unterbeteiligter mit Einlage am Ergebnis beteiligt']} dann="Innengesellschaft (§ 740 BGB); nichts wird übertragen" />
+
+- **Keine Zustimmung nötig** {seite('7.56')}; nur Übertragung bräuchte sie (§ 711 Abs. 1 BGB) {seite('7.55')}. Rechte nur gegen den Hauptbeteiligten {seite('7.57')}, keine Außenhaftung {seite('7.56')}
+- **Geschenkt:** notariell beurkunden (§ 518 BGB). Ohne Form geheilt mit Vertragsschluss {seite('7.55', '7.56')}, † nur bei eingeräumten Mitwirkungsrechten
+
+</Station>
+
+<NurLesen title="Fall: Sarah soll dabei sein">
+
+- **Fall:** **Sarah** gibt Felix **25.000 €** und soll zur Hälfte an seinem Anteil beteiligt sein. Anna lehnt ab. {seite('7.54')}
+- **A** Die Unterbeteiligung ist ohne Anna wirksam, weil kein Anteil übertragen wird. Sarah wird nicht Kommanditistin. **B** Von der KG kann sie weder Gewinn noch Einsicht verlangen, nur von Felix. Den Gläubigern der KG haftet sie nicht.
+
+</NurLesen>
+
+<NurLesen title="Unterbeteiligung: Grenzen">
+
+- Fundstelle zur Heilung: BGH **II ZR 306/09**. Das Urteil betrifft eine Unterbeteiligung mit eingeräumten Mitgliedschaftsrechten, nicht jede bloße Gewinnzusage. Die Folie formuliert weiter. Ein Verbot im KG-Vertrag kann entgegenstehen. Wer atypisch unterbeteiligt ist, wird steuerlich **Mitunternehmerin**. {seite('7.56')}
+
+</NurLesen>
+
+<NurLesen title="Hinweise zum Lesen des Skripts">
+
+- **Folie 7.15** nennt als Gesellschafter, „wer im Zeitpunkt der Begründung Mitglied ist“. Das gilt für § 721. Wer später eintritt, haftet über § 721a genauso.
+- **Folien 7.23 und 7.31** verlangen für die Nachhaftung, dass die Schuld „festgestellt oder gerichtlich geltend gemacht“ ist. Genauer braucht es nach § 728b BGB und § 137 HGB am Ende einen Titel, eine beantragte Vollstreckungshandlung oder ein schriftliches Anerkenntnis. Eine rechtzeitige Klage hemmt die Frist. Bei Schadensersatz muss auch die Pflichtverletzung vor dem Ausscheiden liegen (nicht im Skript). Auch bei der OHG läuft die Frist schon ab Kenntnis des Gläubigers, wenn sie früher liegt (nicht im Skript).
+- **Folie 7.36** schreibt zur Komplementär-GmbH „faktisch 25.000 €“. Das Stammkapital ist keine Haftungsgrenze: Die GmbH haftet mit ihrem **gesamten** Vermögen, das mehr oder weniger sein kann.
+
+</NurLesen>
+
+<NurLesen title="Selbsttest">
+
+1. Was ist der Unterschied zwischen GbR und Bruchteilsgemeinschaft? (Station 1)
+2. Felix handelt allein: Wann bindet er die GbR? (Station 2)
+3. Wer haftet nach Eintritt, wer nach Austritt, und wie lange? (Stationen 3, 5, 7)
+4. Rechne Felix’ Haftung vor und nach der Entnahme. (Stationen 8, 9)
+5. Warum hilft § 176 HGB bei der Immobilien-KG nicht weiter? (Station 8)
+6. Darlehen, partiarisches Darlehen, stille Gesellschaft: Woran unterscheidest du sie? (Station 11)
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k8" className="qmh-sec">
+
+<Auftakt>
+
+## 8 · GmbH
+
+<Zeitbudget min={56} />
+
+</Auftakt>
+
+<Station von="8.6" bis="8.13">
+
+### Drei Gründungsphasen
+
+<Tafel art="matrix">
+
+| Phase {seite('8.8')} | Wer haftet außen |
+|---|---|
+| **Vorgründungsgesellschaft** bis Beurkundung: GbR oder OHG {seite('8.9')} | alle Gründer (§ 721 BGB, § 126 HGB); Übergang auf GmbH nur per Schuldübernahme mit Zustimmung des Gläubigers |
+| **Vor-GmbH** bis Eintragung: rechtsfähig {seite('8.11')} | Vor-GmbH + Handelnder: GF oder wer so auftritt (§ 11 Abs. 2). Ohne Eintragungsabsicht (unechte Vor-GmbH): Gründer wie in GbR oder OHG |
+| **GmbH** ab Eintragung (konstitutiv, § 11 Abs. 1), identisch mit Vor-GmbH {seite('8.11')} | nur GmbH (§ 13 Abs. 2), Handelndenhaftung erlischt |
+
+</Tafel>
+
+<Norm p="§§ 2, 3, 5 GmbHG" beleg={seite('8.7')} wenn={['notarielle Form, alle unterzeichnen', 'Firma und Sitz', 'Gegenstand', 'Stammkapital ab 25.000 €', 'Geschäftsanteile: Zahl, Nennbetrag je Gründer']} dann="Gesellschaftsvertrag wirksam" />
+
+- **Musterprotokoll:** höchstens drei Gesellschafter, ein Geschäftsführer (GF), keine Abweichungen {seite('8.7')}
+- **Vor-GmbH, Gesellschafter:** keine Außenhaftung. Gegenüber der Gesellschaft: nach Eintragung Vorbelastungshaftung (fehlendes Stammkapital anteilig) {seite('8.12')}, bei Scheitern Verlustdeckung {seite('8.13')}
+
+</Station>
+
+<NurLesen title="Fall: Büro für die GmbH in Gründung">
+
+- **Fall:** Nach der Beurkundung mietet Lea für die „LernPilot GmbH **i. G.**“ ein Büro. Vor der Eintragung sind **7.500 €** Miete offen. {seite('8.10')}
+- **A** Es schulden die Vor-GmbH und Lea als Handelnde. Anna hat nur zugestimmt und haftet dem Vermieter nicht. **B** Nach der Eintragung schuldet nur noch die GmbH.
+- Geben die Gründer die Eintragung auf und machen trotzdem weiter, ist es eine **unechte Vor-GmbH**. Sie haften dann wie in GbR oder OHG. {seite('8.11')}
+
+</NurLesen>
+
+<NurLesen title="Fall: Lizenzen vor dem Notartermin">
+
+- **Fall:** Anna und Lea bestellen für die geplante **LernPilot** GmbH Lizenzen für **9.000 €**, drei Wochen vor der Beurkundung. {seite('8.6')}
+- **A** Anna und Lea schulden das Geld als Gesamtschuldnerinnen. Der Zusatz „in Gründung“ ändert nichts, denn eine Vor-GmbH gibt es noch nicht. **B** Für zwei Gesellschafterinnen mit Annas Mehrheit lohnt sich ein eigener Vertrag.
+
+</NurLesen>
+
+<Station von="8.14" bis="8.17">
+
+### Kapitalaufbringung
+
+- **Vor Anmeldung, bei Geldeinlagen:** mindestens ¼ je Anteil, zusammen mindestens 12.500 €, freie Verfügung der GF; falsche Versicherung: Haftung § 9a, strafbar § 82 {seite('8.15')}
+
+<Norm p="§ 19 Abs. 5 GmbHG Hin- und Herzahlen" beleg={seite('8.15', '8.17')} wenn={['Rückfluss an Gesellschafter vorher vereinbart, z. B. Darlehen', 'vollwertiger Rückzahlungsanspruch, jederzeit fällig oder fristlos kündbar †', 'Offenlegung in der Anmeldung']} dann="nur dann Einlage trotz Rückfluss geleistet, sonst weiterhin offen" />
+
+<Norm p="§ 19 Abs. 4 GmbHG verdeckte Sacheinlage" beleg={seite('8.15')} wenn={['Geld versprochen', 'wirtschaftlich fließt Sache', 'vorher abgesprochen']} dann="keine Befreiung; Verträge wirksam, Sachwert angerechnet, Beweislast beim Gesellschafter" />
+
+- Offene Einlage verjährt in zehn Jahren {seite('8.16')}
+
+</Station>
+
+<NurLesen title="Fall: Leas Darlehen und Annas Rechner">
+
+- **Fall:** **Lea** zahlt ihre Einlage von **10.000 €** ein und bekommt sie wie abgesprochen als Darlehen zurück, in der Anmeldung fehlt die Offenlegung. Ebenfalls vorab abgesprochen: Zwei Wochen nach Annas Einzahlung von 15.000 € kauft die GmbH ihr zwei **Rechner** für zusammen 15.000 € ab. Beide zusammen sind nur 9.000 € wert. {seite('8.14')}
+- **A** Leas 10.000 € sind weiter offen, schon weil die Offenlegung fehlt. **B** Anna hat verdeckt eine Sache eingelegt. Der Wert von 9.000 € wird angerechnet, 6.000 € fehlen. {seite('8.16')}
+
+</NurLesen>
+
+<Station von="8.18" bis="8.21">
+
+### UG (haftungsbeschränkt)
+
+<Norm p="§ 5a GmbHG" beleg={seite('8.19')} wenn={['Stammkapital unter 25.000 €, mindestens 1 € je Anteil', 'vor Anmeldung Volleinzahlung in Geld', 'Zusatz „(haftungsbeschränkt)“']} dann="Sonderform der GmbH" />
+
+- **Rücklage:** ein Viertel des Jahresüberschusses nach Verlustvortrag, nur für Kapitalerhöhung und Verlustausgleich. Endet, wenn das Stammkapital 25.000 € erreicht (Abs. 5) {seite('8.19')}
+- Falscher Rechtsformzusatz „GmbH“: persönliche Haftung aus Rechtsschein (§ 179 BGB analog) {seite('8.21')}
+
+</Station>
+
+<NurLesen title="Fall: Felix und die 1.000 €">
+
+- **Fall:** Felix gründet mit **1.000 €**, will seinen **Transporter** einbringen, 8.000 € Überschuss voll ausschütten und tritt als „GmbH“ auf. {seite('8.18')}
+- **A** Gründen ja, der Transporter scheidet als Sacheinlage aus. **B** 2.000 € gehen in die Rücklage, höchstens **6.000 €** darf er ausschütten. Als „GmbH“ haftet er persönlich, **§ 179 BGB analog**. {seite('8.20')}
+
+</NurLesen>
+
+<Station von="8.22" bis="8.25">
+
+### Anteil übertragen
+
+<Norm p="§ 15 Abs. 3, 4 GmbHG" beleg={seite('8.23')} wenn={['Abtretung notariell', 'Kaufvertrag notariell']} dann="sonst nichtig; Heilung des Kaufs durch notarielle Abtretung" />
+
+- Frei veräußerlich und vererblich {seite('8.25')}; Satzung kann Zustimmung verlangen (Vinkulierung) {seite('8.24')}
+- **§ 16 Abs. 1:** Gegenüber der GmbH ist Gesellschafter, wer in der **Liste im Register** steht. Einreichen: mitwirkender Notar, sonst GF (§ 40) {seite('8.23')}
+- Vor der Liste: Stimme zählt, wenn diese unverzüglich folgt. Liste ermöglicht gutgläubigen Erwerb (§ 16 Abs. 3) {seite('8.24')}
+
+</Station>
+
+<NurLesen title="Fall: Zehn Prozent für Bernd">
+
+- **Fall:** Bernd kauft 10 % für **40.000 €** per Bürovertrag. Abtretung beim Notar am 1. März, Abstimmung am 3. März, neue Liste im Register am **6. März**. {seite('8.22')}
+- **A** Im Büro waren Kauf und Abtretung formnichtig. Erst mit der notariellen Abtretung am 1. März ist Bernd Gesellschafter, auch der Kauf ist **geheilt**. **B** Seine Stimme zählt, weil die Liste unverzüglich aufgenommen wurde. {seite('8.24')}
+
+</NurLesen>
+
+<Station von="8.26" bis="8.29">
+
+### Geschäftsführer
+
+- **Außen** (§§ 35, 37 Abs. 2): unbeschränkbar; mehrere gesetzlich gemeinschaftlich, Satzung kann abweichen. **Innen** (§ 37 Abs. 1): an Satzung und Weisungen gebunden. Bestellt von Gesellschaftern, auch Externe {seite('8.27')}
+
+<Norm p="§§ 38, 46 Nr. 5 GmbHG Abberufung" beleg={seite('8.27', '8.29')} wenn={['Gesellschafterbeschluss, einfache Mehrheit', 'jederzeit, Satzung kann wichtigen Grund verlangen']} dann="Amt (Organstellung) endet; Dienstvertrag läuft weiter (§ 626 BGB)" />
+
+- **Verstoß gegen Weisung:** GmbH gebunden, GF haftet ihr (§ 43 Abs. 2). Abberufung anmelden (§ 39) {seite('8.28')}
+
+</Station>
+
+<NurLesen title="Fall: Server für 120.000 €">
+
+- **Fall:** Anna hält 90 %. Bernd ist laut Satzung einzelvertretungsberechtigt, sein Dienstvertrag läuft fünf Jahre. Er kauft als Geschäftsführer Server für **120.000 €**. Ein Beschluss verlangt ab **50.000 €** Zustimmung, die Verkäuferin weiß davon nichts. {seite('8.26')}
+- **A** Die GmbH ist gebunden, ein Missbrauch der Vertretungsmacht liegt nicht vor. **B** Anna kann Bernd jederzeit abberufen. Sein Dienstvertrag läuft weiter und endet vorzeitig nur durch fristlose Kündigung aus wichtigem Grund.
+
+</NurLesen>
+
+<Station von="8.30" bis="8.33">
+
+### Gesellschafterversammlung
+
+<Norm p="§§ 49, 51 GmbHG Einberufung" beleg={seite('8.31', '8.33')} wenn={['durch Geschäftsführer', 'eingeschriebener Brief', 'mindestens eine Woche vorher', 'bestimmte Tagesordnung drei Tage vorher']} dann="sonst Beschluss fehlerhaft: anfechtbar oder nichtig; Vollversammlung ohne Widerspruch heilt" />
+
+<Norm p="§§ 53, 54 GmbHG Satzungsänderung" beleg={seite('8.31')} wenn={['drei Viertel der abgegebenen Stimmen', 'notarielle Beurkundung', 'Eintragung']} dann="erst dann wirksam (§ 54 Abs. 3)" />
+
+- Sonst einfache Mehrheit, je Euro eine Stimme, Enthaltungen zählen nicht (§ 47) {seite('8.31')}
+- E-Mail am Vorabend: **faktische Nichtladung**, nichtig (§ 241 Nr. 1 AktG analog). Gegenstand ändern ist Satzungsänderung {seite('8.32')}
+
+</Station>
+
+<NurLesen title="Fall: Die Mail am Vorabend">
+
+- **Fall:** Anna lädt per **E-Mail** am **Vorabend**, Tagesordnung „Verschiedenes“. Bernd fehlt. Mit Annas 90 % wird der Gegenstand des Unternehmens erweitert. {seite('8.30')}
+- **A** Der Beschluss ist nichtig, denn Bernd war faktisch nicht geladen. **B** Den Gegenstand zu ändern wäre eine Satzungsänderung. Annas 90 % reichen als Mehrheit, es fehlen aber Beurkundung und Eintragung.
+
+</NurLesen>
+
+<Station von="8.34" bis="8.37">
+
+### Gewinn
+
+<Norm p="§ 29 GmbHG" beleg={seite('8.35')} wenn={['festgestellter Überschuss + Gewinnvortrag − Verlustvortrag', 'Verwendungsbeschluss auf Ausschüttung, einfache Mehrheit (§ 46 Nr. 1)']} dann="Auszahlung nach Anteilen; vorher nur Gewinnbezugsrecht" />
+
+- Alles in Rücklage: zulässig, keine Mindestdividende {seite('8.37')}; Grenze Treuepflicht {seite('8.35')}: Aushungern ohne Grund ist anfechtbar (§ 243 AktG analog). Überhöhtes Gehalt: verdeckte Gewinnausschüttung {seite('8.36')}
+
+</Station>
+
+<NurLesen title="Fall: 200.000 € und nichts für Bernd">
+
+- **Fall:** Überschuss **200.000 €**. Anna stellt zum dritten Mal alles in Rücklagen ein, ohne Investitionsplan, und erhöht ihr Gehalt von 90.000 auf **180.000 €**. Bernd (10 %) verlangt 20.000 €. {seite('8.34')}
+- **A** Vor dem Verwendungsbeschluss hat Bernd keinen Auszahlungsanspruch. **B** Die Mehrheit darf grundsätzlich thesaurieren. Hier ist es treuwidrig, Bernd kann anfechten und zugleich Ausschüttung beantragen.
+
+</NurLesen>
+
+<Station von="8.38" bis="8.41">
+
+### Kapitalerhaltung
+
+<Norm p="§ 30 GmbHG" beleg={seite('8.39', '8.41')} wenn={['Auszahlung an Gesellschafter', 'Reinvermögen fällt unter Stammkapital (Unterbilanz) oder noch tiefer', 'kein vollwertiger Rückgewähranspruch']} dann="insoweit verboten" />
+
+<Auszahlungsbalken title={<>Reinvermögen 30.000 €, ungesichertes Darlehen 20.000 € an Anna, Rückzahlung zweifelhaft {seite('8.38')}</>} />
+
+- **Empfänger** erstattet den verbotenen Teil (15.000 €), kein Erlass (§ 31). **Mitgesellschafter** haftet hilfsweise (Ausfallhaftung), soweit Gläubiger es brauchen {seite('8.39', '8.40')}
+- **GF** zahlt Schadensersatz (§ 43 Abs. 3). Weisung der Gesellschafter entlastet ihn nicht {seite('8.39')}, soweit Gläubiger das Geld brauchen †
+
+</Station>
+
+<Station von="8.42" bis="8.45">
+
+### Haftung des Geschäftsführers
+
+<Norm p="§ 43 Abs. 2 GmbHG" beleg={seite('8.43', '8.45')} wenn={['Geschäftsführer, auch faktischer', 'Sorgfalt eines ordentlichen Geschäftsmannes verletzt', 'Verschulden vermutet, Fahrlässigkeit genügt', 'dadurch Schaden der GmbH']} dann="Ersatz an GmbH, Verjährung fünf Jahre" />
+
+<Norm p="Business Judgment Rule (BJR), § 93 Abs. 1 S. 2 AktG analog" beleg={seite('8.43')} wenn={['unternehmerische Entscheidung mit Spielraum', 'angemessene Information', 'Wohl der Gesellschaft, kein Interessenkonflikt']} dann="keine Pflichtverletzung" />
+
+- Ohne Bonitätsprüfung: BJR greift nicht. Arbeitnehmerprivileg gilt nach h. M. nicht {seite('8.44')}
+- **Klage** nur mit Beschluss (§ 46 Nr. 8), einfache Mehrheit; Stimmverbot für Betroffene (§ 47 Abs. 4) {seite('8.43')}
+
+</Station>
+
+<NurLesen title="Fall: NovaShop">
+
+- **Fall:** Bernd nimmt ohne Bonitätsprüfung und gegen die Richtlinie ohne Anzahlung einen Großauftrag der **NovaShop** GmbH an. Eine Auskunft hätte Zahlungsrückstände gezeigt. Die GmbH zahlt **150.000 €** für Entwickler, dann wird NovaShop insolvent. {seite('8.42')}
+- **A** Bernd haftet. Vorgeworfen wird ihm die fehlende Prüfung, nicht der Ausfall selbst. **B** Seine Entscheidung war nicht informiert. Als Gesellschafter hat er über die Klage gegen sich selbst **kein Stimmrecht**. {seite('8.44')}
+
+</NurLesen>
+
+<Station von="8.46" bis="8.49">
+
+### Krise und Insolvenz
+
+<Norm p="§ 15a InsO Antrag" beleg={seite('8.47', '8.49')} wenn={[{ oder: ['zahlungsunfähig (§ 17 Abs. 2): Lücke ab zehn Prozent, nicht in drei Wochen schließbar', 'überschuldet (§ 19)'] }]} dann="jeder GF: ohne schuldhaftes Zögern, spätestens drei Wochen, bei Überschuldung sechs Wochen; sonst Strafe, Haftung" />
+
+<Norm p="§ 15b InsO Zahlungsverbot" beleg={seite('8.47')} wenn={['Insolvenzreife eingetreten, schon ab dem ersten Tag', 'Zahlung nicht mit der Sorgfalt eines ordentlichen Geschäftsleiters vereinbar']} dann="verboten, GF ersetzt" />
+
+- **Gesellschafterdarlehen:** nachrangig (§ 39 Abs. 1 Nr. 5), Rückzahlung im letzten Jahr vor Antrag anfechtbar (§ 135) {seite('8.47')}. **Schon vorher:** halbes Stammkapital weg, Gesellschafterversammlung einberufen (§ 49 Abs. 3) {seite('8.48')}
+- Ohne Sanierungsaussicht Antrag sofort {seite('8.48')}
+
+</Station>
+
+<NurLesen title="Fall: Die Kasse ist leer">
+
+- **Fall:** Am **1. Juni** sind **80.000 €** fällig, auf dem Konto liegen 20.000 €. Eine Sanierung ist nicht in Sicht. Am 20. Juni zahlt Lea als Geschäftsführerin die letzten 20.000 € auf Annas Darlehen. {seite('8.46')}
+- **A** Die Lücke beträgt 75 %. Lea musste den Antrag sofort stellen. **B** Die Zahlung an Anna war schon seit dem 1. Juni verboten, Lea muss sie ersetzen. Außerdem ist sie gegenüber Anna anfechtbar. {seite('8.48')}
+
+</NurLesen>
+
+<Station von="8.50" bis="8.53">
+
+### Gesellschafter loswerden
+
+<Norm p="§ 34 GmbHG Zwangseinziehung" beleg={seite('8.51', '8.53')} wenn={['Satzung erlaubt sie, Gründe vorab festgesetzt', 'Grund liegt vor', 'Gesellschafterbeschluss', 'Abfindung aus freiem Vermögen', 'Anteil voll eingezahlt']} dann="Anteil geht unter, Abfindung" />
+
+<Norm p="§ 21 GmbHG Kaduzierung" beleg={seite('8.51')} wenn={['Einlage fällig, nicht gezahlt', 'erneute Aufforderung per Einschreiben: Nachfrist mindestens ein Monat, Androhung', 'nach erfolgloser Frist: Verlusterklärung per Einschreiben']} dann="Anteil und Teilzahlungen weg, keine Abfindung; Haftung für den Ausfall bleibt" />
+
+- **§ 24 Ausfallhaftung:** Ist die Einlage vom Ausgeschlossenen und durch Verkauf des Anteils nicht zu erlangen, zahlen die übrigen Gesellschafter den Rest anteilig {seite('8.51')}
+
+- Ohne Satzungsklausel: Ausschlussklage aus wichtigem Grund {seite('8.52')}
+
+</Station>
+
+<NurLesen title="Fall: Lea soll raus">
+
+- **Fall:** Lea hält **40 %**, arbeitet für einen **Wettbewerber** und hat ihre Einlage von 10.000 € nicht geleistet. Erinnert wurde sie nur per E-Mail, das genügt nicht. Die Satzung erlaubt Einziehung bei wichtigem Grund. {seite('8.50')}
+- **A** Die Einziehung scheitert, weil sie Lea von der offenen Einlage befreien würde. **B** Nach Nachfrist und **Verlusterklärung** verliert Lea den Anteil ohne Abfindung. Kommt das Geld sonst nicht herein: **Anna zahlt 10.000 €**. {seite('8.52')}
+
+</NurLesen>
+
+<Station von="8.54" bis="8.57">
+
+### Ende der GmbH: drei Stufen
+
+<Norm p="§§ 60, 65, 73, 74 GmbHG" beleg={seite('8.55', '8.57')} wenn={['Auflösung (§ 60 Abs. 1): Beschluss mit ¾ der abgegebenen Stimmen', 'Liquidatoren (meist GF): Anmeldung, Gläubigeraufruf, Geschäfte beenden, Forderungen einziehen, Schulden tilgen oder sichern', 'Sperrjahr ab Gläubigeraufruf']} dann="Verteilung nach Anteilen, dann Schlussrechnung und Anmeldung, zuletzt Löschung = beendet" />
+
+- Vorher nur aufgelöst („i. L.“). Zu früh verteilt: Liquidator haftet (§ 73 Abs. 3). Vermögen reicht nicht: Insolvenzantrag statt Liquidation {seite('8.56')}
+
+</Station>
+
+<NurLesen title="Fall: 18.000 € auf dem Konto">
+
+- **Fall:** Nach dem Auflösungsbeschluss will Lea die **18.000 €** sofort 60 : 40 verteilen. {seite('8.54')}
+- **A** Die GmbH ist nicht beendet, Lea wickelt als Liquidatorin ab. **B** Erst nach Schuldentilgung und Sperrjahr bekommt Anna **10.800 €** und Lea **7.200 €**. {seite('8.56')}
+
+</NurLesen>
+
+<NurLesen title="Hinweise zum Lesen des Skripts">
+
+- **Folien 8.14 und 8.50:** Lea hat erst 10.000 € überwiesen, später heißt es, sie habe „bis heute nicht geleistet“. Das passt zusammen: Wegen des vereinbarten Rückflusses gilt die Einlage rechtlich als nicht geleistet. {seite('8.16', '8.50')}
+- **Folie 8.47** sagt „Lücke ab 10 %“, Folie 8.49 „zehn Prozent oder mehr“. Gemeint ist dasselbe; genau 10 % reichen also. {seite('8.47', '8.49')}
+- **Verjährung, Folien 8.16 und 8.43:** Das Skript nennt nur die Dauer. Beide Fristen beginnen mit der Entstehung des Anspruchs (§ 19 Abs. 6 GmbHG, § 200 BGB, nicht im Skript).
+- **Zahlung und offene Einlage** zu verbinden ist eine eigene Deutung, das Skript sagt es nicht ausdrücklich. Vorlesung 8 rechnet mit **zwei** Gesellschaften: Weber Digital Studio GmbH (Anna 90 %, Bernd 10 %) und LernPilot GmbH (Anna 60 %, Lea 40 %). {seite('8.26', '8.54')}
+
+</NurLesen>
+
+<NurLesen title="Selbsttest">
+
+1. Wer haftet vor Beurkundung, vor Eintragung und danach? (Stationen 1, 2)
+2. Rechne, was Lea und Anna noch einzahlen müssen. (Station 3)
+3. Welche vier Schritte braucht eine Satzungsänderung mit korrekter Ladung? (Station 7)
+4. Reinvermögen 30.000 €, Auszahlung 20.000 €: Was ist verboten, wer zahlt zurück? (Station 9)
+5. Wann muss der Insolvenzantrag gestellt werden? (Station 11)
+6. Warum scheitert die Einziehung, und was geht stattdessen? (Station 12)
+
+</NurLesen>
+
+</section>
+
+<section id="zf-k9" className="qmh-sec">
+
+<Auftakt>
+
+## 9 · Verein, AG und SE
+
+<Zeitbudget min={61} />
+
+</Auftakt>
+
+<Station von="9.6" bis="9.9">
+
+### Verein gründen
+
+<Norm p="§§ 21, 56–59 BGB" beleg={seite('9.7')} wenn={['nicht wirtschaftlicher Zweck', 'mindestens sieben Mitglieder', 'Satzung, Vorstand', 'Vorstand meldet öffentlich beglaubigt an']} dann="Eintragung: e. V., rechtsfähig, nur Vereinsvermögen haftet" />
+
+- **Nebenzweckprivileg:** Verkauf erlaubt, wenn er dem Zweck dient und untergeordnet ist {seite('9.8')}; wirtschaftlicher Hauptzweck: § 22, keine Eintragung {seite('9.7')}
+
+</Station>
+
+<NurLesen title="Fall: Münchner Digitalwerkstatt">
+
+- **Fall:** Sieben Gründer der Münchner **Digitalwerkstatt** bieten kostenlose Kurse an. Sie finanzieren sie mit dem Verkauf reparierter Laptops, rund **15.000** € im Jahr. {seite('9.6')}
+- **A** Satzung, Vorstand, beglaubigte Anmeldung; mit der Eintragung haftet nur das Vereinsvermögen. Die Gründer brauchen kein Kapital. {seite('9.9')} **B** Der Verkauf schadet nicht. Gemeinnützigkeit ist ein Indiz für den Idealverein (BGH **II ZB 7/16**). {seite('9.8')}
+
+</NurLesen>
+
+<Station von="9.10" bis="9.13">
+
+### Verein: Vertretung und Haftung
+
+- **§§ 26, 68, 70:** Beschränkung durch Satzung wirkt auch außen, wenn eingetragen oder bekannt {seite('9.11')}. Überschritten: Vertrag schwebend unwirksam, Mitgliederversammlung kann genehmigen (§ 177) {seite('9.12')}
+
+<Norm p="§ 31 BGB" beleg={seite('9.11')} wenn={['Organ begeht unerlaubte Handlung', 'in Ausführung des Amts']} dann="Verein haftet ohne Entlastungsmöglichkeit" />
+
+- **Organ** haftet Dritten selbst (§ 823), wird aber intern freigestellt {seite('9.12')}: § 31a, wenn ehrenamtlich (bis 3.300 € im Jahr †, Skript 840 €) und nur einfach fahrlässig {seite('9.11')}
+
+</Station>
+
+<NurLesen title="Fall: Der Drucker und das Kabel">
+
+- **Fall:** Lea bestellt einen 3D-Drucker für **6.000 €**, obwohl die Satzung über 2.000 € die Zustimmung der Mitgliederversammlung verlangt und das eingetragen ist. Sonst darf jedes Vorstandsmitglied allein vertreten. Beim Tag der offenen Tür verlegt Vorstandsmitglied Felix für den Verein ein Kabel ungesichert, eine Besucherin stürzt: **4.000 €** Schaden. {seite('9.10')}
+- **A** Der Verein muss den Drucker nicht bezahlen, die Mitgliederversammlung kann aber genehmigen. Die Grenze wirkt nach außen, anders als bei den Handelsgesellschaften. {seite('9.13')} **B** Der Verein haftet nach § 31 BGB, Felix nach § 823 BGB. Felix ist unentgeltlich tätig und war nur einfach fahrlässig, deshalb stellt ihn der Verein frei.
+
+</NurLesen>
+
+<Station von="9.14" bis="9.17">
+
+### Verein: Beschlüsse
+
+<Norm p="§§ 32, 33 BGB" beleg={seite('9.15')} wenn={['bestimmte Tagesordnung angekündigt', { oder: ['normal: einfache Mehrheit der abgegebenen Stimmen', 'Satzung: drei Viertel der abgegebenen Stimmen', 'Zweck: Zustimmung aller Mitglieder, Abwesende schriftlich (Textform genügt †)'] }]} dann="Beschluss gültig; Satzung ändert sich erst mit Eintragung (§ 71)" />
+
+- **Ausschluss:** Satzungsgrundlage, zuständiges Organ, Ladung, Anhörung; sonst unwirksam {seite('9.16')}. Austritt immer möglich, Frist höchstens zwei Jahre {seite('9.15')}. Mitgliedschaft nicht übertragbar {seite('9.17')}
+
+</Station>
+
+<NurLesen title="Fall: Streit im Verein">
+
+- **Fall:** Der Verein hat **30 Mitglieder**, 20 erscheinen. Angekündigt ist nur „Satzungsänderung, Verschiedenes“. Der Zweck wird mit **16 : 4** geändert, also mit 16 von 20 Stimmen, Bernd mit 15 : 5 ausgeschlossen. Bernd war nicht eingeladen, zuständig ist laut Satzung der Vorstand nach Anhörung. {seite('9.14')}
+- **A** Die Zweckänderung ist unwirksam: Der Inhalt war nicht angekündigt, und alle 30 hätten zustimmen müssen. **B** Auch der Ausschluss ist unwirksam: falsches Organ, keine Ladung, keine Anhörung. {seite('9.16')}
+
+</NurLesen>
+
+<Station von="9.18" bis="9.21">
+
+### AG gründen
+
+<Norm p="§§ 7, 23, 29, 36a, 41 AktG" beleg={seite('9.19', '9.21')} wenn={['Satzung notariell', 'Grundkapital ab 50.000 €, Nennbetrags- oder Stückaktien', 'Übernahme aller Aktien (ein Gründer genügt): errichtet', 'Gründer bestellen Aufsichtsrat (AR), dieser den Vorstand', 'Bericht, Prüfung (§§ 32, 33)', 'vor Anmeldung je Aktie gegen Geld: ein Viertel des geringsten Ausgabebetrags † und volles Agio eingezahlt']} dann="AG entsteht mit der Eintragung (konstitutiv), nur ihr Vermögen haftet" />
+
+- **Satzungsstrenge** (§ 23 Abs. 5): Abweichung nur, wo zugelassen; Ergänzung, wo nicht abschließend geregelt {seite('9.19')}
+- **Nichtig:** Hauptversammlung (HV) weist Vorstand an, Aktionär bestellt Vorstand. **Erlaubt:** Entsendung in AR (§ 101 Abs. 2), Zustimmungsvorbehalte (§ 111 Abs. 4 S. 2) {seite('9.20')}
+
+</Station>
+
+<NurLesen title="Fall: Weber Cloud AG">
+
+- Geplant sind **500.000** € Grundkapital in 500.000 Stückaktien. **Nordlicht** verlangt ein Weisungsrecht der Hauptversammlung und will selbst ein Vorstandsmitglied bestellen. {seite('9.18')}
+- **A** Die Kette steht im Normschema. Die AG entsteht mit der Eintragung. Anna darf zunächst ein Viertel ihrer Bareinlage zahlen. **B** Beide Klauseln sind nichtig. {seite('9.20')}
+
+</NurLesen>
+
+<Station von="9.22" bis="9.25">
+
+### Aktie
+
+<Norm p="§ 68 Abs. 2 AktG Vinkulierung" beleg={seite('9.23')} wenn={['nur Namensaktien', 'Satzung verlangt Zustimmung', 'Vorstand verweigert sie nach pflichtgemäßem Ermessen, gleich für alle (§ 53a)']} dann="Aktie geht nicht über" />
+
+- Kaufvertrag bleibt wirksam: Im Fall schuldet der Verkäufer Rückzahlung, Schadensersatz {seite('9.24')}. Bei Namensaktien ist für die AG Aktionär, wer im Aktienregister steht (§ 67 Abs. 2): Name, Geburtsdatum, Anschrift, Stückzahl {seite('9.23')}
+- **Einlage** ist einzige Hauptpflicht {seite('9.25')}: Einforderung durch den Vorstand (§ 63) {seite('9.23')}; keine Befreiung, keine Aufrechnung durch den Aktionär (§ 66) {seite('9.24')}
+
+</Station>
+
+<NurLesen title="Fall: Bernd verkauft an die Konkurrenz">
+
+- **Fall:** Bernd verkauft vinkulierte Namensaktien an die Wettbewerberin **PixelForge** und will sie übertragen, der Vorstand lehnt ab. Nordlicht hat 150.000 Aktien übernommen und ein Viertel gezahlt. Offen sind **112.500 €**, dagegen will Nordlicht aufrechnen. {seite('9.22')}
+- **A** PixelForge ist nicht Aktionärin, der AG gegenüber gilt Bernd. Wettbewerber fernzuhalten ist ein guter Grund. **B** Nordlicht darf nicht aufrechnen und muss zahlen.
+
+</NurLesen>
+
+<Station von="9.26" bis="9.29">
+
+### Vorstand
+
+- **Leitung** unter eigener Verantwortung (§ 76): weder HV noch AR weisungsunterworfen {seite('9.27', '9.29')}
+- **Vertretung:** mehrere gemeinschaftlich, wenn die Satzung schweigt (§ 78); außen unbeschränkbar (§ 82) {seite('9.27')}. Handelt einer allein: schwebend unwirksam, bis der andere genehmigt {seite('9.28')}
+
+<Norm p="§ 84 AktG Abberufung" beleg={seite('9.27')} wenn={['Aufsichtsrat beschließt', { oder: ['grobe Pflichtverletzung', 'Unfähigkeit', 'Vertrauensentzug der HV, nicht offenbar unsachlich †'] }]} dann="nur aus wichtigem Grund: Amt endet. Bestellung höchstens fünf Jahre" />
+
+- Unberechtigter Widerruf gilt bis zum rechtskräftigen Urteil (§ 84 Abs. 4 S. 4) {seite('9.28')}
+
+</Station>
+
+<NurLesen title="Fall: Wer führt die AG?">
+
+- **Fall:** Anna und Dr. Sophie Lang sind Vorstand, die Satzung schweigt zur Vertretung. Anna unterschreibt allein einen Lizenzvertrag über **400.000 €**. Der Aufsichtsratsvorsitzende weist sie an, das Italien-Projekt zu stoppen. Der Aufsichtsrat widerruft ihre Bestellung mit 2 : 1 „wegen strategischer Differenzen“. {seite('9.26')}
+- **A** Der Vertrag ist schwebend unwirksam, Sophie Lang kann ihn genehmigen. **B** Die Weisung ist ohne Wirkung. Der Widerruf ist unberechtigt, gilt aber vorerst: Anna muss klagen. Bei der GmbH ist beides anders (§ 37 und § 38 GmbHG). {seite('9.28')}
+
+</NurLesen>
+
+<Station von="9.30" bis="9.33">
+
+### Aufsichtsrat
+
+- Überwachung, keine Geschäftsführung; vertritt die AG gegenüber Vorstandsmitgliedern, auch ausgeschiedenen (§ 112) {seite('9.31')}. Sonst schwebend unwirksam; Genehmigung nur durch AR-Beschluss (§ 108) {seite('9.32')}
+
+<Norm p="§ 111 Abs. 4 AktG Zustimmungsvorbehalt" beleg={seite('9.31', '9.33')} wenn={['für bestimmte Geschäfte, zwingend festzulegen', 'Zustimmung des AR fehlt']} dann="außen Geschäft wirksam, innen pflichtwidrig (§ 82)" />
+
+- Verweigert der AR, kann der Vorstand die HV anrufen (Abs. 4 S. 3). AR-Mitglied kennt Verstoß und schweigt: pflichtwidrig {seite('9.32')}
+
+</Station>
+
+<NurLesen title="Fall: Der Kauf in Mailand">
+
+- **Fall:** Anna und Sophie kaufen Studio Milano für **3 Mio. €**, obwohl der Aufsichtsrat Unternehmenskäufen über 1 Mio. € zustimmen muss. Marianne Weber weiß davon und schweigt. Anna kauft der AG einen Wagen für **20.000 €** ab, es unterschreiben Sophie und der Prokurist. {seite('9.30')}
+- **A** Der Kauf ist wirksam, Vorstand und Marianne Weber haben ihre Pflichten verletzt. Der Aufsichtsrat wurde gar nicht gefragt. Hätte er abgelehnt, hätte der Vorstand die Hauptversammlung anrufen können. **B** Beim Wagen hätte der Aufsichtsrat die AG vertreten müssen.
+
+</NurLesen>
+
+<Station von="9.34" bis="9.37">
+
+### Haftung von Vorstand und Aufsichtsrat
+
+<Norm p="§ 93 Abs. 1, 2 AktG" beleg={seite('9.35')} wenn={['Vorstand verletzt Sorgfaltspflicht', 'dadurch Schaden der AG']} dann="Ersatz als Gesamtschuldner; Beweislast für Sorgfalt beim Vorstand" />
+
+- **Keine Pflichtverletzung:** informierte unternehmerische Entscheidung zum Wohl der AG (BJR) {seite('9.35')}. Ein Rechtsverstoß, etwa missachteter Zustimmungsvorbehalt, ist nie geschützt (Legalitätspflicht) {seite('9.36')}
+- **ARAG/Garmenbeck:** AR muss aussichtsreiche Ansprüche verfolgen, außer aus gewichtigen Gründen des Gesellschaftswohls; sonst haftet er selbst (§ 116) {seite('9.35')}
+
+<Norm p="§ 93 Abs. 4 AktG Verzicht, Vergleich" beleg={seite('9.35')} wenn={['erst nach drei Jahren ab Entstehung des Anspruchs †', 'HV stimmt zu', 'kein Widerspruch ab 10 % des Grundkapitals zur Niederschrift †']} dann="AG kann verzichten" />
+
+- Entlastung ist kein Verzicht (§ 120 Abs. 2 S. 2) {seite('9.37')}. Aktionäre: HV-Beschluss erzwingt Klage (§ 147); ab 1 % oder 100.000 € des Grundkapitals † Klagezulassung beantragen (§ 148) {seite('9.36')}
+
+</Station>
+
+<NurLesen title="Fall: Wer zahlt für Mailand?">
+
+- **Fall:** Studio Milano hatte geschönte Umsätze, die AG schreibt **2 Mio. €** ab. Der Vorstand hatte weder Bücher noch Wert prüfen lassen und den Aufsichtsrat nicht gefragt. Dr. Brandt will die Sache ruhen lassen, denn die **Hauptversammlung habe entlastet**. {seite('9.34')}
+- **A** Anna und Sophie Lang haften gesamtschuldnerisch: Der Zustimmungsvorbehalt war bindend, und ohne Information schützt die Business Judgment Rule nicht. **B** Der Aufsichtsrat muss die Ansprüche verfolgen. Die Entlastung ändert daran nichts. {seite('9.36')}
+
+</NurLesen>
+
+<Station von="9.38" bis="9.41">
+
+### Hauptversammlung
+
+- **Zuständig:** Katalog § 119; Geschäftsführung nur auf Verlangen des Vorstands {seite('9.41')}. **Ungeschrieben** (Holzmüller, Gelatine): Maßnahme greift ein wie eine Satzungsänderung {seite('9.39')}, z. B. Ausgliederung von 80 % des Vermögens
+- Dann ¾-Mehrheit nötig. Ohne HV: außen wirksam (§ 82), aber Aktionär kann auf Unterlassung klagen {seite('9.40')}
+
+<Norm p="§§ 121, 123 AktG Einberufung" beleg={seite('9.39')} wenn={['Vorstand beschließt mit einfacher Mehrheit', 'Firma, Sitz, Zeit, Ort, Tagesordnung', { oder: ['Bundesanzeiger', 'eingeschriebener Brief, wenn alle Aktionäre namentlich bekannt †'] }, 'mindestens 30 Tage']} dann="Form verfehlt: nichtig (§ 241 Nr. 1); Frist verfehlt: anfechtbar" />
+
+- **Heilung:** Vollversammlung ohne Widerspruch (§ 121 Abs. 6) {seite('9.40')}. **Mehrheit:** einfache der abgegebenen Stimmen; Satzung zusätzlich drei Viertel des vertretenen Grundkapitals {seite('9.39')}
+
+</Station>
+
+<NurLesen title="Fall: Die Ausgliederung">
+
+- **Fall:** Der Vorstand will das Plattformgeschäft, **80 %** von Umsatz und Vermögen, ohne Hauptversammlung in eine GmbH einbringen. Zur ordentlichen Hauptversammlung lädt er per E-Mail zwei Wochen vorher. Die Satzung erlaubt das nicht, **Tim Hofer** fehlt. {seite('9.38')}
+- **A** Nein, die Hauptversammlung muss mit ¾ zustimmen. **B** Die Form ist verfehlt, Beschlüsse sind nichtig. Auch die Frist von 30 Tagen fehlt. Geheilt ist nichts, weil Tim Hofer nicht da war.
+
+</NurLesen>
+
+<Station von="9.42" bis="9.45">
+
+### Auskunft und Anfechtung
+
+<Norm p="§ 131 AktG Auskunft" beleg={seite('9.43')} wenn={['Aktionär fragt in der HV', 'Angelegenheit der Gesellschaft', 'für einen Tagesordnungspunkt erforderlich', 'kein Verweigerungsgrund (Abs. 3), etwa erheblicher Nachteil']} dann="Vorstand muss antworten" />
+
+- Erzwingen: Antrag beim Landgericht binnen zwei Wochen nach der HV † (§ 132). Kundenmargen: Im Fall droht erheblicher Nachteil, Verweigerung zulässig {seite('9.44')}
+- **§ 136 Abs. 1:** kein Stimmrecht über eigene Entlastung, eigene Befreiung, Ansprüche gegen sich {seite('9.43')}; solche Stimmen zählen nicht {seite('9.44')}
+
+<Norm p="§§ 243, 245, 246 AktG" beleg={seite('9.43', '9.45')} wenn={['Gesetzes- oder Satzungsverstoß, auch Informationsmangel', 'Erscheinen und Widerspruch zur Niederschrift', 'Klage: Monatsfrist ab Beschluss']} dann="Gericht erklärt Beschluss für nichtig; ohne Klage bestandskräftig" />
+
+</Station>
+
+<NurLesen title="Fall: Der Aktionär fragt nach">
+
+- **Fall:** Tim Hofer fragt nach der Prüfung von Mailand und nach den **Margen** beim größten Kunden. Anna verweigert beides, die **Entlastung** kommt nur mit ihren Stimmen zustande. {seite('9.42')}
+- **A** Zu Mailand musste Anna antworten, zu den Margen nicht. **B** Annas Stimmen zählen bei ihrer eigenen Entlastung nicht. Tim war da, hat Widerspruch erklärt und kann binnen eines Monats nach dem Beschluss klagen.
+
+</NurLesen>
+
+<Station von="9.46" bis="9.49">
+
+### Gewinn und Kapital
+
+- **Gewinn:** Vorstand und AR stellen bis zur Hälfte des Jahresüberschusses in Rücklagen (§ 58). HV beschließt über den Bilanzgewinn (§ 174), erst damit entsteht der Dividendenanspruch {seite('9.47')}
+
+<Norm p="§§ 57, 62 AktG" beleg={seite('9.47')} wenn={['Leistung an Aktionär', 'außerhalb des Bilanzgewinns', 'ohne gleichwertige Gegenleistung']} dann="verboten, Rückgewähr" />
+
+- Anders als bei GmbH: nur der Bilanzgewinn frei {seite('9.49')}
+
+<Norm p="§§ 182, 186 AktG Kapitalerhöhung" beleg={seite('9.47')} wenn={['HV mit ¾ des vertretenen Kapitals', 'Aktionäre haben anteiliges Bezugsrecht', 'Ausschluss: im selben Beschluss, mit Bericht und sachlichem Grund']} dann="neue Aktien; Ausschluss ohne Grund anfechtbar" />
+
+- Ausgabe unter Wert verwässert die Übrigen (Kali + Salz) {seite('9.48')}
+
+</Station>
+
+<NurLesen title="Fall: Eine Million und ein neuer Investor">
+
+- **Fall:** Jahresüberschuss 1 Mio. €, die Hälfte geht in Rücklagen. Vorgeschlagen sind 200.000 € Dividende, 300.000 € Vortrag. Nordlicht verlangt die ganze Million und **200.000 €** „Beratungsvergütung“ ohne Leistung. Neue Aktien soll allein **Aurora** bekommen, unter Wert. {seite('9.46')}
+- **A** Verteilt werden können **höchstens 500.000 €**. Die Vergütung ist verbotene **Einlagenrückgewähr** und zurückzuzahlen. **B** Der Vorstand kann das Kapital nicht allein erhöhen. Der Ausschluss des Bezugsrechts ist anfechtbar. {seite('9.48')}
+
+</NurLesen>
+
+<Station von="9.50" bis="9.53">
+
+### SE gründen
+
+<Norm p="Art. 2, 4, 7, 12 SE-VO" beleg={seite('9.51')} wenn={['Gründer: Gesellschaften, keine natürlichen Personen', 'zwei Mitgliedstaaten', { oder: ['Verschmelzung zweier AGs, keine Wartefrist', 'Holding, Tochter-SE', 'Umwandlung einer AG: seit zwei Jahren Tochter in anderem Mitgliedstaat'] }, 'Kapital mindestens 120.000 €', 'Sitz im Staat der Hauptverwaltung', 'Beteiligungsverfahren der Arbeitnehmer']} dann="SE mit Eintragung" />
+
+- **Rangfolge** {seite('9.51')}: SE-VO, von ihr erlaubte Satzung, SE-Ausführungsgesetz, Aktienrecht des Sitzstaats, übrige Satzung {seite('9.52')}. Sitzverlegung ohne Auflösung (Art. 8) {seite('9.53')}
+
+</Station>
+
+<NurLesen title="Fall: Eine Gesellschaft für Europa">
+
+- **Fall:** Weber Cloud AG und **Alpencode** AG (Wien) wollen zusammengehen. Die Mailänder Tochter besteht erst seit 14 Monaten. Der Sitz soll München sein, die Hauptverwaltung Wien. {seite('9.50')}
+- **A** Anna als Privatperson scheidet aus. Die Umwandlung ist versperrt, weil zwei Jahre nötig sind. Die Verschmelzung ist offen. **B** Sitz München und Verwaltung Wien ist unzulässig. In München gilt ergänzend deutsches Aktienrecht. {seite('9.52')}
+
+</NurLesen>
+
+<Station von="9.54" bis="9.57">
+
+### SE: Leitung und Arbeitnehmer
+
+- **Satzung wählt** (Art. 38), HV gibt es immer: **dualistisch** mit Vorstand und AR oder **monistisch** mit Verwaltungsrat. Dieser leitet, bestimmt Grundlinien, überwacht; geschäftsführende Direktoren vertreten, sind weisungsgebunden {seite('9.55')}
+- Mitglied darf auch Direktor sein, solange die Mehrheit des Verwaltungsrats nicht geschäftsführend bleibt {seite('9.56')}
+
+<Norm p="§§ 21, 35 SEBG Mitbestimmung" beleg={seite('9.55')} wenn={['Leitungen verhandeln mit besonderem Verhandlungsgremium', { oder: ['Vereinbarung: geht vor', 'keine: Auffangregelung'] }]} dann="Auffang: höchster Stand der Gründungsgesellschaften" />
+
+- Vorher-Nachher-Prinzip {seite('9.57')}: bisher keine Mitbestimmung, also 0 Sitze; kein automatisches Drittel. SE-Betriebsrat wird unterrichtet, angehört {seite('9.56')}
+
+<Tafel art="matrix">
+
+| Vergleich | Verein | GmbH | AG | SE |
+|---|---|---|---|---|
+| **Kapital** | keins | 25.000 € | 50.000 € | 120.000 € |
+| **Weisung an Leitung** | § 27 Abs. 3 BGB † | Gesellschafter | keine | nur monistisch: Verwaltungsrat |
+| **Außen beschränkbar** | eingetragen oder bekannt | nein | nein | wie AG |
+| **Abberufung** | § 27 Abs. 2 BGB † | grundsätzlich jederzeit | wichtiger Grund | Direktoren grundsätzlich † jederzeit, dualistisch wie AG |
+
+</Tafel>
+
+</Station>
+
+<NurLesen title="Fall: Ein Organ oder zwei?">
+
+- **Fall:** Weber Cloud AG (420) und Alpencode AG (180) haben zusammen **600** Beschäftigte und bisher keine Arbeitnehmer im Aufsichtsrat. Anna will Vorsitzende des Verwaltungsrats und zugleich geschäftsführende Direktorin sein, der Betriebsrat ein Drittel der Sitze. {seite('9.54')}
+- **A** Beides geht: Die Satzung darf monistisch wählen, und von fünf Mitgliedern bleibt die Mehrheit nicht geschäftsführend. **B** Ein Drittel steht den Arbeitnehmern nicht zu, weil das Drittelbeteiligungsgesetz für die SE nicht gilt. {seite('9.56')}
+
+</NurLesen>
+
+<NurLesen title="Skript und geltendes BGB">
+
+- **§ 31a BGB, Folie 9.11:** Das Skript nennt **840 €** im Jahr als Grenze für ehrenamtliche Organe. Im geltenden Gesetz stehen **3.300 €**. Lies den Betrag in deinem BGB nach.
+- **§ 33 Abs. 1 BGB, Folie 9.15:** Das Skript verlangt die Zustimmung Abwesender „schriftlich“. Das geltende Gesetz lässt Textform genügen.
+- **Vergleichstabelle:** § 27 Abs. 2 und 3 BGB nennt das Skript nicht im Text. Der Vorstand des Vereins ist jederzeit abberufbar, im Übrigen gilt Auftragsrecht (nicht im Skript). Für die SE gilt nach Art. 9 SE-VO subsidiär Aktienrecht.
+- **Aktienregister, Folie 9.23:** Das Skript nennt Name, Geburtsdatum, Anschrift und Stückzahl. Nach § 67 Abs. 1 AktG gehören auch Vorname und elektronische Adresse dazu (nicht im Skript).
+- **Folie 9.56** schreibt „Verwaltungsrat leitet und überwacht geschäftsführende Direktoren führen aus“ über zwei Zeilen. Gemeint sind zwei Aussagen: Der Verwaltungsrat leitet und überwacht. Die geschäftsführenden Direktoren führen aus und sind weisungsgebunden.
+
+</NurLesen>
+
+<NurLesen title="Selbsttest">
+
+1. Was wirkt beim Verein nach außen, bei GmbH und AG aber nicht? (Stationen 2, 7)
+2. Welche Zustimmung braucht eine Zweckänderung? (Station 3)
+3. Warum darf ein Aktionär in der Satzung keinen Vorstand bestellen? (Station 4)
+4. Mailand: Was gilt außen, was innen, und wer klagt? (Stationen 7, 8)
+5. Form oder Frist der Einberufung verfehlt: Was ist die jeweilige Folge? (Station 9)
+6. Drei Wege zur SE: Welcher bleibt und warum? (Station 12)
+
+</NurLesen>
+
+</section>

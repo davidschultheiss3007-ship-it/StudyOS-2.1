@@ -4,6 +4,8 @@ Modul `industrieoekonomik`, Semester 5, Wintersemester 26/27, Prof. Dr. Oliver S
 Je Vorlesungsteil ein Topic; die zugehörige Vertiefung steht im selben Topic.
 PDFs sind die Primärquelle; vorhandenes Markdown dient ausschließlich der Gegenprüfung.
 
+Die Gesamtansicht `ioek-gesamtansicht` importiert alle neun Topic-MDX in der Reihenfolge aus `module.js`. Änderungen der Einzelinhalte erscheinen automatisch, eine Regeneration ist nicht nötig.
+
 | Topic-ID | Vorlesungsquelle | PDF-Seiten / gedruckte Folien | Vertiefung |
 | --- | --- | --- | --- |
 | `ioek-teil-1` | Industrieökonomik WS 26-27 Teil 1.pdf | 45 Seiten; Folien 1–25, 27–29, 31–47 | Teil 1: 1 Seite, 9 Aufgaben |

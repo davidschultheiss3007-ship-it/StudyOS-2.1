@@ -11,14 +11,17 @@ export const MODULE = {
   industrieoekonomik: { kapitel: 9, seiten: 'docs/ioek/zusammenfassung-seiten.json' },
   // Eigene Zeitgrenze, von David am 30.12.2026 freigegeben. Ohne Angabe gilt REGELN.gesamt.
   'corporate-financial-management': { kapitel: 11, seiten: 'docs/cfm/zusammenfassung-seiten.json', gesamt: [240, 470] },
+  wirtschaftsrecht: { kapitel: 9, seiten: 'docs/wr/zusammenfassung-seiten.json' },
 };
 
 export const REGELN = {
-  woerterProMinute: 20, minutenJeSkizze: 4, minutenJeMiniskizze: 2, minutenJeTafel: 1.5, formelzeichenProMinute: 60,
+  woerterProMinute: 20, minutenJeSkizze: 4, minutenJeMiniskizze: 2, minutenJeTafel: 1.5, minutenJeNorm: 0.5, formelzeichenProMinute: 60,
   // Ziel 360 Minuten, dazu 10 % Toleranz.
   gesamt: [240, 396], woerterJeAbsatz: 35, seitenJeBeleg: 2, seitenJeStation: 8, woerterJeSeite: 6, woerterJeSkizze: 25,
 };
 const TAFELN = new Set(['Tafel', 'Kette', 'Strang', 'Register', 'Raster', 'Bewertungsbogen']);
+// Normschema (WR): Paragraf unterstreichen, Pluszeichen, ein Pfeil. Die Merkmale selbst zählen als Wörter.
+const NORMEN = new Set(['Norm']);
 const OHNE_TEXT = new Set(['className', 'label', 'art', 'id', 'expr', 'von', 'bis', 'min', 'breit']);
 const zaehle = text => text.match(/[\p{L}\p{N}]+/gu)?.length ?? 0;
 const attribut = (node, name) => {
@@ -46,6 +49,7 @@ function sammle(node, teil, figuren) {
   if (name === 'Zeitbudget') { teil.budget += Number(attribut(node, 'min')); return; }
   if (figuren.has(name)) { teil.skizzen++; teil.zeichnen += figuren.get(name); }
   if (TAFELN.has(name)) teil.tafeln++;
+  if (NORMEN.has(name)) teil.normen++;
   if (name === 'Formula') { teil.formeln++; teil.tex += ' ' + attribut(node, 'expr'); }
   if (['inlineMath', 'math'].includes(node.type)) { teil.tex += ' ' + node.value; return; }
   if (node.type === 'CallExpression' && node.callee.name === 'seite') {
@@ -77,7 +81,7 @@ function sammleLesen(node, figuren) {
   node.children.forEach(kind => sammle(kind, kasten, figuren));
   return kasten;
 }
-const leer = () => ({ text: '', belege: [], absaetze: [], skizzen: 0, zeichnen: 0, tafeln: 0, formeln: 0, tex: '', budget: 0 });
+const leer = () => ({ text: '', belege: [], absaetze: [], skizzen: 0, zeichnen: 0, tafeln: 0, normen: 0, formeln: 0, tex: '', budget: 0 });
 const glatt = text => text.normalize('NFC').toLowerCase().replace(/[\s\u00ad]+/g, ' ');
 const ohneLeer = tex => tex.replace(/\s+/g, '');
 
@@ -95,9 +99,9 @@ export function pruefe({ mdx, seiten, kapitel, anzahl = 7, gesamt = REGELN.gesam
     if (kapitel && nummer !== kapitel) continue;
     const ganz = leer();
     sammle(section, ganz, figuren);
-    const minuten = Math.round(zaehle(ganz.text) / REGELN.woerterProMinute + ganz.zeichnen + ganz.tafeln * REGELN.minutenJeTafel
+    const minuten = Math.round(zaehle(ganz.text) / REGELN.woerterProMinute + ganz.zeichnen + ganz.tafeln * REGELN.minutenJeTafel + ganz.normen * REGELN.minutenJeNorm
       + formelzeichen(ganz.tex) / REGELN.formelzeichenProMinute);
-    bilanz.push({ Kapitel: nummer, Wörter: zaehle(ganz.text), Skizzen: ganz.skizzen, Tafeln: ganz.tafeln, Formelzeichen: formelzeichen(ganz.tex), Minuten: minuten, Angabe: ganz.budget });
+    bilanz.push({ Kapitel: nummer, Wörter: zaehle(ganz.text), Skizzen: ganz.skizzen, Tafeln: ganz.tafeln, ...(ganz.normen && { Normen: ganz.normen }), Formelzeichen: formelzeichen(ganz.tex), Minuten: minuten, Angabe: ganz.budget });
     if (Math.abs(minuten - ganz.budget) > 5) fehler.push(`Kapitel ${nummer} · Zeitbudget ${ganz.budget}, berechnet ${minuten}`);
     for (const absatz of ganz.absaetze) {
       if (zaehle(absatz) > REGELN.woerterJeAbsatz) fehler.push(`Kapitel ${nummer} · Fließtext mit ${zaehle(absatz)} Wörtern: ${absatz.trim().slice(0, 50)}`);
@@ -118,7 +122,7 @@ export function pruefe({ mdx, seiten, kapitel, anzahl = 7, gesamt = REGELN.gesam
     ende = rang(st.bis);
     const eigene = soll.filter(s => rang(s.seite) >= rang(st.von) && rang(s.seite) <= rang(st.bis));
     if (eigene.length > REGELN.seitenJeStation) fehler.push(`${name} · ${eigene.length} Inhaltsseiten, teilen`);
-    if (!st.skizzen && !st.tafeln && !st.formeln) fehler.push(`${name} · keine Darstellung`);
+    if (!st.skizzen && !st.tafeln && !st.normen && !st.formeln) fehler.push(`${name} · keine Darstellung`);
     const dichte = zaehle(st.text) + st.skizzen * REGELN.woerterJeSkizze + formelzeichen(st.tex) / 5;
     const heft = eigene.filter(s => s.teil !== 'lesen').length;
     if (dichte < heft * REGELN.woerterJeSeite) fehler.push(`${name} · zu dünn für ${heft} Seiten`);

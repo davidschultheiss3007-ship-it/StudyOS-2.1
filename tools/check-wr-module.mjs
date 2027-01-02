@@ -2,6 +2,7 @@
 // Structural coverage; source text/stations are checked separately by Python.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { registerHooks } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -63,10 +64,23 @@ assert.equal(moduleData.sources.length, 10, 'Ten bibliographic source references
 assert(moduleData.sources.every(source => source.title && source.detail && !source.href));
 assert(read('src/data/moduleRegistry.js').includes(`../modules/semester-5/wirtschaftsrecht/index.js`));
 assert(read('src/data/semesters.js').includes("'wirtschaftsrecht'"));
-assert(/\{\s*module,\s*topics,\s*questions,\s*exams\s*\}/.test(read(`${base}/index.js`)), 'Full bundle export');
 
 const { questions } = await load(`${base}/questions.js`);
 const { exams } = await load(`${base}/exams.js`);
+// Load the real bundle while leaving MDX compilation to Vite.
+registerHooks({
+  load(url, context, next) {
+    if (url.endsWith('.mdx')) return { format: 'module', source: 'export default import.meta.url', shortCircuit: true };
+    return next(url, context);
+  },
+});
+const { bundle } = await load(`${base}/index.js`);
+const { topics } = await load(`${base}/topics/index.js`);
+assert.equal(bundle.questions, questions);
+assert.equal(bundle.exams, exams);
+assert.equal(bundle.topics, topics);
+assert.deepEqual(bundle.module, { ...bundle.module, ...moduleData, overviewId: overview.meta.id });
+assert(topics.some(topic => topic.id === bundle.module.overviewId), 'Overview topic is registered');
 for (const id of ['wr9-q11', 'wr9-q12', 'wr9-q13']) {
   assert(questions.some(question => question.id === id), `Lecture 9: missing station coverage ${id}`);
 }

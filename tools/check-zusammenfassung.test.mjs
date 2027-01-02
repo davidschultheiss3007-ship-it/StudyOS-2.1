@@ -107,3 +107,17 @@ test('Zeitgrenze je Modul', () => {
   assert.equal(MODULE.qualitaetsmanagement.gesamt, undefined);
   assert.equal(MODULE.industrieoekonomik.gesamt, undefined);
 });
+test('Normschema zählt als Darstellung mit halber Minute, Merkmale zählen als Text', () => {
+  const norm = '<Norm p="§ 1 HGB" beleg={seite(2)} wenn={["Zehnerregel", { oder: ["Art 1.000", "Umfang"] }]} dann="Klima gilt dann als gut und stabil" />\n\n- Das Klima im Betrieb {seite(3)}';
+  assert.deepEqual(fehler(heft(norm)), []);
+  assert.match(fehler(heft(norm.replace('"Zehnerregel"', '"Regel"'))).join(), /Seite 2 · Nachweis fehlt: Zehnerregel/);
+  const bilanz = mdx => pruefe({ mdx, seiten, kapitel: 1 }).bilanz[0];
+  assert.equal(bilanz(heft(gut + '\n\n<Norm wenn={[]} />\n\n<Norm wenn={[]} />')).Minuten - bilanz(heft(gut)).Minuten, 1);
+  assert.equal(bilanz(heft(norm)).Normen, 1);
+  assert.ok(!('Normen' in bilanz(heft(gut))));
+});
+test('Wirtschaftsrecht: neun Kapitel ohne eigene Zeitgrenze', () => {
+  assert.equal(MODULE.wirtschaftsrecht.kapitel, 9);
+  assert.equal(MODULE.wirtschaftsrecht.seiten, 'docs/wr/zusammenfassung-seiten.json');
+  assert.equal(MODULE.wirtschaftsrecht.gesamt, undefined);
+});
